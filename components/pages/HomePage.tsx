@@ -45,7 +45,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <p className="num tnum">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</p>
           <div>
             <p>{d.home.statText}.</p>
-            <p className="src">{d.home.statSrc}</p>
+            <p className="src">{d.home.statSrc}. <a className="link" href="https://www.dol.gov/agencies/whd/data/charts/child-labor" target="_blank" rel="noopener noreferrer">{d.home.statLink}</a></p>
           </div>
           <p className="extra tnum">
             {fmtInt(NUMBERS.N2_cases_fy2025, lang)} {d.home.statCases}

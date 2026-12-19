@@ -1,31 +1,21 @@
 // Copies jg3's U.S. DOL enforcement outputs into small JSON files the app can load.
 // Source: ~/Hackathons/_data/cosmo/data/out (see its NUMBERS.md). Run: node scripts/build-public-data.mjs
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
 const SRC = process.env.FJG_DATA_SRC ?? join(homedir(), "Hackathons/_data/cosmo/data/out");
 const OUT = join(process.cwd(), "public/data");
-const TOP_COUNTIES = 15;
 const TOP_INDUSTRIES = 8;
 
 if (!existsSync(SRC)) {
   console.error(`No data folder at ${SRC}. Set FJG_DATA_SRC.`);
   process.exit(1);
 }
-mkdirSync(join(OUT, "counties"), { recursive: true });
+mkdirSync(OUT, { recursive: true });
 
 const numbers = JSON.parse(readFileSync(join(SRC, "numbers.json"), "utf8"));
 writeFileSync(join(OUT, "numbers.json"), JSON.stringify(numbers, null, 1));
-
-const [head, ...rows] = readFileSync(join(SRC, "state_cl.csv"), "utf8").trim().split("\n");
-const cols = head.split(",");
-const states = rows.map((r) => {
-  const v = r.split(",");
-  const o = Object.fromEntries(cols.map((c, i) => [c, v[i]]));
-  return { state: o.state, cases: Number(o.cases), minors: Number(o.minors), latest_fy: Number(o.latest_fy) };
-}).filter((s) => /^[A-Z]{2}$/.test(s.state));
-writeFileSync(join(OUT, "states.json"), JSON.stringify(states));
 
 const industries = JSON.parse(readFileSync(join(SRC, "industry_cl.json"), "utf8"))
   .sort((a, b) => b.minors - a.minors)
@@ -33,15 +23,28 @@ const industries = JSON.parse(readFileSync(join(SRC, "industry_cl.json"), "utf8"
   .map(({ industry, cases, minors }) => ({ industry, cases, minors }));
 writeFileSync(join(OUT, "industries.json"), JSON.stringify(industries));
 
-const counties = JSON.parse(readFileSync(join(SRC, "county_cl.json"), "utf8"));
-const byState = new Map();
-for (const c of counties) {
-  if (!/^[A-Z]{2}$/.test(c.state)) continue;
-  if (!byState.has(c.state)) byState.set(c.state, []);
-  byState.get(c.state).push({ county: c.county, cases: c.cases, minors: c.minors, latest_fy: c.latest_fy, top: c.top_industries?.[0]?.industry ?? null });
+
+// ---- near-me (jg3): per-state county tables + California ZIP -> county ----
+const NEAR_SRC = process.env.FJG_NEAR_SRC ?? join(homedir(), "Hackathons/_data/cosmo/data/near-me");
+if (!existsSync(NEAR_SRC)) {
+  console.error(`No near-me folder at ${NEAR_SRC}. Set FJG_NEAR_SRC.`);
+  process.exit(1);
 }
-for (const [st, list] of byState) {
-  list.sort((a, b) => b.cases - a.cases);
-  writeFileSync(join(OUT, "counties", `${st}.json`), JSON.stringify(list.slice(0, TOP_COUNTIES)));
+const NEAR_OUT = join(OUT, "near-me");
+mkdirSync(join(NEAR_OUT, "by-state"), { recursive: true });
+const index = JSON.parse(readFileSync(join(NEAR_SRC, "index.json"), "utf8"));
+const states = [];
+for (const f of readdirSync(join(NEAR_SRC, "by-state")).filter((x) => x.endsWith(".json")).sort()) {
+  const code = f.replace(".json", "");
+  const rows = JSON.parse(readFileSync(join(NEAR_SRC, "by-state", f), "utf8"));
+  writeFileSync(join(NEAR_OUT, "by-state", f), JSON.stringify(rows));
+  states.push({
+    state: code,
+    cases: rows.reduce((n, c) => n + c.cases, 0),
+    minors: rows.reduce((n, c) => n + c.minors, 0),
+    latest_fy: Math.max(...rows.map((c) => c.latest_fy)),
+  });
 }
-console.log(`numbers, ${states.length} states, ${industries.length} industries, ${byState.size} county files → public/data`);
+writeFileSync(join(NEAR_OUT, "index.json"), JSON.stringify({ source: index.source, data_file_date: index.data_file_date, states }));
+writeFileSync(join(NEAR_OUT, "zip-county-CA.json"), readFileSync(join(NEAR_SRC, "zip-county-CA.json")));
+console.log(`numbers, ${industries.length} industries, ${states.length} near-me state files → public/data`);

@@ -126,3 +126,25 @@ test("photo read (demo, no AI key): review shows every field, flags the missing 
   await expect(page.locator("#r5-end")).toHaveClass(/unsure/);
   expect(await seriousViolations(page)).toEqual([]);
 });
+
+test("near me: a California ZIP finds its county, a state pick shows that state", async ({ page }) => {
+  await page.goto("/near-me");
+  await page.getByLabel(/California ZIP code/).fill("94601");
+  await expect(page.getByText(/ZIP 94601 is in Alameda County/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alameda County" })).toBeVisible();
+  await expect(page.getByText(/dataset 10362/)).toBeVisible();
+  expect(await seriousViolations(page)).toEqual([]);
+  await page.getByLabel(/California ZIP code/).fill("10001");
+  await expect(page.getByText(/I don't have that ZIP/)).toBeVisible();
+  await page.getByLabel("State").selectOption("TX");
+  await expect(page.getByText(/All of Texas/)).toBeVisible();
+});
+
+test("home and research show the official trend with its source", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("5,272").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "See the chart" })).toHaveAttribute("href", /dol\.gov/);
+  await page.goto("/research");
+  await expect(page.getByText("1,393").first()).toBeVisible();
+  await expect(page.getByText(/Source: U\.S\. Department of Labor yearly chart/).first()).toBeVisible();
+});

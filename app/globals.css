@@ -71,6 +71,7 @@ footer.site nav a, .small a { text-decoration: underline; text-underline-offset:
 .stat { background: var(--ink); color: var(--paper); border-radius: 28px; padding: 26px 22px; margin-top: 14px; display: grid; gap: 6px; }
 .stat .num { font: 800 64px/1 var(--display); color: var(--vest); letter-spacing: -0.03em; }
 .stat .src { font-size: 15px; color: var(--vest-tint); }
+.stat .src a.link { color: var(--vest); }
 .stat .extra { display: none; }
 .ink-block { background: var(--ink); color: var(--paper); border-radius: 24px; padding: 22px; }
 .ink-block a { color: var(--vest); }

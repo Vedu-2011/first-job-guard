@@ -59,11 +59,13 @@ export function ResearchPage({ lang }: { lang: Lang }) {
   const r = d.research;
   const N = NUMBERS;
   const en = lang === "en";
-  const stats: [string, string][] = [
-    [fmtInt(N.N1_minors_fy2025, lang), en ? `minors found working in violation of child labor law in FY2025 (${fmtInt(N.N1_minors_fy2013, lang)} in FY2013)` : `menores trabajando en contra de la ley de trabajo infantil en el año fiscal 2025 (${fmtInt(N.N1_minors_fy2013, lang)} en 2013)`],
-    [fmtInt(N.N4_haz_minors_fy2025, lang), en ? "of them in jobs the law calls hazardous for teens (FY2025)" : "de ellos en trabajos que la ley llama peligrosos para jóvenes (año fiscal 2025)"],
-    [`${N.N6_food_minors_pct}%`, en ? "of minors in the case file worked in restaurants and food service" : "de los menores en el archivo trabajaban en restaurantes y comida"],
-    [`$${fmtInt(N.N3_penalties_fy2025 / 1e6, lang)}M`, en ? "in child labor penalties in FY2025" : "en multas por trabajo infantil en el año fiscal 2025"],
+  const chart = en ? "U.S. Department of Labor yearly chart" : "Gráfica anual del Departamento de Trabajo de EE. UU.";
+  const casefile = en ? `U.S. Department of Labor case file (all years, ${fmtInt(N.N5_casefile_cases, lang)} cases)` : `Archivo de casos del Departamento de Trabajo de EE. UU. (todos los años, ${fmtInt(N.N5_casefile_cases, lang)} casos)`;
+  const stats: [string, string, string][] = [
+    [fmtInt(N.N1_minors_fy2025, lang), en ? `minors found working in violation of child labor law in FY2025 (${fmtInt(N.N1_minors_fy2013, lang)} in FY2013)` : `menores trabajando en contra de la ley de trabajo infantil en el año fiscal 2025 (${fmtInt(N.N1_minors_fy2013, lang)} en 2013)`, chart],
+    [fmtInt(N.N4_haz_minors_fy2025, lang), en ? "of them in jobs the law calls hazardous for teens (FY2025)" : "de ellos en trabajos que la ley llama peligrosos para jóvenes (año fiscal 2025)", chart],
+    [`${N.N6_food_minors_pct}%`, en ? "of minors in the case file worked in restaurants and food service" : "de los menores en el archivo trabajaban en restaurantes y comida", casefile],
+    [`$${fmtInt(N.N3_penalties_fy2025 / 1e6, lang)}M`, en ? "in child labor penalties in FY2025" : "en multas por trabajo infantil en el año fiscal 2025", chart],
   ];
   return (
     <PageBody lang={lang} path="/research" wide>
@@ -76,10 +78,11 @@ export function ResearchPage({ lang }: { lang: Lang }) {
         <section className="stack-12" aria-labelledby="nums">
           <h2 id="nums" className="h2">{r.numbersTitle}</h2>
           <div className="grid-2 stack-12">
-            {stats.map(([num, text]) => (
+            {stats.map(([num, text, from]) => (
               <div className="ink-block" key={num}>
                 <p className="tnum" style={{ font: "800 44px/1 var(--display)", color: "var(--vest)" }}>{num}</p>
                 <p>{text}</p>
+                <p className="small" style={{ opacity: 0.8 }}>{en ? "Source" : "Fuente"}: {from}</p>
               </div>
             ))}
           </div>

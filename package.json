@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
-    "sync:rules": "node scripts/sync-rules.mjs"
+    "sync:rules": "node scripts/sync-rules.mjs",
+    "build:data": "node scripts/build-public-data.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

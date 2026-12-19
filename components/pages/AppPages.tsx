@@ -31,7 +31,7 @@ function readData<T>(name: string): T {
   return JSON.parse(readFileSync(join(process.cwd(), "public/data", name), "utf8")) as T;
 }
 export function NearMePage({ lang }: PageProps) {
-  const states = readData<{ state: string; cases: number; minors: number; latest_fy: number }[]>("states.json");
+  const { states, data_file_date } = readData<{ states: { state: string; cases: number; minors: number; latest_fy: number }[]; data_file_date: string }>("near-me/index.json");
   const industries = readData<{ industry: string; cases: number; minors: number }[]>("industries.json");
-  return <PageBody lang={lang} path="/near-me" wide><NearMe lang={lang} states={states} industries={industries} /></PageBody>;
+  return <PageBody lang={lang} path="/near-me" wide><NearMe lang={lang} states={states} industries={industries} dataDate={data_file_date} /></PageBody>;
 }
