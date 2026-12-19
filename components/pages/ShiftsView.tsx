@@ -1,0 +1,115 @@
+"use client";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Rule } from "@/lib/schema";
+import { checkShifts, type ShiftResult } from "@/lib/rules";
+import { addShift, clearAll, loadSample, removeShift, saveShifts, useHydrated, useIsSample, useProfile, useShifts } from "@/lib/client/store";
+import { href, t, type Lang } from "@/lib/i18n";
+import { ShiftCard } from "../ShiftCard";
+import { ShiftForm } from "../ShiftForm";
+import { WeekStrip } from "../WeekStrip";
+import { FindingBlock } from "../FindingBlock";
+import { Camera, Plus } from "../Icons";
+
+/** The shift log: everything is checked on this device, nothing is uploaded. */
+export function ShiftsView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
+  const d = t(lang);
+  const hydrated = useHydrated();
+  const profile = useProfile();
+  const shifts = useShifts();
+  const isSample = useIsSample();
+  const [adding, setAdding] = useState(false);
+
+  const result = useMemo<ShiftResult | "error" | null>(() => {
+    if (!profile || !shifts.length) return null;
+    try {
+      return checkShifts(profile, shifts, rules);
+    } catch {
+      return "error";
+    }
+  }, [profile, shifts, rules]);
+
+  if (!hydrated) return <div className="skeleton" aria-hidden="true" style={{ height: 200 }} />;
+
+  const head = (
+    <div className="page-head">
+      {isSample && <p><span className="sample">{d.sampleTag}</span></p>}
+      <h1 className="h1">{isSample ? d.shifts.mayaTitle : d.shifts.title}</h1>
+      {result && result !== "error" && (
+        <p className="h3" aria-live="polite">{d.shifts.summary(result.summary.may_break, result.summary.ok, result.summary.cant_tell)}</p>
+      )}
+    </div>
+  );
+
+  const actions = (
+    <div className="side">
+      {adding ? (
+        <ShiftForm lang={lang} onSave={(s) => { addShift(s); setAdding(false); }} onCancel={() => setAdding(false)} />
+      ) : (
+        <button className="btn btn-ink" onClick={() => setAdding(true)}><Plus />{d.shifts.add}</button>
+      )}
+      <Link className="btn btn-white" href={href(lang, "/shifts/check")}><Camera />{d.shifts.snap}</Link>
+      {!isSample && <button className="btn btn-ghost" onClick={loadSample}>{d.shifts.trySample}</button>}
+      {shifts.length > 0 && (
+        <button className="btn btn-ghost" onClick={() => (isSample ? clearAll() : saveShifts([]))}>
+          {isSample ? d.shifts.clearSample : d.shifts.clear}
+        </button>
+      )}
+    </div>
+  );
+
+  if (!profile) {
+    return (
+      <div className="stack-20">
+        {head}
+        <div className="tint stack-12">
+          <p className="h3">{d.shifts.profileMissing}</p>
+          <Link className="btn btn-ink" href={href(lang, "/start")}>{d.shifts.setProfile}</Link>
+          <button className="btn btn-white" onClick={loadSample}>{d.shifts.trySample}</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (result === "error") {
+    return (
+      <div className="stack-20">
+        {head}
+        <p className="banner" role="alert">{d.errors.generic}</p>
+        <button className="btn btn-ink" onClick={() => saveShifts([])}>{d.shifts.clear}</button>
+      </div>
+    );
+  }
+
+  const hasFlag = !!result && result.findings.some((f) => f.verdict === "may_break");
+  return (
+    <div className="two-col">
+      <div className="stack-20">
+        {head}
+        {!result && (
+          <div className="tint stack">
+            <p className="h3">{d.shifts.empty}</p>
+            <p>{d.shifts.emptyText}</p>
+          </div>
+        )}
+        {result?.weeks.map((w) => (
+          <WeekStrip key={w.week_start} week={w} shifts={result.shifts} lang={lang} />
+        ))}
+        {result?.notes.map((n) => (
+          <FindingBlock key={n.rule_id} f={n} lang={lang} chip />
+        ))}
+        <div className="stack-12">
+          {result?.shifts.map((sv) => (
+            <ShiftCard key={sv.shift.id} sv={sv} lang={lang} open={sv.verdict === "may_break"} onDelete={sv.shift.id ? () => removeShift(sv.shift.id!) : undefined} />
+          ))}
+        </div>
+        {hasFlag && (
+          <div className="sticky-cta">
+            <Link className="btn btn-ink" href={href(lang, "/act")}>{d.shifts.actCta}</Link>
+          </div>
+        )}
+      </div>
+      {actions}
+    </div>
+  );
+}

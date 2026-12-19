@@ -1,0 +1,23 @@
+{
+ "N1_minors_fy2025": 5272,
+ "N1_minors_fy2013": 1393,
+ "N1_minors_growth_pct": 278,
+ "N2_cases_fy2025": 976,
+ "N2_cases_fy2013": 704,
+ "N3_penalties_fy2025": 37215327,
+ "N3_penalties_fy2013": 1977597,
+ "N3_penalties_multiple": 18.8,
+ "N4_haz_minors_fy2025": 773,
+ "N4_haz_cases_fy2025": 250,
+ "N5_casefile_cases": 18111,
+ "N5_casefile_minors": 68111,
+ "N6_food_minors": 35393,
+ "N6_food_minors_pct": 52,
+ "N6_food_cases_pct": 46.6,
+ "N7_ca_cases": 943,
+ "N7_ca_minors": 2857,
+ "N7_ca_rank_by_cases": 3,
+ "N8_alameda_cases": 60,
+ "N8_alameda_minors": 126,
+ "N8_alameda_latest_fy": 2023
+}

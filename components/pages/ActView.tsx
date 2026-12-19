@@ -1,0 +1,138 @@
+"use client";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import type { Finding, Profile, Rule } from "@/lib/schema";
+import { checkPaystub, checkShifts } from "@/lib/rules";
+import { buildDraft, draftSubject, flagged, type DraftKind, type Tone } from "@/lib/drafts";
+import { LINKS } from "@/lib/links";
+import { useHydrated, usePaystub, useProfile, useShifts } from "@/lib/client/store";
+import { href, t, type Lang } from "@/lib/i18n";
+import { Copy, Mail, Message, Share } from "../Icons";
+import { FindingBlock } from "../FindingBlock";
+
+const KINDS: DraftKind[] = ["manager", "office", "school"];
+const ADULT: Profile = { age_band: "18+", state: "", school_in_session: false };
+
+function useFindings(rules: Rule[]) {
+  const profile = useProfile();
+  const shifts = useShifts();
+  const stub = usePaystub();
+  return useMemo(() => {
+    const out: Finding[] = [];
+    let owed = 0;
+    try {
+      if (profile && shifts.length) out.push(...checkShifts(profile, shifts, rules).findings);
+      if (stub) {
+        const p = checkPaystub(profile ?? ADULT, stub, shifts.length ? shifts : undefined, rules);
+        out.push(...p.findings);
+        owed = p.owed;
+      }
+    } catch {
+      /* bad stored data: show the empty state */
+    }
+    return { profile, findings: out, owed, employer: stub?.employer };
+  }, [profile, shifts, stub, rules]);
+}
+
+/** Drafts a message. The person edits, copies and sends it. The app never sends or submits anything. */
+export function ActView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
+  const d = t(lang);
+  const a = d.act;
+  const hydrated = useHydrated();
+  const input = useFindings(rules);
+  const [kind, setKind] = useState<DraftKind>("manager");
+  const [tone, setTone] = useState<Tone>("friendly");
+  const [draftLang, setDraftLang] = useState<Lang>(lang);
+  const [edited, setEdited] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  if (!hydrated) return <div className="skeleton" aria-hidden="true" style={{ height: 200 }} />;
+  const items = flagged(input.findings);
+  if (!items.length) {
+    return (
+      <div className="stack-20">
+        <h1 className="h1">{a.nothing}</h1>
+        <p>{a.nothingText}</p>
+        <div className="btn-row row-lg">
+          <Link className="btn btn-ink" href={href(lang, "/shifts")}>{d.home.ctaShifts}</Link>
+          <Link className="btn btn-white" href={href(lang, "/paystub")}>{d.home.ctaPaystub}</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const generated = buildDraft(kind, tone, draftLang, input);
+  const text = edited ?? generated;
+  const reset = () => { setEdited(null); setCopied(false); };
+  const subject = encodeURIComponent(draftSubject(kind, draftLang));
+  const body = encodeURIComponent(text);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+  const share = async () => {
+    try {
+      await navigator.share({ text });
+    } catch {
+      /* person closed the share sheet */
+    }
+  };
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+
+  return (
+    <div className="two-col">
+      <div className="stack-20">
+        <h1 className="h1">{a.title}</h1>
+        <div className="stack-12" role="group" aria-label={a.title}>
+          {KINDS.map((k, i) => (
+            <button key={k} className="choice" aria-pressed={kind === k} onClick={() => { setKind(k); reset(); }}>
+              <span>{a.choices[i][0]}<small>{a.choices[i][1]}</small></span>
+            </button>
+          ))}
+        </div>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <div className="seg" role="group" aria-label="Tone">
+            {(["friendly", "facts"] as const).map((x) => (
+              <button key={x} aria-pressed={tone === x} onClick={() => { setTone(x); reset(); }}>{x === "friendly" ? a.friendly : a.facts}</button>
+            ))}
+          </div>
+          <div className="seg" role="group" aria-label="Language">
+            {(["en", "es"] as const).map((x) => (
+              <button key={x} lang={x} aria-pressed={draftLang === x} onClick={() => { setDraftLang(x); reset(); }}>{x === "en" ? "English" : "Español"}</button>
+            ))}
+          </div>
+        </div>
+        {kind === "office" && <p className="h3">{a.filled}</p>}
+        <div className="field">
+          <label htmlFor="draft">{a.draftLabel}</label>
+          <textarea id="draft" className="draft" lang={draftLang} value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false); }} />
+        </div>
+        <div className="btn-row">
+          <button className="btn btn-ink" onClick={copy}><Copy />{copied ? a.copied : a.copy}</button>
+          <span className="sr-only" role="status">{copied ? a.copied : ""}</span>
+          {kind === "manager" && <a className="btn btn-white" href={`sms:?&body=${body}`}><Message />{a.sms}</a>}
+          {kind !== "office" && <a className="btn btn-white" href={`mailto:?subject=${subject}&body=${body}`}><Mail />{a.email}</a>}
+          {kind === "office" && (
+            <>
+              <a className="btn btn-white" href={LINKS.whdComplaint} target="_blank" rel="noopener noreferrer">{a.openForm} ↗</a>
+              <a className="btn btn-ghost" href={LINKS.stateOffices} target="_blank" rel="noopener noreferrer">{a.findOffice} ↗</a>
+              <p className="small muted">U.S. DOL Wage and Hour Division: {LINKS.whdPhone}</p>
+            </>
+          )}
+          {canShare && <button className="btn btn-ghost" onClick={share}><Share />{a.share}</button>}
+        </div>
+        <div className="you-send">
+          <p className="h3">{a.youSend}</p>
+          <p className="small">{a.notAdvice} {a.parent}.</p>
+        </div>
+      </div>
+      <aside className="side" aria-label="Findings">
+        {items.map((f, i) => <FindingBlock key={`${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
+      </aside>
+    </div>
+  );
+}

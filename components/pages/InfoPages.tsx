@@ -1,0 +1,143 @@
+import Link from "next/link";
+import { getRules } from "@/lib/rules";
+import { href, t, type Lang } from "@/lib/i18n";
+import { NUMBERS, fmtInt } from "@/lib/numbers";
+import { stateName } from "@/lib/states";
+import { PageBody } from "./simple";
+import { REPO_URL } from "../Shell";
+
+const AGE_LABEL: Record<string, string> = { "14-15": "14–15", "16-17": "16–17", "18+": "18+" };
+const DOL_CHART = "https://www.dol.gov/agencies/whd/data/charts/child-labor";
+
+export function MethodPage({ lang }: { lang: Lang }) {
+  const d = t(lang);
+  const m = d.method;
+  const { rules, isSample } = getRules();
+  return (
+    <PageBody lang={lang} path="/method" wide>
+      <div className="stack-20">
+        <h1 className="h1">{m.title}</h1>
+        <div className="steps">
+          {m.blocks.map(([b, x], i) => (
+            <div className="step" key={b}><span className="n" aria-hidden="true">{i + 1}</span><span><b>{b}</b>{x}</span></div>
+          ))}
+        </div>
+        <section className="stack-12" aria-labelledby="rules">
+          <h2 id="rules" className="h2">{m.rulesTitle}</h2>
+          {isSample && <p className="small muted">{m.sampleNote}</p>}
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th scope="col">{m.rule}</th><th scope="col">{m.ages}</th><th scope="col">{m.where}</th><th scope="col">{m.source}</th><th scope="col">{m.read}</th></tr></thead>
+              <tbody>
+                {rules.map((r) => (
+                  <tr key={r.id}>
+                    <td style={{ minWidth: 220 }}>
+                      <p style={{ fontWeight: 700 }}>{lang === "en" ? r.plain : r.plain_es}</p>
+                      <p className="small muted" lang="en">“{r.source_quote_short}”</p>
+                    </td>
+                    <td>{r.applies_to.map((a) => AGE_LABEL[a] ?? a).join(", ")}</td>
+                    <td>{r.jurisdiction === "federal" ? m.federal : stateName(r.jurisdiction)}</td>
+                    <td><a className="src-chip" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.cite}</a></td>
+                    <td className="tnum" style={{ whiteSpace: "nowrap" }}>{r.read_on}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section className="tint stack" aria-labelledby="notyet">
+          <h2 id="notyet" className="h2">{m.notYet}</h2>
+          <ul className="stack" style={{ paddingLeft: 20 }}>{m.notYetList.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+        <p className="small muted">{d.footer}</p>
+      </div>
+    </PageBody>
+  );
+}
+
+export function ResearchPage({ lang }: { lang: Lang }) {
+  const d = t(lang);
+  const r = d.research;
+  const N = NUMBERS;
+  const en = lang === "en";
+  const stats: [string, string][] = [
+    [fmtInt(N.N1_minors_fy2025, lang), en ? `minors found working in violation of child labor law in FY2025 (${fmtInt(N.N1_minors_fy2013, lang)} in FY2013)` : `menores trabajando en contra de la ley de trabajo infantil en el año fiscal 2025 (${fmtInt(N.N1_minors_fy2013, lang)} en 2013)`],
+    [fmtInt(N.N4_haz_minors_fy2025, lang), en ? "of them in jobs the law calls hazardous for teens (FY2025)" : "de ellos en trabajos que la ley llama peligrosos para jóvenes (año fiscal 2025)"],
+    [`${N.N6_food_minors_pct}%`, en ? "of minors in the case file worked in restaurants and food service" : "de los menores en el archivo trabajaban en restaurantes y comida"],
+    [`$${fmtInt(N.N3_penalties_fy2025 / 1e6, lang)}M`, en ? "in child labor penalties in FY2025" : "en multas por trabajo infantil en el año fiscal 2025"],
+  ];
+  return (
+    <PageBody lang={lang} path="/research" wide>
+      <div className="stack-20">
+        <h1 className="h1">{r.title}</h1>
+        <div className="tint stack read">
+          <h2 className="h2">{r.pending}</h2>
+          <p>{r.pendingText}</p>
+        </div>
+        <section className="stack-12" aria-labelledby="nums">
+          <h2 id="nums" className="h2">{r.numbersTitle}</h2>
+          <div className="grid-2 stack-12">
+            {stats.map(([num, text]) => (
+              <div className="ink-block" key={num}>
+                <p className="tnum" style={{ font: "800 44px/1 var(--display)", color: "var(--vest)" }}>{num}</p>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+          <p className="small muted">{d.home.statSrc}. <a className="link" href={DOL_CHART}>dol.gov/agencies/whd/data/charts/child-labor</a></p>
+        </section>
+        <section className="stack read" aria-labelledby="limits">
+          <h2 id="limits" className="h2">{r.limitsTitle}</h2>
+          <ul className="stack" style={{ paddingLeft: 20 }}>{r.limits.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+        <section className="stack read" aria-labelledby="fb">
+          <h2 id="fb" className="h2">{r.feedbackTitle}</h2>
+          <p className="muted">{r.feedbackNone}</p>
+        </section>
+      </div>
+    </PageBody>
+  );
+}
+
+export function AboutPage({ lang }: { lang: Lang }) {
+  const d = t(lang);
+  const en = lang === "en";
+  const credits: [string, string, string][] = [
+    ["U.S. Department of Labor, Wage and Hour Division", en ? "child labor rules, enforcement data and charts" : "reglas de trabajo infantil, datos de inspecciones y gráficas", DOL_CHART],
+    ["eCFR — 29 CFR Part 570", en ? "the federal child labor rules" : "las reglas federales de trabajo infantil", "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-570"],
+    ["California DLSE", en ? "California rules for working minors" : "reglas de California para menores que trabajan", "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf"],
+    ["Claude (Anthropic)", en ? "reads photos into fields; helped write the code" : "lee fotos y llena campos; ayudó a escribir el código", "https://www.anthropic.com"],
+    ["Next.js, React, zod, Tailwind", en ? "app framework and tools" : "herramientas de la app", REPO_URL],
+  ];
+  return (
+    <PageBody lang={lang} path="/about">
+      <div className="stack-20">
+        <h1 className="h1">{d.about.title}</h1>
+        <p>{d.about.text}</p>
+        <p className="muted">{d.about.reasonPending}</p>
+        <section id="credits" className="stack-12" aria-labelledby="cr">
+          <h2 id="cr" className="h2">{d.about.credits}</h2>
+          <ul className="stack-12" style={{ listStyle: "none", padding: 0 }}>
+            {credits.map(([name, what, url]) => (
+              <li key={name} className="card stack"><a className="link" href={url} style={{ fontWeight: 700 }}>{name}</a><span className="small">{what}</span></li>
+            ))}
+          </ul>
+        </section>
+        <a className="btn btn-white" href={REPO_URL}>{d.about.github}</a>
+      </div>
+    </PageBody>
+  );
+}
+
+export function MorePage({ lang }: { lang: Lang }) {
+  const d = t(lang);
+  const links: [string, string][] = [["/start", d.nav.start], ["/act", d.nav.act], ["/method", d.nav.how], ["/research", d.nav.research], ["/about", d.nav.about]];
+  return (
+    <PageBody lang={lang} path="/more">
+      <div className="stack-12">
+        <h1 className="h1">{d.nav.more}</h1>
+        {links.map(([p, label]) => <Link key={p} className="choice" href={href(lang, p)}>{label}</Link>)}
+      </div>
+    </PageBody>
+  );
+}
