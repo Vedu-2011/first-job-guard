@@ -1,0 +1,210 @@
+{
+  "jurisdiction": "GA",
+  "name": "Georgia",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 6,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ga_cert",
+      "url": "https://dol.georgia.gov/child-labor-employment-certificate-instructions",
+      "title": "Georgia DOL — Child labor employment certificate instructions",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ga-cert.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ga_hours",
+      "url": "https://dol.georgia.gov/child-labor-work-hour-restrictions",
+      "title": "Georgia DOL — Child labor work hour restrictions",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ga.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ga_mw",
+      "url": "https://dol.georgia.gov/minimum-wage",
+      "title": "Georgia DOL — Minimum wage",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ga-mw.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "GA.16-17.no_limits",
+      "jurisdiction": "GA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_hours",
+      "url": "https://dol.georgia.gov/child-labor-work-hour-restrictions",
+      "quote": "Minors 16 and 17 years of age have no state or federal law work hour restrictions.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.14-15.federal_only",
+      "jurisdiction": "GA",
+      "category": "principle",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "federal_hours_apply"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_hours",
+      "url": "https://dol.georgia.gov/child-labor-work-hour-restrictions",
+      "quote": "Employers subject to the Fair Labor Standards Act (FLSA) must adhere to the federal restrictions.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Georgia's page lists the federal 14-15 limits: 3 h school day, 8 h non-school day, 18 h school week, 40 h non-school week, 7 AM-7 PM (9 PM June 1-Labor Day).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.under16.school_hours",
+      "jurisdiction": "GA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_hours",
+      "url": "https://dol.georgia.gov/child-labor-work-hour-restrictions",
+      "quote": "No minor under 16 years of age shall be permitted to work during the hours when public or private schools are in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.permit.under16",
+      "jurisdiction": "GA",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "issuer": "school",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ga_cert",
+      "url": "https://dol.georgia.gov/child-labor-employment-certificate-instructions",
+      "quote": "An Employment Certificate, commonly called a Work Permit, is required for all minors who have not reached their 16th birthday.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.wage.min",
+      "jurisdiction": "GA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour",
+        "state_amount_cents": 515
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_mw",
+      "url": "https://dol.georgia.gov/minimum-wage",
+      "quote": "Georgia's minimum wage is $5.15 per hour, however, with some limited exceptions, the federal minimum wage rate applies.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.wage.tipped",
+      "jurisdiction": "GA",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Georgia | $7.25 | $5.12 | $2.13 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "GA",
+      "topic": "meal and rest breaks",
+      "status": "cant_tell",
+      "why": "No Georgia break rule was found in the pages I saved. Not recorded.",
+      "pointer_url": "https://dol.georgia.gov/breaks-and-meals"
+    },
+    {
+      "jurisdiction": "GA",
+      "topic": "wage complaints",
+      "status": "cant_tell",
+      "why": "Georgia DOL does not take wage complaints (page from the Georgia DOL). The app points to the U.S. DOL Wage and Hour Division.",
+      "pointer_url": "https://dol.georgia.gov/laws-and-rules/obtain-information-about-employment-issue"
+    }
+  ]
+}

@@ -1,0 +1,1872 @@
+{
+  "jurisdiction": "US",
+  "name": "United States (federal)",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 66,
+  "sources": [
+    {
+      "id": "dol_fs32",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/32-minimum-wage-youth",
+      "title": "DOL Fact Sheet #32: Youth Minimum Wage",
+      "read_on": "2026-12-19",
+      "page_date": "Revised July 2008",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "dol_fs43",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture",
+      "title": "DOL Fact Sheet #43: Child labor, nonagricultural occupations",
+      "read_on": "2026-12-19",
+      "page_date": "Revised December 2016",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "dol_minwage",
+      "url": "https://www.dol.gov/agencies/whd/minimum-wage",
+      "title": "DOL WHD — Minimum Wage",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "dol_overtime",
+      "url": "https://www.dol.gov/agencies/whd/overtime",
+      "title": "DOL WHD — Overtime Pay",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "dol_tipped",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "DOL — Minimum wages for tipped employees (federal + states)",
+      "read_on": "2026-12-19",
+      "page_date": "last revised November 5, 2026",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "ecfr_570_2",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.2",
+      "title": "29 CFR 570.2 (eCFR) — Minimum age standards",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.2.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "title": "29 CFR 570.33 (eCFR) — Occupations prohibited to minors 14 and 15",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.33.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "title": "29 CFR 570.34 (eCFR) — Occupations permitted for minors 14 and 15",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.34.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "title": "29 CFR 570.35 (eCFR) — Hours of work for minors 14 and 15",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.35.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_50",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.50",
+      "title": "29 CFR 570.50 (eCFR) — Hazardous occupations: general",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.50.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_51",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.51",
+      "title": "29 CFR 570.51 (eCFR) — Order 1 explosives",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.51.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_52",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.52",
+      "title": "29 CFR 570.52 (eCFR) — Order 2 driver / outside helper",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.52.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_54",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.54",
+      "title": "29 CFR 570.54 (eCFR) — Order 4 forestry, logging, sawmills",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.54.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_55",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.55",
+      "title": "29 CFR 570.55 (eCFR) — Order 5 woodworking machines",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.55.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_57",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.57",
+      "title": "29 CFR 570.57 (eCFR) — Order 6 radiation",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.57.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_58",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.58",
+      "title": "29 CFR 570.58 (eCFR) — Order 7 hoisting apparatus (forklifts, cranes)",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.58.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_59",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.59",
+      "title": "29 CFR 570.59 (eCFR) — Order 8 metal forming / punching / shearing",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.59.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_61",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.61",
+      "title": "29 CFR 570.61 (eCFR) — Order 10 meat-processing machines (incl. slicers)",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.61.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_62",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.62",
+      "title": "29 CFR 570.62 (eCFR) — Order 11 bakery machines",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.62.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_63",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.63",
+      "title": "29 CFR 570.63 (eCFR) — Order 12 balers, compactors, paper-products machines",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.63.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_65",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.65",
+      "title": "29 CFR 570.65 (eCFR) — Order 14 saws",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.65.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_66",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.66",
+      "title": "29 CFR 570.66 (eCFR) — Order 15 demolition",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.66.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_67",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.67",
+      "title": "29 CFR 570.67 (eCFR) — Order 16 roofing",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.67.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ecfr_570_68",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.68",
+      "title": "29 CFR 570.68 (eCFR) — Order 17 excavation",
+      "read_on": "2026-12-19",
+      "page_date": "eCFR text as of 2026-12-15 (API); last FR amendment shown on page",
+      "read_via": "saved copy in src/text/ecfr-570.68.xml.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "usc206",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+      "title": "29 U.S.C. 206 — Minimum wage (GovInfo, 2023 ed.)",
+      "read_on": "2026-12-19",
+      "page_date": "United States Code, 2023 Edition",
+      "read_via": "saved copy in src/text/usc-206.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "usc207",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec207.htm",
+      "title": "29 U.S.C. 207 — Maximum hours (GovInfo, 2023 ed.)",
+      "read_on": "2026-12-19",
+      "page_date": "United States Code, 2023 Edition",
+      "read_via": "saved copy in src/text/usc-207.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "US.14-15.hours.outside_school",
+      "jurisdiction": "US",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Outside of school hours;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.hours.day.school_day",
+      "jurisdiction": "US",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Not more than 3 hours in any 1 day when school is in session, including Fridays;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.hours.week.school_week",
+      "jurisdiction": "US",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Not more than 18 hours in any 1 week when school is in session;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.hours.day.non_school_day",
+      "jurisdiction": "US",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Not more than 8 hours in any 1 day when school is not in session;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.hours.week.non_school_week",
+      "jurisdiction": "US",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Not more than 40 hours in any 1 week when school is not in session;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.time.default",
+      "jurisdiction": "US",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Between 7 a.m. and 7 p.m. in any 1 day,",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.time.summer",
+      "jurisdiction": "US",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "except during the summer (June 1 through Labor Day) when the evening hour will be 9 p.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Summer = June 1 through Labor Day (first Monday of September).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.def.week",
+      "jurisdiction": "US",
+      "category": "definition",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "definition",
+        "term": "week"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "a fixed and regularly recurring period of 168 hours—seven consecutive 24-hour periods",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The week is the employer's workweek (the quote continues: identical to the workweek under 778.105). Use the pay-period week from the schedule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.def.school_week",
+      "jurisdiction": "US",
+      "category": "definition",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "definition",
+        "term": "school_week"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "students are required to attend for at least one day or partial day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "A week is a 'school week' (18-hour cap) if the local public school district is in session for even one day or part of a day. School = the minor's local PUBLIC district calendar.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.def.outside_school_hours",
+      "jurisdiction": "US",
+      "category": "definition",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "definition",
+        "term": "outside_school_hours"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Summer school sessions, held in addition to the regularly scheduled school year, are considered to be outside of school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.hours.exception.graduated",
+      "jurisdiction": "US",
+      "category": "exception",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "exception",
+        "kind": "not_in_session_always",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "Has graduated from high school;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "14-15 year-olds who graduated, were excused from school after 8th grade by the state, etc. are treated as 'school not in session' (570.35(c)(1)). The app cannot tell this: ask the person; if yes use the non-school limits.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.hours.exception.wecep",
+      "jurisdiction": "US",
+      "category": "exception",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "exception",
+        "kind": "school_program",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_35",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.35",
+      "quote": "enrolled in and employed pursuant to a school-supervised work-experience and career exploration program",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "School-run work experience programs (WECEP, 570.36) and work-study (570.37) can allow longer hours. The app cannot tell: show 'can't tell' if the person says it is a school program. Quote shortened here; full text on the page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.min_age.16",
+      "jurisdiction": "US",
+      "category": "min_age",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 16,
+        "scope": "non_agriculture_general"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_2",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.2",
+      "quote": "sets a general 16-year minimum age which applies to all employment subject to its child labor provisions in any occupation other than in agriculture",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.min_age.14",
+      "jurisdiction": "US",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "non_agriculture_nonmanufacturing"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_2",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.2",
+      "quote": "employees between the ages of 14 and 16 years in occupations other than manufacturing and mining shall not be deemed to constitute oppressive child labor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Under 14 is generally not allowed in non-farm jobs; exceptions exist (own parent's business, acting, paper routes, etc.). Under 14 -> 'can't tell' + exceptions list.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.min_age.18_hazardous",
+      "jurisdiction": "US",
+      "category": "min_age",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 18,
+        "scope": "hazardous_orders"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_2",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.2",
+      "quote": "sets an 18-year minimum age with respect to employment in any occupation found and declared by the Secretary of Labor to be particularly hazardous",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.stricter_wins",
+      "jurisdiction": "US",
+      "category": "principle",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "stricter_standard_applies"
+      },
+      "stricter_than_federal": null,
+      "source_id": "dol_fs43",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture",
+      "quote": "when both are applicable, the law with the stricter standard must be obeyed.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": false,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.hazard.higher_standard",
+      "jurisdiction": "US",
+      "category": "principle",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "stricter_standard_applies"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_50",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.50",
+      "quote": "Nothing in this subpart shall authorize non-compliance with any Federal or State law, regulation, or municipal ordinance establishing a higher standard.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.power_machinery",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "power_machinery"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Occupations that involve operating, tending, setting up, adjusting, cleaning, oiling, or repairing any power-driven machinery",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Includes lawn mowers, golf carts, ATVs, trimmers, food slicers, grinders, choppers, processors, cutters and mixers (570.33(e)). Allowed exceptions: office equipment, vacuum cleaners, floor waxers (570.34).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.food_slicer_mixer",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "food_slicer_mixer"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "food slicers, food grinders, food choppers, food processors, food cutters, and food mixers",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.motor_vehicle_driving",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "motor_vehicle_driving"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "The operation of motor vehicles; the service as helpers on such vehicles",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.ladders_scaffolds",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "ladders_scaffolds"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "all work requiring the use of ladders, scaffolds, or their substitutes",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.baking_and_most_cooking",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "baking_and_most_cooking"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "All baking and cooking activities except that cooking which is permitted by § 570.34(c).",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.freezer_meat_prep",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "freezer_meat_prep"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Work in freezers and meat coolers and all work in the preparation of meats for sale",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.door_to_door_or_street_selling",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "door_to_door_or_street_selling"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Youth peddling, which entails the selling of goods or services to customers at locations other than the youth-employer's establishment",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.sign_waving_off_site",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "sign_waving_off_site"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "holding, wearing, or waving of signs, merchandise, costumes, sandwich boards, or placards",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Banned unless done inside or directly in front of the employer's own establishment.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.loading_unloading_vehicles",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "loading_unloading_vehicles"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Loading and unloading of goods or property onto or from motor vehicles, railroad cars, or conveyors",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.poultry_catching",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "poultry_catching"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Catching and cooping of poultry in preparation for transport or for market.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.public_messenger",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "public_messenger"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Public messenger service.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.transport_warehouse_utilities_construction",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "transport_warehouse_utilities_construction"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Warehousing and storage;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "570.33(n): transportation, warehousing and storage, communications and public utilities, construction (incl. demolition and repair), except office/sales work away from the actual site.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.manufacturing_mining_processing",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "manufacturing_mining_processing"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Manufacturing, mining, or processing occupations",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.boiler_engine_rooms_hoisting",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "boiler_engine_rooms_hoisting"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_33",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.33",
+      "quote": "Occupations that involve operating, tending, setting up, adjusting, cleaning, oiling, or repairing hoisting apparatus.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.office_clerical",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "office_clerical"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Office and clerical work, including the operation of office machines.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.cashier_sales",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "cashier_sales"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Cashiering, selling, modeling, art work, work in advertising departments, window trimming, and comparative shopping.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.stock_shelve_price",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "stock_shelve_price"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Price marking and tagging by hand or machine, assembling orders, packing, and shelving.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.bagging_carry_out",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "bagging_carry_out"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Bagging and carrying out customers' orders.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.errands_foot_bike",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "errands_foot_bike"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Errand and delivery work by foot, bicycle, and public transportation.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.cleanup_vacuum_grounds",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "cleanup_vacuum_grounds"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Clean up work, including the use of vacuum cleaners and floor waxers, and the maintenance of grounds",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.kitchen_prep_serve",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "kitchen_prep_serve"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Kitchen work and other work involved in preparing and serving food and beverages, including operating machines and devices used in performing such work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Allowed machines include dishwashers, toasters, popcorn poppers, milk shake blenders, coffee grinders, warmers, microwaves that only warm food. Fryer rules below.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.grill_no_open_flame",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "grill_no_open_flame"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Cooking with electric or gas grills which does not involve cooking over an open flame",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.fryer_auto_basket_only",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "fryer_auto_basket_only"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "deep fryers that are equipped with and utilize a device which automatically lowers the baskets into the hot oil or grease",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "A fryer WITHOUT an automatic basket lift is not allowed for 14-15.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.banned.fryer_manual_broiler_rotisserie",
+      "jurisdiction": "US",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "fryer_manual_broiler_rotisserie"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "This provision does not authorize cooking with equipment such as rotisseries, broilers, pressurized equipment including fryolators",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.tutor_creative_computer",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "tutor_creative_computer"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "computer programming, the writing of software, teaching or performing as a tutor, serving as a peer counselor or teacher's assistant",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.lifeguard_15_only",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "lifeguard_15_only"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "The employment of 15-year-olds (but not 14-year-olds) to perform permitted lifeguard duties at traditional swimming pools and water amusement parks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Must be Red Cross (or similar) certified.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.14-15.allowed.cars_wash_gas",
+      "jurisdiction": "US",
+      "category": "allowed_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "allowed_task",
+        "task": "cars_wash_gas"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_34",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.34",
+      "quote": "Work in connection with cars and trucks if confined to the following: dispensing gasoline and oil; courtesy service; car cleaning, washing and polishing by hand",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO1.explosives",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 1,
+        "task": "explosives",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_51",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.51",
+      "quote": "manufacturing or storing explosives or articles containing explosive components are particularly hazardous for minors between 16 and 18 years of age",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 1 (570.51): plants making or storing explosives (not retail).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO2.driving",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 2,
+        "task": "driving",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_52",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.52",
+      "quote": "the occupations of motor-vehicle driver and outside helper on any public road, highway, in or about any mine",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 2: driving on public roads is hazardous under 18. Narrow exception for 17-year-olds (incidental, occasional, daylight, 6,000 lb limit, no deliveries/pizza, 30-mile radius, etc. in 570.52(b)). The app marks ALL driving for under-18 as 'may break the rule' and shows the 17-year-old exception checklist.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO2.driving_17_exception",
+      "jurisdiction": "US",
+      "category": "hazardous_exception",
+      "ages": [
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "exception",
+        "order": 2,
+        "kind": "17yo_incidental_driving",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_52",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.52",
+      "quote": "Minors who are at least 17 years of age may drive automobiles and trucks on public roadways when all the following criteria are met:",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Criteria list in 570.52(b)(1)-(9). Pizza and other 'urgent, time-sensitive deliveries' are banned (570.52(b)(5)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO4.forestry_logging_sawmill",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 4,
+        "task": "forestry_logging_sawmill",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_54",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.54",
+      "quote": "operation of any sawmill, lath mill, shingle mill, or cooperage stock mill",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 4 (570.54): forest fire fighting, timber tract, forestry service, logging, sawmills.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO5.woodworking_machines",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 5,
+        "task": "woodworking_machines",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_55",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.55",
+      "quote": "operating power-driven woodworking machines, including supervising or controlling the operation of such machines",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO6.radiation",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 6,
+        "task": "radiation",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_57",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.57",
+      "quote": "Exposure to radioactive substances and to ionizing radiations",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 6 (570.57).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO7.forklift_crane_hoist",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 7,
+        "task": "forklift_crane_hoist",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_58",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.58",
+      "quote": "operating, tending, riding upon, working from, repairing, servicing, or disassembling an elevator, crane, derrick, hoist, or high-lift truck",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 7 (570.58): forklifts ('high-lift truck'), cranes, hoists, manlifts, freight elevators.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO8.metal_forming_punching_shearing",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 8,
+        "task": "metal_forming_punching_shearing",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_59",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.59",
+      "quote": "operator of or helper on the following power-driven metal forming, punching, and shearing machines",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO10.meat_slicer_or_meat_machines",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 10,
+        "task": "meat_slicer_or_meat_machines",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_61",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.61",
+      "quote": "the slicing in a retail delicatessen of meat, poultry, seafood, bread, vegetables, or cheese",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 10 (570.61): meat/deli slicers and other power-driven meat-processing machines (incl. cleaning them), the killing floor, boning. Applies to under-18 even though 570.33 already bans slicers at 14-15.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO11.bakery_machines",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 11,
+        "task": "bakery_machines",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_62",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.62",
+      "quote": "operating, assisting to operate, or setting up, adjusting, repairing, oiling, or cleaning any horizontal or vertical dough mixer",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 11 (570.62). Exception: small household-size countertop mixers (not hardwired, <=1/2 hp, <=5-quart bowl), unless used for meat/poultry.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO12.baler_compactor_paper_machines",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 12,
+        "task": "baler_compactor_paper_machines",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_63",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.63",
+      "quote": "operation or assisting to operate any baler that is designed or used to process materials other than paper",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 12 (570.63): balers, compactors, cardboard/paper-products machines (e.g. cardboard baler in a store back room).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO14.saws_and_cutting_discs",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 14,
+        "task": "saws_and_cutting_discs",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_65",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.65",
+      "quote": "Chain saws. (ii) Reciprocating saws. (iii) Wood chippers. (iv) Abrasive cutting discs.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 14 (570.65): circular, band, chain and reciprocating saws, guillotine shears, wood chippers, abrasive cutting discs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO15.demolition",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 15,
+        "task": "demolition",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_66",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.66",
+      "quote": "All occupations in wrecking, demolition, and shipbreaking operations",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO16.roofing",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 16,
+        "task": "roofing",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_67",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.67",
+      "quote": "All occupations in roofing operations and all occupations on or about a roof",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.under18.HO17.excavation_trenches",
+      "jurisdiction": "US",
+      "category": "hazardous_order",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "hazardous_task",
+        "order": 17,
+        "task": "excavation_trenches",
+        "min_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "ecfr_570_68",
+      "url": "https://www.ecfr.gov/current/title-29/section-570.68",
+      "quote": "Excavating, working in, or backfilling (refilling) trenches",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Order 17 (570.68): trenches over 4 feet and similar.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.wage.min",
+      "jurisdiction": "US",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": null,
+      "source_id": "dol_minwage",
+      "url": "https://www.dol.gov/agencies/whd/minimum-wage",
+      "quote": "The federal minimum wage is $7.25 per hour effective July 24, 2009.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Applies when the employer is covered by the FLSA. State/local rate wins if higher.",
+      "quote_checked_by_script": false,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.wage.min.statute",
+      "jurisdiction": "US",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": null,
+      "source_id": "usc206",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+      "quote": "$7.25 an hour, beginning 24 months after that 60th day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": "US.wage.min"
+    },
+    {
+      "id": "US.wage.youth_90_days",
+      "jurisdiction": "US",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "amount_cents": 425,
+        "per": "hour",
+        "max_age_exclusive": 20,
+        "first_calendar_days": 90
+      },
+      "stricter_than_federal": null,
+      "source_id": "usc206",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec206.htm",
+      "quote": "during the first 90 consecutive calendar days after such employee is initially employed by such employer, a wage which is not less than $4.25",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Only the FEDERAL floor. A higher state minimum still wins (e.g. California has no youth rate). Employer may not displace workers to use it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.wage.youth_90_days.fs32",
+      "jurisdiction": "US",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "amount_cents": 425,
+        "per": "hour",
+        "max_age_exclusive": 20,
+        "first_calendar_days": 90
+      },
+      "stricter_than_federal": null,
+      "source_id": "dol_fs32",
+      "url": "https://www.dol.gov/agencies/whd/fact-sheets/32-minimum-wage-youth",
+      "quote": "a youth minimum wage of not less than $4.25 an hour to employees who are under 20 years of age",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": false,
+      "duplicate_of": "US.wage.youth_90_days"
+    },
+    {
+      "id": "US.wage.tipped",
+      "jurisdiction": "US",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "max_tip_credit_cents": 512
+      },
+      "stricter_than_federal": null,
+      "source_id": "dol_tipped",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "$7.25 | $5.12 | $2.13",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": "Federal row of DOL's tipped table: combined $7.25, max tip credit $5.12, min cash wage $2.13 (tipped = regularly gets more than $30/month in tips). Employer must make up the difference if tips + cash < minimum wage. Row value read by fetch agent, not a sentence quote.",
+      "quote_checked_by_script": false,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.overtime",
+      "jurisdiction": "US",
+      "category": "overtime",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "overtime_weekly",
+        "after_hours": 40,
+        "multiplier": 1.5
+      },
+      "stricter_than_federal": null,
+      "source_id": "usc207",
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap8-sec207.htm",
+      "quote": "for a workweek longer than forty hours unless such employee receives compensation for his employment in excess of the hours above specified",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "US.overtime.dol",
+      "jurisdiction": "US",
+      "category": "overtime",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "overtime_weekly",
+        "after_hours": 40,
+        "multiplier": 1.5
+      },
+      "stricter_than_federal": null,
+      "source_id": "dol_overtime",
+      "url": "https://www.dol.gov/agencies/whd/overtime",
+      "quote": "overtime pay for hours worked over 40 in a workweek",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": false,
+      "duplicate_of": "US.overtime"
+    }
+  ],
+  "gaps": []
+}

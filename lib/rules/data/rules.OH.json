@@ -1,0 +1,377 @@
+{
+  "jurisdiction": "OH",
+  "name": "Ohio",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 13,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "oh_4109_02",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.02",
+      "title": "Ohio Revised Code 4109.02 — Age and schooling certificate",
+      "read_on": "2026-12-19",
+      "page_date": "Effective June 30, 2006",
+      "read_via": "saved copy in src/text/st_oh4109-02.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "title": "Ohio Revised Code 4109.07 — Hours of minors",
+      "read_on": "2026-12-19",
+      "page_date": "Last updated August 11, 2026",
+      "read_via": "saved copy in src/text/st_oh4109.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "OH.under16.time.earliest",
+      "jurisdiction": "OH",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": null
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(2) Before seven a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.time.summer",
+      "jurisdiction": "OH",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer_or_long_holiday"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(3) After nine p.m. from the first day of June to the first day of September",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.time.other",
+      "jurisdiction": "OH",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "19:00",
+        "parent_ok_until": "21:00_if_next_day_not_school"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(4) After seven p.m. at any other time, except the person may be employed between seven p.m. and nine p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "The exception needs parent or legal guardian approval. The app cannot see approval, so it says 'may break the rule unless a parent approved'.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.hours.day.school_day",
+      "jurisdiction": "OH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(5) For more than three hours a day in any school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.hours.week.school_week",
+      "jurisdiction": "OH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(6) For more than eighteen hours in any week while school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.hours.day.non_school_day",
+      "jurisdiction": "OH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(7) For more than eight hours in any day which is not a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.hours.week.non_school_week",
+      "jurisdiction": "OH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(8) For more than forty hours in any week that school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.under16.outside_school",
+      "jurisdiction": "OH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(1) During school hours except where specifically permitted by this chapter",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.meal.30_after_5h",
+      "jurisdiction": "OH",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 30,
+        "after_consecutive_hours": 5,
+        "paid_not_required": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "No employer shall employ a minor more than five consecutive hours without allowing the minor a rest period of at least thirty minutes.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.16-17.time.morning",
+      "jurisdiction": "OH",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": null,
+        "early_exception": "06:00_if_not_employed_after_20:00_night_before"
+      },
+      "stricter_than_federal": true,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(1) Before seven a.m. on any day that school is in session, except such person may be employed after six a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Applies to 16-17-year-olds required to attend school.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.16-17.time.night",
+      "jurisdiction": "OH",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "oh_4109_07",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.07",
+      "quote": "(2) After eleven p.m. on any night preceding a day that school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.permit.age_schooling_certificate",
+      "jurisdiction": "OH",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "minor_of_compulsory_school_age",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "oh_4109_02",
+      "url": "https://codes.ohio.gov/ohio-revised-code/section-4109.02",
+      "quote": "no minor of compulsory school age shall be employed by any employer unless",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "The page title is 'Age and schooling certificate for minor of compulsory school age'. The app cannot see the certificate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.wage.tipped.large_employer",
+      "jurisdiction": "OH",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 550,
+        "tip_credit_cents": 550,
+        "applies_if": "annual_gross_receipts_at_least_405000"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Ohio Employers with annual gross receipts of $405,000 or more | $11.00 | $5.50 | $5.50 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "OH",
+      "topic": "minimum wage",
+      "status": "cant_tell",
+      "why": "The U.S. DOL table shows Ohio $11.00 for employers with $405,000 or more in yearly receipts, and the federal $7.25 applies to others and to workers under 16. I did not reach the Ohio page for 2027, and I do not know the employer's size. So the app says 'can't tell the exact Ohio minimum' and checks only against federal $7.25 (and $11.00 as a 'may be higher' hint).",
+      "pointer_url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped"
+    }
+  ]
+}

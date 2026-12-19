@@ -1,0 +1,367 @@
+{
+  "jurisdiction": "IL",
+  "name": "Illinois",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 12,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "title": "Illinois Dept. of Labor — Child labor law compliance",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_il.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "il_faq",
+      "url": "https://labor.illinois.gov/faqs/child-labor-faq.html",
+      "title": "Illinois Dept. of Labor — Child labor FAQ",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_il-faq.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "il_mw",
+      "url": "https://labor.illinois.gov/laws-rules/fls/minimum-wage-law.html",
+      "title": "Illinois Dept. of Labor — Minimum wage law",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_il-mw.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "IL.scope.under16_only",
+      "jurisdiction": "IL",
+      "category": "principle",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "state_hours_law_covers",
+        "ages_under": 16,
+        "ages_16_17": "federal_only"
+      },
+      "stricter_than_federal": false,
+      "source_id": "il_faq",
+      "url": "https://labor.illinois.gov/faqs/child-labor-faq.html",
+      "quote": "Questions concerning 16- and 17-year-old workers need to be directed to the U.S. Department of Labor",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Illinois child labor hours rules are for under 16. 16-17-year-olds: federal law only (no federal hours cap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.time.school_year",
+      "jurisdiction": "IL",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "Between 7 a.m. and 7 p.m. from Labor Day until June 1",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.time.summer",
+      "jurisdiction": "IL",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "Between 7 a.m. and 9 p.m. from June 1 until Labor Day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.hours.week.school_week",
+      "jurisdiction": "IL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "Minors may NOT work: More than 18 hours during a week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.hours.week.non_school_week",
+      "jurisdiction": "IL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "More than 40 hours during a week when school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.hours.day.any",
+      "jurisdiction": "IL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "window": "single_24_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "More than 8 hours in any single 24-hour period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.hours.day.school_day",
+      "jurisdiction": "IL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day",
+        "max_work_plus_school_hours": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "More than 3 hours per day or more than 8 hours total of work and school hours on days when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The 8-hour work-plus-school total is stricter than federal. The app needs the school-day length to check it; if not given it only checks the 3 hours.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.meal_by_5h",
+      "jurisdiction": "IL",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "by_consecutive_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "il_cl",
+      "url": "https://labor.illinois.gov/laws-rules/fls/child-labor-law-compliance.html",
+      "quote": "Employers must schedule a meal period of at least 30 minutes for the minor(s) no later than the 5th consecutive hour of work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.permit",
+      "jurisdiction": "IL",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "issuer": "school",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "il_faq",
+      "url": "https://labor.illinois.gov/faqs/child-labor-faq.html",
+      "quote": "Employment certificates, also known as work permits, must be obtained from your local school or school district office for all minors under 16",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.wage.min",
+      "jurisdiction": "IL",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour"
+      },
+      "stricter_than_federal": true,
+      "source_id": "il_mw",
+      "url": "https://labor.illinois.gov/laws-rules/fls/minimum-wage-law.html",
+      "quote": "Guarantees a minimum wage of $15.00 per hour for workers 18 years of age and older.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.wage.youth",
+      "jurisdiction": "IL",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "amount_cents": 1300,
+        "per": "hour",
+        "max_hours_per_calendar_year": 650,
+        "under_age": 18
+      },
+      "stricter_than_federal": null,
+      "source_id": "il_mw",
+      "url": "https://labor.illinois.gov/laws-rules/fls/minimum-wage-law.html",
+      "quote": "Minimum Wage Tipped Youths (Under 18) (Working Less Than 650 Hours Per Calendar Year) $15 $9 $13",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Table headings then three numbers: $15 minimum, $9 tipped, $13 youth under 18 working fewer than 650 hours a calendar year. After 650 hours the $15 rate applies. The app cannot know a worker's total hours for the year.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.wage.tipped",
+      "jurisdiction": "IL",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 900,
+        "tip_credit_cents": 600
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Illinois | $15.00 | 40% of the applicable minimum wage ($6.00) | $9.00 | Not specified",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "IL",
+      "topic": "16-17 hours",
+      "status": "cant_tell",
+      "why": "Illinois law gives no hours limits for 16-17 and sends questions to U.S. DOL. Federal has no cap either. So no hours rule for 16-17 in Illinois.",
+      "pointer_url": "https://labor.illinois.gov/faqs/child-labor-faq.html"
+    },
+    {
+      "jurisdiction": "IL",
+      "topic": "meal period for 16-17 and adults",
+      "status": "cant_tell",
+      "why": "I did not save a copy of the One Day Rest In Seven Act page, so the 20-minute-per-7.5-hour meal rule is NOT recorded.",
+      "pointer_url": "https://labor.illinois.gov/"
+    }
+  ]
+}

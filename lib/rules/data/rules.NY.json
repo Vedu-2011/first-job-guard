@@ -1,0 +1,432 @@
+{
+  "jurisdiction": "NY",
+  "name": "New York",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 14,
+  "sources": [
+    {
+      "id": "ny_mw",
+      "url": "https://dol.ny.gov/minimum-wage-0",
+      "title": "New York State DOL — Minimum wage overview",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ny-minimum-wage-0.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ny_papers",
+      "url": "https://dol.ny.gov/working-papers",
+      "title": "New York State DOL — Working papers (employment certificates)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ny-working-papers.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "title": "New York State DOL — Youth ages 14-17",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ny-youth-ages-14-17.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NY.14-15.hours.day.school_day",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "14-15 3 hours on school days 8 hours on non-school days (most likely Saturday and Sunday) 18 hours 6 days 7am to 7pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.14-15.hours.day.non_school_day",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "14-15 3 hours on school days 8 hours on non-school days (most likely Saturday and Sunday) 18 hours 6 days 7am to 7pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.14-15.hours.week.school_week",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "14-15 3 hours on school days 8 hours on non-school days (most likely Saturday and Sunday) 18 hours 6 days 7am to 7pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.14-15.days.max_6",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "14-15 3 hours on school days 8 hours on non-school days (most likely Saturday and Sunday) 18 hours 6 days 7am to 7pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.14-15.time.school",
+      "jurisdiction": "NY",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "14-15 3 hours on school days 8 hours on non-school days (most likely Saturday and Sunday) 18 hours 6 days 7am to 7pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.14-15.not_in_session",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week",
+        "max_hours_day": 8,
+        "max_days": 6,
+        "earliest": "07:00",
+        "latest": "21:00",
+        "late_window_starts": "06-21"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "14-15 8 hours 40 hours 6 days 7am to 9pm (June 21 to Labor Day)",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Not in session: 8 h/day, 40 h/week, 7 AM-9 PM from June 21 to Labor Day. Federal's 9 PM window starts June 1, so New York is stricter for June 1-20.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.16-17.hours.day.mon_thu",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 4,
+        "day_type": "school_day",
+        "weekdays": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu"
+        ],
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "16-17 4 hours on Monday-Thursday 8 hours on Friday, Saturday, Sunday and Holidays 28 hours 6 days 6am to 10pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.16-17.hours.day.fri_sun_holiday",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "weekdays": [
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "holidays": true,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "16-17 4 hours on Monday-Thursday 8 hours on Friday, Saturday, Sunday and Holidays 28 hours 6 days 6am to 10pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.16-17.hours.week.school_week",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 28,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "16-17 4 hours on Monday-Thursday 8 hours on Friday, Saturday, Sunday and Holidays 28 hours 6 days 6am to 10pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.16-17.days.max_6",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "16-17 4 hours on Monday-Thursday 8 hours on Friday, Saturday, Sunday and Holidays 28 hours 6 days 6am to 10pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.16-17.time.school",
+      "jurisdiction": "NY",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "16-17 4 hours on Monday-Thursday 8 hours on Friday, Saturday, Sunday and Holidays 28 hours 6 days 6am to 10pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.16-17.not_in_session",
+      "jurisdiction": "NY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "non_school_week",
+        "max_hours_day": 8,
+        "max_days": 6,
+        "earliest": "06:00",
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_youth",
+      "url": "https://dol.ny.gov/youth-ages-14-17",
+      "quote": "16-17 8 hours 48 hours 6 days 6am to Midnight",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.permit.working_papers",
+      "jurisdiction": "NY",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "14_to_17",
+        "issuer": "school",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ny_papers",
+      "url": "https://dol.ny.gov/working-papers",
+      "quote": "If you are aged 14-17 you will need an employment certificate, also called working papers, in order to hold a job in New York State.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The app cannot see working papers. It can only remind. New York says a digital process starts in 2027.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.wage.min.2027",
+      "jurisdiction": "NY",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "by_region": {
+          "nyc_li_westchester_cents": 1700,
+          "rest_of_state_cents": 1600
+        },
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_mw",
+      "url": "https://dol.ny.gov/minimum-wage-0",
+      "quote": "$17.00 per hour in New York City, Long Island, and Westchester County $16.00 per hour in the rest of New York State",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The page says the 2027 rates stay the same as 2026. The app cannot know the region of the job from a shift or paystub unless the person says it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "NY",
+      "topic": "youth minimum wage",
+      "status": "cant_tell",
+      "why": "I did not find a New York youth minimum-wage rate on the page I read. The app treats the regular state rate as the floor and does not claim there is or is not a youth rate.",
+      "pointer_url": "https://dol.ny.gov/minimum-wage-0"
+    },
+    {
+      "jurisdiction": "NY",
+      "topic": "meal period",
+      "status": "cant_tell",
+      "why": "The New York meal-period page was not read as a saved copy, so I did not record a New York meal rule. The app does not check New York meal breaks.",
+      "pointer_url": "https://dol.ny.gov/day-rest-and-meal-periods"
+    },
+    {
+      "jurisdiction": "NY",
+      "topic": "tipped wage",
+      "status": "cant_tell",
+      "why": "The DOL table says New York tipped pay varies by region and employer type. Not recorded as a single number.",
+      "pointer_url": "https://dol.ny.gov/minimum-wage-0"
+    }
+  ]
+}

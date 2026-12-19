@@ -1,0 +1,300 @@
+{
+  "jurisdiction": "NC",
+  "name": "North Carolina",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 9,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nc_breaks",
+      "url": "https://www.labor.nc.gov/workplace-rights/employee-rights-regarding-time-worked-and-wages-earned/what-know-about-breaks",
+      "title": "NC DOL — What to know about breaks",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_nc-breaks.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nc_cert",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/apply-youth-employment-certificate",
+      "title": "NC DOL — Apply for a youth employment certificate",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_nc-cert.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nc_hours",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths",
+      "title": "NC DOL — Work hour limitations for youths",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_nc.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nc_mw",
+      "url": "https://www.labor.nc.gov/workplace-rights/employee-rights-regarding-time-worked-and-wages-earned/minimum-wage-nc",
+      "title": "NC DOL — Minimum wage in NC",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_nc-mw.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NC.14-15.hours.day",
+      "jurisdiction": "NC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day",
+        "max_hours_non_school_day": 8
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_hours",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths",
+      "quote": "No more than three hours a day when school is in session for the youth and no more than eight hours a day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.14-15.hours.week",
+      "jurisdiction": "NC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week",
+        "max_hours_non_school_week": 40
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_hours",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths",
+      "quote": "A maximum of 18 hours per week when school is in session or 40 hours per week when school is not in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.14-15.outside_school",
+      "jurisdiction": "NC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_hours",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths",
+      "quote": "Only outside school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.14-15.break_after_5h",
+      "jurisdiction": "NC",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30,
+        "scope": "under_16_small_enterprises_only"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nc_hours",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths",
+      "quote": "A 30-minute break is required after any period of five consecutive hours of work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The NC breaks page says this generally applies only to enterprises with gross sales under $500,000 and some non-profits (see gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.16-17.night",
+      "jurisdiction": "NC",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "23:00",
+        "needs_parent_and_principal_permission_to_work_later": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "nc_hours",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths",
+      "quote": "cannot be employed between 11 p.m. and 5 a.m. when there is school for the youth the next day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Applies during the school term to youth in grade 12 or lower. Exception: employer has written permission from the youth's parents and principal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.permit.under18",
+      "jurisdiction": "NC",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "nc_cert",
+      "url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/apply-youth-employment-certificate",
+      "quote": "Youth under the age of 18 who work in North Carolina must have a Youth Employment Certificate.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The app cannot see the certificate; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.break.none_16_plus",
+      "jurisdiction": "NC",
+      "category": "breaks",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_breaks",
+      "url": "https://www.labor.nc.gov/workplace-rights/employee-rights-regarding-time-worked-and-wages-earned/what-know-about-breaks",
+      "quote": "there are no required rest breaks or meal breaks at all for employees 16 years of age or older",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.wage.min",
+      "jurisdiction": "NC",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_mw",
+      "url": "https://www.labor.nc.gov/workplace-rights/employee-rights-regarding-time-worked-and-wages-earned/minimum-wage-nc",
+      "quote": "The minimum wage in North Carolina is currently $7.25 an hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.wage.tipped",
+      "jurisdiction": "NC",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "North Carolina | $7.25 | $5.12 | $2.13 | More than $20",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "NC",
+      "topic": "14-15 time window",
+      "status": "cant_tell",
+      "why": "NC's page I saved gives no clock window for 14-15. The app uses the federal window (7 AM-7 PM, 9 PM June 1-Labor Day) and says so.",
+      "pointer_url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths"
+    },
+    {
+      "jurisdiction": "NC",
+      "topic": "NC coverage of the hours rules",
+      "status": "cant_tell",
+      "why": "NC DOL says FLSA-covered employers are exempt from most of G.S. 95-25.5 except certificates and the night school-term rule. I did not save that page, so I did not record it as a rule. The app cannot tell if an employer is FLSA-covered.",
+      "pointer_url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules"
+    }
+  ]
+}

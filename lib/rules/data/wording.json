@@ -1,0 +1,2671 @@
+[
+ {
+  "id": "US.14-15.hours.outside_school",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "You can only work outside your school hours.",
+  "es": "Solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "US.14-15.hours.day.school_day",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "On a school day you can work up to 3 hours.",
+  "es": "En un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "US.14-15.hours.week.school_week",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In a week when school is in session you can work up to 18 hours in total.",
+  "es": "En una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "US.14-15.hours.day.non_school_day",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "On a day with no school you can work up to 8 hours.",
+  "es": "En un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "US.14-15.hours.week.non_school_week",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In a week with no school you can work up to 40 hours in total.",
+  "es": "En una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "US.14-15.time.default",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "Outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "Fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "US.14-15.time.summer",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "From June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "Del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "US.14-15.def.week",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "definition",
+  "en": "A \"week\" is your boss's regular 7-day work week (168 hours).",
+  "es": "Una \"semana\" es la semana de trabajo regular de 7 días de tu jefe (168 horas)."
+ },
+ {
+  "id": "US.14-15.def.school_week",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "definition",
+  "en": "It counts as a school week if school is in session even one day or part of a day that week.",
+  "es": "Cuenta como semana de escuela si hay clases aunque sea un día o parte de un día esa semana."
+ },
+ {
+  "id": "US.14-15.def.outside_school_hours",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "definition",
+  "en": "Summer school classes count as school hours, so you can't work during them.",
+  "es": "Las clases de verano cuentan como horas de escuela, así que no puedes trabajar durante ellas."
+ },
+ {
+  "id": "US.14-15.hours.exception.graduated",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "exception",
+  "en": "If you already graduated high school, the school-time limits may not apply. I can't see that, so I can't tell.",
+  "es": "Si ya te graduaste de la preparatoria, los límites por escuela podrían no aplicar. No lo puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "US.14-15.hours.exception.wecep",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "exception",
+  "en": "If you're in a school-run work experience program, you may be allowed longer hours. I can't see that, so I can't tell.",
+  "es": "Si estás en un programa de experiencia laboral de tu escuela, podrían permitirte más horas. No lo puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "US.min_age.16",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "min_age",
+  "en": "Most jobs outside farms need you to be at least 16, with limited jobs allowed at 14 and 15.",
+  "es": "Para la mayoría de los trabajos fuera del campo debes tener al menos 16 años, con trabajos limitados desde los 14 y 15."
+ },
+ {
+  "id": "US.min_age.14",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "min_age",
+  "en": "At 14 and 15 you can only do certain kinds of jobs, in limited hours.",
+  "es": "A los 14 y 15 años solo puedes hacer ciertos trabajos, con horas limitadas."
+ },
+ {
+  "id": "US.min_age.18_hazardous",
+  "jurisdiction": "US",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "min_age",
+  "en": "Some jobs are too dangerous until you're 18, even at 16 and 17.",
+  "es": "Algunos trabajos son demasiado peligrosos hasta los 18 años, incluso a los 16 y 17."
+ },
+ {
+  "id": "US.stricter_wins",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "stricter_standard_applies",
+  "en": "When federal and state rules differ, the stricter one protects you.",
+  "es": "Cuando las reglas federales y estatales son diferentes, la más estricta es la que te protege."
+ },
+ {
+  "id": "US.hazard.higher_standard",
+  "jurisdiction": "US",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "stricter_standard_applies",
+  "en": "Under federal law, the job-danger rules for under 18 can be stricter than a state's. The stricter one counts.",
+  "es": "Las reglas federales sobre trabajos peligrosos para menores de 18 pueden ser más estrictas que las del estado. Cuenta la más estricta."
+ },
+ {
+  "id": "US.14-15.banned.power_machinery",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't run power-driven machines.",
+  "es": "No puedes manejar máquinas eléctricas."
+ },
+ {
+  "id": "US.14-15.banned.food_slicer_mixer",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't use food slicers, grinders, choppers or mixers.",
+  "es": "No puedes usar rebanadoras, molinos, picadoras o batidoras de comida."
+ },
+ {
+  "id": "US.14-15.banned.motor_vehicle_driving",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't drive motor vehicles or ride along as a helper.",
+  "es": "No puedes manejar vehículos de motor ni ir de ayudante en ellos."
+ },
+ {
+  "id": "US.14-15.banned.ladders_scaffolds",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't work on ladders or scaffolds.",
+  "es": "No puedes trabajar en escaleras ni andamios."
+ },
+ {
+  "id": "US.14-15.banned.baking_and_most_cooking",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't bake or do most cooking.",
+  "es": "No puedes hornear ni hacer la mayor parte de la cocina."
+ },
+ {
+  "id": "US.14-15.banned.freezer_meat_prep",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't work in freezers or meat coolers, or prepare meat for sale.",
+  "es": "No puedes trabajar en congeladores ni cuartos fríos de carne, ni preparar carne para la venta."
+ },
+ {
+  "id": "US.14-15.banned.door_to_door_or_street_selling",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't sell door to door or on the street.",
+  "es": "No puedes vender de puerta en puerta ni en la calle."
+ },
+ {
+  "id": "US.14-15.banned.sign_waving_off_site",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't wave signs or wear costumes away from the business.",
+  "es": "No puedes agitar letreros ni usar disfraces lejos del negocio."
+ },
+ {
+  "id": "US.14-15.banned.loading_unloading_vehicles",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't load or unload trucks, railcars or conveyors.",
+  "es": "No puedes cargar ni descargar camiones, vagones o bandas transportadoras."
+ },
+ {
+  "id": "US.14-15.banned.poultry_catching",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't catch or coop poultry.",
+  "es": "No puedes atrapar ni encerrar aves de corral."
+ },
+ {
+  "id": "US.14-15.banned.public_messenger",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't work as a public messenger.",
+  "es": "No puedes trabajar de mensajero público."
+ },
+ {
+  "id": "US.14-15.banned.transport_warehouse_utilities_construction",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't work in transportation, warehousing, utilities or construction.",
+  "es": "No puedes trabajar en transporte, almacenes, servicios públicos ni construcción."
+ },
+ {
+  "id": "US.14-15.banned.manufacturing_mining_processing",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't work in manufacturing, mining or processing.",
+  "es": "No puedes trabajar en manufactura, minería ni procesamiento."
+ },
+ {
+  "id": "US.14-15.banned.boiler_engine_rooms_hoisting",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't work in boiler or engine rooms or run hoists.",
+  "es": "No puedes trabajar en cuartos de calderas o motores ni operar grúas."
+ },
+ {
+  "id": "US.14-15.allowed.office_clerical",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: office and clerical work.",
+  "es": "Esto está permitido para tu edad: trabajo de oficina."
+ },
+ {
+  "id": "US.14-15.allowed.cashier_sales",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: cashiering and selling.",
+  "es": "Esto está permitido para tu edad: trabajar de cajero y vender."
+ },
+ {
+  "id": "US.14-15.allowed.stock_shelve_price",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: price tagging, packing and stocking shelves.",
+  "es": "Esto está permitido para tu edad: poner precios, empacar y surtir estantes."
+ },
+ {
+  "id": "US.14-15.allowed.bagging_carry_out",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: bagging and carrying out orders.",
+  "es": "Esto está permitido para tu edad: embolsar y llevar los pedidos a los clientes."
+ },
+ {
+  "id": "US.14-15.allowed.errands_foot_bike",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: errands and deliveries on foot, by bike or by public transit.",
+  "es": "Esto está permitido para tu edad: mandados y entregas a pie, en bicicleta o en transporte público."
+ },
+ {
+  "id": "US.14-15.allowed.cleanup_vacuum_grounds",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: cleanup, vacuuming and grounds work.",
+  "es": "Esto está permitido para tu edad: limpieza, aspirar y cuidar los jardines."
+ },
+ {
+  "id": "US.14-15.allowed.kitchen_prep_serve",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: kitchen prep and serving food and drinks.",
+  "es": "Esto está permitido para tu edad: preparar y servir comida y bebidas en la cocina."
+ },
+ {
+  "id": "US.14-15.allowed.grill_no_open_flame",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: cooking on electric or gas grills with no open flame.",
+  "es": "Esto está permitido para tu edad: cocinar en parrillas eléctricas o de gas sin llama abierta."
+ },
+ {
+  "id": "US.14-15.allowed.fryer_auto_basket_only",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: deep fryers that lower the basket by themselves.",
+  "es": "Esto está permitido para tu edad: freidoras que bajan la canasta solas."
+ },
+ {
+  "id": "US.14-15.banned.fryer_manual_broiler_rotisserie",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "banned_task",
+  "en": "You can't cook with rotisseries, broilers or pressure cookers, or use a fryer with no automatic basket lift.",
+  "es": "No puedes cocinar con asadores, parrillas de techo ni ollas de presión, ni usar una freidora sin elevador automático de canastas."
+ },
+ {
+  "id": "US.14-15.allowed.tutor_creative_computer",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: tutoring, computer programming and similar work.",
+  "es": "Esto está permitido para tu edad: dar tutorías, programar computadoras y trabajo parecido."
+ },
+ {
+  "id": "US.14-15.allowed.lifeguard_15_only",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: lifeguarding at pools, if you're 15 and certified.",
+  "es": "Esto está permitido para tu edad: ser salvavidas en piscinas, si tienes 15 años y estás certificado."
+ },
+ {
+  "id": "US.14-15.allowed.cars_wash_gas",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "allowed_task",
+  "en": "This is allowed for your age: limited work on cars, such as pumping gas, washing cars and courtesy service.",
+  "es": "Esto está permitido para tu edad: trabajo limitado con autos, como poner gasolina, lavar autos y dar servicio de cortesía."
+ },
+ {
+  "id": "US.under18.HO1.explosives",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't make or store explosives until you're 18.",
+  "es": "No puedes fabricar ni guardar explosivos hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO2.driving",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't drive on public roads for work until you're 18, with one narrow exception for 17-year-olds.",
+  "es": "No puedes manejar en vías públicas para el trabajo hasta los 18 años, con una sola excepción limitada para los de 17."
+ },
+ {
+  "id": "US.under18.HO2.driving_17_exception",
+  "jurisdiction": "US",
+  "ages": [
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "exception",
+  "en": "At 17 you may do a little daytime driving for work if every one of a list of conditions is met. I can't see those, so I can't tell.",
+  "es": "A los 17 puedes manejar un poco de día para el trabajo si se cumplen todas las condiciones de una lista. No las puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "US.under18.HO4.forestry_logging_sawmill",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't work in logging, forestry or sawmills until you're 18.",
+  "es": "No puedes trabajar en tala, bosques ni aserraderos hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO5.woodworking_machines",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't run power-driven woodworking machines until you're 18.",
+  "es": "No puedes operar máquinas eléctricas para madera hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO6.radiation",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't work around radiation until you're 18.",
+  "es": "No puedes trabajar cerca de radiación hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO7.forklift_crane_hoist",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't run forklifts, cranes, hoists or freight elevators until you're 18.",
+  "es": "No puedes operar montacargas, grúas, polipastos ni elevadores de carga hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO8.metal_forming_punching_shearing",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't run power metal-forming, punching or shearing machines until you're 18.",
+  "es": "No puedes operar máquinas eléctricas que doblan, perforan o cortan metal hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO10.meat_slicer_or_meat_machines",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't use meat or deli slicers or other power meat-processing machines until you're 18.",
+  "es": "No puedes usar rebanadoras de carne o de delicatessen ni otras máquinas eléctricas para procesar carne hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO11.bakery_machines",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't run power bakery machines such as dough mixers until you're 18.",
+  "es": "No puedes operar máquinas eléctricas de panadería, como amasadoras hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO12.baler_compactor_paper_machines",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't run balers, compactors or paper-products machines until you're 18.",
+  "es": "No puedes operar empacadoras, compactadoras ni máquinas de papel hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO14.saws_and_cutting_discs",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't use power saws, wood chippers or abrasive cutting discs until you're 18.",
+  "es": "No puedes usar sierras eléctricas, astilladoras ni discos de corte abrasivos hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO15.demolition",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't work in demolition or wrecking until you're 18.",
+  "es": "No puedes trabajar en demolición hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO16.roofing",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't do roofing or work on a roof until you're 18.",
+  "es": "No puedes hacer techos ni trabajar sobre un techo hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO17.excavation_trenches",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "hazardous_task",
+  "en": "You can't dig or work in trenches until you're 18.",
+  "es": "No puedes excavar ni trabajar en zanjas hasta los 18 años."
+ },
+ {
+  "id": "US.wage.min",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "The minimum pay is $7.25 an hour.",
+  "es": "El pago mínimo es $7.25 por hora."
+ },
+ {
+  "id": "US.wage.min.statute",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": "US.wage.min",
+  "check_type": "min_wage",
+  "en": "The minimum pay is $7.25 an hour.",
+  "es": "El pago mínimo es $7.25 por hora."
+ },
+ {
+  "id": "US.wage.youth_90_days",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "duplicate_of": null,
+  "check_type": "youth_min_wage",
+  "en": "If you're under 20, in your first 90 days at a job the federal minimum can be as low as $4.25 an hour. A higher state minimum still wins.",
+  "es": "Si tienes menos de 20 años, en tus primeros 90 días en un trabajo el mínimo federal puede ser tan bajo como $4.25 por hora. Un mínimo estatal más alto sigue ganando."
+ },
+ {
+  "id": "US.wage.youth_90_days.fs32",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "duplicate_of": "US.wage.youth_90_days",
+  "check_type": "youth_min_wage",
+  "en": "If you're under 20, in your first 90 days at a job the federal minimum can be as low as $4.25 an hour. A higher state minimum still wins.",
+  "es": "Si tienes menos de 20 años, en tus primeros 90 días en un trabajo el mínimo federal puede ser tan bajo como $4.25 por hora. Un mínimo estatal más alto sigue ganando."
+ },
+ {
+  "id": "US.wage.tipped",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "If you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "Si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "US.overtime",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "overtime_weekly",
+  "en": "If you work more than 40 hours in a week, the extra hours must pay at least 1.5 times your normal rate.",
+  "es": "Si trabajas más de 40 horas en una semana, las horas extra deben pagarse al menos a 1.5 veces tu pago normal."
+ },
+ {
+  "id": "US.overtime.dol",
+  "jurisdiction": "US",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": "US.overtime",
+  "check_type": "overtime_weekly",
+  "en": "If you work more than 40 hours in a week, the extra hours must pay at least 1.5 times your normal rate.",
+  "es": "Si trabajas más de 40 horas en una semana, las horas extra deben pagarse al menos a 1.5 veces tu pago normal."
+ },
+ {
+  "id": "CA.principle.more_protective",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "stricter_standard_applies",
+  "en": "In California, when federal and state rules overlap, the one that protects you more applies.",
+  "es": "En California, cuando las reglas federales y estatales se traslapan, aplica la que más te protege."
+ },
+ {
+  "id": "CA.def.schoolday",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "definition",
+  "en": "In California a school day means school is in session for 240 minutes or more.",
+  "es": "En California, un día de escuela es un día con clases de 240 minutos o más."
+ },
+ {
+  "id": "CA.14-15.hours.day.school_day",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In California, on a school day you can work up to 3 hours.",
+  "es": "En California, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "CA.14-15.hours.day.non_school_day",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In California, on a day with no school you can work up to 8 hours.",
+  "es": "En California, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "CA.14-15.hours.week.school_week",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In California, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En California, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "CA.14-15.hours.day.not_in_session",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In California, in a week with no school, 14- and 15-year-olds can work up to 8 hours a day.",
+  "es": "En California, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día."
+ },
+ {
+  "id": "CA.14-15.hours.week.non_school_week",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In California, in a week with no school you can work up to 40 hours in total.",
+  "es": "En California, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "CA.14-15.time.default",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In California, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En California, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "CA.14-15.time.summer",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In California, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En California, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "CA.16-17.hours.day.school_day",
+  "jurisdiction": "CA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In California, on a school day when there's also school the next day you can work up to 4 hours.",
+  "es": "En California, en un día de escuela cuando también hay escuela al día siguiente puedes trabajar hasta 4 horas."
+ },
+ {
+  "id": "CA.16-17.hours.day.non_school_or_before",
+  "jurisdiction": "CA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In California, on a day with no school, or the day before a day with no school you can work up to 8 hours.",
+  "es": "En California, en un día sin escuela, o el día antes de un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "CA.16-17.hours.week",
+  "jurisdiction": "CA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In California, in one week you can work up to 48 hours in total.",
+  "es": "En California, en una semana puedes trabajar hasta 48 horas en total."
+ },
+ {
+  "id": "CA.16-17.hours.day.not_in_session",
+  "jurisdiction": "CA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In California, in a week with no school, 16- and 17-year-olds can work up to 8 hours a day.",
+  "es": "En California, en una semana sin escuela, los de 16 y 17 años pueden trabajar hasta 8 horas al día."
+ },
+ {
+  "id": "CA.16-17.time.default",
+  "jurisdiction": "CA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In California, when there's school the next day, you can't start before 5 AM or work past 10 PM.",
+  "es": "En California, cuando hay escuela al día siguiente, no puedes empezar antes de las 5 a. m. ni trabajar después de las 10 p. m."
+ },
+ {
+  "id": "CA.16-17.time.before_non_school_day",
+  "jurisdiction": "CA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In California, when there's no school the next day, you can work until 12:30 AM at the latest and not start before 5 AM.",
+  "es": "En California, cuando no hay escuela al día siguiente, puedes trabajar hasta las 12:30 a. m. como máximo y no empezar antes de las 5 a. m."
+ },
+ {
+  "id": "CA.permit.under18",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In California everyone under 18 needs a work permit from their school before starting. I can't see your permit.",
+  "es": "En California, todos los menores de 18 años necesitan un permiso de trabajo de su escuela antes de empezar. No puedo ver tu permiso."
+ },
+ {
+  "id": "CA.permit.issuer",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "Your school (or school district) gives out the California work permit.",
+  "es": "Tu escuela (o el distrito escolar) da el permiso de trabajo de California."
+ },
+ {
+  "id": "CA.meal.after_5h",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In California, if you work more than 5 hours, you get a 30-minute meal break. If your whole day is 6 hours or less, you and your boss can agree to skip it.",
+  "es": "En California, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos. Si todo tu día es de 6 horas o menos, tú y tu jefe pueden acordar no tomarlo."
+ },
+ {
+  "id": "CA.meal.second_after_10h",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In California, if you work more than 10 hours in a day, you get a second 30-minute meal break.",
+  "es": "En California, si trabajas más de 10 horas en un día, tienes un segundo descanso para comer de 30 minutos."
+ },
+ {
+  "id": "CA.meal.premium_pay",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "premium_pay",
+  "en": "In California, if your boss doesn't give you your meal break, you are owed 1 extra hour of pay.",
+  "es": "En California, si tu jefe no te da tu descanso para comer, te deben 1 hora extra de pago."
+ },
+ {
+  "id": "CA.rest.10_per_4h",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "rest_break",
+  "en": "In California: you get a paid 10-minute rest break for every 4 hours you work (or a big part of 4 hours).",
+  "es": "En California: tienes un descanso pagado de 10 minutos por cada 4 horas que trabajes (o una parte grande de 4 horas)."
+ },
+ {
+  "id": "CA.rest.under_3_5h",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "rest_break_exempt",
+  "en": "In California, if you work less than 3.5 hours, a rest break isn't required.",
+  "es": "En California, si trabajas menos de 3.5 horas, el descanso corto no es obligatorio."
+ },
+ {
+  "id": "CA.rest.premium_pay",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "premium_pay",
+  "en": "In California, if your boss doesn't give you your rest breaks, you are owed 1 extra hour of pay.",
+  "es": "En California, si tu jefe no te da tus descansos cortos, te deben 1 hora extra de pago."
+ },
+ {
+  "id": "CA.wage.min.2026",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In California: the minimum pay is $16.90 an hour (from 2026-01-01 to 2026-12-31).",
+  "es": "En California: el pago mínimo es $16.90 por hora (del 2026-01-01 al 2026-12-31)."
+ },
+ {
+  "id": "CA.wage.min.2027",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In California: the minimum pay is $17.40 an hour (from 2027-01-01).",
+  "es": "En California: el pago mínimo es $17.40 por hora (desde el 2027-01-01)."
+ },
+ {
+  "id": "CA.wage.min.2027.news",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": "CA.wage.min.2027",
+  "check_type": "min_wage",
+  "en": "In California: the minimum pay is $17.40 an hour (from 2027-01-01).",
+  "es": "En California: el pago mínimo es $17.40 por hora (desde el 2027-01-01)."
+ },
+ {
+  "id": "CA.wage.min.no_minor_rate",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "no_youth_min_wage",
+  "en": "California has no lower pay for teens: the full state minimum applies at any age.",
+  "es": "California no tiene un pago más bajo para jóvenes: el mínimo completo del estado aplica a cualquier edad."
+ },
+ {
+  "id": "CA.wage.min.local_higher",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "local_minimum_may_apply",
+  "en": "Some California cities and counties have a higher minimum than the state. I can't tell your local rate, so check your city's page.",
+  "es": "Algunas ciudades y condados de California tienen un mínimo más alto que el estado. No puedo saber tu tarifa local, así que revisa la página de tu ciudad."
+ },
+ {
+  "id": "CA.wage.tipped.full_min",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In California: your boss must pay the full state minimum in cash. Tips come on top.",
+  "es": "En California: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+ },
+ {
+  "id": "CA.overtime.daily_8",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "overtime_daily",
+  "en": "In California, hours past 8 in one day (up to 12) must pay 1.5 times your normal rate.",
+  "es": "En California, las horas después de 8 en un día (hasta 12) deben pagarse a 1.5 veces tu pago normal."
+ },
+ {
+  "id": "CA.overtime.daily_12",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "overtime_daily",
+  "en": "In California, hours past 12 in one day must pay double your normal rate.",
+  "es": "En California, las horas después de 12 en un día deben pagarse al doble de tu pago normal."
+ },
+ {
+  "id": "CA.overtime.seventh_day",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "overtime_seventh_day",
+  "en": "In California, on the 7th day in a row of work in a week, the first 8 hours pay 1.5 times your rate, and hours after that pay double.",
+  "es": "En California, el 7.º día seguido de trabajo en una semana, las primeras 8 horas se pagan a 1.5 veces tu pago, y las horas después se pagan al doble."
+ },
+ {
+  "id": "CA.paystub.timing",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "wage_statement_each_payday",
+  "en": "In California, your boss must give you a pay stub every payday.",
+  "es": "En California, tu jefe debe darte un talón de pago en cada día de pago."
+ },
+ {
+  "id": "CA.paystub.items",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "wage_statement_items",
+  "en": "Your California pay stub must show your total hours and the hours you worked at each pay rate, plus gross pay, deductions, net pay and pay dates.",
+  "es": "Tu talón de pago de California debe mostrar tus horas totales y las horas trabajadas a cada tarifa, más el pago bruto, las deducciones, el pago neto y las fechas de pago."
+ },
+ {
+  "id": "CA.pay.final.fired",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "final_pay",
+  "en": "In California, if you're fired, your final paycheck is due right away.",
+  "es": "En California, si te despiden, tu último pago se debe entregar de inmediato."
+ },
+ {
+  "id": "CA.pay.final.quit_72h",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "final_pay",
+  "en": "In California, if you quit without giving notice, your final paycheck is due within 72 hours.",
+  "es": "En California, si renuncias sin avisar antes, tu último pago se debe entregar dentro de 72 horas."
+ },
+ {
+  "id": "CA.pay.final.waiting_penalty",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "waiting_time_penalty",
+  "en": "In California, if your boss pays your final check late, they can owe you extra pay for up to 30 days.",
+  "es": "En California, si tu jefe paga tarde tu último pago, te puede deber pago extra por hasta 30 días."
+ },
+ {
+  "id": "CA.complaint.wage_claim",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in California, contact the California Labor Commissioner (833-526-4636).",
+  "es": "Para reportar sueldos no pagados en California, comunícate con el Comisionado del Trabajo de California (833-526-4636)."
+ },
+ {
+  "id": "TX.scope.flsa",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "stricter_standard_applies",
+  "en": "In Texas, the federal rules also apply to you, and the stricter one counts.",
+  "es": "En Texas también aplican las reglas federales, y cuenta la más estricta."
+ },
+ {
+  "id": "TX.14-15.hours.day",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Texas, on any day you can work up to 8 hours.",
+  "es": "En Texas: cualquier día puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "TX.14-15.hours.week",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Texas, in one week you can work up to 48 hours in total.",
+  "es": "En Texas, en una semana puedes trabajar hasta 48 horas en total."
+ },
+ {
+  "id": "TX.14-15.time.earliest",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Texas: you can't start before 5 AM.",
+  "es": "En Texas: no puedes empezar antes de las 5 a. m."
+ },
+ {
+  "id": "TX.14-15.time.latest.before_school_day",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Texas, on a night before a school day, 14- and 15-year-olds can't work past 10 PM.",
+  "es": "En Texas, en una noche antes de un día de escuela, los de 14 y 15 años no pueden trabajar después de las 10 p. m."
+ },
+ {
+  "id": "TX.14-15.time.latest.before_non_school_day",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Texas, when there's no school the next day, 14- and 15-year-olds can work until midnight. The federal 7 PM limit is stricter and still counts.",
+  "es": "En Texas, cuando no hay escuela al día siguiente, los de 14 y 15 años pueden trabajar hasta la medianoche. El límite federal de las 7 p. m. es más estricto y sigue contando."
+ },
+ {
+  "id": "TX.16-17.no_limits",
+  "jurisdiction": "TX",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "no_state_hours_limit",
+  "en": "Texas has no limits on hours for 16- and 17-year-olds. Federal law has none either, so only the other rules count.",
+  "es": "Texas no limita las horas de jóvenes de 16 y 17 años. La ley federal tampoco, así que solo cuentan las demás reglas."
+ },
+ {
+  "id": "TX.wage.min",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Texas: the minimum pay is $7.25 an hour (from 2009-07-24).",
+  "es": "En Texas: el pago mínimo es $7.25 por hora (desde el 2009-07-24)."
+ },
+ {
+  "id": "TX.wage.adopts_federal",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "state_adopts_federal_minimum",
+  "en": "Texas uses the federal minimum wage, $7.25 an hour.",
+  "es": "Texas usa el salario mínimo federal, $7.25 por hora."
+ },
+ {
+  "id": "TX.wage.tipped",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Texas, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Texas, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "TX.complaint.child_labor",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report a child labor problem in Texas, contact the Texas Workforce Commission, Wage and Hour (800-832-9243).",
+  "es": "Para reportar un problema de trabajo infantil en Texas, comunícate con la Comisión de la Fuerza Laboral de Texas, Salarios y Horas (800-832-9243)."
+ },
+ {
+  "id": "FL.14-15.time.school_next_day",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Florida, when there's school the next day, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Florida, cuando hay escuela al día siguiente, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "FL.14-15.hours.school_week",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Florida, in a week when school is in session you can work up to 15 hours in total.",
+  "es": "En Florida, en una semana con escuela puedes trabajar hasta 15 horas en total."
+ },
+ {
+  "id": "FL.14-15.hours.day.school_day",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Florida, on a school day you can work up to 3 hours, unless there's no school the next day.",
+  "es": "En Florida, en un día de escuela puedes trabajar hasta 3 horas, a menos que no haya escuela al día siguiente."
+ },
+ {
+  "id": "FL.14-15.hours.holiday_summer",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Florida, on holidays and in the summer, 14- and 15-year-olds can work up to 8 hours a day.",
+  "es": "En Florida, en días festivos y en el verano, los de 14 y 15 años pueden trabajar hasta 8 horas al día."
+ },
+ {
+  "id": "FL.14-15.days.max_6_consecutive",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In Florida, 14- and 15-year-olds can't work more than 6 days in a row.",
+  "es": "En Florida, los de 14 y 15 años no pueden trabajar más de 6 días seguidos."
+ },
+ {
+  "id": "FL.14-15.meal_after_4h",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Florida, if you work more than 4 hours, you get a 30-minute meal break.",
+  "es": "En Florida, si trabajas más de 4 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "FL.16-17.time.school_next_day",
+  "jurisdiction": "FL",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Florida, when there's school the next day, you can't start before 6:30 AM or work past 11 PM.",
+  "es": "En Florida, cuando hay escuela al día siguiente, no puedes empezar antes de las 6:30 a. m. ni trabajar después de las 11 p. m."
+ },
+ {
+  "id": "FL.16-17.hours.day.school_next_day",
+  "jurisdiction": "FL",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Florida, on a day before a school day, 16- and 17-year-olds can work up to 8 hours (not counting Sundays and holidays).",
+  "es": "En Florida, en un día antes de un día de escuela, los de 16 y 17 años pueden trabajar hasta 8 horas (sin contar los domingos ni los días festivos)."
+ },
+ {
+  "id": "FL.16-17.hours.school_week",
+  "jurisdiction": "FL",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Florida, in a school week, 16- and 17-year-olds can work up to 30 hours. A parent or the school can waive this, and I can't see a waiver.",
+  "es": "En Florida, en una semana de escuela, los de 16 y 17 años pueden trabajar hasta 30 horas. Un padre o la escuela pueden renunciar a este límite, y yo no puedo ver una renuncia."
+ },
+ {
+  "id": "FL.16-17.meal_8h_day",
+  "jurisdiction": "FL",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Florida, if your shift is 8 hours or longer, you get a 30-minute meal break after 4 hours of work.",
+  "es": "En Florida, si tu turno es de 8 horas o más, tienes un descanso para comer de 30 minutos después de 4 horas de trabajo."
+ },
+ {
+  "id": "FL.wage.min",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "Florida's minimum wage is $15.00 an hour. I could only confirm the amount, not its start date.",
+  "es": "El salario mínimo de Florida es $15.00 por hora. Solo pude confirmar la cantidad, no su fecha de inicio."
+ },
+ {
+  "id": "FL.wage.tipped",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Florida, if you get tips, your boss can pay as little as $11.98 an hour in cash, but cash plus tips must reach $15.00. If tips fall short, your boss has to make up the difference.",
+  "es": "En Florida, si recibes propinas, tu jefe puede pagarte solo $11.98 por hora en efectivo, pero el efectivo más las propinas deben llegar a $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "NY.14-15.hours.day.school_day",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New York, on a school day you can work up to 3 hours.",
+  "es": "En Nueva York, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "NY.14-15.hours.day.non_school_day",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New York, on a day with no school you can work up to 8 hours.",
+  "es": "En Nueva York, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "NY.14-15.hours.week.school_week",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New York, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Nueva York, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "NY.14-15.days.max_6",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In New York: you can work no more than 6 days in one week.",
+  "es": "En Nueva York: no puedes trabajar más de 6 días en una semana."
+ },
+ {
+  "id": "NY.14-15.time.school",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In New York, when school is in session, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Nueva York, cuando hay escuela, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "NY.14-15.not_in_session",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New York, in a week with no school, 14- and 15-year-olds can work up to 40 hours, 8 hours a day, 6 days, between 7 AM and 7 PM (until 9 PM from June 21 through Labor Day).",
+  "es": "En Nueva York, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 40 horas, 8 horas al día, 6 días, entre las 7 a. m. y las 7 p. m. (hasta las 9 p. m. del 21 de junio al Día del Trabajo)."
+ },
+ {
+  "id": "NY.16-17.hours.day.mon_thu",
+  "jurisdiction": "NY",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New York, on Mondays, Tuesdays, Wednesdays, Thursdays, in a week when school is in session you can work up to 4 hours.",
+  "es": "En Nueva York: los lunes, martes, miércoles, jueves, en una semana con escuela puedes trabajar hasta 4 horas."
+ },
+ {
+  "id": "NY.16-17.hours.day.fri_sun_holiday",
+  "jurisdiction": "NY",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New York, in a school week, 16- and 17-year-olds can work up to 8 hours on Fridays, Saturdays, Sundays and holidays.",
+  "es": "En Nueva York, en una semana de escuela, los de 16 y 17 años pueden trabajar hasta 8 horas los viernes, sábados, domingos y días festivos."
+ },
+ {
+  "id": "NY.16-17.hours.week.school_week",
+  "jurisdiction": "NY",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New York, in a week when school is in session you can work up to 28 hours in total.",
+  "es": "En Nueva York, en una semana con escuela puedes trabajar hasta 28 horas en total."
+ },
+ {
+  "id": "NY.16-17.days.max_6",
+  "jurisdiction": "NY",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In New York: you can work no more than 6 days in one week.",
+  "es": "En Nueva York: no puedes trabajar más de 6 días en una semana."
+ },
+ {
+  "id": "NY.16-17.time.school",
+  "jurisdiction": "NY",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In New York, when school is in session, you can't start before 6 AM or work past 10 PM.",
+  "es": "En Nueva York, cuando hay escuela, no puedes empezar antes de las 6 a. m. ni trabajar después de las 10 p. m."
+ },
+ {
+  "id": "NY.16-17.not_in_session",
+  "jurisdiction": "NY",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New York, in a week with no school, 16- and 17-year-olds can work up to 48 hours, 8 hours a day, 6 days, between 6 AM and midnight.",
+  "es": "En Nueva York, en una semana sin escuela, los de 16 y 17 años pueden trabajar hasta 48 horas, 8 horas al día, 6 días, entre las 6 a. m. y la medianoche."
+ },
+ {
+  "id": "NY.permit.working_papers",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In New York, workers 14 to 17 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Nueva York, los trabajadores de 14 a 17 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "NY.wage.min.2027",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "From Jan 1, 2027 the minimum is $17.00 an hour in New York City, Long Island and Westchester, and $16.00 an hour in the rest of the state.",
+  "es": "Desde el 1 de enero de 2027 el mínimo es $17.00 por hora en la ciudad de Nueva York, Long Island y Westchester, y $16.00 por hora en el resto del estado."
+ },
+ {
+  "id": "PA.14-15.not_in_session",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Pennsylvania, when school isn't in session, 14- and 15-year-olds can work up to 8 hours a day and 40 hours a week, between 7 AM and 9 PM.",
+  "es": "En Pensilvania, cuando no hay escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, entre las 7 a. m. y las 9 p. m."
+ },
+ {
+  "id": "PA.14-15.school_in_session",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Pennsylvania, when school is in session, 14- and 15-year-olds can work up to 3 hours a day and 18 a week, between 7 AM and 7 PM.",
+  "es": "En Pensilvania, cuando hay escuela, los de 14 y 15 años pueden trabajar hasta 3 horas al día y 18 a la semana, entre las 7 a. m. y las 7 p. m."
+ },
+ {
+  "id": "PA.16-17.not_in_session",
+  "jurisdiction": "PA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Pennsylvania, when school isn't in session, 16- and 17-year-olds can work up to 10 hours a day and 48 a week, between 6 AM and 1 AM.",
+  "es": "En Pensilvania, cuando no hay escuela, los de 16 y 17 años pueden trabajar hasta 10 horas al día y 48 a la semana, entre las 6 a. m. y la 1 a. m."
+ },
+ {
+  "id": "PA.16-17.school_in_session",
+  "jurisdiction": "PA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Pennsylvania, when school is in session, 16- and 17-year-olds can work up to 8 hours a day and 28 a week, between 6 AM and midnight.",
+  "es": "En Pensilvania, cuando hay escuela, los de 16 y 17 años pueden trabajar hasta 8 horas al día y 28 a la semana, entre las 6 a. m. y la medianoche."
+ },
+ {
+  "id": "PA.meal.30_by_5h",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Pennsylvania, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Pensilvania, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "PA.permit.under18",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Pennsylvania, workers under 18 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Pensilvania, los trabajadores menores de 18 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "PA.wage.min",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Pennsylvania: the minimum pay is $7.25 an hour.",
+  "es": "En Pensilvania: el pago mínimo es $7.25 por hora."
+ },
+ {
+  "id": "PA.wage.tipped",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Pennsylvania, if you get tips, your boss can pay as little as $2.83 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Pensilvania, si recibes propinas, tu jefe puede pagarte solo $2.83 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "IL.scope.under16_only",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "state_hours_law_covers",
+  "en": "Illinois's hours law covers workers under 16. At 16 and 17 the federal rules apply.",
+  "es": "La ley de horas de Illinois cubre a trabajadores menores de 16. A los 16 y 17 aplican las reglas federales."
+ },
+ {
+  "id": "IL.14-15.time.school_year",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Illinois, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Illinois, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "IL.14-15.time.summer",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Illinois, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Illinois, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "IL.14-15.hours.week.school_week",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Illinois, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Illinois, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "IL.14-15.hours.week.non_school_week",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Illinois, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Illinois, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "IL.14-15.hours.day.any",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Illinois, 14- and 15-year-olds can work up to 8 hours in a day.",
+  "es": "En Illinois, los de 14 y 15 años pueden trabajar hasta 8 horas en un día."
+ },
+ {
+  "id": "IL.14-15.hours.day.school_day",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Illinois, on a school day you can work up to 3 hours. Work plus school together can't be more than 8 hours.",
+  "es": "En Illinois, en un día de escuela puedes trabajar hasta 3 horas. El trabajo más la escuela juntos no pueden pasar de 8 horas."
+ },
+ {
+  "id": "IL.14-15.meal_by_5h",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Illinois, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Illinois, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "IL.14-15.permit",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Illinois, workers under 16 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Illinois, los trabajadores menores de 16 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "IL.wage.min",
+  "jurisdiction": "IL",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Illinois: the minimum pay is $15.00 an hour for workers 18 and older.",
+  "es": "En Illinois: el pago mínimo es $15.00 por hora para trabajadores de 18 años o más."
+ },
+ {
+  "id": "IL.wage.youth",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "youth_min_wage",
+  "en": "In Illinois, if you're under 18 and have worked fewer than 650 hours this year, the minimum is $13 an hour. After that it's the full $15.",
+  "es": "En Illinois, si tienes menos de 18 años y has trabajado menos de 650 horas este año, el mínimo es $13 por hora. Después es el completo, $15."
+ },
+ {
+  "id": "IL.wage.tipped",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Illinois, if you get tips, your boss can pay as little as $9.00 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
+  "es": "En Illinois, si recibes propinas, tu jefe puede pagarte solo $9.00 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "OH.under16.time.earliest",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Ohio: you can't start before 7 AM.",
+  "es": "En Ohio: no puedes empezar antes de las 7 a. m."
+ },
+ {
+  "id": "OH.under16.time.summer",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Ohio, in the summer or a long school break, 14- and 15-year-olds can't work past 9 PM.",
+  "es": "En Ohio, en el verano o en una pausa larga de la escuela, los de 14 y 15 años no pueden trabajar después de las 9 p. m."
+ },
+ {
+  "id": "OH.under16.time.other",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Ohio, 14- and 15-year-olds can't work past 7 PM, except up to 9 PM with a parent's OK when there's no school the next day. I can't see a parent's OK.",
+  "es": "En Ohio, los de 14 y 15 años no pueden trabajar después de las 7 p. m., excepto hasta las 9 p. m. con permiso de un padre cuando no hay escuela al día siguiente. No puedo ver ese permiso."
+ },
+ {
+  "id": "OH.under16.hours.day.school_day",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Ohio, on a school day you can work up to 3 hours.",
+  "es": "En Ohio, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "OH.under16.hours.week.school_week",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Ohio, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Ohio, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "OH.under16.hours.day.non_school_day",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Ohio, on a day with no school you can work up to 8 hours.",
+  "es": "En Ohio, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "OH.under16.hours.week.non_school_week",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Ohio, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Ohio, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "OH.under16.outside_school",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Ohio: you can only work outside your school hours.",
+  "es": "En Ohio: solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "OH.meal.30_after_5h",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "rest_break",
+  "en": "In Ohio, you can't be made to work more than 5 hours in a row without a rest break of at least 30 minutes. The break doesn't have to be paid.",
+  "es": "En Ohio, no te pueden hacer trabajar más de 5 horas seguidas sin un descanso de al menos 30 minutos. El descanso no tiene que ser pagado."
+ },
+ {
+  "id": "OH.16-17.time.morning",
+  "jurisdiction": "OH",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Ohio, when school is in session, 16- and 17-year-olds can't start work before 7 AM (6 AM if they didn't work past 8 PM the night before).",
+  "es": "En Ohio, cuando hay escuela, los de 16 y 17 años no pueden empezar a trabajar antes de las 7 a. m. (6 a. m. si no trabajaron después de las 8 p. m. la noche anterior)."
+ },
+ {
+  "id": "OH.16-17.time.night",
+  "jurisdiction": "OH",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Ohio, on a night before a school day, 16- and 17-year-olds can't work past 11 PM.",
+  "es": "En Ohio, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar después de las 11 p. m."
+ },
+ {
+  "id": "OH.permit.age_schooling_certificate",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Ohio, workers of school age may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Ohio, los trabajadores en edad escolar pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "OH.wage.tipped.large_employer",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Ohio, at a business with $405,000 or more in yearly sales, tipped workers can be paid as little as $5.50 an hour in cash. Cash plus tips must reach $11.00.",
+  "es": "En Ohio, en un negocio con $405,000 o más en ventas al año, a los empleados con propinas se les puede pagar solo $5.50 por hora en efectivo. El efectivo más las propinas deben llegar a $11.00."
+ },
+ {
+  "id": "GA.16-17.no_limits",
+  "jurisdiction": "GA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "no_state_hours_limit",
+  "en": "Georgia has no limits on hours for 16- and 17-year-olds. Federal law has none either.",
+  "es": "Georgia no limita las horas de jóvenes de 16 y 17 años. La ley federal tampoco."
+ },
+ {
+  "id": "GA.14-15.federal_only",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "federal_hours_apply",
+  "en": "Georgia has no hours rule of its own for 14- and 15-year-olds, so the federal limits apply.",
+  "es": "Georgia no tiene una regla de horas propia para los de 14 y 15 años, así que aplican los límites federales."
+ },
+ {
+  "id": "GA.under16.school_hours",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Georgia: you can only work outside your school hours.",
+  "es": "En Georgia: solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "GA.permit.under16",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Georgia, workers under 16 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Georgia, los trabajadores menores de 16 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "GA.wage.min",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "Georgia's own minimum is $5.15, but the federal $7.25 applies to most jobs.",
+  "es": "El mínimo propio de Georgia es $5.15, pero el federal de $7.25 aplica a la mayoría de los trabajos."
+ },
+ {
+  "id": "GA.wage.tipped",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Georgia, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Georgia, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "NC.14-15.hours.day",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In North Carolina, 14- and 15-year-olds can work up to 3 hours on a school day and 8 hours on a day with no school.",
+  "es": "En Carolina del Norte, los de 14 y 15 años pueden trabajar hasta 3 horas en un día de escuela y 8 horas en un día sin escuela."
+ },
+ {
+  "id": "NC.14-15.hours.week",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In North Carolina, 14- and 15-year-olds can work up to 18 hours in a school week and 40 hours in a week with no school.",
+  "es": "En Carolina del Norte, los de 14 y 15 años pueden trabajar hasta 18 horas en una semana de escuela y 40 horas en una semana sin escuela."
+ },
+ {
+  "id": "NC.14-15.outside_school",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In North Carolina: you can only work outside your school hours.",
+  "es": "En Carolina del Norte: solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "NC.14-15.break_after_5h",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In North Carolina, under 16 you get a 30-minute break after 5 hours in a row. This mostly covers small businesses (under $500,000 in yearly sales) and some non-profits.",
+  "es": "En Carolina del Norte, con menos de 16 años tienes un descanso de 30 minutos después de 5 horas seguidas. Esto cubre sobre todo a negocios pequeños (menos de $500,000 en ventas al año) y algunas organizaciones sin fines de lucro."
+ },
+ {
+  "id": "NC.16-17.night",
+  "jurisdiction": "NC",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In North Carolina, on a night before a school day, 16- and 17-year-olds can't work between 11 PM and 5 AM unless a parent and the principal gave written OK. I can't see that.",
+  "es": "En Carolina del Norte, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar entre las 11 p. m. y las 5 a. m., a menos que un padre y el director hayan dado permiso por escrito. No puedo ver eso."
+ },
+ {
+  "id": "NC.permit.under18",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In North Carolina, workers under 18 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Carolina del Norte, los trabajadores menores de 18 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "NC.break.none_16_plus",
+  "jurisdiction": "NC",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "no_break_required",
+  "en": "North Carolina doesn't require meal or rest breaks for workers 16 and older.",
+  "es": "Carolina del Norte no exige descansos para comer ni descansos cortos a trabajadores de 16 años o más."
+ },
+ {
+  "id": "NC.wage.min",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In North Carolina: the minimum pay is $7.25 an hour.",
+  "es": "En Carolina del Norte: el pago mínimo es $7.25 por hora."
+ },
+ {
+  "id": "NC.wage.tipped",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In North Carolina, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Carolina del Norte, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "MI.under16.outside_school",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Michigan: you can only work outside your school hours.",
+  "es": "En Míchigan: solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "MI.under16.hours.day.school_week",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Michigan, on any day, in a week when school is in session you can work up to 3 hours.",
+  "es": "En Míchigan: cualquier día, en una semana con escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "MI.under16.time.summer",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Michigan, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Míchigan, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "MI.under16.time.school_year",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Michigan, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Míchigan, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "MI.under16.hours.week.school_week",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Michigan, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Míchigan, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "MI.under16.hours.week.non_school_week",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Michigan, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Míchigan, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "MI.16-17.limits",
+  "jurisdiction": "MI",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Michigan, 16- and 17-year-olds can work up to 10 hours in a day and 6 days in a week.",
+  "es": "En Míchigan, los de 16 y 17 años pueden trabajar hasta 10 horas en un día y 6 días en una semana."
+ },
+ {
+  "id": "MI.16-17.hours.week",
+  "jurisdiction": "MI",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Michigan, in one week you can work up to 48 hours in total.",
+  "es": "En Míchigan, en una semana puedes trabajar hasta 48 horas en total."
+ },
+ {
+  "id": "MI.16-17.hours.week.student",
+  "jurisdiction": "MI",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Michigan, a 16- or 17-year-old who is a student can work up to 24 hours in a school week.",
+  "es": "En Míchigan, un joven de 16 o 17 años que es estudiante puede trabajar hasta 24 horas en una semana de escuela."
+ },
+ {
+  "id": "MI.16-17.time.night",
+  "jurisdiction": "MI",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Michigan, 16- and 17-year-olds can't work between 10:30 PM and 6 AM. Students can work until 11:30 PM on Fridays, Saturdays and school vacations.",
+  "es": "En Míchigan, los de 16 y 17 años no pueden trabajar entre las 10:30 p. m. y las 6 a. m. Los estudiantes pueden trabajar hasta las 11:30 p. m. los viernes, sábados y en vacaciones escolares."
+ },
+ {
+  "id": "MI.meal.30_after_5h",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Michigan, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Míchigan, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "MI.permit.work_permit",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Michigan, workers in some jobs may need a work permit or papers from school. I can't see your permit, so I can't tell.",
+  "es": "En Míchigan, los trabajadores en algunos trabajos pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+ },
+ {
+  "id": "MI.wage.min.2026",
+  "jurisdiction": "MI",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Michigan: the minimum pay is $13.73 an hour (from 2026-01-01 to 2026-12-31) for workers 18 and older.",
+  "es": "En Míchigan: el pago mínimo es $13.73 por hora (del 2026-01-01 al 2026-12-31) para trabajadores de 18 años o más."
+ },
+ {
+  "id": "MI.wage.min.2027",
+  "jurisdiction": "MI",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Michigan: the minimum pay is $15.00 an hour (from 2027-01-01) for workers 18 and older.",
+  "es": "En Míchigan: el pago mínimo es $15.00 por hora (desde el 2027-01-01) para trabajadores de 18 años o más."
+ },
+ {
+  "id": "MI.wage.under18",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "youth_min_wage",
+  "en": "In Michigan, if you're under 18 the minimum is 85% of the regular minimum: $11.67 an hour in 2026 and $12.75 in 2027 (my math from the 85%).",
+  "es": "En Míchigan, si tienes menos de 18 años el mínimo es el 85% del mínimo normal: $11.67 por hora en 2026 y $12.75 en 2027 (mi cálculo a partir del 85%)."
+ },
+ {
+  "id": "MI.wage.training",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "duplicate_of": null,
+  "check_type": "youth_min_wage",
+  "en": "In Michigan, a boss may pay a training wage of $4.25 an hour to workers under 20 for their first 90 days, but doesn't have to.",
+  "es": "En Míchigan, un jefe puede pagar un salario de capacitación de $4.25 por hora a trabajadores menores de 20 años en sus primeros 90 días, pero no está obligado."
+ },
+ {
+  "id": "MI.wage.tipped",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Michigan, if you get tips, your boss can pay as little as $5.49 an hour in cash. Cash plus tips must reach the full minimum, $13.73. If tips fall short, your boss has to make up the difference.",
+  "es": "En Míchigan, si recibes propinas, tu jefe puede pagarte solo $5.49 por hora en efectivo. El efectivo más las propinas deben llegar al mínimo completo, $13.73. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ }
+]

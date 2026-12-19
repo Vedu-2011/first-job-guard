@@ -1,0 +1,353 @@
+{
+  "jurisdiction": "FL",
+  "name": "Florida",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 12,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "title": "Florida Statutes 450.081 — Hours of work in certain occupations",
+      "read_on": "2026-12-19",
+      "page_date": "2026 statutes (page header date December 19, 2026)",
+      "read_via": "saved copy in src/text/st_fl450081.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "FL.14-15.time.school_next_day",
+      "jurisdiction": "FL",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "1. Before 7 a.m. or after 7 p.m. when school is scheduled the following day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Same 7 AM-7 PM as federal on these days. The statute calls this group '15 years of age or younger'; federal minimum age is 14 for most jobs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.14-15.hours.school_week",
+      "jurisdiction": "FL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 15,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "For more than 15 hours in any one week when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Federal is 18. Florida is lower, so 15 is the limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.14-15.hours.day.school_day",
+      "jurisdiction": "FL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day",
+        "unless": "no_school_next_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "may not be gainfully employed for more than 3 hours, unless there is no session of school the following day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Exception for a school day followed by a non-school day is looser than federal (federal = 3 on any school day), and federal applies to FLSA-covered jobs, so use 3. Applies to minors not in a career education program.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.14-15.hours.holiday_summer",
+      "jurisdiction": "FL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "when_school": "holiday_or_summer"
+      },
+      "stricter_than_federal": null,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "before 7 a.m. or after 9 p.m., for more than 8 hours in any one day, or for more than 40 hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Holidays and summer vacations: 7 AM-9 PM, 8 h/day, 40 h/week (the 40 h/week and 9 PM are in the same sentence). Federal: 9 PM only June 1-Labor Day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.14-15.days.max_6_consecutive",
+      "jurisdiction": "FL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "for more than 6 consecutive days in any one week.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Federal has no day-count limit. Statute subsection (3) covers minors 15 years of age or younger.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.14-15.meal_after_4h",
+      "jurisdiction": "FL",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "for more than 4 hours continuously without an interval of at least 30 minutes for a meal period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.16-17.time.school_next_day",
+      "jurisdiction": "FL",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:30",
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "Before 6:30 a.m. or after 11 p.m. when school is scheduled the following day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.16-17.hours.day.school_next_day",
+      "jurisdiction": "FL",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "day_before_school_day",
+        "except_days": [
+          "holiday",
+          "sunday"
+        ]
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "For more than 8 hours in any one day when school is scheduled the following day, except when the day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.16-17.hours.school_week",
+      "jurisdiction": "FL",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 30,
+        "week_type": "school_week",
+        "waivable": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "For more than 30 hours in any one week when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The statute lets a parent/custodian or the school superintendent waive this limit (the page continues after the quote). The app cannot see a waiver, so it flags 'may break the rule' and says a waiver might exist.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.16-17.meal_8h_day",
+      "jurisdiction": "FL",
+      "category": "breaks",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "fl_450_081",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0450/Sections/0450.081.html",
+      "quote": "Minors 16 and 17 years of age who are employed, permitted, or suffered to work for 8 hours or more in any one day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "30 minutes, only for 16-17-year-olds working 8 hours or more in a day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.wage.min",
+      "jurisdiction": "FL",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Florida | $15.00 | $3.02 | $11.98 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": "Source is the U.S. DOL state table (Nov 5, 2026). The Florida state page (floridajobs.org) blocks automated reading and no effective date is on the DOL page, so the app uses '$15.00 as of Nov 5, 2026' and says 'can't tell' about any later change.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.wage.tipped",
+      "jurisdiction": "FL",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1198,
+        "tip_credit_cents": 302
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Florida | $15.00 | $3.02 | $11.98 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "FL",
+      "topic": "work permit",
+      "status": "cant_tell",
+      "why": "No Florida work-permit page was read. Florida statute 450.081 was read for hours only. Not recorded.",
+      "pointer_url": null
+    },
+    {
+      "jurisdiction": "FL",
+      "topic": "Florida minimum wage source",
+      "status": "cant_tell",
+      "why": "floridajobs.org returned 403 to my fetch agent, so the $15.00 comes from the U.S. DOL table only. Any change after Nov 5, 2026 is 'can't tell'.",
+      "pointer_url": "https://www.floridajobs.org/minimum-wage-program/"
+    }
+  ]
+}

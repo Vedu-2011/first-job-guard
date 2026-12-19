@@ -1,0 +1,254 @@
+{
+  "jurisdiction": "PA",
+  "name": "Pennsylvania",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 8,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "title": "Pennsylvania L&I — Child Labor Act",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_pa.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "PA.14-15.not_in_session",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week",
+        "max_hours_day": 8,
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "14 and 15-year-olds may only work between 7 a.m. and 9 p.m. and no more than eight hours a day, or 40 hours a week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "School not in session. Federal's 9 PM is only June 1-Labor Day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.14-15.school_in_session",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day",
+        "max_hours_week": 18,
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "between 7 a.m. and 7 p.m. and no more than three hours a day on school days or 18 hours per school week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Same as federal. PA says different standards 'may apply for non-school days'.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.16-17.not_in_session",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "non_school_week",
+        "max_hours_day": 10,
+        "earliest": "06:00",
+        "latest": "25:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "16 and 17-year-olds may only work between 6 a.m. and 1 a.m. and no more than 10 hours a day, or 48 hours a week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "School NOT in session. 1 a.m. = 25:00 (end after midnight into the next calendar day). The page also says employers may not compel 16-17-year-olds to work beyond 45 hours a week.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.16-17.school_in_session",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "school_day",
+        "max_hours_week": 28,
+        "week_type": "school_week",
+        "earliest": "06:00",
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "between 6 a.m. and 12 a.m. and no more than eight hours a day on school days, or 28 hours per school week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.meal.30_by_5h",
+      "jurisdiction": "PA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "by_consecutive_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "All child workers must be provided a 30-minute meal period on or before five consecutive hours of work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.permit.under18",
+      "jurisdiction": "PA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "requiring work permits for minors under the age of 18.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.wage.min",
+      "jurisdiction": "PA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "pa_cla",
+      "url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act",
+      "quote": "Full- or part-time child workers must be paid at least minimum wage, which is currently $7.25 per hour for non-tipped workers.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "PA.wage.tipped",
+      "jurisdiction": "PA",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 283,
+        "tip_credit_cents": 442
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Pennsylvania | $7.25 | $4.42 | $2.83 | $135 per month",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "PA",
+      "topic": "under-16 night limit",
+      "status": "cant_tell",
+      "why": "The PA Child Labor Act page gives 7 AM-9 PM / 7 AM-7 PM windows. I saw one other L&I page (compliance page) that mentioned 'before 5 a.m. or after 8 p.m.' for under 16, which does NOT match. Because two PA pages disagree, the app uses the stricter-of-federal-and-PA window and says 'can't tell' about PA's own under-16 window.",
+      "pointer_url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act"
+    }
+  ]
+}

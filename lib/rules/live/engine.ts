@@ -1,0 +1,407 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/**
+ * The live rule engine: evaluates jg2's 206 rules (lib/rules/data/rules.*.json) against one week of shifts and,
+ * if given, one pay stub. A TypeScript port of jg2's reference checker (_data/cosmo/rules/_build/check_fixtures.py);
+ * tests/rules/fixtures.test.ts runs all 85 fixtures through it.
+ *
+ * Counting choices (jg2's, written in LIMITS.md — the fixtures assume them):
+ *  - hours are net of the unpaid break and counted on the day the shift STARTS;
+ *  - a school week is any week with at least one school day (Mon–Sun); in California a school day is 240+ school minutes;
+ *  - every rule is applied on its own, so "the stricter wins" because both a federal and a state rule can fire;
+ *  - tipped workers skip the plain minimum-wage rules; waivable rules still say "may break" (with a note in the wording).
+ * Pure: no clock, no network. "Today" never enters; dates come from the shifts and the stub.
+ */
+import { loadRuleFile, isStateCode, type Rule } from "../data/rules";
+
+export type Severity = "may_break_rule" | "cant_tell";
+const M: Severity = "may_break_rule";
+const C: Severity = "cant_tell";
+
+export interface CalendarDay {
+  weekday: string;
+  school: boolean;
+  school_minutes: number;
+  school_start: string | null;
+  school_end: string | null;
+  holiday: boolean;
+}
+export interface EngineShift { date: string; start: string; end: string; unpaid_break_minutes: number; tasks: string[] }
+export interface EngineProfile {
+  age: number;
+  state: string;
+  job_start_date: string;
+  tipped: boolean;
+  student: boolean;
+}
+export interface EnginePay {
+  period_start: string;
+  period_end: string;
+  rate_cents: number;
+  hours_regular: number;
+  hours_ot: number;
+  ot_rate_cents: number | null;
+  cash_wage_cents: number | null;
+  tips_cents: number;
+  premium_pay_hours: number;
+  items_present: string[];
+}
+export interface EngineInput {
+  profile: EngineProfile;
+  calendar: Record<string, CalendarDay>;
+  shifts: EngineShift[];
+  paystub?: EnginePay | null;
+}
+
+/** What a rule found. `kind` says which number `actual` / `limit` are (hours, or minutes after midnight, or cents). */
+export interface Hit {
+  rule: Rule;
+  severity: Severity;
+  date: string | null;
+  kind: "daily_hours" | "weekly_hours" | "days_week" | "time_window" | "school_hours" | "task" | "meal" | "pay" | "overtime";
+  actual?: number;
+  limit?: number;
+}
+export interface PayNote { expectedOt: number; givenOt: number }
+export interface EngineResult { hits: Hit[]; pay: PayNote | null; unhandled: string[] }
+
+type Chk = Record<string, any>;
+interface PreShift { date: string; a: number; b: number; net: number; brk: number; tasks: string[] }
+
+const DAY = 1440;
+const mins = (t: string): number => {
+  const [h, m] = t.split(":");
+  return Number(h) * 60 + Number(m);
+};
+const addDay = (date: string): string => {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+};
+const daysBetween = (a: string, b: string): number => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+const laborDay = (y: number): string => {
+  const d = new Date(Date.UTC(y, 8, 1));
+  while (d.getUTCDay() !== 1) d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+};
+const isSummer = (date: string): boolean => {
+  const y = Number(date.slice(0, 4));
+  return date >= `${y}-06-01` && date <= laborDay(y);
+};
+
+class Ctx {
+  shifts: PreShift[];
+  weekDates: string[];
+  constructor(private input: EngineInput, private juris: string) {
+    this.shifts = input.shifts.map((s) => {
+      const a = mins(s.start);
+      let b = mins(s.end);
+      if (b <= a) b += DAY;
+      return { date: s.date, a, b, net: b - a - s.unpaid_break_minutes, brk: s.unpaid_break_minutes, tasks: s.tasks };
+    });
+    this.weekDates = Object.keys(input.calendar).sort().slice(0, 7);
+  }
+  get cal() { return this.input.calendar; }
+  get p() { return this.input.profile; }
+  school(date: string): boolean {
+    const e = this.cal[date];
+    if (!e || !e.school) return false;
+    return this.juris === "CA" ? e.school_minutes >= 240 : true;
+  }
+  schoolWeek(): boolean { return this.weekDates.some((d) => this.school(d)); }
+  dayMinutes(): Map<string, number> {
+    const t = new Map<string, number>();
+    for (const s of this.shifts) t.set(s.date, (t.get(s.date) ?? 0) + s.net);
+    return t;
+  }
+  weekday(date: string): string { return this.cal[date]?.weekday ?? ""; }
+}
+
+function whenOk(rule: Rule, ctx: Ctx, date: string, unhandled: Set<string>): boolean {
+  for (const [k, v] of Object.entries(rule.when ?? {})) {
+    if (k === "season") {
+      if ((v === "summer" || v === "summer_or_long_holiday") && !isSummer(date)) return false;
+      if (v === "not_summer" && isSummer(date)) return false;
+    } else if (k === "next_day") {
+      if ((v === "school_day") !== ctx.school(addDay(date))) return false;
+    } else if (k === "school") {
+      if (v === "in_session" && !ctx.school(date)) return false;
+      if (v === "holiday_or_summer" && ctx.school(date)) return false;
+    } else unhandled.add(`when:${k}`);
+  }
+  return true;
+}
+
+function weekOk(wt: string | null | undefined, ctx: Ctx): boolean {
+  if (wt === null || wt === undefined || wt === "any") return true;
+  return ctx.schoolWeek() === (wt === "school_week");
+}
+
+function dayOk(c: Chk, ctx: Ctx, date: string): boolean {
+  const type = c.day_type ?? "any";
+  const sch = ctx.school(date);
+  const nxt = ctx.school(addDay(date));
+  if (type === "school_day" && !sch) return false;
+  if (type === "non_school_day" && sch) return false;
+  if (type === "school_day_not_before_non_school_day" && !(sch && nxt)) return false;
+  if (type === "non_school_day_or_day_before_non_school_day" && !(!sch || !nxt)) return false;
+  if (type === "day_before_school_day" && !nxt) return false;
+  if (c.unless === "no_school_next_day" && !nxt) return false;
+  if (c.weekdays || c.holidays) {
+    const hit = (c.weekdays ?? []).includes(ctx.weekday(date)) || (c.holidays && ctx.cal[date]?.holiday);
+    if (!hit) return false;
+  }
+  const ex: string[] = c.except_days ?? [];
+  if (ex.includes("sunday") && ctx.weekday(date) === "Sun") return false;
+  if (ex.includes("holiday") && ctx.cal[date]?.holiday) return false;
+  return weekOk(c.week_type, ctx);
+}
+
+const outsideClock = (c: Chk, s: PreShift, late: string | null | undefined = c.latest): boolean =>
+  Boolean((c.earliest && s.a < mins(c.earliest)) || (late && s.b > mins(late)));
+
+/** Every rule that can be checked from the shifts alone (hours, clock windows, meal breaks, tasks). */
+function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string>): Hit[] {
+  const p = input.profile;
+  const out: Hit[] = [];
+  for (const r of rules) {
+    if (!r.ages.includes(p.age)) continue;
+    const c = r.check as Chk;
+    const t = c.type as string;
+    const ctx = new Ctx(input, !r.id.startsWith("US") && r.id.split(".")[0] === "CA" ? "CA" : "US");
+    const dm = ctx.dayMinutes();
+    const hit = (severity: Severity, date: string | null, kind: Hit["kind"], actual?: number, limit?: number) =>
+      out.push({ rule: r, severity, date, kind, actual, limit });
+
+    if (t === "max_hours_day") {
+      for (const [date, m] of dm) {
+        if (!whenOk(r, ctx, date, unhandled)) continue;
+        if (dayOk(c, ctx, date)) {
+          if (m > c.max_hours * 60) hit(M, date, "daily_hours", m / 60, c.max_hours);
+          if (c.max_work_plus_school_hours && ctx.school(date)) {
+            const total = m + ctx.cal[date].school_minutes;
+            if (total > c.max_work_plus_school_hours * 60) hit(M, date, "daily_hours", total / 60, c.max_work_plus_school_hours);
+          }
+        } else if (c.max_hours_non_school_day && !ctx.school(date)) {
+          if (m > c.max_hours_non_school_day * 60) hit(M, date, "daily_hours", m / 60, c.max_hours_non_school_day);
+        }
+      }
+      const total = [...dm.values()].reduce((a, b) => a + b, 0);
+      if (c.max_days_week && dm.size > c.max_days_week) hit(M, null, "days_week", dm.size, c.max_days_week);
+      if (c.max_hours_week && weekOk(c.week_type, ctx)) {
+        if ([...dm.keys()].some((d) => dayOk(c, ctx, d)) && total > c.max_hours_week * 60) hit(M, null, "weekly_hours", total / 60, c.max_hours_week);
+      }
+      if (c.earliest || c.latest) {
+        for (const s of ctx.shifts) {
+          if (whenOk(r, ctx, s.date, unhandled) && dayOk(c, ctx, s.date) && outsideClock(c, s))
+            hit(M, s.date, "time_window", s.b, c.latest ? mins(c.latest) : undefined);
+        }
+      }
+    } else if (t === "max_hours_week") {
+      const wk = [...dm.values()].reduce((a, b) => a + b, 0);
+      let lim: number | null = null;
+      if (c.week_type === null || c.week_type === undefined || c.week_type === "any") lim = c.max_hours;
+      else if (ctx.schoolWeek() === (c.week_type === "school_week")) lim = c.max_hours;
+      else if (c.max_hours_non_school_week && !ctx.schoolWeek()) lim = c.max_hours_non_school_week;
+      if (lim !== null && wk > lim * 60) hit(M, null, "weekly_hours", wk / 60, lim);
+      if (weekOk(c.week_type, ctx)) {
+        if (c.max_hours_day) for (const [date, m] of dm) if (m > c.max_hours_day * 60) hit(M, date, "daily_hours", m / 60, c.max_hours_day);
+        if (c.max_days && dm.size > c.max_days) hit(M, null, "days_week", dm.size, c.max_days);
+        for (const s of ctx.shifts) if (outsideClock(c, s)) hit(M, s.date, "time_window", s.b, c.latest ? mins(c.latest) : undefined);
+      }
+    } else if (t === "max_days_week") {
+      if (dm.size > c.max_days) hit(M, null, "days_week", dm.size, c.max_days);
+    } else if (t === "time_window") {
+      for (const s of ctx.shifts) {
+        if (!whenOk(r, ctx, s.date, unhandled)) continue;
+        let late: string | null | undefined = c.latest;
+        if (c.student_late_nights && p.student) {
+          if (c.student_late_nights.includes(ctx.weekday(s.date)) || !ctx.schoolWeek()) late = c.student_late_latest;
+        }
+        if (outsideClock(c, s, late)) hit(M, s.date, "time_window", s.b, late ? mins(late) : undefined);
+      }
+    } else if (t === "outside_school_hours") {
+      for (const s of ctx.shifts) {
+        const e = ctx.cal[s.date];
+        if (ctx.school(s.date) && e.school_start && e.school_end && s.a < mins(e.school_end) && s.b > mins(e.school_start))
+          hit(M, s.date, "school_hours", s.a, mins(e.school_end));
+      }
+    } else if (t === "banned_task") {
+      for (const s of ctx.shifts) if (s.tasks.includes(c.task)) hit(M, s.date, "task");
+    } else if (t === "hazardous_task") {
+      for (const s of ctx.shifts) {
+        if (s.tasks.includes(c.task) && p.age < c.min_age) hit(c.order === 2 && p.age === 17 ? C : M, s.date, "task");
+      }
+    } else if (t === "meal_break") {
+      if (c.scope) continue;
+      const after = c.after_hours || c.by_consecutive_hours;
+      for (const s of ctx.shifts) {
+        if (s.net > after * 60 && s.brk < c.minutes) {
+          if (c.only_if_shift_hours_at_least && s.net < c.only_if_shift_hours_at_least * 60) continue;
+          const wv = c.waivable_if_total_hours_le;
+          hit(wv && s.net <= wv * 60 ? C : M, s.date, "meal", s.net / 60, after);
+        }
+      }
+    } else if (!HANDLED_ELSEWHERE.has(t)) unhandled.add(t);
+  }
+  return out;
+}
+
+const HANDLED_ELSEWHERE = new Set([
+  // pay checks (need the stub)
+  "min_wage", "youth_min_wage", "tipped", "overtime_weekly", "overtime_daily", "premium_pay", "wage_statement_items",
+  // reminders: shown, not tested (see docs/RULES-LIMITS.md)
+  "allowed_task", "definition", "info", "exception", "permit_required", "min_age", "stricter_standard_applies",
+  "complaint_channel", "no_state_hours_limit", "federal_hours_apply", "state_hours_law_covers", "no_youth_min_wage",
+  "local_minimum_may_apply", "state_adopts_federal_minimum", "rest_break", "rest_break_exempt", "no_break_required",
+  "wage_statement_each_payday", "final_pay", "waiting_time_penalty", "overtime_seventh_day",
+]);
+
+/** Minimum wage, tipped wage, overtime and pay-stub items, from one pay stub and the shifts in its period. */
+function evalPayRules(input: EngineInput, allRules: Rule[], rules: Rule[], shiftHits: Hit[]): { hits: Hit[]; note: PayNote } {
+  const st = input.paystub as EnginePay;
+  const p = input.profile;
+  const ctx = new Ctx(input, "US");
+  const out: Hit[] = [];
+  const end = st.period_end;
+  const totalH = st.hours_regular + st.hours_ot;
+  const inYouth = p.age < 20 && daysBetween(p.job_start_date, end) + 1 <= 90;
+  const workedMin = ctx.shifts.reduce((a, s) => a + s.net, 0);
+  const hasNoYouth = rules.some((r) => (r.check as Chk).type === "no_youth_min_wage");
+  const note: PayNote = { expectedOt: 0, givenOt: st.hours_ot };
+  const hit = (r: Rule, severity: Severity, kind: Hit["kind"] = "pay", actual?: number, limit?: number) =>
+    out.push({ rule: r, severity, date: null, kind, actual, limit });
+  const badOtRate = () => st.hours_ot > 0 && (st.ot_rate_cents ?? 0) < 1.5 * st.rate_cents;
+
+  for (const r of rules) {
+    if (!r.ages.includes(p.age)) continue;
+    const c = r.check as Chk;
+    const t = c.type as string;
+    const rid = r.id;
+    if (t === "min_wage" && !p.tipped) {
+      if (c.effective && end < c.effective) continue;
+      if (c.until && end > c.until) continue;
+      if (c.by_region) continue;
+      if (st.rate_cents < c.amount_cents) {
+        if (rid === "US.wage.min" && inYouth) continue; // replaced by the youth rule for the first 90 days
+        if (inYouth && !rid.startsWith("US") && !hasNoYouth) hit(r, C, "pay", st.rate_cents, c.amount_cents);
+        else hit(r, M, "pay", st.rate_cents, c.amount_cents);
+      }
+    } else if (t === "youth_min_wage" && !p.tipped) {
+      if (rid === "US.wage.youth_90_days" && inYouth && st.rate_cents < c.amount_cents) hit(r, M, "pay", st.rate_cents, c.amount_cents);
+      else if ("percent_of_general" in c) {
+        const amt = c[`amount_${end.slice(0, 4)}_cents`];
+        if (st.rate_cents < amt) hit(r, M, "pay", st.rate_cents, amt);
+      } else if ("max_hours_per_calendar_year" in c) {
+        const adult = (allRules.find((x) => x.id === "IL.wage.min")!.check as Chk).amount_cents;
+        if (st.rate_cents < c.amount_cents) hit(r, M, "pay", st.rate_cents, c.amount_cents);
+        else if (st.rate_cents < adult) hit(r, C, "pay", st.rate_cents, adult);
+      }
+    } else if (t === "tipped" && p.tipped) {
+      const tipsPerH = st.tips_cents / totalH;
+      if (c.cash_wage_cents === null) {
+        const prefix = rid.split(".")[0];
+        const minsList = allRules
+          .filter((x) => x.id.startsWith(prefix) && (x.check as Chk).type === "min_wage" && ((x.check as Chk).effective ?? "0") <= end && end <= ((x.check as Chk).until ?? "9999"))
+          .map((x) => (x.check as Chk).amount_cents as number);
+        if ((st.cash_wage_cents ?? 0) < Math.max(...minsList)) hit(r, M);
+      } else {
+        const credit = c.tip_credit_cents || c.max_tip_credit_cents;
+        const cash = st.cash_wage_cents ?? 0;
+        if (cash < c.cash_wage_cents || cash + tipsPerH < c.cash_wage_cents + credit) hit(r, M);
+      }
+    } else if (t === "overtime_weekly") {
+      const need = Math.max(0, workedMin / 60 - c.after_hours);
+      note.expectedOt = Math.max(note.expectedOt, need);
+      if (st.hours_ot < need - 1e-9 || badOtRate()) hit(r, M, "overtime", st.hours_ot, need);
+    } else if (t === "overtime_daily" && c.multiplier === 1.5) {
+      let need = 0;
+      for (const m of ctx.dayMinutes().values()) need += Math.max(0, Math.min(m / 60, c.up_to_hours) - c.after_hours);
+      note.expectedOt = Math.max(note.expectedOt, need);
+      if (st.hours_ot < need - 1e-9 || badOtRate()) hit(r, M, "overtime", st.hours_ot, need);
+    } else if (t === "wage_statement_items") {
+      if (!(st.items_present.includes("total_hours_worked") && st.items_present.includes("all_hourly_rates_and_hours_at_each"))) hit(r, M);
+    }
+  }
+  // Premium pay for a missed meal (only when the shifts show a missed meal for sure).
+  const missed = shiftHits.some((h) => h.rule.id.endsWith("meal.after_5h") && h.severity === M);
+  if (missed && st.premium_pay_hours < 1) {
+    for (const r of rules) {
+      const c = r.check as Chk;
+      if (c.type === "premium_pay" && c.reason === "missed_meal" && r.ages.includes(p.age)) hit(r, M);
+    }
+  }
+  return { hits: out, note };
+}
+
+/** The rules for a state: federal + that state's file, with repeats (duplicate_of) left out. */
+export function allRulesFor(state: string): Rule[] {
+  const files = [loadRuleFile("US"), ...(isStateCode(state) ? [loadRuleFile(state)] : [])];
+  return files.flatMap((f) => f.rules).filter((r) => !r.duplicate_of);
+}
+
+/** Evaluate one week of shifts (and an optional pay stub) against every rule that applies. */
+export function evaluate(input: EngineInput): EngineResult {
+  const unhandled = new Set<string>();
+  const all = allRulesFor(input.profile.state);
+  const shiftHits = evalShiftRules(input, all, unhandled);
+  let hits = shiftHits;
+  let pay: PayNote | null = null;
+  if (input.paystub) {
+    const r = evalPayRules(input, all, all, shiftHits);
+    hits = [...shiftHits, ...r.hits];
+    pay = r.note;
+  }
+  // Same rule + severity + date only counts once (the reference checker does the same).
+  const seen = new Set<string>();
+  const unique = hits.filter((h) => {
+    const key = `${h.rule.id}|${h.severity}|${h.date ?? ""}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  unique.sort((a, b) => (a.rule.id < b.rule.id ? -1 : a.rule.id > b.rule.id ? 1 : (a.date ?? "") < (b.date ?? "") ? -1 : 1));
+  return { hits: unique, pay, unhandled: [...unhandled].sort() };
+}
+
+/** Shift-only evaluation (no stub). */
+export const evaluateShifts = (input: EngineInput): EngineResult => evaluate({ ...input, paystub: null });
+
+/** The smallest weekly-hours limit that applies to this week's shifts, or null if no weekly limit applies. */
+export function weeklyLimit(input: EngineInput): number | null {
+  const p = input.profile;
+  const unhandled = new Set<string>();
+  let best: number | null = null;
+  const take = (n: number) => { best = best === null ? n : Math.min(best, n); };
+  for (const r of allRulesFor(p.state)) {
+    if (!r.ages.includes(p.age)) continue;
+    const c = r.check as Chk;
+    const ctx = new Ctx(input, r.id.split(".")[0] === "CA" ? "CA" : "US");
+    if (c.type === "max_hours_week") {
+      if (c.week_type === null || c.week_type === undefined || c.week_type === "any") take(c.max_hours);
+      else if (ctx.schoolWeek() === (c.week_type === "school_week")) take(c.max_hours);
+      else if (c.max_hours_non_school_week && !ctx.schoolWeek()) take(c.max_hours_non_school_week);
+    } else if (c.type === "max_hours_day" && c.max_hours_week && weekOk(c.week_type, ctx)) {
+      if ([...ctx.dayMinutes().keys()].some((d) => dayOk(c, ctx, d) && whenOk(r, ctx, d, unhandled))) take(c.max_hours_week);
+    }
+  }
+  return best;
+}
+
+/** The highest plain minimum wage (cents) that applies on `date` for this age, with the rule it comes from. */
+export function minWageFor(state: string, age: number, date: string): { rule: Rule; cents: number } | null {
+  let best: { rule: Rule; cents: number } | null = null;
+  for (const r of allRulesFor(state)) {
+    const c = r.check as Chk;
+    if (c.type !== "min_wage" || !r.ages.includes(age) || c.by_region) continue;
+    if ((c.effective && date < c.effective) || (c.until && date > c.until)) continue;
+    if (!best || c.amount_cents > best.cents) best = { rule: r, cents: c.amount_cents };
+  }
+  return best;
+}
+
+/** Overtime rules (weekly, and daily at 1.5x) that apply to this age. */
+export function overtimeRulesFor(state: string, age: number): Rule[] {
+  return allRulesFor(state).filter((r) => {
+    const c = r.check as Chk;
+    return r.ages.includes(age) && (c.type === "overtime_weekly" || (c.type === "overtime_daily" && c.multiplier === 1.5));
+  });
+}

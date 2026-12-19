@@ -1,0 +1,332 @@
+{
+  "jurisdiction": "TX",
+  "name": "Texas",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 11,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "title": "Texas Workforce Commission — Texas child labor law",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "fetch agent copy of word-for-word sentences, saved in src/text/tx-agent-quotes.txt (twc.texas.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "tx_mw",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-minimum-wage-law",
+      "title": "Texas Workforce Commission — Texas minimum wage law",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "fetch agent copy of word-for-word sentences, saved in src/text/tx-agent-quotes.txt (twc.texas.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "TX.scope.flsa",
+      "jurisdiction": "TX",
+      "category": "principle",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "stricter_standard_applies"
+      },
+      "stricter_than_federal": null,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "All businesses must follow state law but only those businesses covered by the Fair Labor Standards Act (FLSA) are required to follow the federal law.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "So for a covered job BOTH apply and the stricter one wins; the app cannot tell if the employer is FLSA-covered.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.14-15.hours.day",
+      "jurisdiction": "TX",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "Can work no more than 8 hours in one day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Looser than federal on school days (federal = 3). Federal still applies to FLSA-covered employers.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.14-15.hours.week",
+      "jurisdiction": "TX",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "Can work no more than 48 hours in one week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Looser than federal (18 or 40). Federal still applies to FLSA-covered employers.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.14-15.time.earliest",
+      "jurisdiction": "TX",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": null
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "Cannot go to work before 5 a.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.14-15.time.latest.before_school_day",
+      "jurisdiction": "TX",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "22:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "Cannot work after 10 p.m. on a day that is followed by a school day, including summer school sessions when applicable.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.14-15.time.latest.before_non_school_day",
+      "jurisdiction": "TX",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "24:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "Cannot work past midnight on a day that is not followed by a school day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.16-17.no_limits",
+      "jurisdiction": "TX",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "A child who is 16 or 17 has no restrictions on the number of hours or times of day they may work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.wage.min",
+      "jurisdiction": "TX",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour",
+        "effective": "2009-07-24"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_mw",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-minimum-wage-law",
+      "quote": "The federal minimum wage is $7.25 per hour. (Effective July 24, 2009)",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.wage.adopts_federal",
+      "jurisdiction": "TX",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_mw",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-minimum-wage-law",
+      "quote": "Texas adopts the federal minimum wage rate.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.wage.tipped",
+      "jurisdiction": "TX",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Texas | $7.25 | $5.12 | $2.13 | More than $20",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TX.complaint.child_labor",
+      "jurisdiction": "TX",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Texas Workforce Commission, Wage and Hour",
+        "phone": "800-832-9243",
+        "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law"
+      },
+      "stricter_than_federal": null,
+      "source_id": "tx_cl",
+      "url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law",
+      "quote": "Call: 800-832-9243",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "TX",
+      "topic": "work permit",
+      "status": "cant_tell",
+      "why": "The Texas child labor page has no general work-permit rule (the fetch agent found none). The app says nothing about a permit for Texas.",
+      "pointer_url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law"
+    },
+    {
+      "jurisdiction": "TX",
+      "topic": "meal and rest breaks",
+      "status": "cant_tell",
+      "why": "No Texas break rule was found on the TWC pages. Not recorded; the app does not check breaks in Texas.",
+      "pointer_url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law"
+    }
+  ]
+}

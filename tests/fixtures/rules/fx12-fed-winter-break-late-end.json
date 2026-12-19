@@ -1,0 +1,126 @@
+{
+ "id": "fx12-fed-winter-break-late-end",
+ "title": "Winter break week: one shift ends 7:30 PM",
+ "rationale": "No school all week: 8 h per day and 40 h per week are fine, but the 7 PM end still applies in winter.",
+ "profile": {
+  "age": 15,
+  "state": "GA",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-12-27": {
+   "weekday": "Mon",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-28": {
+   "weekday": "Tue",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-29": {
+   "weekday": "Wed",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-30": {
+   "weekday": "Thu",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-31": {
+   "weekday": "Fri",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2028-01-01": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2028-01-02": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2028-01-03": {
+   "weekday": "Mon",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-12-27",
+   "start": "10:00",
+   "end": "18:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  },
+  {
+   "date": "2027-12-28",
+   "start": "10:00",
+   "end": "18:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  },
+  {
+   "date": "2027-12-29",
+   "start": "11:30",
+   "end": "19:30",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  },
+  {
+   "date": "2027-12-30",
+   "start": "10:00",
+   "end": "18:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  },
+  {
+   "date": "2027-12-31",
+   "start": "10:00",
+   "end": "18:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  }
+ ],
+ "paystub": null,
+ "expected": [
+  {
+   "rule_id": "US.14-15.time.default",
+   "severity": "may_break_rule",
+   "date": "2027-12-29"
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

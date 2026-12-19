@@ -1,0 +1,532 @@
+{
+  "jurisdiction": "MI",
+  "name": "Michigan",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 17,
+  "sources": [
+    {
+      "id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (table rows)",
+      "read_on": "2026-12-19",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_104",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-104",
+      "title": "Michigan Compiled Laws 409.104 (Youth Employment Standards Act, sec. 4)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_mi409-104.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "title": "Michigan Compiled Laws 409.110 (Youth Employment Standards Act, sec. 10)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_mi110.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_111",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-111",
+      "title": "Michigan Compiled Laws 409.111 (Youth Employment Standards Act, sec. 11)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_mi111.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_112",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-112",
+      "title": "Michigan Compiled Laws 409.112 (Youth Employment Standards Act, sec. 12)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_mi409-112.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_934",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934",
+      "title": "Michigan Compiled Laws 408.934 (Improved Workforce Opportunity Wage Act, sec. 4)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_mi408-934.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_934b",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934b",
+      "title": "Michigan Compiled Laws 408.934b (sec. 4b: training wage, under-18 wage)",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_mi408-934b.html.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MI.under16.outside_school",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "quote": "(a) During a time that is outside school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.under16.hours.day.school_week",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "any",
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "quote": "(b) For not more than 3 hours per day during a week when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.under16.time.summer",
+      "jurisdiction": "MI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "quote": "(c) Between the hours of 7 a.m. and 9 p.m. during the period that begins on June 1 and ends on Labor Day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.under16.time.school_year",
+      "jurisdiction": "MI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "quote": "(d) Between the hours of 7 a.m. and 7 p.m. during the period that begins on the date immediately following Labor Day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.under16.hours.week.school_week",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "quote": "(e) For not more than 18 hours during a week when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.under16.hours.week.non_school_week",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_110",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-110",
+      "quote": "(f) For not more than 40 hours during a week that is not a week when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.16-17.limits",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 10,
+        "day_type": "any",
+        "max_days_week": 6,
+        "avg_hours_day_week": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_111",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-111",
+      "quote": "(a) Six days in 1 week. (b) An average of 8 hours per day in 1 week. (c) Ten hours in 1 day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.16-17.hours.week",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_111",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-111",
+      "quote": "(d) Subject to subdivision (e), 48 hours in 1 week.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.16-17.hours.week.student",
+      "jurisdiction": "MI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 24,
+        "week_type": "school_week",
+        "only_if": "student_in_school"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_111",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-111",
+      "quote": "(e) If the minor is a student in school and school is in session, 24 hours in 1 week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.16-17.time.night",
+      "jurisdiction": "MI",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:30",
+        "student_late_nights": [
+          "Fri",
+          "Sat",
+          "school_vacation"
+        ],
+        "student_late_latest": "23:30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_111",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-111",
+      "quote": "a person shall not employ a minor 16 years of age or older between 10:30 p.m. and 6 a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Students may work until 11:30 p.m. on Fridays, Saturdays and during school vacation periods (same section; farming operations have an exception).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.meal.30_after_5h",
+      "jurisdiction": "MI",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30,
+        "counts_as_rest": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_112",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-112",
+      "quote": "A minor shall not be employed for more than 5 hours continuously without an interval of at least 30 minutes",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.permit.work_permit",
+      "jurisdiction": "MI",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "minor_in_covered_occupation",
+        "issuer": "school",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "mi_104",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-409-104",
+      "quote": "a minor must not be employed in an occupation regulated by this act until the person proposing to employ the minor procures",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "This page says the school-issued permit rule applies 'before the date that is 18 months after the effective date' of a newer amendment (section 4a). I did not read section 4a, so the app only reminds about a permit and says it can't tell who issues it today.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.wage.min.2026",
+      "jurisdiction": "MI",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1373,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_934",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934",
+      "quote": "(b) Beginning January 1, 2026, $13.73.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.wage.min.2027",
+      "jurisdiction": "MI",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_934",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934",
+      "quote": "(c) Beginning January 1, 2027, $15.00.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.wage.under18",
+      "jurisdiction": "MI",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "percent_of_general": 85,
+        "under_age": 18,
+        "amount_2026_cents": 1167,
+        "amount_2027_cents": 1275
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_934b",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934b",
+      "quote": "the minimum hourly wage for an employee who is less than 18 years of age is 85% of the general minimum hourly wage",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Derived: 85% of $13.73 = $11.67 (2026), 85% of $15.00 = $12.75 (2027), rounded to the cent. The 85% is in the law; the dollar figures are my arithmetic. Does not apply to the training wage below.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.wage.training",
+      "jurisdiction": "MI",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "amount_cents": 425,
+        "per": "hour",
+        "first_days": 90,
+        "under_age": 20,
+        "optional_for_employer": true
+      },
+      "stricter_than_federal": false,
+      "source_id": "mi_934b",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934b",
+      "quote": "An employer may pay a new employee who is less than 20 years of age a training hourly wage of $4.25",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.wage.tipped",
+      "jurisdiction": "MI",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 549,
+        "tip_credit_cents": 824
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Michigan | $13.73 | $8.24 | $5.49 | Not specified",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": "DOL footnote: Michigan's wage rises to $15.00 on Jan 1, 2027, so this tipped row is the 2026 value. The 2027 tipped cash wage is 'can't tell'.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "MI",
+      "topic": "complaint page",
+      "status": "cant_tell",
+      "why": "The Michigan LEO complaint page returned 403. The app points to U.S. DOL Wage and Hour for complaints.",
+      "pointer_url": null
+    },
+    {
+      "jurisdiction": "MI",
+      "topic": "2027 tipped cash wage",
+      "status": "cant_tell",
+      "why": "Only the 2026 tipped row is on the DOL table. 2027 tipped rate: can't tell.",
+      "pointer_url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped"
+    }
+  ]
+}

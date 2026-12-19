@@ -1,0 +1,137 @@
+{
+ "id": "fx49-tx-tipped-short",
+ "title": "TX 17 y/o tipped worker: tips only $3.00/h",
+ "rationale": "$2.13 + $3.00 = $5.13, under $7.25: the employer must make up the difference.",
+ "profile": {
+  "age": 17,
+  "state": "TX",
+  "job_start_date": "2025-09-01",
+  "tipped": true,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-01-04": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-05": {
+   "weekday": "Tue",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-06": {
+   "weekday": "Wed",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-07": {
+   "weekday": "Thu",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-08": {
+   "weekday": "Fri",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-09": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-10": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-11": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-01-04",
+   "start": "16:00",
+   "end": "20:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-05",
+   "start": "16:00",
+   "end": "20:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-09",
+   "start": "10:00",
+   "end": "18:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  }
+ ],
+ "paystub": {
+  "period_start": "2027-01-04",
+  "period_end": "2027-01-10",
+  "rate_cents": 213,
+  "hours_regular": 16,
+  "hours_ot": 0,
+  "ot_rate_cents": null,
+  "cash_wage_cents": 213,
+  "tips_cents": 4800,
+  "premium_pay_hours": 0,
+  "items_present": [
+   "gross_wages",
+   "total_hours_worked",
+   "deductions",
+   "net_wages",
+   "pay_period_dates",
+   "employee_name_and_last4_ssn_or_id",
+   "employer_legal_name_and_address",
+   "all_hourly_rates_and_hours_at_each"
+  ]
+ },
+ "expected": [
+  {
+   "rule_id": "US.wage.tipped",
+   "severity": "may_break_rule",
+   "date": null
+  },
+  {
+   "rule_id": "TX.wage.tipped",
+   "severity": "may_break_rule",
+   "date": null
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

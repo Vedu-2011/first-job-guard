@@ -1,0 +1,1119 @@
+{
+  "jurisdiction": "CA",
+  "name": "California",
+  "read_on": "2026-12-19",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 38,
+  "sources": [
+    {
+      "id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "title": "California DIR/DLSE — Summary charts: minors' work hours, permits, ages 12-17",
+      "read_on": "2026-12-19",
+      "page_date": "PDF file modified 2021-02-24 (per file metadata); cites Labor Code 1391, Education Code 49111-49116",
+      "read_via": "saved copy in src/text/ca-summary.pdf.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ca_claim",
+      "url": "https://www.dir.ca.gov/dlse/HowToFileWageClaim.htm",
+      "title": "California DLSE — How to file a wage claim",
+      "read_on": "2026-12-19",
+      "page_date": "April 2024",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "ca_meal",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_MealPeriods.htm",
+      "title": "California DLSE — Meal periods FAQ",
+      "read_on": "2026-12-19",
+      "page_date": "Revised 7/11/2012",
+      "read_via": "saved copy in src/text/st_ca-meal.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ca_mw",
+      "url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+      "title": "California DLSE — Minimum wage FAQ",
+      "read_on": "2026-12-19",
+      "page_date": "December 2026",
+      "read_via": "saved copy in src/text/st_ca-mw.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ca_news",
+      "url": "https://www.dir.ca.gov/DIRNews/2026/2026-66.html",
+      "title": "California DIR news release 2026-66 — 2027 minimum wage",
+      "read_on": "2026-12-19",
+      "page_date": "August 13, 2026",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    },
+    {
+      "id": "ca_ot",
+      "url": "https://www.dir.ca.gov/dlse/faq_overtime.htm",
+      "title": "California DLSE — Overtime FAQ",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ca-ot.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ca_pay",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_Paydays.htm",
+      "title": "California DLSE — Paydays, wage statements, final pay FAQ",
+      "read_on": "2026-12-19",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/st_ca-pay.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ca_permit",
+      "url": "https://www.dir.ca.gov/dlse/DLSE-CL.htm",
+      "title": "California DLSE — Information on minors and employment (work permits)",
+      "read_on": "2026-12-19",
+      "page_date": "December 2020",
+      "read_via": "saved copy in src/text/ca-dlse-cl.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ca_rest",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_RestPeriods.htm",
+      "title": "California DLSE — Rest periods FAQ",
+      "read_on": "2026-12-19",
+      "page_date": "April 2021",
+      "read_via": "saved copy in src/text/st_ca-rest.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dol_tipped",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "DOL — Minimum wages for tipped employees (federal + states)",
+      "read_on": "2026-12-19",
+      "page_date": "last revised November 5, 2026",
+      "read_via": "fetch agent (no local copy)",
+      "quote_checkable_by_script": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "CA.principle.more_protective",
+      "jurisdiction": "CA",
+      "category": "principle",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "stricter_standard_applies"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "Wherever state and federal standards overlap or appear to contradict, the more protective standard always applies",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.def.schoolday",
+      "jurisdiction": "CA",
+      "category": "definition",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "definition",
+        "term": "school_day_240_minutes"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "A \"schoolday\" is any day that the minor is required to attend school for 240 minutes or more.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "Cited in the chart as Labor Code 1391(b). A day the minor is required to attend school <240 minutes (e.g. a minimum day) is NOT a 'schoolday'.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.hours.day.school_day",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "3 hours per schoolday outside of school hours",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.hours.day.non_school_day",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "8 hours on any non-schoolday",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.hours.week.school_week",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "18 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.hours.day.not_in_session",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "8 hours per day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.hours.week.non_school_week",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "40 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.time.default",
+      "jurisdiction": "CA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "7 a.m. – 7 p.m., except that from June 1",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.14-15.time.summer",
+      "jurisdiction": "CA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "through Labor Day, until 9 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "The chart's two-column layout splits this sentence: 'from June 1 / through Labor Day, until 9 p.m.'",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.16-17.hours.day.school_day",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 4,
+        "day_type": "school_day_not_before_non_school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "4 hours per day on any schoolday",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "4 h on a schoolday when school is in session. If the next day is a non-schoolday (e.g. Friday) the 8-hour rule below applies instead.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.16-17.hours.day.non_school_or_before",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day_or_day_before_non_school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "8 hours on any non-schoolday or on any day preceding a non-schoolday.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.16-17.hours.week",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "48 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.16-17.hours.day.not_in_session",
+      "jurisdiction": "CA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "8 hours per day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.16-17.time.default",
+      "jurisdiction": "CA",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "5 a.m. – 10 p.m. However, until 12:30",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Latest end is 10:00 PM; on an evening before a non-schoolday it is 12:30 AM (next rule). Earliest start 5:00 AM.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.16-17.time.before_non_school_day",
+      "jurisdiction": "CA",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "24:30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_chart",
+      "url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf",
+      "quote": "5 a.m. – 10 p.m. However, until 12:30",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Same chart cell as the rule above; 12:30 a.m. = 24:30 (end after midnight into the next calendar day).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.permit.under18",
+      "jurisdiction": "CA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "issuer": "school",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_permit",
+      "url": "https://www.dir.ca.gov/dlse/DLSE-CL.htm",
+      "quote": "all minors under 18 years of age employed in the state of California must have a permit to work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "The app cannot see the permit. It can only remind the person to have one. 'Statement of Intent to Employ Minor and Request for Work Permit' is the form name on the page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.permit.issuer",
+      "jurisdiction": "CA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "topic": "who_issues_permit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_permit",
+      "url": "https://www.dir.ca.gov/dlse/DLSE-CL.htm",
+      "quote": "usually issued by an authorized person at the minor's school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.meal.after_5h",
+      "jurisdiction": "CA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30,
+        "waivable_if_total_hours_le": 6,
+        "second_after_hours": 10
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_meal",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_MealPeriods.htm",
+      "quote": "an employer may not employ an employee for a work period of more than five hours per day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Page: 30-minute meal period; may be waived by mutual consent if the day is no more than 6 hours; second 30-minute meal period if more than 10 hours. Applies to minors AND adults.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.meal.second_after_10h",
+      "jurisdiction": "CA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 10,
+        "minutes": 30
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_meal",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_MealPeriods.htm",
+      "quote": "A second meal period of not less than thirty minutes is required if an employee works more than ten hours per day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.meal.premium_pay",
+      "jurisdiction": "CA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "premium_pay",
+        "hours_of_pay": 1,
+        "reason": "missed_meal"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_meal",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_MealPeriods.htm",
+      "quote": "you are to be paid one hour of pay at your regular rate of compensation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "One hour of pay per workday the meal period is not provided.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.rest.10_per_4h",
+      "jurisdiction": "CA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "per_hours": 4,
+        "min_shift_hours": 3.5
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_rest",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_RestPeriods.htm",
+      "quote": "net 10-minute paid rest period for every four hours worked or major fraction thereof",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.rest.under_3_5h",
+      "jurisdiction": "CA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break_exempt",
+        "below_hours": 3.5
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_rest",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_RestPeriods.htm",
+      "quote": "A rest period is not required for employees whose total daily work time is less than three and one-half hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.rest.premium_pay",
+      "jurisdiction": "CA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "premium_pay",
+        "hours_of_pay": 1,
+        "reason": "missed_rest"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_rest",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_RestPeriods.htm",
+      "quote": "the employer shall pay the employee one hour of pay at the employee's regular rate of pay",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.2026",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1690,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_mw",
+      "url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+      "quote": "January 1, 2026 $16.90/hour $16.90/hour",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": "Table row on the DIR FAQ page (page date December 2026).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.2027",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1740,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_mw",
+      "url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+      "quote": "Effective January 1, 2027, the minimum wage is $17.40 per hour for all employers, not otherwise covered by a higher minimum wage",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.2027.news",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1740,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_news",
+      "url": "https://www.dir.ca.gov/DIRNews/2026/2026-66.html",
+      "quote": "Beginning January 1, 2027, California's statewide minimum wage will increase to $17.40 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": false,
+      "duplicate_of": "CA.wage.min.2027"
+    },
+    {
+      "id": "CA.wage.min.no_minor_rate",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_mw",
+      "url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+      "quote": "There is no distinction made between adults and minors when it comes to payment of the minimum wage.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": "So the federal $4.25 youth wage does NOT apply in California.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.local_higher",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_mw",
+      "url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+      "quote": "if a local entity (city or county) has adopted a higher minimum wage, employees must be paid the local wage where it is higher",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Local rates (Fremont, San Jose, etc.) are NOT in this table: those city pages block automated reading, so the app says 'can't tell the local rate' and links the city page. See STATES.md.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.tipped.full_min",
+      "jurisdiction": "CA",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null,
+        "note": "tips cannot be credited toward the state minimum wage"
+      },
+      "stricter_than_federal": null,
+      "source_id": "dol_tipped",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "State requires employers to pay tipped employees full state minimum wage before tips",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "California: cash wage = full state minimum wage; tips on top. (DOL tipped table lists CA cash wage $16.90.)",
+      "quote_checked_by_script": false,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.overtime.daily_8",
+      "jurisdiction": "CA",
+      "category": "overtime",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "overtime_daily",
+        "after_hours": 8,
+        "multiplier": 1.5,
+        "up_to_hours": 12
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_ot",
+      "url": "https://www.dir.ca.gov/dlse/faq_overtime.htm",
+      "quote": "One and one-half times the employee's regular rate of pay for all hours worked in excess of eight hours up to and including 12 hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.overtime.daily_12",
+      "jurisdiction": "CA",
+      "category": "overtime",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "overtime_daily",
+        "after_hours": 12,
+        "multiplier": 2.0
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_ot",
+      "url": "https://www.dir.ca.gov/dlse/faq_overtime.htm",
+      "quote": "Double the employee's regular rate of pay for all hours worked in excess of 12 hours in any workday",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.overtime.seventh_day",
+      "jurisdiction": "CA",
+      "category": "overtime",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "overtime_seventh_day",
+        "first_hours": 8,
+        "multiplier": 1.5,
+        "after_multiplier": 2.0
+      },
+      "stricter_than_federal": true,
+      "source_id": "ca_ot",
+      "url": "https://www.dir.ca.gov/dlse/faq_overtime.htm",
+      "quote": "and for the first eight hours worked on the seventh consecutive day of work in a workweek",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.paystub.timing",
+      "jurisdiction": "CA",
+      "category": "paystub",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "wage_statement_each_payday"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_pay",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_Paydays.htm",
+      "quote": "semimonthly or every time you are paid your wages, whether by check, in cash, or otherwise",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.paystub.items",
+      "jurisdiction": "CA",
+      "category": "paystub",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "wage_statement_items",
+        "items": [
+          "gross_wages",
+          "total_hours_worked",
+          "piece_rate_units_and_rate",
+          "deductions",
+          "net_wages",
+          "pay_period_dates",
+          "employee_name_and_last4_ssn_or_id",
+          "employer_legal_name_and_address",
+          "all_hourly_rates_and_hours_at_each"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_pay",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_Paydays.htm",
+      "quote": "All applicable hourly rates in effect during the pay period, and the corresponding number of hours worked at each hourly rate by the employee",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Nine items. Missing 'total hours worked' or 'hourly rates and hours at each rate' = 'may break the rule' (the app cannot check salaried-exempt cases).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.pay.final.fired",
+      "jurisdiction": "CA",
+      "category": "final_pay",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "final_pay",
+        "when": "fired",
+        "due": "immediately"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_pay",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_Paydays.htm",
+      "quote": "An employee who is discharged must be paid all of his or her wages, including accrued vacation, immediately at the time of termination.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.pay.final.quit_72h",
+      "jurisdiction": "CA",
+      "category": "final_pay",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "final_pay",
+        "when": "quit_without_notice",
+        "due_hours": 72
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_pay",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_Paydays.htm",
+      "quote": "must be paid all of his or her wages, including accrued vacation, within 72 hours of quitting.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.pay.final.waiting_penalty",
+      "jurisdiction": "CA",
+      "category": "final_pay",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "waiting_time_penalty",
+        "max_days": 30
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_pay",
+      "url": "https://www.dir.ca.gov/dlse/FAQ_Paydays.htm",
+      "quote": "equal to the employee's daily rate of pay for each day the wages remain unpaid, up to a maximum of thirty (30) calendar days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.complaint.wage_claim",
+      "jurisdiction": "CA",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "California Labor Commissioner (DLSE)",
+        "url": "https://www.dir.ca.gov/dlse/HowToFileWageClaim.htm",
+        "phone": "833-526-4636"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ca_claim",
+      "url": "https://www.dir.ca.gov/dlse/HowToFileWageClaim.htm",
+      "quote": "Wage claims can be filed online, by email, mail or in person.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-19",
+      "note": null,
+      "quote_checked_by_script": false,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "CA",
+      "topic": "local minimum wage 2027 (Fremont, San Jose, Oakland, San Francisco, other cities and counties)",
+      "status": "cant_tell",
+      "why": "California says a city or county rate applies where it is higher. The city pages (fremont.gov, sanjoseca.gov, oaklandca.gov and others) returned 403 to automated reading, so I could NOT confirm any 2027 local rate from an official page. I saw some numbers only in web-search snippets; I did not record them. The app must say 'can't tell the local rate' and show the state rate $17.40 as the lowest it can be, with a link to the city page.",
+      "pointer_url": "https://www.fremont.gov/business/minimum-wage"
+    },
+    {
+      "jurisdiction": "CA",
+      "topic": "California Labor Code 1391 (the hours law itself)",
+      "status": "cant_tell",
+      "why": "leginfo.legislature.ca.gov returned 403. California hours rules come from the DIR/DLSE summary chart (official, PDF modified 2021-02-24), which cites LC 1391. If the law changed after that, the chart could be old.",
+      "pointer_url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf"
+    }
+  ]
+}
