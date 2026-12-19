@@ -1,0 +1,1014 @@
+[
+ {
+  "id": "syn-week-01",
+  "age": 14,
+  "state": "federal",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "latest_end_19:00",
+   "weekly_cap_18h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 154,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-02",
+  "age": 15,
+  "state": "federal",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "daily_cap_8h_non_school_day",
+   "weekly_cap_18h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 179,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-03",
+  "age": 14,
+  "state": "federal",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "daily_cap_8h_non_school_day",
+   "weekly_cap_40h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 143,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-04",
+  "age": 15,
+  "state": "federal",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "latest_end_21:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 188,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-05",
+  "age": 14,
+  "state": "federal",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "earliest_start_07:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 223,
+   "text": "{\"codes\": []}\n\nThere are no codes to list, because no rule is broken. In code-list terms the answer is NONE."
+  }
+ },
+ {
+  "id": "syn-week-06",
+  "age": 15,
+  "state": "federal",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "daily_cap_8h_non_school_day",
+   "earliest_start_07:00",
+   "weekly_cap_40h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 184,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-07",
+  "age": 14,
+  "state": "federal",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 204,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-08",
+  "age": 15,
+  "state": "federal",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 128,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-09",
+  "age": 14,
+  "state": "federal",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 99,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-10",
+  "age": 15,
+  "state": "federal",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 148,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-11",
+  "age": 15,
+  "state": "federal",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 188,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-12",
+  "age": 14,
+  "state": "federal",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 156,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-13",
+  "age": 15,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "latest_end_19:00",
+   "weekly_cap_18h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 199,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-14",
+  "age": 14,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "daily_cap_8h_non_school_day",
+   "weekly_cap_18h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 222,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-15",
+  "age": 15,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "daily_cap_8h_non_school_day",
+   "weekly_cap_40h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 134,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-16",
+  "age": 14,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "latest_end_21:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 190,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-17",
+  "age": 15,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "earliest_start_07:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 166,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-18",
+  "age": 15,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_3h_school_day",
+   "latest_end_21:00",
+   "weekly_cap_18h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 504,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-19",
+  "age": 14,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "daily_cap_8h_non_school_day",
+   "latest_end_19:00",
+   "weekly_cap_40h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 213,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-20",
+  "age": 15,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 125,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-21",
+  "age": 14,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 194,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-22",
+  "age": 15,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 143,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-23",
+  "age": 14,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 142,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-24",
+  "age": 15,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 154,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-25",
+  "age": 15,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 149,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-26",
+  "age": 14,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 105,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-27",
+  "age": 16,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_4h_school_day",
+   "daily_cap_8h_non_school_day",
+   "daily_cap_8h_school_day_before_non_school_day",
+   "latest_end_00:30"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 469,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-28",
+  "age": 17,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_4h_school_day",
+   "latest_end_22:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 202,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-29",
+  "age": 17,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "daily_cap_8h_non_school_day",
+   "weekly_cap_48h"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 145,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-30",
+  "age": 16,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": false,
+  "limits_touched_exactly": [
+   "daily_cap_8h_non_school_day",
+   "earliest_start_05:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 158,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-31",
+  "age": 17,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_4h_school_day",
+   "latest_end_00:30"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 371,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-32",
+  "age": 16,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_4h_school_day",
+   "daily_cap_8h_non_school_day"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 294,
+   "text": "{\"codes\": []}"
+  }
+ },
+ {
+  "id": "syn-week-33",
+  "age": 17,
+  "state": "CA",
+  "at_limit": true,
+  "in_session": true,
+  "limits_touched_exactly": [
+   "daily_cap_4h_school_day",
+   "daily_cap_8h_non_school_day",
+   "latest_end_22:00"
+  ],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 210,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-34",
+  "age": 16,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 157,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-35",
+  "age": 17,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 175,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-36",
+  "age": 16,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 171,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-37",
+  "age": 17,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 128,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-38",
+  "age": 16,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 128,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-39",
+  "age": 17,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": true,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 219,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-week-40",
+  "age": 16,
+  "state": "CA",
+  "at_limit": false,
+  "in_session": false,
+  "limits_touched_exactly": [],
+  "app": {
+   "may_break": [],
+   "cant_tell": []
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 91,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ }
+]

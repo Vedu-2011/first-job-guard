@@ -1,0 +1,824 @@
+[
+ {
+  "id": "syn-paystub-01",
+  "age": 14,
+  "at_limit": true,
+  "expected": "none",
+  "listed": 17.4,
+  "effective": 17.4,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 337,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-02",
+  "age": 15,
+  "at_limit": true,
+  "expected": "none",
+  "listed": 17.4,
+  "effective": 17.4,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 450,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-03",
+  "age": 16,
+  "at_limit": true,
+  "expected": "none",
+  "listed": 17.4,
+  "effective": 17.4,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 419,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-04",
+  "age": 17,
+  "at_limit": true,
+  "expected": "none",
+  "listed": 17.4,
+  "effective": 17.4,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 506,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-05",
+  "age": 14,
+  "at_limit": true,
+  "expected": "none",
+  "listed": 17.4,
+  "effective": 17.4,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 440,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-06",
+  "age": 15,
+  "at_limit": false,
+  "expected": "none",
+  "listed": 17.75,
+  "effective": 17.75,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "NONE"
+   ],
+   "cant_tell": false,
+   "none": true,
+   "stop_reason": "end_turn",
+   "output_tokens": 269,
+   "text": "{\"codes\": [\"NONE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-07",
+  "age": 16,
+  "at_limit": false,
+  "expected": "none",
+  "listed": 18,
+  "effective": 18,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 386,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-08",
+  "age": 17,
+  "at_limit": false,
+  "expected": "none",
+  "listed": 18.5,
+  "effective": 18.5,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 425,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-09",
+  "age": 14,
+  "at_limit": false,
+  "expected": "none",
+  "listed": 19.25,
+  "effective": 19.25,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 658,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-10",
+  "age": 15,
+  "at_limit": false,
+  "expected": "none",
+  "listed": 20,
+  "effective": 20,
+  "app": {
+   "verdict": "cant_tell",
+   "may_break": [],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 611,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-11",
+  "age": 16,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.35,
+  "effective": 17.35,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "CA.wage.min.2027",
+     "kind": null,
+     "date": null,
+     "actual": 17.35,
+     "limit": 17.4
+    },
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 208.2,
+     "limit": 208.8
+    }
+   ],
+   "min_wage_flag": true,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 451,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-12",
+  "age": 17,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.3,
+  "effective": 17.3,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "CA.wage.min.2027",
+     "kind": null,
+     "date": null,
+     "actual": 17.3,
+     "limit": 17.4
+    },
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 268.15,
+     "limit": 269.7
+    }
+   ],
+   "min_wage_flag": true,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 282,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-13",
+  "age": 14,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.25,
+  "effective": 17.25,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "CA.wage.min.2027",
+     "kind": null,
+     "date": null,
+     "actual": 17.25,
+     "limit": 17.4
+    },
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 163.88,
+     "limit": 165.3
+    }
+   ],
+   "min_wage_flag": true,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 526,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-14",
+  "age": 15,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.1,
+  "effective": 17.1,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "CA.wage.min.2027",
+     "kind": null,
+     "date": null,
+     "actual": 17.1,
+     "limit": 17.4
+    },
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 290.7,
+     "limit": 295.8
+    }
+   ],
+   "min_wage_flag": true,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 417,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-15",
+  "age": 16,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17,
+  "effective": 17,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "CA.wage.min.2027",
+     "kind": null,
+     "date": null,
+     "actual": 17,
+     "limit": 17.4
+    },
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 238,
+     "limit": 243.6
+    }
+   ],
+   "min_wage_flag": true,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 295,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-16",
+  "age": 17,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 16.9,
+  "effective": 16.9,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "CA.wage.min.2027",
+     "kind": null,
+     "date": null,
+     "actual": 16.9,
+     "limit": 17.4
+    },
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 169,
+     "limit": 174
+    }
+   ],
+   "min_wage_flag": true,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 408,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-17",
+  "age": 14,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.4,
+  "effective": 17.25,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 276,
+     "limit": 278.4
+    }
+   ],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 377,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-18",
+  "age": 15,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.4,
+  "effective": 17.26,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 198.5,
+     "limit": 200.1
+    }
+   ],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 348,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-19",
+  "age": 16,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.4,
+  "effective": 17.23,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 224,
+     "limit": 226.2
+    }
+   ],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 349,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ },
+ {
+  "id": "syn-paystub-20",
+  "age": 17,
+  "at_limit": false,
+  "expected": "may_break",
+  "listed": 17.4,
+  "effective": 17.24,
+  "app": {
+   "verdict": "may_break",
+   "may_break": [
+    {
+     "rule_id": "paystub.gross",
+     "kind": null,
+     "date": null,
+     "actual": 146.5,
+     "limit": 147.9
+    }
+   ],
+   "min_wage_flag": false,
+   "cant_tell": [
+    {
+     "rule_id": "US.overtime",
+     "kind": null,
+     "date": null,
+     "actual": 0,
+     "limit": "per day"
+    }
+   ]
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "MIN_WAGE"
+   ],
+   "raw_codes": [
+    "MIN_WAGE"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 385,
+   "text": "{\"codes\": [\"MIN_WAGE\"]}"
+  }
+ }
+]

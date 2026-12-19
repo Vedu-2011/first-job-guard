@@ -2746,5 +2746,1625 @@
    "text"
   ],
   "at": "2026-12-19T23:51:13.617Z"
+ },
+ "e83398cb3c3c26792f0e2029a64fdb75b467a317ea4e2300dc8087f9cfd0ee14": {
+  "tag": "synthetic:syn-week-03",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 143,
+   "output_tokens_details": {
+    "thinking_tokens": 128
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0066359999999999995,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:20.658Z"
+ },
+ "aec97c01a20236ad7674ad89e4877b1bce4fb1602b59507727d2bbf473b988c8": {
+  "tag": "synthetic:syn-week-02",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 896,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 179,
+   "output_tokens_details": {
+    "thinking_tokens": 164
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007164,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:20.677Z"
+ },
+ "f2e51501da49ec5089b042df7a8bed3f901f1d7b842657e31eb8a1bcc21eca7c": {
+  "tag": "synthetic:syn-week-01",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 903,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 154,
+   "output_tokens_details": {
+    "thinking_tokens": 139
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006692,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:20.712Z"
+ },
+ "fc0e402f250d6efa624b8c7aa8096a54b8c38a45da2cb6bdfefb896e15270ad2": {
+  "tag": "synthetic:syn-week-04",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 872,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 188,
+   "output_tokens_details": {
+    "thinking_tokens": 179
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007248,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:20.897Z"
+ },
+ "8c45286d0732e87ef133ded75b0e9093768fafb5b13a6c8119d9a76df8bce133": {
+  "tag": "synthetic:syn-week-08",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 884,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 128,
+   "output_tokens_details": {
+    "thinking_tokens": 119
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006096,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:22.667Z"
+ },
+ "c58c3c2bc21b5699ead94bf8e2d874ff4e3802bb8b315fc0721f36db16cedf0e": {
+  "tag": "synthetic:syn-week-06",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 947,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 184,
+   "output_tokens_details": {
+    "thinking_tokens": 169
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007468,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:22.940Z"
+ },
+ "4df4dde5e4014323a36d19bdfd51b3756f0327b25c6e47a647429dfa6c0d1f1a": {
+  "tag": "synthetic:syn-week-07",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 844,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 204,
+   "output_tokens_details": {
+    "thinking_tokens": 189
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007456,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:23.252Z"
+ },
+ "b5e382f40b9a094582941fef3c48121cb92690f7290edd2720758d9a83eda819": {
+  "tag": "synthetic:syn-week-05",
+  "text": "{\"codes\": []}\n\nThere are no codes to list, because no rule is broken. In code-list terms the answer is NONE.",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 884,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 223,
+   "output_tokens_details": {
+    "thinking_tokens": 183
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007996,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:23.733Z"
+ },
+ "ca7f071d9eb88817cbd7b4342159a8b40af4c249693fef31ffa60dcfa893e0e7": {
+  "tag": "synthetic:syn-week-09",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 831,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 99,
+   "output_tokens_details": {
+    "thinking_tokens": 84
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005304,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:24.139Z"
+ },
+ "b28a8a3c2b7bbc7a274beb06a74fa2d87788ba346a3b3435ee385991eac94195": {
+  "tag": "synthetic:syn-week-10",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 946,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 148,
+   "output_tokens_details": {
+    "thinking_tokens": 133
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006744,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:24.824Z"
+ },
+ "2a143f4a15c93076e0734fae3575ff73b250d4738c0e88aa1aa569ddb381fd19": {
+  "tag": "synthetic:syn-week-11",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 864,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 188,
+   "output_tokens_details": {
+    "thinking_tokens": 179
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007216,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:25.566Z"
+ },
+ "2a6f95203a67f145a824ace90324501e06916f2cd161234f731baa2d14461bb2": {
+  "tag": "synthetic:syn-week-12",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 966,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 156,
+   "output_tokens_details": {
+    "thinking_tokens": 141
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006984000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:25.664Z"
+ },
+ "f455ffa6d721685e0862e8b94dca4966c7c6f840d76b7e6d96e5497b50511075": {
+  "tag": "synthetic:syn-week-13",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 904,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 199,
+   "output_tokens_details": {
+    "thinking_tokens": 184
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007596,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:26.910Z"
+ },
+ "1928a90893a11f60d6941ab4d5bbcbf851d2ade708a765ca679a71c732a3208a": {
+  "tag": "synthetic:syn-week-15",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 942,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 134,
+   "output_tokens_details": {
+    "thinking_tokens": 119
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006448,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:27.523Z"
+ },
+ "9aea72b19045d8fa39ab5dcc397df2e54fd3af1e5c44e564da8a086955b5b7c6": {
+  "tag": "synthetic:syn-week-14",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 897,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 222,
+   "output_tokens_details": {
+    "thinking_tokens": 207
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008028,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:27.527Z"
+ },
+ "3a29aa70358b10a50bceace757f9af8ace426e4f7071ab8d5d0adb885c2235c8": {
+  "tag": "synthetic:syn-week-16",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 893,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 190,
+   "output_tokens_details": {
+    "thinking_tokens": 175
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007372,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:28.029Z"
+ },
+ "a6d6e28260d7f9c70e8bfe08b75491a6348a3fea790032d72d44d07d58d53b94": {
+  "tag": "synthetic:syn-week-17",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 863,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 166,
+   "output_tokens_details": {
+    "thinking_tokens": 151
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006772,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:29.572Z"
+ },
+ "f51e87132aa5f2972846d012dfaa60d3fcbaaefbeccd9b7ac1dd2ddcc490bb93": {
+  "tag": "synthetic:syn-week-20",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 842,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 125,
+   "output_tokens_details": {
+    "thinking_tokens": 110
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005868,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:29.778Z"
+ },
+ "2830ec66768b8e8526f00d1d4a6b0eb5e4b6105d1350bda0665f50e9b63c2e3a": {
+  "tag": "synthetic:syn-week-19",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 943,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 213,
+   "output_tokens_details": {
+    "thinking_tokens": 204
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008032000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:30.178Z"
+ },
+ "9524ead2c5c95ddbce6daed63d37e6b580f83de9259c6ac74bfc19dfb7e0f471": {
+  "tag": "synthetic:syn-week-22",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 903,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 143,
+   "output_tokens_details": {
+    "thinking_tokens": 128
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006472,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:31.604Z"
+ },
+ "027d949ed8ad5e7dd5a107e1901d9e46f207aab6b3d3a6ed49880aa89c1a04a3": {
+  "tag": "synthetic:syn-week-21",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 867,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 194,
+   "output_tokens_details": {
+    "thinking_tokens": 179
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007348,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:31.983Z"
+ },
+ "3e10b180a67a1a0abf7def93b99f1dba6f835f4ae37a87ee5c4ef09bc6a85f5d": {
+  "tag": "synthetic:syn-week-23",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 852,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 142,
+   "output_tokens_details": {
+    "thinking_tokens": 127
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006248,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:32.260Z"
+ },
+ "d5b6f7a98debc0c08abf06f4d2d49b8af668bd3ffa243ac8e982a9eec956a5a8": {
+  "tag": "synthetic:syn-week-18",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 903,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 504,
+   "output_tokens_details": {
+    "thinking_tokens": 495
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.013692,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:33.312Z"
+ },
+ "b7f04d100ec1cd0a03ba911508b10dee59a2720374e0b104d80e187c9eba0450": {
+  "tag": "synthetic:syn-week-24",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 154,
+   "output_tokens_details": {
+    "thinking_tokens": 139
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006856,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:33.744Z"
+ },
+ "9f7ddb7c55f9e4f6332ceaf07f66a68a68c546ff00bb1d13af297becf2c1712e": {
+  "tag": "synthetic:syn-week-26",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 828,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 105,
+   "output_tokens_details": {
+    "thinking_tokens": 90
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005412,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:33.789Z"
+ },
+ "08fb38f215e6ad5d5473336f1f21673f3985032c19b86c68e6c548e3c39bf9b6": {
+  "tag": "synthetic:syn-week-25",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 843,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 149,
+   "output_tokens_details": {
+    "thinking_tokens": 134
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006352,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:34.076Z"
+ },
+ "275acd3a97ad9c679c9fda7c60a1724844508d92c9e904535eb067d9a3c8350a": {
+  "tag": "synthetic:syn-week-29",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 978,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 145,
+   "output_tokens_details": {
+    "thinking_tokens": 130
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006812,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:36.025Z"
+ },
+ "f3df12ea3b91d664543ba3644631d2fd5312aeb4438259a9c53f31662efcabf3": {
+  "tag": "synthetic:syn-week-30",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 965,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 158,
+   "output_tokens_details": {
+    "thinking_tokens": 143
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00702,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:36.443Z"
+ },
+ "a57edc686a3df9a9a7807efdbcc7c3cdca298918431fd55b3c0efde53187ce30": {
+  "tag": "synthetic:syn-week-28",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 886,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 202,
+   "output_tokens_details": {
+    "thinking_tokens": 187
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0075840000000000005,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:36.644Z"
+ },
+ "d155c008c95853e067c12dc22e8993b58a3a4e13d1f9d41b07e39308ca87bd2f": {
+  "tag": "synthetic:syn-week-27",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 937,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 469,
+   "output_tokens_details": {
+    "thinking_tokens": 460
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.013128,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:38.820Z"
+ },
+ "eac8f11e76679cb275c3ac47007e58c431d002e12182b6c196a2270fa54f0f53": {
+  "tag": "synthetic:syn-week-33",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 916,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 210,
+   "output_tokens_details": {
+    "thinking_tokens": 195
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007864,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:39.665Z"
+ },
+ "86c09b4f0aac36b77b689e09f1a692e225b0e18d13e3704259bcccd7c5e94d81": {
+  "tag": "synthetic:syn-week-31",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 922,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 371,
+   "output_tokens_details": {
+    "thinking_tokens": 356
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.011108,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:40.245Z"
+ },
+ "5ed9877e85d77a9cb4e1211df585d038d7ec148197397054fca24063ca530a91": {
+  "tag": "synthetic:syn-week-32",
+  "text": "{\"codes\": []}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 913,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 294,
+   "output_tokens_details": {
+    "thinking_tokens": 285
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.009532,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:40.284Z"
+ },
+ "4380e7c8b6ce5769f2b409246744bb44f063516d59aa4df44b15ad63f07a8bbe": {
+  "tag": "synthetic:syn-week-34",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 860,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 157,
+   "output_tokens_details": {
+    "thinking_tokens": 142
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006580000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:40.755Z"
+ },
+ "43b9c6df3e5402174c3d8e7af9b5e08b31f3f2efbac844dbcfe3f7facd826a26": {
+  "tag": "synthetic:syn-week-37",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 128,
+   "output_tokens_details": {
+    "thinking_tokens": 113
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006336,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:41.959Z"
+ },
+ "5a24edc80be854a722e9530123d918d7d37f7bb3c46c2c86692daf87530a8b14": {
+  "tag": "synthetic:syn-week-35",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 917,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 175,
+   "output_tokens_details": {
+    "thinking_tokens": 160
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007168,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:42.117Z"
+ },
+ "b4b7008cbcdc5e4e986ea3060440d69ebb5cc4bbc2f5054d9ea9e19e40019c36": {
+  "tag": "synthetic:syn-week-36",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 865,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 171,
+   "output_tokens_details": {
+    "thinking_tokens": 156
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006880000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:42.217Z"
+ },
+ "7e6bee7ff4709983ae6ee6cf76d7997e92c1a5ff9f2f39ed9962c3f942f598f3": {
+  "tag": "synthetic:syn-week-38",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 947,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 128,
+   "output_tokens_details": {
+    "thinking_tokens": 113
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0063479999999999995,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:42.397Z"
+ },
+ "91275bad2583aa2e851dfc32b4448a0caba86aa95bb59d622c77b823344701d5": {
+  "tag": "synthetic:syn-week-40",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 947,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 91,
+   "output_tokens_details": {
+    "thinking_tokens": 76
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005608,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:43.419Z"
+ },
+ "50ca2962f674c1f5c8fb9617050a10692472d5943cf99e7cf1ad9f4952d0f65d": {
+  "tag": "synthetic:syn-week-39",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 921,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 219,
+   "output_tokens_details": {
+    "thinking_tokens": 204
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008064,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:44.734Z"
+ },
+ "035f80bfde600956fe3f5d0d66f16e1a27409fb0740dddfb6184bf97379a0c8a": {
+  "tag": "synthetic:syn-paystub-01",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 337,
+   "output_tokens_details": {
+    "thinking_tokens": 322
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00776,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:46.473Z"
+ },
+ "e23924e3fbb9b2405519a9e63e1fbf79fcfbb14645a4710b03bc179f861a0283": {
+  "tag": "synthetic:syn-paystub-02",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 450,
+   "output_tokens_details": {
+    "thinking_tokens": 435
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010020000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:48.204Z"
+ },
+ "e93cc9c9f98813e385002f686056dc7904955e0c5198eed64c69bfde4741ccf2": {
+  "tag": "synthetic:syn-paystub-03",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 419,
+   "output_tokens_details": {
+    "thinking_tokens": 400
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0094,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:48.890Z"
+ },
+ "6c83c952b35385a3a1141a353f065934764a6a799e9e1b482d1119b9d8b17745": {
+  "tag": "synthetic:syn-paystub-06",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 269,
+   "output_tokens_details": {
+    "thinking_tokens": 254
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0064,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:51.361Z"
+ },
+ "2c56261035e42384afe88b358da6472cbb1b3e917f53751eb7610b39e87bbbde": {
+  "tag": "synthetic:syn-paystub-04",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 506,
+   "output_tokens_details": {
+    "thinking_tokens": 491
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.01114,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:51.498Z"
+ },
+ "bcc53fbc35d95767112fcdad4a02fe3593ed686ffb2f9b93942f1e6dd7784923": {
+  "tag": "synthetic:syn-paystub-05",
+  "text": "{\"codes\": [\"NONE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 440,
+   "output_tokens_details": {
+    "thinking_tokens": 425
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00982,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:51.804Z"
+ },
+ "1825eb57ed54ea5c0d2c2cc45b19ee475eaf80080296fc0e92472b5d6dc5a5af": {
+  "tag": "synthetic:syn-paystub-07",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 386,
+   "output_tokens_details": {
+    "thinking_tokens": 367
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00874,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:53.328Z"
+ },
+ "733e21e34e00fbc7c42692b89eb33933c9e7e5c54dc7577125e954c6a4e4802a": {
+  "tag": "synthetic:syn-paystub-08",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 425,
+   "output_tokens_details": {
+    "thinking_tokens": 406
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00952,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:57.020Z"
+ },
+ "2ccc0b74ebaf3971bbf491882b6b078b8d3eddc8060cb8361bfbdce2dce3379d": {
+  "tag": "synthetic:syn-paystub-11",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 451,
+   "output_tokens_details": {
+    "thinking_tokens": 431
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.01004,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:58.410Z"
+ },
+ "507a34dcd8649ec67e5f577e927ca92a8b3374d4ffbb5625c91405572f97bd37": {
+  "tag": "synthetic:syn-paystub-09",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 658,
+   "output_tokens_details": {
+    "thinking_tokens": 639
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.014180000000000002,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:59.469Z"
+ },
+ "74e6c34a32fcb3a49a0876e89e5021da346b49095f6e76f359e69fd33fb3768c": {
+  "tag": "synthetic:syn-paystub-10",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 611,
+   "output_tokens_details": {
+    "thinking_tokens": 592
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.013240000000000002,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:51:59.566Z"
+ },
+ "4138f5807f489ccc8ee3f37a26d4e30a5366079f640713875b26e3e454c9c3f0": {
+  "tag": "synthetic:syn-paystub-12",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 282,
+   "output_tokens_details": {
+    "thinking_tokens": 262
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00666,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:00.415Z"
+ },
+ "7d41218b3715aff8d6554a22f5694ebed959b8e8f7d5ba49be11a7743e02c1a9": {
+  "tag": "synthetic:syn-paystub-15",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 295,
+   "output_tokens_details": {
+    "thinking_tokens": 275
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006920000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:03.285Z"
+ },
+ "ec6d2207eb7aad33a30e32e50503ff722e75ec35e606b9334c4274eb78596cc1": {
+  "tag": "synthetic:syn-paystub-13",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 526,
+   "output_tokens_details": {
+    "thinking_tokens": 506
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.011540000000000002,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:04.399Z"
+ },
+ "2cb3951ddf3e5f4d088bb2459bb7781f30f5ad3f435544cfb51e0b9d6c2c7ccd": {
+  "tag": "synthetic:syn-paystub-14",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 417,
+   "output_tokens_details": {
+    "thinking_tokens": 397
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00936,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:04.774Z"
+ },
+ "d70e1fd301c789daf3bfca869a0052a0d85c99e7c1651e4ebd277988aab9cfe4": {
+  "tag": "synthetic:syn-paystub-16",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 408,
+   "output_tokens_details": {
+    "thinking_tokens": 388
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00918,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:05.782Z"
+ },
+ "6c12f4ede1879711f6850a75bd66853409b640e7d10162db27403586b3506e9c": {
+  "tag": "synthetic:syn-paystub-17",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 377,
+   "output_tokens_details": {
+    "thinking_tokens": 357
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00856,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:07.450Z"
+ },
+ "d3be6a85ba33a42562a7c54f9a707e0423ce7444c38dfee265ba9a4fb623d6eb": {
+  "tag": "synthetic:syn-paystub-18",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 348,
+   "output_tokens_details": {
+    "thinking_tokens": 328
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007980000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:08.810Z"
+ },
+ "f569635fc166bd8ba775f92b3053ec932625dd7e41efd9bc69751b7b053ff298": {
+  "tag": "synthetic:syn-paystub-19",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 349,
+   "output_tokens_details": {
+    "thinking_tokens": 329
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:09.405Z"
+ },
+ "144b7eeae1e8f9a9c61e716ee5cef8fe806944ec2cf426e1a14673d8a7cd4abe": {
+  "tag": "synthetic:syn-paystub-20",
+  "text": "{\"codes\": [\"MIN_WAGE\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 255,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 385,
+   "output_tokens_details": {
+    "thinking_tokens": 365
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00872,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:52:10.939Z"
  }
 }
