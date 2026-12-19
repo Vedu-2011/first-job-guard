@@ -1,0 +1,272 @@
+[
+ {
+  "case_id": "ca-dir-2018-69",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY",
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY",
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 196,
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\", \"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "ca-dir-2018-69",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 277,
+  "text": "{\"codes\": [\"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "ca-dir-2018-85",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 65,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "ca-dir-2019-83",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "CA_H_NIGHT"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "CA_H_NIGHT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 327,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\", \"CA_H_NIGHT\"]}"
+ },
+ {
+  "case_id": "ca-dir-2019-83",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "CA_H_NIGHT"
+  ],
+  "raw_codes": [
+   "CA_H_NIGHT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 156,
+  "text": "{\"codes\": [\"CA_H_NIGHT\"]}"
+ },
+ {
+  "case_id": "ca-dir-2019-83",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "CA_NO_PERMIT"
+  ],
+  "raw_codes": [
+   "CA_NO_PERMIT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 109,
+  "text": "{\"codes\": [\"CA_NO_PERMIT\"]}"
+ },
+ {
+  "case_id": "whd20220928-1",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DRIVING",
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "T_DRIVING",
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 319,
+  "text": "{\"codes\": [\"T_DRIVING\", \"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "whd20230525-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING",
+   "T_BALER",
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING",
+   "T_BALER",
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 375,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\", \"T_BALER\", \"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "whd20230525-0",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 233,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20240207-1",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 290,
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+ },
+ {
+  "case_id": "whd20240207-1",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 210,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20240502",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_POULTRY",
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "T_MEAT_POULTRY",
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 180,
+  "text": "{\"codes\": [\"T_MEAT_POULTRY\", \"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "whd20240625",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_POULTRY",
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "T_MEAT_POULTRY",
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 208,
+  "text": "{\"codes\": [\"T_MEAT_POULTRY\", \"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "whd20240625",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_FREEZER_COOLER"
+  ],
+  "raw_codes": [
+   "T_FREEZER_COOLER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 463,
+  "text": "{\"codes\": [\"T_FREEZER_COOLER\"]}"
+ },
+ {
+  "case_id": "whd20240625",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM",
+   "H_GT18_SCHOOL_WEEK",
+   "CA_H_NIGHT"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM",
+   "H_GT18_SCHOOL_WEEK",
+   "CA_H_NIGHT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 196,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\", \"H_GT18_SCHOOL_WEEK\", \"CA_H_NIGHT\"]}"
+ },
+ {
+  "case_id": "whd20241226",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 393,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ }
+]
