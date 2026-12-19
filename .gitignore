@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+/raw/
+/data/raw/
+.DS_Store
+.vercel
+.claude/worktrees/
