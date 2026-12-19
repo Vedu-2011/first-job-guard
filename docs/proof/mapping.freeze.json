@@ -1,0 +1,9 @@
+{
+ "frozen_at": "2026-12-19T23:50:16.878Z",
+ "app_git_sha": "7cf8483523c2cc68590e3a1e2cd9bdf46b505ef5",
+ "rules_tree_sha": "5ede5a78e341f077e59944c62df15c8699aa8142",
+ "lib_dirty": false,
+ "mapping_sha": "2d0afa04e3952a89",
+ "apprun_sha": "85f5d1b4d91bcf35",
+ "rules_synced": "Synced from /Users/mellamputi_vedhanth/Hackathons/_data/cosmo/rules by scripts/sync-rules.mjs. Do not edit these files by hand."
+}
