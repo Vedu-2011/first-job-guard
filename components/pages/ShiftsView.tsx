@@ -37,6 +37,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
       {result && result !== "error" && (
         <p className="h3" aria-live="polite">{d.shifts.summary(result.summary.may_break, result.summary.ok, result.summary.cant_tell)}</p>
       )}
+      {result && result !== "error" && <p className="small muted read">{d.disclaimer}</p>}
     </div>
   );
 

@@ -63,7 +63,7 @@ test("act drafts a message the person sends", async ({ page }) => {
   await page.goto("/act");
   const draft = page.getByLabel("Your message (you can edit it)");
   await expect(draft).toContainText("Tue, Jan 12: shift ends at 11:30 PM (allowed until 7:00 PM)");
-  await expect(page.getByText("You send it. We never do.")).toBeVisible();
+  await expect(page.getByText("You send it. The app never does.")).toBeVisible();
   await page.getByRole("button", { name: /File with the labor office/ }).click();
   await expect(draft).toContainText("Facts for my complaint");
   await expect(page.getByRole("link", { name: /official complaint page/ })).toHaveAttribute("href", "https://www.dol.gov/agencies/whd/contact/complaints");

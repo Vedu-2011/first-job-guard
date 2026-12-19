@@ -120,6 +120,7 @@ function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; 
           <p className={r.owed > 0 ? "num tnum" : "h1"} style={r.owed > 0 ? { fontSize: "clamp(36px, 9vw, 64px)" } : undefined} aria-live="polite">{headline}</p>
           <VerdictChip v={r.verdict} lang={lang} />
         </div>
+        <p className="small muted read">{d.disclaimer}</p>
         <div className="tbl-wrap"><table className="tbl">
           <caption className="label" style={{ textAlign: "left" }}>{d.paystub.period}</caption>
           <thead>

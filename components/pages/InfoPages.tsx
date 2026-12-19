@@ -48,7 +48,7 @@ export function MethodPage({ lang }: { lang: Lang }) {
           <h2 id="notyet" className="h2">{m.notYet}</h2>
           <ul className="stack" style={{ paddingLeft: 20 }}>{m.notYetList.map((x) => <li key={x}>{x}</li>)}</ul>
         </section>
-        <p className="small muted">{d.footer}</p>
+        <p className="small muted">{d.disclaimer} {d.footer}</p>
       </div>
     </PageBody>
   );

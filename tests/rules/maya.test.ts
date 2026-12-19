@@ -65,3 +65,24 @@ describe("rules list", () => {
     }
   });
 });
+
+describe("copy", () => {
+  test("the English disclaimer is jg2's exact sentence", async () => {
+    const { DISCLAIMER } = await import("@/lib/rules/data/rules");
+    const { t } = await import("@/lib/i18n");
+    expect(t("en").disclaimer).toBe(DISCLAIMER);
+  });
+
+  test("no first-person plural left in en or es", async () => {
+    const { en } = await import("@/lib/i18n/en");
+    const { es } = await import("@/lib/i18n/es");
+    const strings: string[] = [];
+    const walk = (v: unknown) => {
+      if (typeof v === "string") strings.push(v);
+      else if (Array.isArray(v)) v.forEach(walk);
+      else if (v && typeof v === "object") Object.values(v).forEach(walk);
+    };
+    walk(en); walk(es);
+    expect(strings.filter((s) => /\b(we|We|our|Our|us)\b|\b(nosotros|nuestr\w+|Nosotros)\b|\b\w+(amos|imos)\b/.test(s) && !/m[ií]nimos|últimos|ultimos|mismos/i.test(s))).toEqual([]);
+  });
+});

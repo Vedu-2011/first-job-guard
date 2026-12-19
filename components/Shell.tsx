@@ -49,7 +49,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site">
         <div className="wrap">
-          <p>{d.footer}</p>
+          <p>{d.disclaimer} {d.footer}</p>
           <nav aria-label="Footer">
             <Link href={href(lang, "/method")}>{d.nav.how}</Link>
             <Link href={href(lang, "/research")}>{d.nav.research}</Link>
