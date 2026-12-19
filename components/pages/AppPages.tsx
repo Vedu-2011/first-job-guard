@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { getRules } from "@/lib/rules";
 import type { Lang } from "@/lib/i18n";
 import { PageBody } from "./simple";
 import { StartFlow } from "./StartFlow";
@@ -16,16 +15,16 @@ export function StartPage({ lang }: PageProps) {
   return <PageBody lang={lang} path="/start"><StartFlow lang={lang} /></PageBody>;
 }
 export function ShiftsPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/shifts" wide><ShiftsView lang={lang} rules={getRules().rules} /></PageBody>;
+  return <PageBody lang={lang} path="/shifts" wide><ShiftsView lang={lang} /></PageBody>;
 }
 export function CheckPage({ lang }: PageProps) {
   return <PageBody lang={lang} path="/shifts/check"><SnapFlow lang={lang} /></PageBody>;
 }
 export function PaystubPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/paystub" wide><PaystubView lang={lang} rules={getRules().rules} /></PageBody>;
+  return <PageBody lang={lang} path="/paystub" wide><PaystubView lang={lang} /></PageBody>;
 }
 export function ActPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/act" wide><ActView lang={lang} rules={getRules().rules} /></PageBody>;
+  return <PageBody lang={lang} path="/act" wide><ActView lang={lang} /></PageBody>;
 }
 
 function readData<T>(name: string): T {

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import type { Profile, Rule } from "@/lib/schema";
+import type { Profile } from "@/lib/schema";
 import type { PaystubRead, ReadError } from "@/lib/schema/read";
 import { checkPaystub, type PaystubResult } from "@/lib/rules";
 import { fmtMoney } from "@/lib/rules/format";
@@ -18,7 +18,7 @@ type Phase = { k: "auto" } | { k: "pick" } | { k: "reading" } | { k: "review"; r
 /** Adults (no profile yet) get federal rules only; the adult wage rules are the same. */
 const ADULT_FALLBACK: Profile = { age_band: "18+", state: "", school_in_session: false };
 
-export function PaystubView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
+export function PaystubView({ lang }: { lang: Lang }) {
   const d = t(lang);
   const c = d.camera;
   const hydrated = useHydrated();
@@ -33,11 +33,11 @@ export function PaystubView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
   const result = useMemo<PaystubResult | "error" | null>(() => {
     if (!stub) return null;
     try {
-      return checkPaystub(profile ?? ADULT_FALLBACK, stub, shifts.length ? shifts : undefined, rules);
+      return checkPaystub(profile ?? ADULT_FALLBACK, stub, shifts.length ? shifts : undefined);
     } catch {
       return "error";
     }
-  }, [stub, profile, shifts, rules]);
+  }, [stub, profile, shifts]);
 
   if (!hydrated) return <div className="skeleton" aria-hidden="true" style={{ height: 200 }} />;
 

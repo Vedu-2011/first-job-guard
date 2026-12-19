@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { checkShifts, getRules } from "@/lib/rules";
+import { checkShifts } from "@/lib/rules";
 import { MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
 import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
@@ -12,8 +12,7 @@ const MAYA_FEATURED_DAY = "2027-01-12"; // Tuesday: 4 PM – 11:30 PM on a schoo
 
 export function HomePage({ lang }: { lang: Lang }) {
   const d = t(lang);
-  const { rules } = getRules();
-  const result = checkShifts(MAYA_PROFILE, MAYA_SHIFTS, rules);
+  const result = checkShifts(MAYA_PROFILE, MAYA_SHIFTS);
   const featured = result.shifts.find((s) => s.shift.date === MAYA_FEATURED_DAY) ?? result.shifts[0];
   const s = result.summary;
   return (

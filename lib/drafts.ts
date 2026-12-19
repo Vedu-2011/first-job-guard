@@ -26,7 +26,7 @@ export function factLine(f: Finding, lang: Lang): string {
   const num = (v: unknown) => (typeof v === "number" ? v : null);
   const actual = num(e.actual);
   const limit = num(e.limit);
-  const kind = f.rule_id.split(".").pop() ?? "";
+  const kind = f.evidence.kind ?? "";
   if (kind === "daily_hours" && e.date && actual !== null && limit !== null) {
     return lang === "en" ? `${fmtDate(e.date, lang)}: ${fmtHours(actual)} hours in one day (the limit is ${fmtHours(limit)})`
       : `${fmtDate(e.date, lang)}: ${fmtHours(actual)} horas en un día (el límite es ${fmtHours(limit)})`;

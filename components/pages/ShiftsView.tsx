@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Rule } from "@/lib/schema";
 import { checkShifts, type ShiftResult } from "@/lib/rules";
 import { addShift, clearAll, loadSample, removeShift, saveShifts, useHydrated, useIsSample, useProfile, useShifts } from "@/lib/client/store";
 import { href, t, type Lang } from "@/lib/i18n";
@@ -12,7 +11,7 @@ import { FindingBlock } from "../FindingBlock";
 import { Camera, Plus } from "../Icons";
 
 /** The shift log: everything is checked on this device, nothing is uploaded. */
-export function ShiftsView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
+export function ShiftsView({ lang }: { lang: Lang }) {
   const d = t(lang);
   const hydrated = useHydrated();
   const profile = useProfile();
@@ -23,11 +22,11 @@ export function ShiftsView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
   const result = useMemo<ShiftResult | "error" | null>(() => {
     if (!profile || !shifts.length) return null;
     try {
-      return checkShifts(profile, shifts, rules);
+      return checkShifts(profile, shifts);
     } catch {
       return "error";
     }
-  }, [profile, shifts, rules]);
+  }, [profile, shifts]);
 
   if (!hydrated) return <div className="skeleton" aria-hidden="true" style={{ height: 200 }} />;
 

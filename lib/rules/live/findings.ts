@@ -1,0 +1,126 @@
+import type { Finding, Profile, Shift, Verdict } from "@/lib/schema";
+import type { Rule } from "../data/rules";
+import { FEDERAL_PAGE } from "../common";
+import { fmtClock, fmtDate, fmtHours } from "../format";
+import { toMin } from "../time";
+import { citeFor, ruleWords, sevToVerdict } from "./adapt";
+import type { Hit } from "./engine";
+
+
+/** A finding about a pseudo-rule (not one of jg2's 206): the app's own note, with a real link. */
+export function noteFinding(id: string, verdict: Verdict, en: string, es: string, why: string, whyEs: string, evidence: Finding["evidence"], url = FEDERAL_PAGE): Finding {
+  return { rule_id: id, verdict, plain_words: en, plain_words_es: es, why, why_es: whyEs, cite: "My check", source_url: url, evidence };
+}
+
+export function ruleFinding(rule: Rule, verdict: Verdict, en: string, es: string, evidence: Finding["evidence"]): Finding {
+  return {
+    rule_id: rule.id, verdict, plain_words: en, plain_words_es: es,
+    why: ruleWords(rule, "en"), why_es: ruleWords(rule, "es"),
+    cite: citeFor(rule), source_url: rule.url, evidence,
+  };
+}
+
+/** Turn one engine hit about shifts (not pay) into a finding in plain words (EN + ES). */
+export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Finding {
+  const r = h.rule;
+  const v = sevToVerdict(h.severity);
+  const date = h.date ?? undefined;
+  const onDate = shifts.filter((s) => s.date === h.date);
+  const shift = onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s)) ?? onDate[0];
+  const d = date ? fmtDate(date) : "";
+  const dEs = date ? fmtDate(date, "es") : "";
+  const ev = (scope: Finding["evidence"]["scope"], more: Partial<Finding["evidence"]> = {}): Finding["evidence"] => ({
+    scope, kind: h.kind === "pay" ? undefined : h.kind, ...(date ? { date } : {}), ...(shift?.id ? { shift_id: shift.id } : {}), ...more,
+  });
+
+  if (h.kind === "daily_hours") {
+    const a = h.actual ?? 0;
+    const l = h.limit ?? 0;
+    return ruleFinding(r, v,
+      `${d} adds up to ${fmtHours(a)} hours. The limit is ${fmtHours(l)}.`,
+      `El ${dEs} suma ${fmtHours(a)} horas. El límite es ${fmtHours(l)}.`,
+      { scope: "day", kind: "daily_hours", date, actual: a, limit: l });
+  }
+  if (h.kind === "weekly_hours") {
+    const a = h.actual ?? 0;
+    const l = h.limit ?? 0;
+    const w = fmtDate(weekStartDate);
+    return ruleFinding(r, v,
+      `The week of ${w} adds up to ${fmtHours(a)} hours. The limit is ${fmtHours(l)}.`,
+      `La semana del ${fmtDate(weekStartDate, "es")} suma ${fmtHours(a)} horas. El límite es ${fmtHours(l)}.`,
+      { scope: "week", kind: "weekly_hours", week_start: weekStartDate, actual: a, limit: l });
+  }
+  if (h.kind === "days_week") {
+    const w = fmtDate(weekStartDate);
+    return ruleFinding(r, v,
+      `You're down for ${h.actual} days in the week of ${w}. The limit is ${h.limit}.`,
+      `Tienes ${h.actual} días en la semana del ${fmtDate(weekStartDate, "es")}. El límite es ${h.limit}.`,
+      { scope: "week", kind: "days_week", week_start: weekStartDate, actual: h.actual, limit: h.limit });
+  }
+  if (h.kind === "time_window") {
+    const late = h.limit !== undefined && (h.actual ?? 0) > h.limit;
+    if (late) {
+      const a = h.actual as number;
+      const l = h.limit as number;
+      return ruleFinding(r, v,
+        `Your shift on ${d} ends at ${fmtClock(a)}${a > 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
+        `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a > 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,
+        ev("shift", { actual: a, limit: l }));
+    }
+    const earliest = toMin((r.check as { earliest?: string }).earliest ?? "00:00");
+    const start = shift ? toMin(shift.start) : 0;
+    return ruleFinding(r, v,
+      `Your shift on ${d} starts at ${fmtClock(start)}. The earliest allowed is ${fmtClock(earliest)}.`,
+      `Tu turno del ${dEs} empieza a las ${fmtClock(start, "es")}. Lo más temprano permitido es ${fmtClock(earliest, "es")}.`,
+      ev("shift", { actual: start, limit: earliest }));
+  }
+  if (h.kind === "school_hours") {
+    return ruleFinding(r, v,
+      `Your shift on ${d} overlaps school hours.`, `Tu turno del ${dEs} se cruza con el horario de escuela.`, ev("shift"));
+  }
+  if (h.kind === "meal") {
+    const hours = fmtHours(h.actual ?? 0);
+    if (shift && shift.break_min === undefined) {
+      return ruleFinding(r, "cant_tell",
+        `Your ${hours}-hour shift on ${d} has no break listed.`, `Tu turno de ${hours} horas del ${dEs} no muestra descanso.`,
+        ev("shift", { actual: "none listed" }));
+    }
+    const brk = shift?.break_min ?? 0;
+    return ruleFinding(r, v,
+      `Your ${hours}-hour shift on ${d} has ${brk === 0 ? "no break" : `a ${brk}-minute break`}. This rule asks for a longer one.`,
+      `Tu turno de ${hours} horas del ${dEs} tiene ${brk === 0 ? "ningún descanso" : `un descanso de ${brk} minutos`}. Esta regla pide uno más largo.`,
+      ev("shift", { actual: brk }));
+  }
+  // task
+  return ruleFinding(r, v,
+    v === "cant_tell"
+      ? `On ${d} one of your tasks may or may not be allowed at your age.`
+      : `On ${d} one of your tasks may not be allowed at your age.`,
+    v === "cant_tell"
+      ? `El ${dEs} una de tus tareas puede o no estar permitida a tu edad.`
+      : `El ${dEs} una de tus tareas puede que no esté permitida a tu edad.`,
+    ev("shift"));
+}
+
+function minutesEnd(s: Shift): number {
+  const a = toMin(s.start);
+  const b = toMin(s.end as string);
+  return b <= a ? b + 1440 : b;
+}
+
+/** "Can't tell for your state" note (federal only), shown for under-18 workers. */
+export function stateNote(profile: Profile, covered: boolean, topic: "hours" | "pay"): Finding | null {
+  const es = topic === "hours" ? "horas" : "pago";
+  if (profile.state === "")
+    return noteFinding("state.not_set", "cant_tell",
+      `You didn't pick a state, so I only checked federal ${topic} rules.`,
+      `No elegiste un estado, así que solo revisé las reglas federales de ${es}.`,
+      "Your state may have stricter rules. Add your state to check them.",
+      "Tu estado puede tener reglas más estrictas. Agrega tu estado para revisarlas.", { scope: "profile" });
+  if (covered) return null;
+  return noteFinding("state.not_covered", "cant_tell",
+    `Can't tell for your state: I only know federal ${topic} rules for ${profile.state} so far.`,
+    `No se sabe para tu estado: por ahora solo conozco las reglas federales de ${es} para ${profile.state}.`,
+    "Federal rules still apply. Your state may add stricter ones.",
+    "Las reglas federales siguen aplicando. Tu estado puede tener reglas más estrictas.", { scope: "profile" });
+}

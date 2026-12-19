@@ -48,7 +48,7 @@ test("Maya's week: 2 may break, weekly 25.5+ of 18, law link", async ({ page }) 
   await expect(page).toHaveURL(/\/shifts$/);
   await expect(page.getByText("2 may break a rule · 3 look OK · 1 can't tell")).toBeVisible();
   await expect(page.getByText("25.5+ h of 18 h")).toBeVisible();
-  const law = page.getByRole("link", { name: /Read the law · 29 CFR 570.35/ }).first();
+  const law = page.getByRole("link", { name: /Read the law · .*read 2026-12-19/ }).first();
   await expect(law).toHaveAttribute("href", /^https:\/\//);
 });
 

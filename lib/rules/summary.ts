@@ -1,0 +1,27 @@
+import { loadRuleFile, type Jurisdiction } from "./data/rules";
+import { STATE_CODES } from "./data/rules";
+import { citeFor, ruleWords } from "./live/adapt";
+
+export interface RuleSummary {
+  id: string;
+  jurisdiction: Jurisdiction;
+  plain: string;
+  plain_es: string;
+  quote: string;
+  ages: number[];
+  source_url: string;
+  cite: string;
+  read_on: string;
+}
+
+/** Every rule the checker uses, except the ones that only repeat another rule. */
+export function getRules(): { rules: RuleSummary[]; isSample: false } {
+  const juris: Jurisdiction[] = ["US", ...STATE_CODES];
+  const rules = juris.flatMap((j) => loadRuleFile(j).rules)
+    .filter((r) => !r.duplicate_of)
+    .map((r) => ({
+      id: r.id, jurisdiction: r.jurisdiction, plain: ruleWords(r, "en"), plain_es: ruleWords(r, "es"), quote: r.quote,
+      ages: r.ages, source_url: r.url, cite: citeFor(r), read_on: r.read_on,
+    }));
+  return { rules, isSample: false };
+}

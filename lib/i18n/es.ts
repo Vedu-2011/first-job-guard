@@ -191,12 +191,11 @@ export const es: typeof en = {
     federal: "Federal",
     notYet: "Lo que todavía no reviso",
     notYetList: [
-      "La mayoría de las reglas estatales de horas (ya está California 16–17; vienen más estados).",
-      "Salarios mínimos estatales y de ciudad (por ahora solo el federal de $7.25).",
-      "Descansos para comer y descansar.",
-      "Permisos de trabajo, propinas y trabajos de campo.",
+      "Estados que no sean CA, TX, FL, NY, PA, IL, OH, GA, NC y MI. Ahí reviso solo las reglas federales y lo digo.",
+      "Salarios mínimos de ciudad o condado. Uso el del estado; puede que aplique uno local más alto.",
+      "Reparto de propinas, pago por pieza, trabajo de campo y negocios familiares. Salen como \"no puedo saber\".",
+      "Permisos de trabajo. Solo puedo recordarte que puede hacer falta uno.",
     ],
-    sampleNote: "Esta lista de reglas es un primer grupo. Cada regla enlaza a la página oficial de donde salió.",
   },
   research: {
     title: "¿Funciona?",
@@ -206,7 +205,7 @@ export const es: typeof en = {
     limitsTitle: "Límites honestos",
     limits: [
       "Los números federales solo cuentan casos que investigó el Departamento de Trabajo. El número real es mayor.",
-      "El revisor conoce reglas federales y un primer grupo de reglas estatales.",
+      "El revisor conoce las reglas federales y las de 10 estados. Cada regla enlaza a la página oficial que leí.",
       "Nunca decide por ti. Muestra la regla y el enlace a la ley, y tú decides.",
     ],
     feedbackTitle: "Lo que me dijeron los expertos y lo que cambié",

@@ -6,13 +6,13 @@ import { stateName } from "@/lib/states";
 import { PageBody } from "./simple";
 import { REPO_URL } from "../Shell";
 
-const AGE_LABEL: Record<string, string> = { "14-15": "14–15", "16-17": "16–17", "18+": "18+" };
+const ageRange = (a: number[]) => (a.length ? (a.length === 1 ? `${a[0]}` : `${Math.min(...a)}–${Math.max(...a)}`) : "—");
 const DOL_CHART = "https://www.dol.gov/agencies/whd/data/charts/child-labor";
 
 export function MethodPage({ lang }: { lang: Lang }) {
   const d = t(lang);
   const m = d.method;
-  const { rules, isSample } = getRules();
+  const { rules } = getRules();
   return (
     <PageBody lang={lang} path="/method" wide>
       <div className="stack-20">
@@ -24,7 +24,6 @@ export function MethodPage({ lang }: { lang: Lang }) {
         </div>
         <section className="stack-12" aria-labelledby="rules">
           <h2 id="rules" className="h2">{m.rulesTitle}</h2>
-          {isSample && <p className="small muted">{m.sampleNote}</p>}
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th scope="col">{m.rule}</th><th scope="col">{m.ages}</th><th scope="col">{m.where}</th><th scope="col">{m.source}</th><th scope="col">{m.read}</th></tr></thead>
@@ -33,10 +32,10 @@ export function MethodPage({ lang }: { lang: Lang }) {
                   <tr key={r.id}>
                     <td style={{ minWidth: 220 }}>
                       <p style={{ fontWeight: 700 }}>{lang === "en" ? r.plain : r.plain_es}</p>
-                      <p className="small muted" lang="en">“{r.source_quote_short}”</p>
+                      <p className="small muted" lang="en">“{r.quote}”</p>
                     </td>
-                    <td>{r.applies_to.map((a) => AGE_LABEL[a] ?? a).join(", ")}</td>
-                    <td>{r.jurisdiction === "federal" ? m.federal : stateName(r.jurisdiction)}</td>
+                    <td>{ageRange(r.ages)}</td>
+                    <td>{r.jurisdiction === "US" ? m.federal : stateName(r.jurisdiction)}</td>
                     <td><a className="src-chip" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.cite}</a></td>
                     <td className="tnum" style={{ whiteSpace: "nowrap" }}>{r.read_on}</td>
                   </tr>

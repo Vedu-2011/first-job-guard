@@ -188,12 +188,11 @@ export const en = {
     federal: "Federal",
     notYet: "What I don't check yet",
     notYetList: [
-      "Most state hour rules (California 16–17 is in; more states are coming).",
-      "State and city minimum wages (federal $7.25 only for now).",
-      "Meal and rest breaks.",
-      "Work permits, tips, and farm jobs.",
+      "States other than CA, TX, FL, NY, PA, IL, OH, GA, NC and MI. There I check federal rules only and say so.",
+      "City and county minimum wages. I use the state rate, and a higher local rate may apply.",
+      "Tip pooling, piece-rate pay, farm work and family businesses. These show as \"can't tell\".",
+      "Work permits. I can only remind you that one may be needed.",
     ],
-    sampleNote: "This rule list is a starter set. Every rule links to the official page it came from.",
   },
   research: {
     title: "Does it work?",
@@ -203,7 +202,7 @@ export const en = {
     limitsTitle: "Honest limits",
     limits: [
       "Federal numbers count only cases the Department of Labor investigated. The real number is higher.",
-      "The checker knows federal rules and a starter set of state rules.",
+      "The checker knows federal rules and the rules of 10 states. Every rule links to the official page I read.",
       "It never decides for you. It shows the rule and the law link, and you decide.",
     ],
     feedbackTitle: "What experts told me, and what I changed",

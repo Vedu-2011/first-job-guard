@@ -53,11 +53,12 @@ nothing to stream from the server. This also avoids prerender errors from `local
 
 Shared files (package.json, lockfile, layouts, `lib/schema`, `app/globals.css`, next/tsconfig) = lead (jg1) only.
 
-## Data switch
-`FJG_DATA=sample|live` (default `sample`). `getRules()` in `lib/rules/data/index.ts` returns `{ rules, isSample }`.
-Today only `sample` is wired: federal rules (29 CFR 570.33/.35, FLSA §206/§207) plus two California sample rows (ages 16–17 daily and weekly hours).
-`live` waits for jg2's checked tables. Every sample rule carries `sample: true`; the UI does not yet show a
-"sample rules" label from `isSample` (only the sample *week* is labeled). To do when `live` is wired.
+## Rules data (live since Dec 19, 2026)
+The checker always uses jg2's 206 checked rules (federal + CA/TX/FL/NY/PA/IL/OH/GA/NC/MI). There is no sample-rules mode any more.
+`node scripts/sync-rules.mjs` (`npm run sync:rules`) copies them from `_data/cosmo/rules/ts` into `lib/rules/data/` and the 85 fixtures into `tests/fixtures/rules/`.
+`lib/rules/live/engine.ts` is a TypeScript port of jg2's Python checker (`_data/cosmo/rules/_build/check_fixtures.py`); vitest runs all 85 fixtures.
+`lib/rules/live/adapt.ts` turns the app's inputs (age band, shifts, stub) into the engine's input; `findings.ts` turns hits into the UI's `Finding`s with wording from `wording.json` (en + es).
+The only "sample" left is Maya (`lib/sample/maya.ts`), the "Try a sample" button, always labelled SAMPLE.
 
 ## Photo readers
 - `POST multipart/form-data` with field `image` (JPEG/PNG/WebP/GIF, ≤ 5 MB). Returns

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { Finding, Profile, Rule } from "@/lib/schema";
+import type { Finding, Profile } from "@/lib/schema";
 import { checkPaystub, checkShifts } from "@/lib/rules";
 import { buildDraft, draftSubject, flagged, type DraftKind, type Tone } from "@/lib/drafts";
 import { LINKS } from "@/lib/links";
@@ -13,7 +13,7 @@ import { FindingBlock } from "../FindingBlock";
 const KINDS: DraftKind[] = ["manager", "office", "school"];
 const ADULT: Profile = { age_band: "18+", state: "", school_in_session: false };
 
-function useFindings(rules: Rule[]) {
+function useFindings() {
   const profile = useProfile();
   const shifts = useShifts();
   const stub = usePaystub();
@@ -21,9 +21,9 @@ function useFindings(rules: Rule[]) {
     const out: Finding[] = [];
     let owed = 0;
     try {
-      if (profile && shifts.length) out.push(...checkShifts(profile, shifts, rules).findings);
+      if (profile && shifts.length) out.push(...checkShifts(profile, shifts).findings);
       if (stub) {
-        const p = checkPaystub(profile ?? ADULT, stub, shifts.length ? shifts : undefined, rules);
+        const p = checkPaystub(profile ?? ADULT, stub, shifts.length ? shifts : undefined);
         out.push(...p.findings);
         owed = p.owed;
       }
@@ -31,15 +31,15 @@ function useFindings(rules: Rule[]) {
       /* bad stored data: show the empty state */
     }
     return { profile, findings: out, owed, employer: stub?.employer };
-  }, [profile, shifts, stub, rules]);
+  }, [profile, shifts, stub]);
 }
 
 /** Drafts a message. The person edits, copies and sends it. The app never sends or submits anything. */
-export function ActView({ lang, rules }: { lang: Lang; rules: Rule[] }) {
+export function ActView({ lang }: { lang: Lang }) {
   const d = t(lang);
   const a = d.act;
   const hydrated = useHydrated();
-  const input = useFindings(rules);
+  const input = useFindings();
   const [kind, setKind] = useState<DraftKind>("manager");
   const [tone, setTone] = useState<Tone>("friendly");
   const [draftLang, setDraftLang] = useState<Lang>(lang);
