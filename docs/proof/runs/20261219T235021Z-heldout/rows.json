@@ -1,0 +1,2803 @@
+[
+ {
+  "set": "heldout",
+  "case_id": "whd20221004",
+  "state": "KS",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked more than 3 hours on a school day, more than 18 hours in a school week, and more than 8 hours on a non-school day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 67,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20221004",
+  "state": "KS",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked later than 7 p.m. during the school year",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 90,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20221004",
+  "state": "KS",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked later than 9 p.m. from June 1 through Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 86,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230203",
+  "state": "MI",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked more than three hours on a school day, more than 18 hours in a school week, more than eight hours on a non-school day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 142,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230203",
+  "state": "MI",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked later than 7 p.m. during the school year",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 83,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230203",
+  "state": "MI",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked later than 9 p.m. from June 1 through Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 100,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230316",
+  "state": "MD/WV",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "operated baking ovens",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [
+    {
+     "claim": "T_BAKING_COOKING",
+     "band": "14-15",
+     "message": "state: Invalid string: must match pattern /^[A-Z]{2}$/"
+    }
+   ],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 148,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230316",
+  "state": "MD/WV",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked more than three hours on a school day, more than 18 hours in a school week, more than eight hours on a non-school day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [
+    {
+     "claim": "H_GT18_SCHOOL_WEEK",
+     "band": "14-15",
+     "message": "state: Invalid string: must match pattern /^[A-Z]{2}$/"
+    },
+    {
+     "claim": "H_GT3_SCHOOL_DAY",
+     "band": "14-15",
+     "message": "state: Invalid string: must match pattern /^[A-Z]{2}$/"
+    },
+    {
+     "claim": "H_GT8_NONSCHOOL_DAY",
+     "band": "14-15",
+     "message": "state: Invalid string: must match pattern /^[A-Z]{2}$/"
+    }
+   ],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 174,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230316",
+  "state": "MD/WV",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked past 7 p.m. on a school night",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [
+    {
+     "claim": "H_AFTER_7PM",
+     "band": "14-15",
+     "message": "state: Invalid string: must match pattern /^[A-Z]{2}$/"
+    }
+   ],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 139,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230316",
+  "state": "MD/WV",
+  "fact_idx": 3,
+  "age": "14-15",
+  "what": "worked beyond 9 p.m. during summer break",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 127,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20250115-0",
+  "state": "MI",
+  "fact_idx": 0,
+  "age": "under 16",
+  "what": "used an oven heated between 500 and 900 degrees Fahrenheit to cook pizza",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 422,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20250115-0",
+  "state": "MI",
+  "fact_idx": 1,
+  "age": "under 16",
+  "what": "operated a pizza dough mixer",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DOUGH_MIXER"
+   ],
+   "predicted": [
+    "T_DOUGH_MIXER"
+   ],
+   "fired_by": {
+    "T_DOUGH_MIXER": [
+     "T_DOUGH_MIXER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "14-15",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 162,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20250115-0",
+  "state": "MI",
+  "fact_idx": 2,
+  "age": "15",
+  "what": "three workers worked past 7 p.m. on school nights",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 113,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240415",
+  "state": "AL",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked more than three hours on a school day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 78,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240415",
+  "state": "AL",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked after 7 p.m. between the day after Labor Day and May 31",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 94,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240415",
+  "state": "AL",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked after 9 p.m. between June 1 and Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 126,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240415",
+  "state": "AL",
+  "fact_idx": 3,
+  "age": "15",
+  "what": "used a fryer without an automatic device for lowering and raising its baskets",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 58,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230215-0",
+  "state": "OH",
+  "fact_idx": 0,
+  "age": "under 16",
+  "what": "15 minors worked later than 7 p.m. during the school year or after 9 p.m. between June 1 and Labor Day, on more than 330 occasions",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 137,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230215-0",
+  "state": "OH",
+  "fact_idx": 1,
+  "age": "under 16",
+  "what": "worked more than 3 hours on a school day, in more than 150 instances",
+  "labels": [
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 231,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230222",
+  "state": "OH",
+  "fact_idx": 0,
+  "age": "under 16",
+  "what": "12 minors used manual fryers, operated gas ovens with an open flame, moved pizza in and out of a broiler/conveyor oven, and used a mechanical dough puller and sheeter",
+  "labels": [
+   "T_FRYER",
+   "T_BAKING_COOKING",
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING",
+    "T_FRYER"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER",
+    "T_BAKING_COOKING",
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_FRYER",
+    "T_BAKING_COOKING",
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 370,
+   "text": "{\"codes\": [\"T_FRYER\", \"T_BAKING_COOKING\", \"T_DOUGH_MIXER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231127",
+  "state": "PA",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked before 7 a.m. and after 7 p.m. between Labor Day and June 1",
+  "labels": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_BEFORE_7AM": [
+     "H_BEFORE_7AM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 138,
+   "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231127",
+  "state": "PA",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked during school hours",
+  "labels": [
+   "H_DURING_SCHOOL"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_DURING_SCHOOL"
+   ],
+   "predicted": [
+    "H_DURING_SCHOOL"
+   ],
+   "fired_by": {
+    "H_DURING_SCHOOL": [
+     "H_DURING_SCHOOL"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_DURING_SCHOOL"
+   ],
+   "raw_codes": [
+    "H_DURING_SCHOOL"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 78,
+   "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231127",
+  "state": "PA",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked later than 9 p.m. on days between June 1 and Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 107,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231127",
+  "state": "PA",
+  "fact_idx": 3,
+  "age": "14-15",
+  "what": "worked more than 3 hours on a school day and more than 18 hours during a regular school week",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 47,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231127",
+  "state": "PA",
+  "fact_idx": 4,
+  "age": "14-15",
+  "what": "worked more than 8 hours on a non-school day",
+  "labels": [
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 86,
+   "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20221205-0",
+  "state": "PA",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked more than 3 hours per day and after 7 p.m. on school days",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 190,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20221205-0",
+  "state": "PA",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked later than 9 p.m. on days between June 1 and Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 107,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20221205-0",
+  "state": "PA",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked more than 8 hours on a non-school day, and more than 18 hours a week during a regular school week",
+  "labels": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 49,
+   "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220906",
+  "state": "PA",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked more than three hours a day on a school day, past 7 p.m. on a school night, more than 18 hours a week in a regular school week, more than eight hours on a non-school day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_7PM",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 212,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220906",
+  "state": "PA",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked past 9 p.m. during summer break",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 126,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220623",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "16-17",
+  "what": "six workers cleaned and operated a deli meat slicer daily",
+  "labels": [
+   "T_MEAT_SLICER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [
+    "T_MEAT_SLICER"
+   ],
+   "fired_by": {
+    "T_MEAT_SLICER": [
+     "T_MEAT_SLICER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 192,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220623",
+  "state": "TN",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "two workers worked past 7 p.m. when school was in session",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM",
+    "H_DURING_SCHOOL"
+   ],
+   "predicted": [
+    "H_AFTER_7PM",
+    "H_DURING_SCHOOL"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_DURING_SCHOOL": [
+     "H_DURING_SCHOOL"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 142,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220901",
+  "state": "SC",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "26 employees worked more than 3 hours on a school day, and past 7 p.m. while school was in session",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_DURING_SCHOOL"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_DURING_SCHOOL"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_DURING_SCHOOL": [
+     "H_DURING_SCHOOL"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 40,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240828",
+  "state": "NH",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "used a blowtorch for food preparation (DOL calls it dangerous work; names no specific rule)",
+  "labels": [],
+  "age_stated": true,
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 205,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240828",
+  "state": "NH",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "cleaned a meat slicer",
+  "labels": [
+   "T_MEAT_SLICER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [
+    "T_MEAT_SLICER"
+   ],
+   "fired_by": {
+    "T_MEAT_SLICER": [
+     "T_MEAT_SLICER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 128,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20240828",
+  "state": "NH",
+  "fact_idx": 2,
+  "age": "13",
+  "what": "two children employed as bussers",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 153,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231023-4",
+  "state": "KY",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "55 employees worked past 7 p.m. from the day after Labor Day through May 31, past 9 p.m. from June 1 through Labor Day, more than 8 hours on a non-school day, and more than 18 hours during a school week",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 147,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230127",
+  "state": "IL",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "25 workers (bussers, runners, dishwashers) worked after 7 p.m. on school nights and 9 p.m. on weekends, and some more than 18 hours a week",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_AFTER_7PM"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 384,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT18_SCHOOL_WEEK\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230103",
+  "state": "SC",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "65 employees worked more than three hours on a school day, past 7 p.m. on school nights, and past 9 p.m. after Labor Day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 286,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231013",
+  "state": "KY",
+  "fact_idx": 0,
+  "age": "11",
+  "what": "employed at a distribution center",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 90,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231013",
+  "state": "KY",
+  "fact_idx": 1,
+  "age": "13",
+  "what": "picked orders in the warehouse and worked more hours than allowed",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 211,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20231013",
+  "state": "KY",
+  "fact_idx": 2,
+  "age": "not stated",
+  "what": "one of the two children operated a forklift",
+  "labels": [
+   "T_FORKLIFT"
+  ],
+  "age_stated": false,
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "T_FORKLIFT"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FORKLIFT"
+   ],
+   "raw_codes": [
+    "T_FORKLIFT"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 192,
+   "text": "{\"codes\": [\"T_FORKLIFT\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230323-0",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "cooked french fries using a hot oil deep fryer without an automatic basket to lower and raise its contents",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 218,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220309-1",
+  "state": "GA",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "operated deep fryers without automatic controls to lower and raise fry baskets",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 161,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230320",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "minors (age not stated)",
+  "what": "five minor-aged employees operated a vertical dough mixing machine",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": false,
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 156,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20230321",
+  "state": "PA",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "did roofing work (fell 24 feet from a roof)",
+  "labels": [
+   "T_ROOFING"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_ROOFING"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [
+    "T_ROOFING"
+   ],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_ROOFING"
+   ],
+   "raw_codes": [
+    "T_ROOFING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 111,
+   "text": "{\"codes\": [\"T_ROOFING\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20220725",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "seven workers worked more than eight hours on a non-school day",
+  "labels": [
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 121,
+   "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20211227-0",
+  "state": "KY",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked more than 3 hours on a school day, or more than 8 hours on a Saturday or Sunday during the school year",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 172,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20211227-0",
+  "state": "KY",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked past 7 p.m. after Labor Day",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 114,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20211227-0",
+  "state": "KY",
+  "fact_idx": 2,
+  "age": "15",
+  "what": "two workers drove golf carts and loaded or unloaded golf bags from golf carts",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 344,
+   "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241212",
+  "state": "ID",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "regularly worked past 10:30 p.m. (season not stated)",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 250,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241212",
+  "state": "ID",
+  "fact_idx": 1,
+  "age": "under 18",
+  "what": "operated industrial mixers",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": false,
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 330,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241212",
+  "state": "ID",
+  "fact_idx": 2,
+  "age": "under 18",
+  "what": "drove a delivery van",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": false,
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 218,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241009",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "14 or older (release: as young as 14)",
+  "what": "unloaded wooden boards from a conveyor belt at a sawmill",
+  "labels": [
+   "T_SAWMILL_WOOD"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [
+    "T_SAWMILL_WOOD"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "raw_codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 282,
+   "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241009",
+  "state": "TN",
+  "fact_idx": 1,
+  "age": "13",
+  "what": "employed at the sawmill",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [
+    "T_SAWMILL_WOOD"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "T_SAWMILL_WOOD"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "T_SAWMILL_WOOD"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 146,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_SAWMILL_WOOD\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241009",
+  "state": "TN",
+  "fact_idx": 2,
+  "age": "not stated (three children, as young as 13)",
+  "what": "worked as early as 6 a.m.",
+  "labels": [
+   "H_BEFORE_7AM"
+  ],
+  "age_stated": false,
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "H_BEFORE_7AM"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "H_BEFORE_7AM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 224,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_BEFORE_7AM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20241021",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "worked past 7 p.m. on weeknights and past 9 p.m. on Fridays between the day after Labor Day and May 31",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 169,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20260804",
+  "state": "TX",
+  "fact_idx": 0,
+  "age": "13",
+  "what": "employed (under the legal age for employment)",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 73,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  }
+ },
+ {
+  "set": "heldout",
+  "case_id": "whd20260804",
+  "state": "TX",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "worked overnight (14-15 year olds may not)",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 407,
+   "text": "```json\n{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}\n```"
+  }
+ }
+]

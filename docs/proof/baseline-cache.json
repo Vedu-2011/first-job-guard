@@ -805,5 +805,1514 @@
    "text"
   ],
   "at": "2026-12-19T23:50:00.018Z"
+ },
+ "6e435c01103e8bede37f17672561aa94689550dc5b82c96bbe2c40501b82b8bd": {
+  "tag": "heldout:whd20221004:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 950,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 67,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0051400000000000005,
+  "content_types": [
+   "text"
+  ],
+  "at": "2026-12-19T23:50:22.817Z"
+ },
+ "e04b3948bb6a51d73438401f20a1f7860584b310cc4c85a93e8ea695b747d6f0": {
+  "tag": "heldout:whd20221004:2",
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 932,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 86,
+   "output_tokens_details": {
+    "thinking_tokens": 64
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005448,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:23.030Z"
+ },
+ "6a5f56dbab9403e8208f21195b063f10b8c2eb67afb9021b4a0dad3e2df5c11a": {
+  "tag": "heldout:whd20221004:1",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 925,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 90,
+   "output_tokens_details": {
+    "thinking_tokens": 68
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0055,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:23.253Z"
+ },
+ "ce7d3fe44ff21acebeeab04a1beffb529ac1752b131d2ed1222fb0e8c974b10c": {
+  "tag": "heldout:whd20230203:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 946,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 142,
+   "output_tokens_details": {
+    "thinking_tokens": 75
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006624,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:23.483Z"
+ },
+ "272e894e28336305f4d3e0736a5eead63bec482f77f923fe4a67057d59df639f": {
+  "tag": "heldout:whd20230203:1",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 925,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 83,
+   "output_tokens_details": {
+    "thinking_tokens": 61
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00536,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:24.111Z"
+ },
+ "e494a06154d72a5e944ff72cb8365c02e50c627831c9359b3294332488d2e6d8": {
+  "tag": "heldout:whd20230203:2",
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 932,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 100,
+   "output_tokens_details": {
+    "thinking_tokens": 78
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0057280000000000005,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:24.467Z"
+ },
+ "b0b122e1f3f5fe39b4a5c64dddddce43305ebfdbc26de9ef2a3a42aaf67100b1": {
+  "tag": "heldout:whd20230316:0",
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 920,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 148,
+   "output_tokens_details": {
+    "thinking_tokens": 125
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00664,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:25.368Z"
+ },
+ "23d7885693abfd703aec92f98ce5134ebbfd950f195dca96e4545b5887157980": {
+  "tag": "heldout:whd20230316:1",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 949,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 174,
+   "output_tokens_details": {
+    "thinking_tokens": 107
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007276,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:25.530Z"
+ },
+ "c08be9a142891e002b75aeedc635c045b354e6c89c1e9353ba005742a709bf9f": {
+  "tag": "heldout:whd20230316:2",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 927,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 139,
+   "output_tokens_details": {
+    "thinking_tokens": 117
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006488000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:26.044Z"
+ },
+ "32b6a7b03a492e8e823530554695e59dce45fde43aa615e3622631e8b220ae72": {
+  "tag": "heldout:whd20230316:3",
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 929,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 127,
+   "output_tokens_details": {
+    "thinking_tokens": 105
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006255999999999999,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:26.145Z"
+ },
+ "ee492dc447602737ad35a713c0122706035e8905addc1ae59d4f8863d8879f56": {
+  "tag": "heldout:whd20240415:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 921,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "thinking_tokens": 50
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005244,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:27.440Z"
+ },
+ "c2751ba84a58801e6d46be61e7041c4df633818175e8d274fd72f1c32c82a472": {
+  "tag": "heldout:whd20250115-0:1",
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 920,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 162,
+   "output_tokens_details": {
+    "thinking_tokens": 138
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00692,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:27.490Z"
+ },
+ "bd782d76eadffff550a9337eca54e08535a3c69a402a13430faef1e20417f87a": {
+  "tag": "heldout:whd20250115-0:2",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 925,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 113,
+   "output_tokens_details": {
+    "thinking_tokens": 91
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00596,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:27.615Z"
+ },
+ "1fc3949a92a265fc6e2f942e6d2fe9cba17ed8f986795ffe2a81e3c6ffb30b54": {
+  "tag": "heldout:whd20240415:3",
+  "text": "{\"codes\": [\"T_FRYER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 930,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 58,
+   "output_tokens_details": {
+    "thinking_tokens": 40
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00488,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:28.757Z"
+ },
+ "862ece81c8a578865a4c98cf68d9c814be35db794473b57f35741b556af51446": {
+  "tag": "heldout:whd20240415:1",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 94,
+   "output_tokens_details": {
+    "thinking_tokens": 72
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005612,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:28.906Z"
+ },
+ "b624c55d0246f48f93933fc36e4843f13aa138c96e8659d56a49a68bc55072b9": {
+  "tag": "heldout:whd20240415:2",
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 126,
+   "output_tokens_details": {
+    "thinking_tokens": 104
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0062439999999999996,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:29.031Z"
+ },
+ "a9ac089f973e5ac3e0e5cf7faca12369b3916cbcb7f1d3953f843bc4cedccb1c": {
+  "tag": "heldout:whd20250115-0:0",
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 939,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 422,
+   "output_tokens_details": {
+    "thinking_tokens": 399
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.012196000000000002,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:30.096Z"
+ },
+ "88bab03077ea02a82aa0b720e18ccc71ce99aa1abf4912e498917a1a2e4b6b7a": {
+  "tag": "heldout:whd20230215-0:0",
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 959,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 137,
+   "output_tokens_details": {
+    "thinking_tokens": 103
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006576,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:30.490Z"
+ },
+ "87d6c4e8c5af4573b082d84f4f94baa91a6c0c49ced7ed2858955ff06ff39b5f": {
+  "tag": "heldout:whd20230215-0:1",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 231,
+   "output_tokens_details": {
+    "thinking_tokens": 203
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008344,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:31.405Z"
+ },
+ "c320725fee1da2df2acc719530cc1fc56d42a5d11e66ed7bbb0ea021d1c24b52": {
+  "tag": "heldout:whd20231127:1",
+  "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 916,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 78,
+   "output_tokens_details": {
+    "thinking_tokens": 54
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0052239999999999995,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:31.520Z"
+ },
+ "7198629142de1e3966ffd0ce2a208eeb515492988cff6e6de7e5fd0591a73ef7": {
+  "tag": "heldout:whd20231127:0",
+  "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 939,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 138,
+   "output_tokens_details": {
+    "thinking_tokens": 103
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006516,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:31.950Z"
+ },
+ "ae48230b7bb1c129cca790701ab6446c8498ed2519b2ca828d760b916c9af0d5": {
+  "tag": "heldout:whd20231127:3",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 937,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 47,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.004688,
+  "content_types": [
+   "text"
+  ],
+  "at": "2026-12-19T23:50:32.128Z"
+ },
+ "3dbb0d54bbb0ddc70d610d34d53a4ae220d3e869657a80b145cdeb9dfa42cefd": {
+  "tag": "heldout:whd20231127:4",
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 925,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 86,
+   "output_tokens_details": {
+    "thinking_tokens": 56
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0054199999999999995,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:32.727Z"
+ },
+ "fe433fcda82f77e28a449c5fe78160a2723ab840cc40f900556ed0367a57e851": {
+  "tag": "heldout:whd20230222:0",
+  "text": "{\"codes\": [\"T_FRYER\", \"T_BAKING_COOKING\", \"T_DOUGH_MIXER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 971,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 370,
+   "output_tokens_details": {
+    "thinking_tokens": 325
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.011284,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:32.959Z"
+ },
+ "967d7413fad16d8808249d5f4d0e43cd5e68872ba119e3a47394ccf72e8c84ed": {
+  "tag": "heldout:whd20221205-0:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 190,
+   "output_tokens_details": {
+    "thinking_tokens": 150
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0075320000000000005,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:34.124Z"
+ },
+ "7fd36ff6b16a87059ae16d58bfc879c9216c9496b951ae833a6ccbe4dc174c5b": {
+  "tag": "heldout:whd20220906:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 965,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 212,
+   "output_tokens_details": {
+    "thinking_tokens": 133
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0081,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:34.207Z"
+ },
+ "820e10c5b2af251586d4d845f904db97e800bd2006772e51ebc8636d345042f5": {
+  "tag": "heldout:whd20220906:1",
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 924,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 126,
+   "output_tokens_details": {
+    "thinking_tokens": 104
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006215999999999999,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:34.318Z"
+ },
+ "0dd9bb1ae966b46a9dfd325ef12c6242e6063cad72d8ed16bc158b5800c94639": {
+  "tag": "heldout:whd20220901:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 943,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 40,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.004572,
+  "content_types": [
+   "text"
+  ],
+  "at": "2026-12-19T23:50:34.993Z"
+ },
+ "7033fba7707a1c5de7707fc00baf43fd336b3ec7c167b1a4bf790ab47469edad": {
+  "tag": "heldout:whd20220623:0",
+  "text": "{\"codes\": [\"T_MEAT_SLICER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 930,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 192,
+   "output_tokens_details": {
+    "thinking_tokens": 169
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007560000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:35.502Z"
+ },
+ "d5cc464c6c340af4aebb9671bdd51504835798e156eadb4448c57a223f5bb548": {
+  "tag": "heldout:whd20220623:1",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 926,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 142,
+   "output_tokens_details": {
+    "thinking_tokens": 120
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0065439999999999995,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:36.026Z"
+ },
+ "e88ee176ad534f6e74a7bd9754f8037d068aeb8355478343e478e8cc8b1b4746": {
+  "tag": "heldout:whd20240828:0",
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 940,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 205,
+   "output_tokens_details": {
+    "thinking_tokens": 182
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00786,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:36.730Z"
+ },
+ "9365c21255873c3810feaeddbab52df401d10b569f2b59210b1bf9ccaf09b7e5": {
+  "tag": "heldout:whd20240828:1",
+  "text": "{\"codes\": [\"T_MEAT_SLICER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 918,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 128,
+   "output_tokens_details": {
+    "thinking_tokens": 105
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006232,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:36.734Z"
+ },
+ "80517edd25aebc740bfbaf977293f7eb274c31b1279f78f9156c597f89fcf62b": {
+  "tag": "heldout:whd20240828:2",
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 916,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 153,
+   "output_tokens_details": {
+    "thinking_tokens": 131
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006724,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:37.575Z"
+ },
+ "95a07ae2d9528d725e3f88250110ad9c9ccb7ae242c82dbfc391ac3f2f36995f": {
+  "tag": "heldout:whd20231023-4:0",
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 985,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 147,
+   "output_tokens_details": {
+    "thinking_tokens": 74
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006880000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:37.708Z"
+ },
+ "70d368f9074d11cf3ee9afbbfdcfcb736fb62404de501055ba1b1e8897d3b9ab": {
+  "tag": "heldout:whd20231013:0",
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 916,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 90,
+   "output_tokens_details": {
+    "thinking_tokens": 68
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005464,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:38.900Z"
+ },
+ "8e179bb4e4b7e88b13a09b97736e85ed3d7a298ea46eadc7a4894debf144187b": {
+  "tag": "heldout:whd20230103:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 955,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 286,
+   "output_tokens_details": {
+    "thinking_tokens": 246
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00954,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:39.731Z"
+ },
+ "e60e24a27a7f22f5006310cb72de5a7757866ff2df500c76b9429a2111da78ea": {
+  "tag": "heldout:whd20231013:1",
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 928,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 211,
+   "output_tokens_details": {
+    "thinking_tokens": 189
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007932000000000002,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:40.492Z"
+ },
+ "8a1f62e4e85254c8d933a3340dbb425d9668ad55820feae89236bbf7cfe5899a": {
+  "tag": "heldout:whd20230127:0",
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 967,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 384,
+   "output_tokens_details": {
+    "thinking_tokens": 343
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.011548000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:40.962Z"
+ },
+ "12f344d9b1fcd3c671ea1e8709aa4727526ed59e421f19c17f6b81f8c0847686": {
+  "tag": "heldout:whd20231013:2",
+  "text": "{\"codes\": [\"T_FORKLIFT\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 920,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 192,
+   "output_tokens_details": {
+    "thinking_tokens": 171
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007520000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:41.246Z"
+ },
+ "207cbc47f81b0cd5f076adb5e0c863d5eea7f94fd249a3228c8050c9f7190575": {
+  "tag": "heldout:whd20230323-0:0",
+  "text": "{\"codes\": [\"T_FRYER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 941,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 218,
+   "output_tokens_details": {
+    "thinking_tokens": 200
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008124,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:42.607Z"
+ },
+ "cd6d62f7b013de21bfd002e47b1d26e61e4faed79c7b529251901cb5601ecb6c": {
+  "tag": "heldout:whd20220309-1:0",
+  "text": "{\"codes\": [\"T_FRYER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 932,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 161,
+   "output_tokens_details": {
+    "thinking_tokens": 143
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006948,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:42.652Z"
+ },
+ "7ad94a4d380f18851968685774336debe17016540059c9f20727c594e6ebf07d": {
+  "tag": "heldout:whd20230320:0",
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 935,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 156,
+   "output_tokens_details": {
+    "thinking_tokens": 132
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00686,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:42.719Z"
+ },
+ "d8f8200b587af49d34b9d0f7f1c1a7fc47b9adab428e5bcaab549e1300b8bcc8": {
+  "tag": "heldout:whd20230321:0",
+  "text": "{\"codes\": [\"T_ROOFING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 926,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 111,
+   "output_tokens_details": {
+    "thinking_tokens": 92
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0059240000000000004,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:42.947Z"
+ },
+ "5906f086a100a6f0e8afc628f97732b97d053a300cd0f6398c67c1928e91686c": {
+  "tag": "heldout:whd20220725:0",
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 926,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 121,
+   "output_tokens_details": {
+    "thinking_tokens": 91
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006124,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:44.386Z"
+ },
+ "751e1ceeb1ee483d8d7b429173c2eff79903202536aff0ed9b2a11d43570a56d": {
+  "tag": "heldout:whd20211227-0:1",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 926,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 114,
+   "output_tokens_details": {
+    "thinking_tokens": 92
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005984,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:44.388Z"
+ },
+ "93cfb0aaffe2828ef8eca120fc24829933ef2ba0fb1ae3bd34669f91a027b260": {
+  "tag": "heldout:whd20211227-0:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 947,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 172,
+   "output_tokens_details": {
+    "thinking_tokens": 124
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007228,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:44.700Z"
+ },
+ "ee0d3646754b55ff650b27b47fefb85aa4a110899f9c454beacf79e532265c42": {
+  "tag": "heldout:whd20211227-0:2",
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 935,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 344,
+   "output_tokens_details": {
+    "thinking_tokens": 320
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010620000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:47.027Z"
+ },
+ "6109691078ab11b45e0236040e22523bd7e530246122dc4c91ffdc9d6a0f5833": {
+  "tag": "heldout:whd20241212:2",
+  "text": "{\"codes\": [\"T_DRIVING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 916,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 218,
+   "output_tokens_details": {
+    "thinking_tokens": 199
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008024,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:47.530Z"
+ },
+ "c41e3a3b4cbdfd4b3f2ef81b44b36102835a907ba4d8e1f8906b07996673f681": {
+  "tag": "heldout:whd20241212:0",
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 250,
+   "output_tokens_details": {
+    "thinking_tokens": 216
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008723999999999999,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:47.543Z"
+ },
+ "b778f10cebf4394c79ea2c967e4e2aad1fd3876005c4dd5ecd68812760e7e363": {
+  "tag": "heldout:whd20241212:1",
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 917,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 330,
+   "output_tokens_details": {
+    "thinking_tokens": 306
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010268000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:48.212Z"
+ },
+ "e75aa795e7b8bab35c655d6a1800f716b59dc8162513169406df8a8840efcab6": {
+  "tag": "heldout:whd20241009:1",
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_SAWMILL_WOOD\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 916,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 146,
+   "output_tokens_details": {
+    "thinking_tokens": 109
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006584,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:49.233Z"
+ },
+ "2392dd4ca156a9c3d48c48d51659054576d3687cd87a17f3cde9cfab2deca46e": {
+  "tag": "heldout:whd20241009:2",
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_BEFORE_7AM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 224,
+   "output_tokens_details": {
+    "thinking_tokens": 189
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008204,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:50.197Z"
+ },
+ "bb54aeb09988f6a98c36918995af9ffc2759c96c1f72d810f213af00b3f76f56": {
+  "tag": "heldout:whd20241009:0",
+  "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 943,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 282,
+   "output_tokens_details": {
+    "thinking_tokens": 257
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.009412,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:50.199Z"
+ },
+ "de92583874d613075571b48b98392a2a37a40e3686b58e25182cc8076600071d": {
+  "tag": "heldout:whd20241021:0",
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 952,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 169,
+   "output_tokens_details": {
+    "thinking_tokens": 147
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007188,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:50.276Z"
+ },
+ "f3b298ae62d61fa1220e8054f213f164298fe4f51de57cd78cd26fc041da07b6": {
+  "tag": "heldout:whd20260804:0",
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 920,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 73,
+   "output_tokens_details": {
+    "thinking_tokens": 51
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00514,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:50.519Z"
+ },
+ "048bfe1727368c1d7b58c0c1236651ac3b7382da293bb734f9cadb15eaebe642": {
+  "tag": "heldout:whd20260804:1",
+  "text": "```json\n{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}\n```",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 924,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 407,
+   "output_tokens_details": {
+    "thinking_tokens": 355
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.011836000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:54.627Z"
  }
 }
