@@ -121,7 +121,7 @@ function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; 
           <VerdictChip v={r.verdict} lang={lang} />
         </div>
         <p className="small muted read">{d.disclaimer}</p>
-        <div className="tbl-wrap"><table className="tbl">
+        <div className="tbl-wrap"><table className="tbl tbl-pay">
           <caption className="label" style={{ textAlign: "left" }}>{d.paystub.period}</caption>
           <thead>
             <tr><th scope="col">&nbsp;</th><th scope="col">{d.paystub.stub}</th><th scope="col">{d.paystub.should}</th><th scope="col"><span className="sr-only">Verdict</span></th></tr>
@@ -130,8 +130,8 @@ function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; 
             {r.lines.map((l, i) => (
               <tr key={`${l.key}-${i}`}>
                 <th scope="row" style={{ background: "var(--card)", textAlign: "left", padding: 12, borderRadius: "14px 0 0 14px", fontSize: 16 }}>{lang === "en" ? l.label : l.label_es}</th>
-                <td className="tnum">{l.stub}</td>
-                <td className="tnum">{l.should ?? "—"}</td>
+                <td className="tnum" data-label={d.paystub.stub}>{l.stub}</td>
+                <td className="tnum" data-label={d.paystub.should}>{l.should ?? "—"}</td>
                 <td><VerdictChip v={l.verdict} lang={lang} /></td>
               </tr>
             ))}

@@ -25,7 +25,7 @@ export function MethodPage({ lang }: { lang: Lang }) {
         <section className="stack-12" aria-labelledby="rules">
           <h2 id="rules" className="h2">{m.rulesTitle}</h2>
           <div className="tbl-wrap">
-            <table className="tbl">
+            <table className="tbl tbl-rules">
               <thead><tr><th scope="col">{m.rule}</th><th scope="col">{m.ages}</th><th scope="col">{m.where}</th><th scope="col">{m.source}</th><th scope="col">{m.read}</th></tr></thead>
               <tbody>
                 {rules.map((r) => (
@@ -34,10 +34,10 @@ export function MethodPage({ lang }: { lang: Lang }) {
                       <p style={{ fontWeight: 700 }}>{lang === "en" ? r.plain : r.plain_es}</p>
                       <p className="small muted" lang="en">“{r.quote}”</p>
                     </td>
-                    <td>{ageRange(r.ages)}</td>
-                    <td>{r.jurisdiction === "US" ? m.federal : stateName(r.jurisdiction)}</td>
-                    <td><a className="src-chip" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.cite}</a></td>
-                    <td className="tnum" style={{ whiteSpace: "nowrap" }}>{r.read_on}</td>
+                    <td data-label={m.ages}>{ageRange(r.ages)}</td>
+                    <td data-label={m.where}>{r.jurisdiction === "US" ? m.federal : stateName(r.jurisdiction)}</td>
+                    <td data-label={m.source}><a className="src-chip" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.cite}</a></td>
+                    <td className="tnum" data-label={m.read} style={{ whiteSpace: "nowrap" }}>{r.read_on}</td>
                   </tr>
                 ))}
               </tbody>
