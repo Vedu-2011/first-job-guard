@@ -107,13 +107,13 @@ export function engineInput(week: WeekInput, profile: Profile, age: number, jobS
 const sevToVerdict = (s: Hit["severity"]): Verdict => (s === "cant_tell" ? "cant_tell" : "may_break");
 
 /** Stricter standard wins: for the same kind of fact on the same day/week, keep the worst verdict, then the smaller limit. */
-const GROUPED: Hit["kind"][] = ["daily_hours", "weekly_hours", "time_window"];
+const GROUPED: Hit["kind"][] = ["daily_hours", "weekly_hours", "time_window", "task"];
 export function strictestHits(hits: Hit[]): Hit[] {
   const out: Hit[] = [];
   const best = new Map<string, Hit>();
   for (const h of hits) {
     if (!GROUPED.includes(h.kind)) { out.push(h); continue; }
-    const key = `${h.kind}|${h.date ?? ""}`;
+    const key = `${h.kind}|${h.kind === "task" ? h.rule.id : ""}|${h.date ?? ""}`;
     const cur = best.get(key);
     const worse = !cur || (h.severity === "may_break_rule" && cur.severity === "cant_tell")
       || (h.severity === cur.severity && (h.limit ?? Infinity) < (cur.limit ?? Infinity));

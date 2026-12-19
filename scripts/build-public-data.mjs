@@ -46,5 +46,9 @@ for (const f of readdirSync(join(NEAR_SRC, "by-state")).filter((x) => x.endsWith
   });
 }
 writeFileSync(join(NEAR_OUT, "index.json"), JSON.stringify({ source: index.source, data_file_date: index.data_file_date, states }));
-writeFileSync(join(NEAR_OUT, "zip-county-CA.json"), readFileSync(join(NEAR_SRC, "zip-county-CA.json")));
+// 12 small CA counties have no case rows in the DOL file; keep their names (Census FIPS) so a ZIP there still says which county it is.
+const CA_QUIET = { "06003": "Alpine", "06009": "Calaveras", "06015": "Del Norte", "06035": "Lassen", "06043": "Mariposa", "06049": "Modoc",
+  "06051": "Mono", "06063": "Plumas", "06091": "Sierra", "06105": "Trinity", "06109": "Tuolumne", "06115": "Yuba" };
+const zipFile = JSON.parse(readFileSync(join(NEAR_SRC, "zip-county-CA.json"), "utf8"));
+writeFileSync(join(NEAR_OUT, "zip-county-CA.json"), JSON.stringify({ ...zipFile, names: Object.fromEntries(Object.entries(CA_QUIET).map(([k, v]) => [k, `${v} County`])) }));
 console.log(`numbers, ${industries.length} industries, ${states.length} near-me state files → public/data`);

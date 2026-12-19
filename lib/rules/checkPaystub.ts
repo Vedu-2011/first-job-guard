@@ -23,6 +23,7 @@ export interface PaystubResult { lines: PaystubLine[]; findings: Finding[]; note
 
 const TAX = /(federal|fed\b|fica|social security|soc\.? ?sec|oasdi|medicare|state tax|income tax|withholding|\bfit\b|\bsit\b|\bsdi\b|\btax)/i;
 const round2 = (n: number) => Math.round(n * 100) / 100;
+const addDays = (iso: string, n: number) => new Date(Date.parse(iso) + n * 86400000).toISOString().slice(0, 10);
 
 const mathFinding = (id: string, verdict: Verdict, en: string, es: string, why: string, why_es: string, ev: Finding["evidence"]): Finding => ({
   rule_id: id, verdict, plain_words: en, plain_words_es: es, why, why_es, cite: "Math check", source_url: WHERE_TO_ASK, evidence: ev,
@@ -53,7 +54,9 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const otGiven = stub.ot_hours ?? 0;
   const regularHours = Math.max(0, stub.hours - otGiven);
   const otRateCents = otGiven > 0 ? Math.round(((stub.gross - stub.rate * regularHours) / otGiven) * 100) : null;
-  const weeksInPeriod = groupByWeek(inPeriod.map((s, i) => ({ ...s, id: s.id ?? `p${i}` })).filter((s) => s.end !== null));
+  // A Mon–Sun week can start before the pay period: use the whole week's shifts, keep weeks that touch the period.
+  const weeksInPeriod = groupByWeek((shifts ?? []).map((s, i) => ({ ...s, id: s.id ?? `p${i}` })).filter((s) => s.end !== null))
+    .filter((w) => w.week_start <= stub.period_end && addDays(w.week_start, 6) >= stub.period_start);
   const runs = weeksInPeriod.length ? weeksInPeriod : [{ week_start: stub.period_start, known: [] as Shift[], unknownEnd: [] as Shift[], all: [] as Shift[] }];
   const payHits: Hit[] = [];
   let otExpectedLogged = 0;
@@ -93,6 +96,14 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}.`,
       ev("rate", stub.rate, need, broke ? (need - stub.rate) * stub.hours : 0));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: f.verdict, finding: f });
+  } else if (bestMw && stub.rate < bestMw.cents / 100 && ages.some((a) => a < 20) && (stub.days_employed === undefined || stub.days_employed <= 90)) {
+    // Under 20 in the first 90 days a lower federal wage can apply, and the app can't know the start date: say so, never "ok".
+    const need = bestMw.cents / 100;
+    const f = fromRule(bestMw.rule, "cant_tell",
+      `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}. A lower wage is allowed for under-20s in the first 90 days of a job, so I can't tell.`,
+      `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`,
+      ev("rate", stub.rate, need));
+    lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
   } else if (bestMw) {
     const need = bestMw.cents / 100;
     const f = fromRule(bestMw.rule, "ok", `${fmtMoney(stub.rate)} an hour is at or above the ${fmtMoney(need)} minimum.`,
@@ -113,6 +124,12 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         "Every hour you work must be paid. Check your log against the stub with your manager.",
         "Cada hora que trabajas se debe pagar. Revisa tu registro y el talón con tu gerente.",
         ev("hours", stub.hours, round2(logged), diff * payRate));
+    } else if (logged < stub.hours - 0.25 && !loggedUnknown) {
+      f = mathFinding("paystub.hours_vs_log", "cant_tell",
+        `The stub shows ${fmtHours(stub.hours - logged)} more hours than your log (${fmtHours(logged)}).`,
+        `El talón muestra ${fmtHours(stub.hours - logged)} horas más que tu registro (${fmtHours(logged)}).`,
+        "Your log may be missing a shift. Add it and I'll compare again.", "Tu registro puede no tener un turno. Agrégalo y comparo otra vez.",
+        ev("hours", stub.hours, round2(logged)));
     } else if (loggedUnknown) {
       f = mathFinding("paystub.hours_vs_log", "cant_tell", "A shift in your log has no end time, so I can't compare hours.",
         "Un turno de tu registro no tiene hora de salida, así que no puedo comparar las horas.",
@@ -147,6 +164,9 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         lowRate && expected <= otGiven + 0.01 ? `The overtime hours on the stub are paid at less than time and a half.` : `${fmtHours(expected - otGiven)} hours over ${weeklyOver} in a week weren't paid as overtime.`,
         lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de una vez y media.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
         ev("overtime", otGiven, round2(expected), owed));
+    } else if (expected === 0 && otGiven === 0 && otRules.some((r) => (r.check as { type: string }).type === "overtime_daily") && !(inPeriod.length && !loggedUnknown)) {
+      f = fromRule(otRule, "cant_tell", `This state also counts overtime by the day, and I can't check that without a full shift log.`,
+        `Este estado también cuenta las horas extra por día, y no puedo revisarlo sin un registro completo de turnos.`, ev("overtime", otGiven, "per day"));
     } else {
       otExpected = Math.max(otGiven, expected);
       f = fromRule(otRule, "ok", expected === 0 ? `No week went over ${weeklyOver} hours, so no overtime was due.` : `${fmtHours(otGiven)} overtime hours are on the stub.`,

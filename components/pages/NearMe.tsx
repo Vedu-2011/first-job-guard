@@ -9,7 +9,7 @@ import { stateName } from "@/lib/states";
 interface StateRow { state: string; cases: number; minors: number; latest_fy: number }
 interface CountyRow { fips: string; county: string; cases: number; minors: number; latest_fy: number; top_industries: string[] }
 interface IndustryRow { industry: string; cases: number; minors: number }
-interface ZipFile { zip: Record<string, string> }
+interface ZipFile { zip: Record<string, string>; names?: Record<string, string> }
 const nf = (n: number, lang: Lang) => n.toLocaleString(lang === "en" ? "en-US" : "es-US");
 const TOP_COUNTIES_SHOWN = 8;
 const DOL_CHART = "https://www.dol.gov/agencies/whd/data/charts/child-labor";
@@ -28,14 +28,16 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
   const [picked, setPicked] = useState<string | null>(null);
   const [zip, setZip] = useState("");
   const [zipMap, setZipMap] = useState<Record<string, string> | null>(null);
+  const [quietNames, setQuietNames] = useState<Record<string, string>>({});
   const [counties, setCounties] = useState<{ st: string; rows: CountyRow[] } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [zipFailed, setZipFailed] = useState(false);
 
   const zipOk = /^\d{5}$/.test(zip);
   useEffect(() => {
     if (!zipOk || zipMap) return;
     let live = true;
-    getJson<ZipFile>("/data/near-me/zip-county-CA.json").then((z) => { if (live) setZipMap(z.zip); }).catch(() => { if (live) setFailed(true); });
+    getJson<ZipFile>("/data/near-me/zip-county-CA.json").then((z) => { if (live) { setZipMap(z.zip); setQuietNames(z.names ?? {}); } }).catch(() => { if (live) setZipFailed(true); });
     return () => { live = false; };
   }, [zipOk, zipMap]);
 
@@ -56,7 +58,7 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
   const row = states.find((s) => s.state === st);
   const maxMinors = Math.max(...industries.map((i) => i.minors));
   const sorted = [...states].sort((a, b) => stateName(a.state).localeCompare(stateName(b.state)));
-  const countyName = fips && rows ? rows.find((c) => c.fips === fips)?.county : undefined;
+  const countyName = fips ? rows?.find((c) => c.fips === fips)?.county ?? quietNames[fips] : undefined;
   const trend = n.trendText(fmtInt(NUMBERS.N1_minors_fy2025, lang), fmtInt(NUMBERS.N1_minors_fy2013, lang));
 
   return (
@@ -112,7 +114,7 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
       <div className="split">
         <section className="stack-12" aria-labelledby="nm-c">
           <h2 id="nm-c" className="h2">{n.counties}</h2>
-          {failed && <p className="banner" role="alert">{d.errors.generic}</p>}
+          {(failed || zipFailed) && <p className="banner" role="alert">{d.errors.generic}</p>}
           {rows && (
             <div className="tbl-wrap">
               <table className="tbl">

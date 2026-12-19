@@ -20,13 +20,29 @@ export function ruleFinding(rule: Rule, verdict: Verdict, en: string, es: string
   };
 }
 
+const workedMin = (s: Shift): number | null => {
+  if (!s.end) return null;
+  const a = toMin(s.start);
+  let b = toMin(s.end);
+  if (b <= a) b += 1440;
+  return b - a - (s.break_min ?? 0);
+};
+
+/** The shift a "meal" hit is about: the one on that date whose worked time matches the hit (two shifts a day must not be mixed up). */
+export function mealShiftFor(h: Hit, shifts: Shift[]): Shift | undefined {
+  const onDate = shifts.filter((s) => s.date === h.date);
+  if (onDate.length <= 1) return onDate[0];
+  return onDate.find((s) => h.actual !== undefined && workedMin(s) !== null && Math.abs((workedMin(s) as number) - h.actual * 60) < 1);
+}
+
 /** Turn one engine hit about shifts (not pay) into a finding in plain words (EN + ES). */
 export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Finding {
   const r = h.rule;
   const v = sevToVerdict(h.severity);
   const date = h.date ?? undefined;
   const onDate = shifts.filter((s) => s.date === h.date);
-  const shift = onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s)) ?? onDate[0];
+  const shift = h.kind === "meal" ? mealShiftFor(h, shifts)
+    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s)) ?? onDate[0];
   const d = date ? fmtDate(date) : "";
   const dEs = date ? fmtDate(date, "es") : "";
   const ev = (scope: Finding["evidence"]["scope"], more: Partial<Finding["evidence"]> = {}): Finding["evidence"] => ({
@@ -63,8 +79,8 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
       const a = h.actual as number;
       const l = h.limit as number;
       return ruleFinding(r, v,
-        `Your shift on ${d} ends at ${fmtClock(a)}${a > 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
-        `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a > 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,
+        `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
+        `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,
         ev("shift", { actual: a, limit: l }));
     }
     const earliest = toMin((r.check as { earliest?: string }).earliest ?? "00:00");
@@ -80,7 +96,7 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
   }
   if (h.kind === "meal") {
     const hours = fmtHours(h.actual ?? 0);
-    if (shift && shift.break_min === undefined) {
+    if (!shift || shift.break_min === undefined) {
       return ruleFinding(r, "cant_tell",
         `Your ${hours}-hour shift on ${d} has no break listed.`, `Tu turno de ${hours} horas del ${dEs} no muestra descanso.`,
         ev("shift", { actual: "none listed" }));

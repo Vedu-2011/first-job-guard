@@ -6,7 +6,7 @@ import { fmtDate } from "./format";
 import { isWeekday, shiftSpan, tzForState, type Span } from "./time";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
 import { allRulesFor, evaluateShifts, weeklyLimit, type Hit } from "./live/engine";
-import { hitToFinding, noteFinding, ruleFinding, stateNote } from "./live/findings";
+import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote } from "./live/findings";
 
 export interface ShiftVerdict { shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[] }
 export interface WeekTotal { week_start: string; hours: number; unknown: boolean; limit: number | null; school_week: boolean; verdict: Verdict }
@@ -53,7 +53,7 @@ export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftRe
     const fs: Finding[] = [];
     for (const h of strictestHits(unique)) {
       // No break on the schedule is "can't tell", not "may break": the person may just not have typed it.
-      const hit = h.kind === "meal" && wk.known.find((s) => s.date === h.date)?.break_min === undefined ? { ...h, severity: "cant_tell" as const } : h;
+      const hit = h.kind === "meal" && mealShiftFor(h, wk.known)?.break_min === undefined ? { ...h, severity: "cant_tell" as const } : h;
       fs.push(hitToFinding(hit, wk.known, wk.week_start));
     }
     // Tasks the app can't judge ("some cooking is allowed at 14–15").
