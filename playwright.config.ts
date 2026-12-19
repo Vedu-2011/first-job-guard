@@ -12,5 +12,6 @@ export default defineConfig({
     { name: "phone-375", use: { ...devices["Desktop Chrome"], viewport: { width: 375, height: 812 }, isMobile: false, hasTouch: true } },
     { name: "desktop-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: { command: `npx next start -p ${PORT}`, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 60_000 },
+  // An empty key keeps e2e on the free demo reader, even when .env.local holds a real key (no paid calls from tests).
+  webServer: { command: `npx next start -p ${PORT}`, env: { ANTHROPIC_API_KEY: "" }, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 60_000 },
 });
