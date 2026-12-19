@@ -4,6 +4,7 @@ import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { stateName } from "@/lib/states";
 import { PageBody } from "./simple";
+import { ProofResults } from "./ProofResults";
 import { REPO_URL } from "../Shell";
 
 const ageRange = (a: number[]) => (a.length ? (a.length === 1 ? `${a[0]}` : `${Math.min(...a)}–${Math.max(...a)}`) : "—");
@@ -71,10 +72,7 @@ export function ResearchPage({ lang }: { lang: Lang }) {
     <PageBody lang={lang} path="/research" wide>
       <div className="stack-20">
         <h1 className="h1">{r.title}</h1>
-        <div className="tint stack read">
-          <h2 className="h2">{r.pending}</h2>
-          <p>{r.pendingText}</p>
-        </div>
+        <ProofResults lang={lang} />
         <section className="stack-12" aria-labelledby="nums">
           <h2 id="nums" className="h2">{r.numbersTitle}</h2>
           <div className="grid-2 stack-12">

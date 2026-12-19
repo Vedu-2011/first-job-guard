@@ -72,7 +72,7 @@ function splitBlock(stage, title, rows, tags) {
   out.push("### Age not stated (scored apart)", "", `${ans.n} facts. The app asks for an age and says "can't tell" on all ${ans.n}. Plain AI model: guessed a violation on ${ans.baseline.guessed_violation}, said can't tell / asked on ${ans.baseline.cant_tell_or_asked}, named nothing on ${ans.baseline.none}, no usable answer on ${ans.baseline.no_answer}.`, "");
   const unm = stated.filter((r) => r.app.status === "unmapped_cant_tell").length, err = stated.filter((r) => r.app.errors?.length).length, u14 = stated.filter((r) => r.app.status === "under_14_not_enterable").length, unusable = stated.filter((r) => r.app.status === "age_unusable").length;
   out.push(`App status counts on stated-age facts: could not be entered (under 14) ${u14} · age unusable ${unusable} · phrase not mapped ${unm} · input entry error ${err}.`, "");
-  return { md: out.join("\n"), sc, stage, caseN, errFacts: err };
+  return { md: out.join("\n"), sc, stage, caseN, errFacts: err, ans };
 }
 
 function synthetic(dir, readJson) {
@@ -105,7 +105,7 @@ function synthetic(dir, readJson) {
   return { md: out.join("\n"), weeks, stubs, weekFalse: weeks.filter((w) => flagged(w, "app")).length, weekBase: weeks.filter((w) => flagged(w, "base")).length, okFalse: ok.filter(appFlag).length, strictMw, anyF, nBad: bad.length };
 }
 
-export function buildReport({ RUNS, OUT, readJson, findRun }) {
+function compute({ RUNS, OUT, readJson, findRun }) {
   const tags = fs.existsSync(path.join(OUT, "fp-tags.json")) ? readJson(path.join(OUT, "fp-tags.json")) : {};
   const metaOf = {}, blocks = {};
   for (const [stage, title] of SPLITS) {
@@ -175,5 +175,18 @@ export function buildReport({ RUNS, OUT, readJson, findRun }) {
     "- **Mapping gaps found only after held-out (not fixed, per the rules).** \"Saturday or Sunday during the school year\", \"beyond 9 p.m.\", \"overnight\", \"golf carts\", \"when school was in session\" (read as during school hours), and facts without a season (checked in both seasons).",
     "- **Two engine behaviours seen on held-out (not fixed):** the Illinois 14–15 daily-hours rule adds school hours to work hours against 8; the Michigan under-16 school-week rule fires its 3-hour limit even on a Saturday. Both are listed for a later version.",
     "- Engine changes after dev: none (docs/proof/CHANGES.md).", "");
-  return L.join("\n") + "\n";
+  const side = (s) => ({ facts: s.facts, tp: s.tp, fp: s.fp, fn: s.fn, precision: { k: s.precision.k, n: s.precision.n, lo: s.precision.lo, hi: s.precision.hi }, recall: { k: s.recall.k, n: s.recall.n, lo: s.recall.lo, hi: s.recall.hi } });
+  const split = (b) => (b.sc ? { cases: b.caseN, app: side(b.sc.strictapp), base: side(b.sc.strictbase), appCovered: side(b.sc.coveredapp), baseCovered: side(b.sc.coveredbase) } : null);
+  const summary = {
+    note: "Written by scripts/score-proof.mjs report from docs/proof/runs/*. Do not edit by hand.",
+    heldout: split(blocks.heldout), heldout_ca: split(blocks.heldout_ca), dev: split(blocks.dev),
+    heldoutAgeNotStated: blocks.heldout.ans ? { n: blocks.heldout.ans.n, baselineGuessed: blocks.heldout.ans.baseline.guessed_violation } : null,
+    heldoutInputErrorFacts: blocks.heldout.errFacts ?? 0,
+    synthetic: syn ? { weeks: 40, appFalseAlarms: syn.weekFalse, baseFalseAlarms: syn.weekBase, upperBound: wilson(syn.weekFalse, 40).hi, stubsCorrect: 10, stubsCorrectFalseAlarms: syn.okFalse, underpaying: syn.nBad, minWageStrict: syn.strictMw, anyFinding: syn.anyF } : null,
+    model: m.model, spent: spent,
+  };
+  return { md: L.join("\n") + "\n", summary };
 }
+
+export const buildReport = (args) => compute(args).md;
+export const buildSummary = (args) => compute(args).summary;

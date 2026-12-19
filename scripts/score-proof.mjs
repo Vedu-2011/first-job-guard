@@ -17,7 +17,7 @@ import { REPO_ROOT, loadEngine } from "./proof/engine.mjs";
 import { runFact, runWeek, runStub } from "./proof/appRun.mjs";
 import * as B from "./proof/baseline.mjs";
 import { LABELS } from "./proof/score.mjs";
-import { buildReport } from "./proof/report.mjs";
+import { buildReport, buildSummary } from "./proof/report.mjs";
 
 const DATA = path.join(os.homedir(), "Hackathons", "_data", "cosmo", "data");
 const PROOF = path.join(DATA, "proof");
@@ -231,6 +231,7 @@ async function main() {
   if (cmd === "report") {
     const md = buildReport({ RUNS, OUT, readJson, labels: LABELS, findRun });
     fs.writeFileSync(path.join(OUT, "RESULTS.md"), md);
+    fs.writeFileSync(path.join(REPO_ROOT, "lib", "proofResults.json"), JSON.stringify(buildSummary({ RUNS, OUT, readJson, labels: LABELS, findRun }), null, 1) + "\n");
     process.stdout.write("wrote docs/proof/RESULTS.md\n");
     return undefined;
   }

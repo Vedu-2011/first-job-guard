@@ -214,8 +214,8 @@ export const es: typeof en = {
   },
   research: {
     title: "¿Funciona?",
-    pending: "La prueba se está preparando.",
-    pendingText: "Estoy probando el revisor con casos reales de trabajo infantil que publicó el Departamento de Trabajo de EE. UU., y comparándolo con una IA sin reglas. Los resultados saldrán aquí con cada caso enlazado.",
+    resultsTitle: "Los resultados de la prueba",
+    resultsIntro: "Probé el revisor con casos reales de trabajo infantil que publicó el Departamento de Trabajo de EE. UU., y lo comparé con un modelo de IA sin reglas. Fijé cómo calificaría antes de ver los resultados. Esto fue lo que pasó, incluso donde la app salió peor.",
     numbersTitle: "El problema, en números",
     limitsTitle: "Límites honestos",
     limits: [

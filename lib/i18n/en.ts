@@ -211,8 +211,8 @@ export const en = {
   },
   research: {
     title: "Does it work?",
-    pending: "The test is being built.",
-    pendingText: "I'm testing the rule checker on real child labor cases the U.S. Department of Labor published, and comparing it with plain AI that has no rules. Results will show here with every case linked.",
+    resultsTitle: "The test results",
+    resultsIntro: "I tested the rule checker on real child labor cases the U.S. Department of Labor published, and compared it with a plain AI model that has no rules. I fixed how I would score it before I saw any results. Here is what happened, including where the app did worse.",
     numbersTitle: "The problem, in numbers",
     limitsTitle: "Honest limits",
     limits: [
