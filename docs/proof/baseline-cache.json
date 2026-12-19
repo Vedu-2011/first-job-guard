@@ -1,0 +1,809 @@
+{
+ "bb389301259b2bc9cd5ade234974129245f7bacd620a5add431e6844a97a36cd": {
+  "tag": "dev:whd20211007:0",
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 927,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 153,
+   "output_tokens_details": {
+    "thinking_tokens": 129
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006768,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:37.710Z"
+ },
+ "16645c219fe099dc4681060281c2bed07fb185ef18fd2933cfc073d6e8ba57ee": {
+  "tag": "dev:whd20211007:1",
+  "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 915,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 259,
+   "output_tokens_details": {
+    "thinking_tokens": 235
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00884,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:38.729Z"
+ },
+ "c092ddd8324cdad6651739cd0f6a2612948f81677110b66af788b80ca462d8b8": {
+  "tag": "dev:whd20230405-0:1",
+  "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 946,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 348,
+   "output_tokens_details": {
+    "thinking_tokens": 284
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010744,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:39.001Z"
+ },
+ "7af13c346af84c5a7434c295c172048db497b0028dc5101d9e1aa76ad89c2fe9": {
+  "tag": "dev:whd20230405-0:0",
+  "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 337,
+   "output_tokens_details": {
+    "thinking_tokens": 312
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010464000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:39.374Z"
+ },
+ "06957d1c4e6bf8eee929a04706f5b3b1a421e382e34ef8b7c8983ced7fc5f92e": {
+  "tag": "dev:whd20240109-2:0",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 949,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 159,
+   "output_tokens_details": {
+    "thinking_tokens": 140
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0069759999999999996,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:40.023Z"
+ },
+ "144c2eae45a21ce7945138a03ad80671760e9f2c6faf3fc1e83b589307976a0c": {
+  "tag": "dev:whd20211201-0:0",
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 915,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 135,
+   "output_tokens_details": {
+    "thinking_tokens": 112
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006359999999999999,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:40.734Z"
+ },
+ "1a324f521248a9ba0f6c6a69545e0c7f4666b757d10f8bfea8bf535f426f13f2": {
+  "tag": "dev:whd20240109-2:1",
+  "text": "{\"codes\": [\"T_BAKING_COOKING\", \"T_FRYER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 222,
+   "output_tokens_details": {
+    "thinking_tokens": 191
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008164000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:41.478Z"
+ },
+ "d290322217c017ef403033259bb628bce13f2bd69c6014f8015e1ee8db26ca30": {
+  "tag": "dev:whd20211201-0:2",
+  "text": "{\"codes\": [\"T_DRIVING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 917,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 171,
+   "output_tokens_details": {
+    "thinking_tokens": 152
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0070880000000000006,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:42.251Z"
+ },
+ "a45c45307b4e30204addddaf2795c7b12b2a17d5e5677390a70963f42a998425": {
+  "tag": "dev:whd20211201-0:1",
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 921,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 283,
+   "output_tokens_details": {
+    "thinking_tokens": 259
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.009344,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:43.051Z"
+ },
+ "0895b72b9e3d762b4491abf8d2faf8fb68ff1bd55d9ce00b4b484cfbadd47a54": {
+  "tag": "dev:whd20211201-0:3",
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 947,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 177,
+   "output_tokens_details": {
+    "thinking_tokens": 118
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0073279999999999994,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:43.075Z"
+ },
+ "f8b3b15097d3b60de5fcae1c15ffff51932f98a8697f26a8fcf3b592b33312c5": {
+  "tag": "dev:whd20211216-0:1",
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 921,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 197,
+   "output_tokens_details": {
+    "thinking_tokens": 167
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007624,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:44.621Z"
+ },
+ "4cde6210fd97d64dc524e0a6cbd3b2b804bb093d415e837853f27480a2083fc4": {
+  "tag": "dev:whd20211216-0:0",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 923,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 337,
+   "output_tokens_details": {
+    "thinking_tokens": 309
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010432,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:45.763Z"
+ },
+ "dcafd2ce6a0e49e4fc45c0ea32e9c4da6246585e2810746e67aaa90a1c4ce636": {
+  "tag": "dev:whd20211216-0:2",
+  "text": "{\"codes\": [\"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 920,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 219,
+   "output_tokens_details": {
+    "thinking_tokens": 190
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00806,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:45.919Z"
+ },
+ "e03842b77530be879e8b4178561791e5c2203462c58bbb64ecb3a413cc982560": {
+  "tag": "dev:whd20230222-2:2",
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 942,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 49,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.004748,
+  "content_types": [
+   "text"
+  ],
+  "at": "2026-12-19T23:49:46.734Z"
+ },
+ "db11f10966a9fa9cfb29f8662f0adc94e36621b64f823518c2832bc1bbf3182e": {
+  "tag": "dev:whd20230222-2:1",
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 934,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 107,
+   "output_tokens_details": {
+    "thinking_tokens": 85
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.005875999999999999,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:47.388Z"
+ },
+ "9264b9011c8736c302515506ece693412a0566bad51d49ca167399564ba8c22b": {
+  "tag": "dev:whd20230222-2:0",
+  "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 941,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 228,
+   "output_tokens_details": {
+    "thinking_tokens": 175
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.008324000000000002,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:47.444Z"
+ },
+ "bab12e8679c9526ce662e22624b0664d4ab3dc0de78e420f2ef3ca977f00a619": {
+  "tag": "dev:whd20211216-0:3",
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 927,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 416,
+   "output_tokens_details": {
+    "thinking_tokens": 382
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.012028,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:47.941Z"
+ },
+ "f2e8cc73f35d58607a71a6a9d5922e991aaf78cdf3dd9ad1d5c1b01e2b33a12b": {
+  "tag": "dev:whd20230424:0",
+  "text": "{\"codes\": [\"CANT_TELL\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 937,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 137,
+   "output_tokens_details": {
+    "thinking_tokens": 118
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006488000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:49.420Z"
+ },
+ "8f5a205d086bebe95be80d64c73a6749094ac6d29baff9b4f37b92d2ca4dcf86": {
+  "tag": "dev:whd20230222-2:3",
+  "text": "{\"codes\": [\"T_FRYER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 920,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 279,
+   "output_tokens_details": {
+    "thinking_tokens": 261
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.009260000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:50.081Z"
+ },
+ "2654f249516262cd6880bc7f74a36242f8b8f8e565d80a869dbd51a40babec06": {
+  "tag": "dev:whd20240318:0",
+  "text": "{\"codes\": [\"T_MEAT_SLICER\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 924,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 198,
+   "output_tokens_details": {
+    "thinking_tokens": 175
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.007656,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:50.388Z"
+ },
+ "36e082b5ca6ef7673a15ff5a9a51b4385ee4e483d2552cad0833ae7278b20e6e": {
+  "tag": "dev:whd20230329-0:0",
+  "text": "{\"codes\": [\"T_FORKLIFT\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 914,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 132,
+   "output_tokens_details": {
+    "thinking_tokens": 111
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006296,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:51.774Z"
+ },
+ "efadc33770a142096d4e36a1368b26e12c28a1a5cb590691ebf158315761564c": {
+  "tag": "dev:whd20240318:1",
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 987,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 314,
+   "output_tokens_details": {
+    "thinking_tokens": 223
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.010228000000000001,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:52.800Z"
+ },
+ "8d0f37e384b6e1673e8a5374aa48103f17e9f1ee0a22c60aa80c43caa3364251": {
+  "tag": "dev:whd20220517:0",
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 935,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 223,
+   "output_tokens_details": {
+    "thinking_tokens": 197
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0082,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:53.052Z"
+ },
+ "799ae3d396d0338bb912435565de8302f21f088843b52b2ebd34b98decd2b1fe": {
+  "tag": "dev:whd20220517:1",
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 931,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 127,
+   "output_tokens_details": {
+    "thinking_tokens": 80
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0062640000000000005,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:53.396Z"
+ },
+ "69bc16e27874dd8984ba0891660a0ed6c636d78490256605877eda68b65ea38d": {
+  "tag": "dev:whd20220118:0",
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 917,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 22,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.004108,
+  "content_types": [
+   "text"
+  ],
+  "at": "2026-12-19T23:49:53.533Z"
+ },
+ "b8573b30b68c613af86ef0afa8575ccc71a28c84daf1388e4860a28b61f3a915": {
+  "tag": "dev:whd20230424:1",
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 925,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 506,
+   "output_tokens_details": {
+    "thinking_tokens": 483
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.01382,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:53.776Z"
+ },
+ "51ab1b4efed892232789971935ef73f3b685158764ab85ec11c064e974cf6093": {
+  "tag": "dev:whd20250616:1",
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 935,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 22,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.00418,
+  "content_types": [
+   "text"
+  ],
+  "at": "2026-12-19T23:49:54.130Z"
+ },
+ "4910a776842e353025d71f61d50c42c1989bb5eaf9e649a0ea251830373086b2": {
+  "tag": "dev:whd20231010:0",
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 939,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 155,
+   "output_tokens_details": {
+    "thinking_tokens": 131
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.006856,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:55.972Z"
+ },
+ "2e70db024a1b03d1acf9ef32b959be660f164cc892fbc800914d0a57699bb71e": {
+  "tag": "dev:whd20220118:1",
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_AFTER_7PM\"]}",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 949,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 486,
+   "output_tokens_details": {
+    "thinking_tokens": 413
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.013516,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:49:58.026Z"
+ },
+ "7b22652231d11a15e1b22cf5aae3a61768a8aef564e6c05aa8c6cca7ef2b8aee": {
+  "tag": "dev:whd20250616:0",
+  "text": "```json\n{\"codes\": [\"T_MEAT_SLICER\", \"T_TRASH_COMPACTOR\"]}\n```",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 957,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 623,
+   "output_tokens_details": {
+    "thinking_tokens": 579
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.016288,
+  "content_types": [
+   "thinking",
+   "text"
+  ],
+  "at": "2026-12-19T23:50:00.018Z"
+ }
+}
