@@ -115,3 +115,14 @@ test("offline: shift log still works", async ({ page, context }) => {
   await expect(page.getByText("Wed, Jan 13 · school day")).toBeVisible();
   await context.setOffline(false);
 });
+
+test("photo read (demo, no AI key): review shows every field, flags the missing end time, passes axe", async ({ page }) => {
+  await page.goto("/shifts/check");
+  await page.locator('input[type="file"]:not([capture])').setInputFiles({
+    name: "made-up-schedule.jpg", mimeType: "image/jpeg", buffer: Buffer.from("made-up image bytes"),
+  });
+  await expect(page.getByText("Demo read (no AI key set)")).toBeVisible();
+  await expect(page.locator("fieldset")).toHaveCount(6);
+  await expect(page.locator("#r5-end")).toHaveClass(/unsure/);
+  expect(await seriousViolations(page)).toEqual([]);
+});

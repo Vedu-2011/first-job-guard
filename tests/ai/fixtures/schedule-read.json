@@ -1,0 +1,8 @@
+{
+  "readable": true,
+  "shifts": [
+    { "date": "2027-01-11", "start": "16:00", "end": "19:00", "break_min": null, "tasks": ["cashier"], "unsure": [] },
+    { "date": "2027-01-12", "start": "16:00", "end": "23:30", "break_min": null, "tasks": ["cashier"], "unsure": [] },
+    { "date": "2027-01-17", "start": "11:00", "end": null, "break_min": null, "tasks": [], "unsure": ["end"] }
+  ]
+}

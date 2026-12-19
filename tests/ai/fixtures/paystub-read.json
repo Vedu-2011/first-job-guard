@@ -1,0 +1,13 @@
+{
+  "readable": true,
+  "period_start": "2027-01-11",
+  "period_end": "2027-01-17",
+  "rate": 7.25,
+  "hours": 22,
+  "ot_hours": 0,
+  "gross": 159.5,
+  "net": null,
+  "employer": "Burger Place",
+  "deductions": [{ "label": "Social Security", "amount": 9.89 }, { "label": "Uniform", "amount": 15 }],
+  "unsure": ["net"]
+}
