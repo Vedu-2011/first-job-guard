@@ -9,6 +9,8 @@ import { PaystubView } from "./PaystubView";
 import { ActView } from "./ActView";
 import { NearMe } from "./NearMe";
 import { StoryView } from "./StoryView";
+import { ExtensionDraft } from "./ExtensionDraft";
+import { Suspense } from "react";
 
 interface PageProps { lang: Lang }
 
@@ -38,4 +40,14 @@ export function NearMePage({ lang }: PageProps) {
   const { states, data_file_date } = readData<{ states: { state: string; cases: number; minors: number; latest_fy: number }[]; data_file_date: string }>("near-me/index.json");
   const industries = readData<{ industry: string; cases: number; minors: number }[]>("industries.json");
   return <PageBody lang={lang} path="/near-me" wide><NearMe lang={lang} states={states} industries={industries} dataDate={data_file_date} /></PageBody>;
+}
+
+export function ExtensionDraftPage({ lang }: PageProps) {
+  return (
+    <PageBody lang={lang} path="/extension/draft" wide>
+      <Suspense fallback={<div className="skeleton" aria-hidden="true" style={{ height: 200 }} />}>
+        <ExtensionDraft lang={lang} />
+      </Suspense>
+    </PageBody>
+  );
 }

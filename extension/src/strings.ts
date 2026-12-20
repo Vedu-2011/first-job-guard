@@ -33,7 +33,7 @@ export const S = {
     paste: "O pega el texto del trabajo", pasteLabel: "Texto del anuncio", checkPasted: "Revisar el texto",
     cantRead: "No puedo leer esta página. Abre un anuncio de trabajo o pega el texto abajo.",
     tooShort: "No encontré texto de trabajo en esta página. Abre el anuncio, selecciona el texto o pégalo abajo.",
-    verdict: { ok: "Parece bien", may_break: "Puede romper una regla", cant_tell: "No se puede saber" },
+    verdict: { ok: "Se ve bien", may_break: "Puede romper una regla", cant_tell: "No puedo saberlo" },
     lead: {
       ok: "Nada de lo que revisé en este anuncio está fuera de las reglas para tu edad.",
       may_break: "Algo en este anuncio puede no estar permitido a tu edad.",

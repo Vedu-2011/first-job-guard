@@ -24,7 +24,8 @@ Full data notes: `~/Hackathons/_data/cosmo/data/CREDITS.md` and `DATA.md` (lane 
 
 ## Code libraries (open source)
 Next.js 16.5 · React 19.3 · TypeScript · Tailwind CSS 4.3 · zod 4.6 · Anthropic TypeScript SDK 1.23 · vitest 5.1 ·
-Playwright 1.66 · axe-core / @axe-core/playwright 4.14 · ESLint. Licenses are in each package in `node_modules`.
+Playwright 1.66 · axe-core / @axe-core/playwright 4.14 · ESLint · Vite 8 (builds the Chrome extension). Licenses are in each package in `node_modules`.
+The Chrome extension uses the Chrome Extensions API (Manifest V3: activeTab, scripting, storage); no other code.
 
 ## Fonts
 Bricolage Grotesque (SIL Open Font License) and Atkinson Hyperlegible (SIL Open Font License, Braille Institute),
