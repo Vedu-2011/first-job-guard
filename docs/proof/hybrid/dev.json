@@ -1,0 +1,1124 @@
+{
+ "at": "2026-12-20T01:55:35.718Z",
+ "split": "dev",
+ "scores": {
+  "strict": {
+   "app_rules_only": {
+    "facts": 28,
+    "tp": 33,
+    "fp": 2,
+    "fn": 8,
+    "precision": {
+     "p": 0.9428571428571428,
+     "lo": 0.8139261926062996,
+     "hi": 0.984187170385956,
+     "k": 33,
+     "n": 35
+    },
+    "recall": {
+     "p": 0.8048780487804879,
+     "lo": 0.6598611764744329,
+     "hi": 0.8976568425079408,
+     "k": 33,
+     "n": 41
+    },
+    "f1": 0.868421052631579,
+    "fully_found": {
+     "p": 0.5833333333333334,
+     "lo": 0.3195073356553728,
+     "hi": 0.8067425380947535,
+     "k": 7,
+     "n": 12
+    },
+    "false_alarms": [
+     "whd20211216-0#0 H_AFTER_7PM",
+     "whd20211216-0#3 H_AFTER_7PM"
+    ],
+    "misses": [
+     "whd20230405-0#0 T_SAWMILL_WOOD",
+     "whd20240109-2#1 T_FRYER",
+     "whd20230222-2#3 T_FRYER",
+     "whd20220118#0 AGE_UNDER_14",
+     "whd20220118#1 H_GT8_NONSCHOOL_DAY",
+     "whd20220118#1 H_GT18_SCHOOL_WEEK",
+     "whd20220118#1 H_AFTER_7PM",
+     "whd20250616#1 AGE_UNDER_14"
+    ]
+   },
+   "hybrid_verified": {
+    "facts": 28,
+    "tp": 26,
+    "fp": 2,
+    "fn": 15,
+    "precision": {
+     "p": 0.9285714285714286,
+     "lo": 0.7735426157408214,
+     "hi": 0.9801883525522292,
+     "k": 26,
+     "n": 28
+    },
+    "recall": {
+     "p": 0.6341463414634146,
+     "lo": 0.4812042325216125,
+     "hi": 0.7641036958306319,
+     "k": 26,
+     "n": 41
+    },
+    "f1": 0.7536231884057971,
+    "fully_found": {
+     "p": 0.16666666666666666,
+     "lo": 0.04696414761482223,
+     "hi": 0.44803635738467273,
+     "k": 2,
+     "n": 12
+    },
+    "false_alarms": [
+     "whd20211201-0#1 T_BAKING_COOKING",
+     "whd20211216-0#3 H_AFTER_7PM"
+    ],
+    "misses": [
+     "whd20230405-0#0 T_SAWMILL_WOOD",
+     "whd20211007#0 T_POWER_MACHINERY",
+     "whd20211007#1 H_DURING_SCHOOL",
+     "whd20240109-2#1 T_FRYER",
+     "whd20211201-0#1 T_DOUGH_MIXER",
+     "whd20211216-0#3 H_AFTER_9PM",
+     "whd20230222-2#3 T_FRYER",
+     "whd20230424#1 T_BAKING_COOKING",
+     "whd20240318#1 H_AFTER_7PM",
+     "whd20240318#1 H_AFTER_9PM",
+     "whd20220118#0 AGE_UNDER_14",
+     "whd20220118#1 H_GT8_NONSCHOOL_DAY",
+     "whd20220118#1 H_GT18_SCHOOL_WEEK",
+     "whd20220118#1 H_AFTER_7PM",
+     "whd20250616#1 AGE_UNDER_14"
+    ]
+   },
+   "hybrid_plus_code_found": {
+    "facts": 28,
+    "tp": 26,
+    "fp": 2,
+    "fn": 15,
+    "precision": {
+     "p": 0.9285714285714286,
+     "lo": 0.7735426157408214,
+     "hi": 0.9801883525522292,
+     "k": 26,
+     "n": 28
+    },
+    "recall": {
+     "p": 0.6341463414634146,
+     "lo": 0.4812042325216125,
+     "hi": 0.7641036958306319,
+     "k": 26,
+     "n": 41
+    },
+    "f1": 0.7536231884057971,
+    "fully_found": {
+     "p": 0.16666666666666666,
+     "lo": 0.04696414761482223,
+     "hi": 0.44803635738467273,
+     "k": 2,
+     "n": 12
+    },
+    "false_alarms": [
+     "whd20211201-0#1 T_BAKING_COOKING",
+     "whd20211216-0#3 H_AFTER_7PM"
+    ],
+    "misses": [
+     "whd20230405-0#0 T_SAWMILL_WOOD",
+     "whd20211007#0 T_POWER_MACHINERY",
+     "whd20211007#1 H_DURING_SCHOOL",
+     "whd20240109-2#1 T_FRYER",
+     "whd20211201-0#1 T_DOUGH_MIXER",
+     "whd20211216-0#3 H_AFTER_9PM",
+     "whd20230222-2#3 T_FRYER",
+     "whd20230424#1 T_BAKING_COOKING",
+     "whd20240318#1 H_AFTER_7PM",
+     "whd20240318#1 H_AFTER_9PM",
+     "whd20220118#0 AGE_UNDER_14",
+     "whd20220118#1 H_GT8_NONSCHOOL_DAY",
+     "whd20220118#1 H_GT18_SCHOOL_WEEK",
+     "whd20220118#1 H_AFTER_7PM",
+     "whd20250616#1 AGE_UNDER_14"
+    ]
+   },
+   "plain_llm_baseline": {
+    "facts": 28,
+    "tp": 41,
+    "fp": 3,
+    "fn": 0,
+    "precision": {
+     "p": 0.9318181818181818,
+     "lo": 0.8177467866338279,
+     "hi": 0.9765410298271597,
+     "k": 41,
+     "n": 44
+    },
+    "recall": {
+     "p": 1,
+     "lo": 0.9143295511310926,
+     "hi": 1,
+     "k": 41,
+     "n": 41
+    },
+    "f1": 0.9647058823529412,
+    "fully_found": {
+     "p": 1,
+     "lo": 0.7574992425007574,
+     "hi": 1,
+     "k": 12,
+     "n": 12
+    },
+    "false_alarms": [
+     "whd20211216-0#3 H_AFTER_7PM",
+     "whd20220118#1 AGE_UNDER_14",
+     "whd20231010#0 T_POWER_MACHINERY"
+    ],
+    "misses": []
+   }
+  },
+  "covered": {
+   "app_rules_only": {
+    "facts": 25,
+    "tp": 33,
+    "fp": 2,
+    "fn": 0,
+    "precision": {
+     "p": 0.9428571428571428,
+     "lo": 0.8139261926062996,
+     "hi": 0.984187170385956,
+     "k": 33,
+     "n": 35
+    },
+    "recall": {
+     "p": 1,
+     "lo": 0.8957265699643882,
+     "hi": 1,
+     "k": 33,
+     "n": 33
+    },
+    "f1": 0.9705882352941176,
+    "fully_found": {
+     "p": 1,
+     "lo": 0.7224598312333834,
+     "hi": 1,
+     "k": 10,
+     "n": 10
+    },
+    "false_alarms": [
+     "whd20211216-0#0 H_AFTER_7PM",
+     "whd20211216-0#3 H_AFTER_7PM"
+    ],
+    "misses": []
+   },
+   "hybrid_verified": {
+    "facts": 25,
+    "tp": 26,
+    "fp": 2,
+    "fn": 7,
+    "precision": {
+     "p": 0.9285714285714286,
+     "lo": 0.7735426157408214,
+     "hi": 0.9801883525522292,
+     "k": 26,
+     "n": 28
+    },
+    "recall": {
+     "p": 0.7878787878787878,
+     "lo": 0.6224802241287064,
+     "hi": 0.8932411343356381,
+     "k": 26,
+     "n": 33
+    },
+    "f1": 0.8524590163934426,
+    "fully_found": {
+     "p": 0.5,
+     "lo": 0.23658959361548731,
+     "hi": 0.7634104063845126,
+     "k": 5,
+     "n": 10
+    },
+    "false_alarms": [
+     "whd20211201-0#1 T_BAKING_COOKING",
+     "whd20211216-0#3 H_AFTER_7PM"
+    ],
+    "misses": [
+     "whd20211007#0 T_POWER_MACHINERY",
+     "whd20211007#1 H_DURING_SCHOOL",
+     "whd20211201-0#1 T_DOUGH_MIXER",
+     "whd20211216-0#3 H_AFTER_9PM",
+     "whd20230424#1 T_BAKING_COOKING",
+     "whd20240318#1 H_AFTER_7PM",
+     "whd20240318#1 H_AFTER_9PM"
+    ]
+   },
+   "hybrid_plus_code_found": {
+    "facts": 25,
+    "tp": 26,
+    "fp": 2,
+    "fn": 7,
+    "precision": {
+     "p": 0.9285714285714286,
+     "lo": 0.7735426157408214,
+     "hi": 0.9801883525522292,
+     "k": 26,
+     "n": 28
+    },
+    "recall": {
+     "p": 0.7878787878787878,
+     "lo": 0.6224802241287064,
+     "hi": 0.8932411343356381,
+     "k": 26,
+     "n": 33
+    },
+    "f1": 0.8524590163934426,
+    "fully_found": {
+     "p": 0.5,
+     "lo": 0.23658959361548731,
+     "hi": 0.7634104063845126,
+     "k": 5,
+     "n": 10
+    },
+    "false_alarms": [
+     "whd20211201-0#1 T_BAKING_COOKING",
+     "whd20211216-0#3 H_AFTER_7PM"
+    ],
+    "misses": [
+     "whd20211007#0 T_POWER_MACHINERY",
+     "whd20211007#1 H_DURING_SCHOOL",
+     "whd20211201-0#1 T_DOUGH_MIXER",
+     "whd20211216-0#3 H_AFTER_9PM",
+     "whd20230424#1 T_BAKING_COOKING",
+     "whd20240318#1 H_AFTER_7PM",
+     "whd20240318#1 H_AFTER_9PM"
+    ]
+   },
+   "plain_llm_baseline": {
+    "facts": 25,
+    "tp": 33,
+    "fp": 2,
+    "fn": 0,
+    "precision": {
+     "p": 0.9428571428571428,
+     "lo": 0.8139261926062996,
+     "hi": 0.984187170385956,
+     "k": 33,
+     "n": 35
+    },
+    "recall": {
+     "p": 1,
+     "lo": 0.8957265699643882,
+     "hi": 1,
+     "k": 33,
+     "n": 33
+    },
+    "f1": 0.9705882352941176,
+    "fully_found": {
+     "p": 1,
+     "lo": 0.7224598312333834,
+     "hi": 1,
+     "k": 10,
+     "n": 10
+    },
+    "false_alarms": [
+     "whd20211216-0#3 H_AFTER_7PM",
+     "whd20231010#0 T_POWER_MACHINERY"
+    ],
+    "misses": []
+   }
+  }
+ },
+ "facts": [
+  {
+   "case_id": "whd20230405-0",
+   "fact_idx": 0,
+   "age": "15",
+   "labels": [
+    "T_SAWMILL_WOOD"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [
+    "US.under18.HO4.forestry_logging_sawmill",
+    "US.under18.HO5.woodworking_machines",
+    "US.14-15.banned.power_machinery",
+    "US.14-15.banned.manufacturing_mining_processing",
+    "US.under18.HO14.saws_and_cutting_discs"
+   ],
+   "asks": [
+    "US.under18.HO4.forestry_logging_sawmill",
+    "US.under18.HO5.woodworking_machines",
+    "US.14-15.banned.power_machinery",
+    "US.14-15.banned.manufacturing_mining_processing",
+    "US.under18.HO14.saws_and_cutting_discs"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230405-0",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [
+    "H_BEFORE_7AM",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "app": [
+    "H_GT40_NONSCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_BEFORE_7AM"
+   ],
+   "verified": [
+    "H_BEFORE_7AM",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_BEFORE_7AM",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "proposals": [
+    "US.14-15.time.default",
+    "US.14-15.time.summer",
+    "OH.under16.time.earliest",
+    "US.14-15.hours.day.non_school_day",
+    "OH.under16.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "OH.under16.hours.week.non_school_week"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211007",
+   "fact_idx": 0,
+   "age": "14",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "app": [
+    "T_POWER_MACHINERY"
+   ],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [
+    "US.14-15.banned.power_machinery"
+   ],
+   "asks": [
+    "US.14-15.banned.power_machinery"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211007",
+   "fact_idx": 1,
+   "age": "14",
+   "labels": [
+    "H_DURING_SCHOOL"
+   ],
+   "app": [
+    "H_DURING_SCHOOL"
+   ],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.week.school_week"
+   ],
+   "asks": [
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.week.school_week"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20240109-2",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_DURING_SCHOOL"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 0,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20240109-2",
+   "fact_idx": 1,
+   "age": "15",
+   "labels": [
+    "T_BAKING_COOKING",
+    "T_FRYER"
+   ],
+   "app": [
+    "T_BAKING_COOKING"
+   ],
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "proposals": [
+    "US.14-15.banned.baking_and_most_cooking",
+    "US.14-15.banned.fryer_manual_broiler_rotisserie"
+   ],
+   "asks": [
+    "US.14-15.banned.fryer_manual_broiler_rotisserie"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211201-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "T_BAKING_COOKING"
+   ],
+   "app": [
+    "T_BAKING_COOKING"
+   ],
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "proposals": [
+    "US.14-15.banned.baking_and_most_cooking",
+    "US.under18.HO11.bakery_machines"
+   ],
+   "asks": [
+    "US.under18.HO11.bakery_machines"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211201-0",
+   "fact_idx": 1,
+   "age": "14-17",
+   "labels": [
+    "T_DOUGH_MIXER"
+   ],
+   "app": [
+    "T_DOUGH_MIXER"
+   ],
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "proposals": [
+    "US.14-15.banned.food_slicer_mixer",
+    "US.under18.HO11.bakery_machines",
+    "US.14-15.banned.power_machinery",
+    "US.14-15.banned.baking_and_most_cooking",
+    "US.under18.HO11.bakery_machines"
+   ],
+   "asks": [
+    "US.14-15.banned.food_slicer_mixer",
+    "US.under18.HO11.bakery_machines",
+    "US.14-15.banned.power_machinery",
+    "US.under18.HO11.bakery_machines"
+   ],
+   "dropped": [],
+   "ran": 2,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211201-0",
+   "fact_idx": 2,
+   "age": "17",
+   "labels": [
+    "T_DRIVING"
+   ],
+   "app": [
+    "T_DRIVING"
+   ],
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "proposals": [
+    "US.under18.HO2.driving"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211201-0",
+   "fact_idx": 3,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "app": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "verified": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "proposals": [
+    "US.14-15.time.default",
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211216-0",
+   "fact_idx": 0,
+   "age": "under 16",
+   "labels": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "app": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "verified": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.outside_school"
+   ],
+   "asks": [
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211216-0",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "app": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "verified": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "proposals": [
+    "US.14-15.hours.day.non_school_day"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211216-0",
+   "fact_idx": 2,
+   "age": "under 16",
+   "labels": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "app": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "verified": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "proposals": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20211216-0",
+   "fact_idx": 3,
+   "age": "under 16",
+   "labels": [
+    "H_AFTER_9PM"
+   ],
+   "app": [
+    "H_AFTER_9PM",
+    "H_AFTER_7PM"
+   ],
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "proposals": [
+    "US.14-15.time.default",
+    "US.14-15.time.summer"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230222-2",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_BEFORE_7AM",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "app": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "verified": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "proposals": [
+    "US.14-15.time.default",
+    "US.14-15.hours.day.school_day",
+    "PA.14-15.school_in_session",
+    "US.14-15.hours.outside_school"
+   ],
+   "asks": [
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230222-2",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_9PM"
+   ],
+   "app": [
+    "H_AFTER_9PM"
+   ],
+   "verified": [
+    "H_AFTER_9PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_9PM"
+   ],
+   "proposals": [
+    "US.14-15.time.summer",
+    "PA.14-15.not_in_session"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230222-2",
+   "fact_idx": 2,
+   "age": "14-15",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "app": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "verified": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "PA.14-15.not_in_session",
+    "PA.14-15.school_in_session"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230222-2",
+   "fact_idx": 3,
+   "age": "under 16",
+   "labels": [
+    "T_FRYER"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [
+    "US.14-15.banned.fryer_manual_broiler_rotisserie",
+    "US.14-15.banned.baking_and_most_cooking"
+   ],
+   "asks": [
+    "US.14-15.banned.fryer_manual_broiler_rotisserie",
+    "US.14-15.banned.baking_and_most_cooking"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230424",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": true,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230424",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [
+    "T_BAKING_COOKING"
+   ],
+   "app": [
+    "T_BAKING_COOKING"
+   ],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [
+    "US.14-15.banned.baking_and_most_cooking",
+    "US.14-15.banned.power_machinery"
+   ],
+   "asks": [
+    "US.14-15.banned.baking_and_most_cooking",
+    "US.14-15.banned.power_machinery"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20240318",
+   "fact_idx": 0,
+   "age": "under 16",
+   "labels": [
+    "T_MEAT_SLICER"
+   ],
+   "app": [
+    "T_MEAT_SLICER"
+   ],
+   "verified": [
+    "T_MEAT_SLICER"
+   ],
+   "with_code_found": [
+    "T_MEAT_SLICER"
+   ],
+   "proposals": [
+    "US.under18.HO10.meat_slicer_or_meat_machines",
+    "US.14-15.banned.food_slicer_mixer",
+    "US.14-15.banned.power_machinery"
+   ],
+   "asks": [
+    "US.14-15.banned.power_machinery"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20240318",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "app": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "verified": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.hours.day.school_day",
+    "US.14-15.time.default",
+    "US.14-15.time.summer"
+   ],
+   "asks": [
+    "US.14-15.time.default",
+    "US.14-15.time.summer"
+   ],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20230329-0",
+   "fact_idx": 0,
+   "age": "17",
+   "labels": [
+    "T_FORKLIFT"
+   ],
+   "app": [
+    "T_FORKLIFT"
+   ],
+   "verified": [
+    "T_FORKLIFT"
+   ],
+   "with_code_found": [
+    "T_FORKLIFT"
+   ],
+   "proposals": [
+    "US.under18.HO7.forklift_crane_hoist"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20220517",
+   "fact_idx": 0,
+   "age": "16-17",
+   "labels": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "app": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "verified": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "with_code_found": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "proposals": [
+    "US.under18.HO12.baler_compactor_paper_machines"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20220517",
+   "fact_idx": 1,
+   "age": "15",
+   "labels": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "app": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "verified": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week"
+   ],
+   "asks": [],
+   "dropped": [],
+   "ran": 1,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20220118",
+   "fact_idx": 0,
+   "age": "12",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 0,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20220118",
+   "fact_idx": 1,
+   "age": "12",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 0,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20250616",
+   "fact_idx": 0,
+   "age": "minors (age not stated)",
+   "labels": [
+    "T_MEAT_SLICER",
+    "T_TRASH_COMPACTOR"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 0,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20250616",
+   "fact_idx": 1,
+   "age": "13",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 0,
+   "unreadable": false,
+   "errors": []
+  },
+  {
+   "case_id": "whd20231010",
+   "fact_idx": 0,
+   "age": "15-17",
+   "labels": [],
+   "app": [],
+   "verified": [],
+   "with_code_found": [],
+   "proposals": [],
+   "asks": [],
+   "dropped": [],
+   "ran": 2,
+   "unreadable": true,
+   "errors": []
+  }
+ ]
+}

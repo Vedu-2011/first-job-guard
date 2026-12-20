@@ -16,6 +16,11 @@ const SUMMER_WEEK = ["2027-07-12", "2027-07-13", "2027-07-14", "2027-07-15", "20
 const APPROX_MINUTES = 30;
 const APPROX_HOURS = 0.5;
 const DAY_MIN = 1440;
+/** Rule check type -> the evidence kind the engine reports for it. */
+const KIND_OF: Record<string, string> = {
+  max_hours_day: "daily_hours", max_hours_week: "weekly_hours", time_window: "time_window",
+  outside_school_hours: "school_hours", banned_task: "task", hazardous_task: "task", max_days_week: "days_week",
+};
 
 type Kind = NonNullable<Finding["evidence"]["kind"]>;
 const ALL_KINDS: Kind[] = ["daily_hours", "work_plus_school", "weekly_hours", "days_week", "time_window", "school_hours", "task", "meal"];
@@ -160,7 +165,8 @@ function addDays(iso: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** Engine "may break" findings that rest only on stated facts. Keyed by rule id. */
+/** Engine "may break" findings that rest only on stated facts. Keyed by rule id + what was checked, so one rule
+ *  can prove several things (e.g. a state rule that covers both the clock hours and the daily hours). */
 function provenFindings(profile: Profile, built: Built[], school: boolean): Map<string, Finding> {
   const out = new Map<string, Finding>();
   if (!built.length) return out;
@@ -171,8 +177,9 @@ function provenFindings(profile: Profile, built: Built[], school: boolean): Map<
     return out;
   }
   for (const f of findings) {
-    if (f.verdict !== "may_break" || out.has(f.rule_id)) continue;
-    if (supported(f, built)) out.set(f.rule_id, f);
+    const key = `${f.rule_id}|${f.evidence.kind ?? ""}|${String(f.evidence.limit ?? "")}`;
+    if (f.verdict !== "may_break" || out.has(key)) continue;
+    if (supported(f, built)) out.set(key, f);
   }
   return out;
 }
@@ -184,8 +191,29 @@ function intersect(maps: Map<string, Finding>[]): Map<string, Finding> {
   return out;
 }
 
+/**
+ * A shift whose start, end and hours don't fit together (e.g. "before 7 a.m., more than 3 hours, after 7 p.m."
+ * folded into one 07:00–19:00 entry) is several facts, not one shift. Code splits it into one piece per fact on
+ * separate days, so no rule fires on a 12-hour span nobody described.
+ */
+export function splitIfInconsistent(s: StoryShift): StoryShift[] {
+  if (!s.start || !s.end || s.hours === null) return [s];
+  const raw = toMin(s.end) - toMin(s.start);
+  const span = raw > 0 ? raw : raw + DAY_MIN;
+  const want = s.hours * 60;
+  const fits = s.hours_q === "more_than" ? span >= want && span - want <= 4 * 60 : Math.abs(span - want) <= APPROX_MINUTES;
+  if (fits) return [s];
+  const piece = { ...s, weekday: null, date: null };
+  return [
+    { ...piece, end: null, hours: null },
+    { ...piece, start: null, hours: null },
+    { ...piece, start: null, end: null },
+  ];
+}
+
 /** Check one story read for one profile. Pure: no AI, no network. */
-export function verifyStory(profile: Profile, read: StoryRead): HybridResult {
+export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
+  const read: StoryRead = { ...input, shifts: input.shifts.flatMap(splitIfInconsistent) };
   const school = read.school_in_session ?? profile.school_in_session;
   const needsBoth = school && read.shifts.some((s) => !s.date && !s.weekday && s.school_day === null && (s.start || s.end || s.hours !== null));
   const scenarios = needsBoth ? [true, false] : [school];
@@ -196,7 +224,7 @@ export function verifyStory(profile: Profile, read: StoryRead): HybridResult {
     if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, f);
     return { built, proven };
   });
-  const proven = intersect(runs.map((r) => r.proven));
+  const proven = [...intersect(runs.map((r) => r.proven)).values()];
 
   const rules = new Map(candidateRules(profile).map((r) => [r.id, r]));
   const verified: Finding[] = [];
@@ -211,9 +239,16 @@ export function verifyStory(profile: Profile, read: StoryRead): HybridResult {
       dropped.push({ rule_id: p.rule_id, relied_on: p.relied_on });
       continue;
     }
-    const f = proven.get(p.rule_id);
-    if (f) {
-      verified.push(f);
+    // The proposed rule itself, or a stricter rule of the same kind the engine used in its place (the engine
+    // keeps only the strictest rule per check, e.g. a state limit instead of the federal one). Either way the
+    // finding shown is code's own, with its own law link.
+    const own = proven.filter((f) => f.rule_id === p.rule_id);
+    // Tasks never stand in for each other: a fryer proposal is not proven by a slicer finding.
+    const kind = KIND_OF[rule.check.type];
+    const stricter = own.length || kind === "task" ? [] : proven.filter((f) => f.evidence.kind === kind);
+    const hits = own.length ? own : stricter;
+    if (hits.length) {
+      for (const f of hits) if (!verified.includes(f)) verified.push(f);
       continue;
     }
     const q = questionFor(rule);
@@ -222,6 +257,6 @@ export function verifyStory(profile: Profile, read: StoryRead): HybridResult {
       question: q.en, question_es: q.es, relied_on: p.relied_on, source_url: rule.url,
     });
   }
-  const codeFound = [...proven.values()].filter((f) => !seen.has(f.rule_id));
+  const codeFound = proven.filter((f) => !verified.includes(f));
   return { verified, codeFound, ask, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth };
 }

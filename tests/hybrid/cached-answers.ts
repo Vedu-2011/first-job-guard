@@ -10,6 +10,17 @@ const read = (o: Partial<StoryRead>): StoryRead => ({
 });
 
 export const CACHED: Record<string, StoryRead> = {
+  // "worked before 7 a.m., more than 3 hours a day and after 7 p.m. on school days" — real dev answer (job 040):
+  // the AI folded three facts into one 07:00–19:00 shift
+  folded: read({
+    school_in_session: true,
+    shifts: [shift({ start: "07:00", start_q: "before", end: "19:00", end_q: "after", hours: 3, hours_q: "more_than", school_day: true })],
+    proposals: [
+      { rule_id: "US.14-15.time.default", relied_on: "before 7 a.m. ... after 7 p.m." },
+      { rule_id: "US.14-15.hours.day.school_day", relied_on: "more than 3 hours per day" },
+      { rule_id: "US.14-15.hours.outside_school", relied_on: "on school days" },
+    ],
+  }),
   // "my manager has me close every Friday till 11"
   fridayClose: read({
     shifts: [shift({ weekday: "fri", end: "23:00" })],

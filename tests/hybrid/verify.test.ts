@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { verifyStory } from "@/lib/hybrid/verify";
+import { splitIfInconsistent, verifyStory } from "@/lib/hybrid/verify";
 import { candidateRules, questionFor } from "@/lib/hybrid/catalog";
 import { handleStory, storySystem } from "@/lib/ai/story";
 import type { ParseClient } from "@/lib/ai/read";
@@ -10,12 +10,29 @@ const teen = { age_band: "14-15" as const, state: "", school_in_session: true };
 const ids = (fs: { rule_id: string }[]) => fs.map((f) => f.rule_id);
 
 describe("hybrid: code verifies every AI proposal", () => {
+  test("a shift that folds several facts together is split, so no rule fires on a 12-hour span nobody described", () => {
+    expect(splitIfInconsistent(CACHED.folded.shifts[0])).toHaveLength(3);
+    expect(splitIfInconsistent({ ...CACHED.folded.shifts[0], start: "16:00", end: "20:00", hours: 4, hours_q: "exact" })).toHaveLength(1);
+    const r = verifyStory(teen, CACHED.folded);
+    expect([...new Set(ids(r.verified))].sort()).toEqual(["US.14-15.hours.day.school_day", "US.14-15.time.default"]);
+    expect(r.verified.map((f) => f.evidence.limit).sort()).toEqual([1140, 3, 420].sort());
+    expect(ids(r.ask)).toEqual(["US.14-15.hours.outside_school"]);
+    expect(ids(r.codeFound)).not.toContain("US.14-15.hours.outside_school");
+  });
+
   test("closing till 11 on a Friday is verified by the engine, with the law link", () => {
     const r = verifyStory(teen, CACHED.fridayClose);
     expect(ids(r.verified)).toEqual(["US.14-15.time.default"]);
     expect(r.verified[0].verdict).toBe("may_break");
     expect(r.verified[0].source_url).toMatch(/^https:\/\//);
     expect(r.ask).toEqual([]);
+  });
+
+  test("a state rule stricter than the proposed federal one proves it: one finding per thing checked", () => {
+    const r = verifyStory({ ...teen, state: "PA" }, CACHED.folded);
+    const kinds = r.verified.map((f) => f.evidence.kind).sort();
+    expect(kinds).toEqual(["daily_hours", "time_window", "time_window"]);
+    expect(r.verified.every((f) => f.verdict === "may_break")).toBe(true);
   });
 
   test("the AI can't create a finding: an over-eager proposal becomes a question", () => {

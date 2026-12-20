@@ -1,0 +1,1325 @@
+{
+ "baafe8fe7145166d0be9d86d6961eab48536f7a48acf80d970ac196acee74f2f": {
+  "tag": "dev:whd20211007:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3937,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 146,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.018667999999999997,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "other"
+   ],
+   "other_tasks": [
+    "operated power-driven machinery",
+    "assisting with auto repairs"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.banned.power_machinery",
+     "relied_on": "operated power-driven machinery"
+    }
+   ]
+  }
+ },
+ "59f88072b7e6c95fc82217e7f9f725ea521e2847f6338e17112308682a567ccb": {
+  "tag": "dev:whd20230405-0:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4286,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 332,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.023784,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "other"
+   ],
+   "other_tasks": [
+    "operating a sawmill (powered wood processing machine)"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.under18.HO4.forestry_logging_sawmill",
+     "relied_on": "worked in the operation of a sawmill"
+    },
+    {
+     "rule_id": "US.under18.HO5.woodworking_machines",
+     "relied_on": "a powered wood processing machine"
+    },
+    {
+     "rule_id": "US.14-15.banned.power_machinery",
+     "relied_on": "a powered wood processing machine"
+    },
+    {
+     "rule_id": "US.14-15.banned.manufacturing_mining_processing",
+     "relied_on": "sawmill (a powered wood processing machine)"
+    },
+    {
+     "rule_id": "US.under18.HO14.saws_and_cutting_discs",
+     "relied_on": "operation of a sawmill"
+    }
+   ]
+  }
+ },
+ "a114e21467a8e42a4a0c7610c0e913622e9ec5f4bbe00762c35608addc336a68": {
+  "tag": "dev:whd20211007:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3925,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 159,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.018879999999999997,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": true,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "worked while school was in session"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "worked while school was in session"
+    }
+   ]
+  }
+ },
+ "1395eaf57ea7c3ed499ba97f2f16e6ce219b71cc1f5e15dad6c2ed5253a0f48c": {
+  "tag": "dev:whd20230405-0:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4300,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 438,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.02596,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": "07:00",
+     "start_q": "before",
+     "end": null,
+     "end_q": "exact",
+     "hours": 8,
+     "hours_q": "more_than",
+     "school_day": false
+    }
+   ],
+   "week_hours": 40,
+   "week_hours_q": "more_than",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "worked before 7 a.m."
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "worked before 7 a.m."
+    },
+    {
+     "rule_id": "OH.under16.time.earliest",
+     "relied_on": "worked before 7 a.m."
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "more than 8 hours on non-school days"
+    },
+    {
+     "rule_id": "OH.under16.hours.day.non_school_day",
+     "relied_on": "more than 8 hours on non-school days"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "more than 40 hours in a non-school week"
+    },
+    {
+     "rule_id": "OH.under16.hours.week.non_school_week",
+     "relied_on": "more than 40 hours in a non-school week"
+    }
+   ]
+  }
+ },
+ "82c1ea46a254c393caaa51eee7f76c12ff6e278d53256b44ad92bf35b108b874": {
+  "tag": "dev:whd20211201-0:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3923,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 165,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.018992,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "baking"
+   ],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "relied_on": "did baking activities"
+    },
+    {
+     "rule_id": "US.under18.HO11.bakery_machines",
+     "relied_on": "did baking activities"
+    }
+   ]
+  }
+ },
+ "8f9497e07caeb4dd03456f98ef72a06d4cfdda76cbfc1c274d32dbe30853da0c": {
+  "tag": "dev:whd20240109-2:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3941,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 206,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.019884,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "baking",
+    "cooking_grill_fryer"
+   ],
+   "other_tasks": [
+    "oven",
+    "manual grease fryer"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "relied_on": "used an oven for baking biscuits"
+    },
+    {
+     "rule_id": "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "relied_on": "a manual grease fryer"
+    }
+   ]
+  }
+ },
+ "d031c218c6bf90f4ee14f91446a2c4b21a4e92f5e6f8a042c2399f1a80357ce9": {
+  "tag": "dev:whd20211201-0:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3929,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 271,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.021136000000000002,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "baking"
+   ],
+   "other_tasks": [
+    "pizza dough mixer"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.banned.food_slicer_mixer",
+     "relied_on": "operated a pizza dough mixer"
+    },
+    {
+     "rule_id": "US.under18.HO11.bakery_machines",
+     "relied_on": "operated a pizza dough mixer"
+    },
+    {
+     "rule_id": "US.14-15.banned.power_machinery",
+     "relied_on": "operated a pizza dough mixer"
+    },
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "relied_on": "pizza dough mixer"
+    }
+   ]
+  }
+ },
+ "b1839c9448d2069563de094146e42e0392094798ebe3f58f79786767d52dc778": {
+  "tag": "dev:whd20211201-0:2:16-17",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3089,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 128,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.014915999999999999,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "driving"
+   ],
+   "other_tasks": [
+    "delivery"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.under18.HO2.driving",
+     "relied_on": "employed as a delivery driver"
+    }
+   ]
+  }
+ },
+ "bed190b7e39661f0e5827c891c2f6ac4cae50b83430677244c114baff2a85a9e": {
+  "tag": "dev:whd20211201-0:1:16-17",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3091,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 139,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.015144000000000001,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "baking"
+   ],
+   "other_tasks": [
+    "pizza dough mixer"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.under18.HO11.bakery_machines",
+     "relied_on": "operated a pizza dough mixer"
+    }
+   ]
+  }
+ },
+ "f696150afb8a438a6ac900700046ade0c6654666a91f7a06cbb7afd079ae1c3f": {
+  "tag": "dev:whd20211201-0:3:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3955,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 271,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.021240000000000002,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "after",
+     "hours": 3,
+     "hours_q": "more_than",
+     "school_day": true
+    }
+   ],
+   "week_hours": 18,
+   "week_hours_q": "more_than",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "scheduled to work after 7 p.m."
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "more than 3 hours on a school day"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "more than 18 hours in a school week"
+    }
+   ]
+  }
+ },
+ "12dccaaab9b1fa5052394304e646f38fd4d969f7f16ae27c185814797a7032ac": {
+  "tag": "dev:whd20211216-0:2:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3929,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 126,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.018236000000000002,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": true,
+   "shifts": [],
+   "week_hours": 24,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "worked 24 hours in a school week"
+    }
+   ]
+  }
+ },
+ "c6ae271bc24d2e06f167d4ec3f5a9d0d7bb00782a50699aed60877a62efec7d4": {
+  "tag": "dev:whd20211216-0:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3930,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 190,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.01952,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": null,
+     "end_q": "exact",
+     "hours": 9,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "worked 9 hours on non-school days"
+    }
+   ]
+  }
+ },
+ "27269603fb6ca0392d722fb3cc777ac7cde28e17ab992d62e490aa1286e67e18": {
+  "tag": "dev:whd20211216-0:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3932,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 234,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.020408,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": null,
+     "end_q": "exact",
+     "hours": 6,
+     "hours_q": "exact",
+     "school_day": true
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "worked as many as 6 hours on a school day"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "worked as many as 6 hours on a school day"
+    }
+   ]
+  }
+ },
+ "cc784aa6965eef065833b023b505ba0dab9485769acdb473ae45c8620dba45f9": {
+  "tag": "dev:whd20211216-0:3:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3936,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 229,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.020324,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": "23:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": null
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "worked as late as 11 p.m."
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "worked as late as 11 p.m. (season not stated)"
+    }
+   ]
+  }
+ },
+ "b59e223ab24fcf1bd287c480dd3cda6cdfa6afcc2a88cffd8baed811d4ddc86b": {
+  "tag": "dev:whd20230222-2:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4088,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 250,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.021352,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "after",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": null
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "worked later than 9 p.m. on days between June 1 and Labor Day"
+    },
+    {
+     "rule_id": "PA.14-15.not_in_session",
+     "relied_on": "worked later than 9 p.m. on days between June 1 and Labor Day"
+    }
+   ]
+  }
+ },
+ "47d82ebe3077e246eb03df66764529feb12ffc1c5a3fbda0db4d69e97ed115af": {
+  "tag": "dev:whd20230222-2:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4095,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 347,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.02332,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": "07:00",
+     "start_q": "before",
+     "end": "19:00",
+     "end_q": "after",
+     "hours": 3,
+     "hours_q": "more_than",
+     "school_day": true
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "worked before 7 a.m. ... and after 7 p.m. on school days"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "more than 3 hours per day ... on school days"
+    },
+    {
+     "rule_id": "PA.14-15.school_in_session",
+     "relied_on": "worked before 7 a.m., more than 3 hours per day and after 7 p.m. on school days"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "more than 3 hours per day ... on school days"
+    }
+   ]
+  }
+ },
+ "beb3dfcbaf219146d425438874e2bcc887cf3623574ed1744924bb18e2b972ac": {
+  "tag": "dev:whd20230424:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3944,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 84,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.017456,
+  "parsed": {
+   "readable": false,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": []
+  }
+ },
+ "02b56181d61e2691cb67c241a33f84145048f8ebab239a7cbc6ca0fa79c7d85c": {
+  "tag": "dev:whd20230222-2:3:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4075,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 184,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.019979999999999998,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "relied_on": "nine workers operated deep fryers"
+    },
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "relied_on": "nine workers operated deep fryers"
+    }
+   ]
+  }
+ },
+ "19df39f75bd7c1e288949a7acd3a0e728e3aa5f516a2990a8cf93e38f3996c4d": {
+  "tag": "dev:whd20230222-2:2:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4096,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 329,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.022964,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": null,
+     "end_q": "exact",
+     "hours": 8,
+     "hours_q": "more_than",
+     "school_day": false
+    }
+   ],
+   "week_hours": 18,
+   "week_hours_q": "more_than",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "worked more than 8 hours on a non-school day"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "more than 18 hours a week during a regular school week"
+    },
+    {
+     "rule_id": "PA.14-15.not_in_session",
+     "relied_on": "worked more than 8 hours on a non-school day"
+    },
+    {
+     "rule_id": "PA.14-15.school_in_session",
+     "relied_on": "more than 18 hours a week during a regular school week"
+    }
+   ]
+  }
+ },
+ "1797851b243880b29acc3ce0eae37255126225a1134e0063a1a6df7516000109": {
+  "tag": "dev:whd20230424:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3934,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 195,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.019636,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [
+    "operating sandwich oven (by three workers, not clearly the writer)"
+   ],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "relied_on": "three workers operated an oven used to make sandwiches"
+    },
+    {
+     "rule_id": "US.14-15.banned.power_machinery",
+     "relied_on": "operated an oven"
+    }
+   ]
+  }
+ },
+ "78b8e890f1198f1e7385895afcc367de423949e03b4271e09f70d64f396812ca": {
+  "tag": "dev:whd20240318:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3932,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 227,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.020268,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "food_slicer"
+   ],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "relied_on": "operated power-driven meat slicers"
+    },
+    {
+     "rule_id": "US.14-15.banned.food_slicer_mixer",
+     "relied_on": "operated power-driven meat slicers"
+    },
+    {
+     "rule_id": "US.14-15.banned.power_machinery",
+     "relied_on": "power-driven meat slicers"
+    }
+   ]
+  }
+ },
+ "0f0886e3b6f29cce18509a3e61b8dd5ffd386e592a516bb450d1019f51913d4c": {
+  "tag": "dev:whd20230329-0:0:16-17",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3228,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 130,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.015512,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "forklift"
+   ],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.under18.HO7.forklift_crane_hoist",
+     "relied_on": "operated a forklift"
+    }
+   ]
+  }
+ },
+ "e44e12a975f2f895c01eb2fd4aea5e4f1bb59070a0a6acadd2ef3eb4734433d9": {
+  "tag": "dev:whd20240318:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3996,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 432,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.024624,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": null,
+     "end_q": "exact",
+     "hours": 8,
+     "hours_q": "more_than",
+     "school_day": false
+    },
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": null,
+     "end_q": "exact",
+     "hours": 3,
+     "hours_q": "more_than",
+     "school_day": true
+    }
+   ],
+   "week_hours": 18,
+   "week_hours_q": "more_than",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "worked more than 8 hours on a non-school day"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "more than 18 hours during a school week"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "more than 3 hours on a school day"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "after 7 p.m. (Labor Day to May 31)"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "after 9 p.m. between June 1 and Labor Day"
+    }
+   ]
+  }
+ },
+ "2a92325ee59aa63b5ecda5345db8e09be32e02a579f44d2a2d750db20879b6ed": {
+  "tag": "dev:whd20220517:0:16-17",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3105,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 154,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.0155,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [
+    "baler_compactor"
+   ],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.under18.HO12.baler_compactor_paper_machines",
+     "relied_on": "three workers loaded a trash compactor with the keys in the machine to allow operation"
+    }
+   ]
+  }
+ },
+ "ebb8c266b46e9ff6683b248c649c2c3eab0555e6fc8b634110fafc1efd466fe1": {
+  "tag": "dev:whd20231010:0:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3946,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 84,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.017464,
+  "parsed": {
+   "readable": false,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": []
+  }
+ },
+ "948a055bdebb0007b41655cb2ae1e6346c7f5f200f6b46b8602ea4cbaa0fc550": {
+  "tag": "dev:whd20220517:1:14-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3941,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 231,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.020384,
+  "parsed": {
+   "readable": true,
+   "age": null,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": null,
+     "date": null,
+     "start": null,
+     "start_q": "exact",
+     "end": null,
+     "end_q": "exact",
+     "hours": 3,
+     "hours_q": "more_than",
+     "school_day": true
+    }
+   ],
+   "week_hours": 18,
+   "week_hours_q": "more_than",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "worked more than three hours on a school day"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "more than 18 hours during a school week"
+    }
+   ]
+  }
+ },
+ "3e3beeba184ff99408e2a10ec3725c45ae25b1f2ec22a979faf014f2012b80e7": {
+  "tag": "dev:whd20231010:0:16-17",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 3108,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 84,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.014112,
+  "parsed": {
+   "readable": false,
+   "age": null,
+   "school_in_session": null,
+   "shifts": [],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": null,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": []
+  }
+ }
+}
