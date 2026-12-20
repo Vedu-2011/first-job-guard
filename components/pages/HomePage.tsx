@@ -96,7 +96,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="stat" aria-label="Child labor numbers">
+      <section className="stat stat-r2" aria-label="Child labor numbers">
         <div className="wrap-wide stat-grid">
           <p className="num tnum">
             <span className="sr-only">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</span>

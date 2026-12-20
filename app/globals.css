@@ -451,3 +451,10 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
   .how.is-pinned .tc-meta { margin-bottom: 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .clock-still { transition: none; } }
+
+/* round 2: the stat gets its own screen-sized statement (step 7 fix) */
+.stat.stat-r2 { padding: clamp(64px, 12vw, 180px) 0; }
+.stat.stat-r2 .stat-grid { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+.stat.stat-r2 .num { font-size: clamp(110px, 30vw, 420px); line-height: 0.82; letter-spacing: -0.06em; }
+.stat.stat-r2 .stat-text { font-size: clamp(26px, 3.6vw, 56px); max-width: 22ch; }
+.stat.stat-r2 .src { max-width: 70ch; }
