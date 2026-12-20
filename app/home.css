@@ -140,3 +140,11 @@ html.on-dark body::after { box-shadow: none; }
 
 /* near me: the dark number blocks sit inside the page column, so they need their own side padding and corners */
 section.stat { padding-inline: 22px; border-radius: var(--r); }
+
+/* ===== site-wide polish (components/Motion.tsx): the light under the cursor and the wipe between pages ===== */
+.cursor-light { position: fixed; left: 0; top: 0; z-index: 33; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; pointer-events: none;
+  visibility: hidden; background: radial-gradient(closest-side, rgb(255 236 170 / 0.5), rgb(255 190 60 / 0.16) 55%, transparent); mix-blend-mode: soft-light; will-change: transform; }
+.cursor-light.is-on { visibility: visible; }
+html.on-dark .cursor-light { background: radial-gradient(closest-side, rgb(255 170 40 / 0.3), rgb(255 140 0 / 0.1) 55%, transparent); mix-blend-mode: screen; }
+.route-wipe { position: fixed; inset: 0; z-index: 70; visibility: hidden; pointer-events: none; background: var(--vest); will-change: clip-path; }
+@media (prefers-reduced-motion: reduce) { .cursor-light, .route-wipe { display: none; } }
