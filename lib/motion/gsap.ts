@@ -34,8 +34,14 @@ export function introAllowed() {
   return typeof document !== "undefined" && document.documentElement.classList.contains("mw") && !prefersReducedMotion();
 }
 
+/** Fired once the hero intro is over (or skipped), so heavy work like the 3D scene can start without janking it. */
+export const INTRO_DONE_EVENT = "jg:intro-done";
+/** Fired when the live 3D clock has drawn its first frame. */
+export const CLOCK_READY_EVENT = "jg:clock-ready";
+
 export function endIntroWait() {
-  document.documentElement.classList.remove("mw");
+  document.documentElement.classList.remove("mw", "pl");
+  window.dispatchEvent(new Event(INTRO_DONE_EVENT));
 }
 
 /** Lines rise out of a mask and un-blur. Returns the SplitText so the caller can revert it. Never touches opacity (axe-safe). */

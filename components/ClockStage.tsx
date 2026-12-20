@@ -2,10 +2,11 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { prefersReducedMotion } from "@/lib/motion/gsap";
+import { CLOCK_READY_EVENT, INTRO_DONE_EVENT, prefersReducedMotion } from "@/lib/motion/gsap";
 
 const ClockScene = dynamic(() => import("./three/ClockScene"), { ssr: false, loading: () => null });
 const MIN_3D_WIDTH = 768;
+const INTRO_FALLBACK_MS = 2700; // the head script's safety timer is 2.6 s
 
 function webglOk() {
   try {
@@ -16,26 +17,46 @@ function webglOk() {
   }
 }
 
-/** The 3D time clock. A still picture paints first (and stays on phones, without WebGL, and with reduced motion);
- *  on wide screens the live scene loads after the page is idle and takes over once its first frame is drawn. */
+/** The 3D time clock. A still picture paints first (and stays on phones, without WebGL, and with reduced motion).
+ *  On wide screens the live scene loads once the intro has finished and the page is idle, inside `.clock-fly`,
+ *  which HomeMotion moves from the hero into the first "how it works" scene as you scroll (the bridge). */
 export function ClockStage() {
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
     if (window.innerWidth < MIN_3D_WIDTH || prefersReducedMotion() || !webglOk()) return;
-    const start = () => setLive(true);
-    const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 600 }) : window.setTimeout(start, 200);
+    let started = false;
+    let idle = 0;
+    const start = () => {
+      if (started) return;
+      started = true;
+      idle = window.requestIdleCallback ? window.requestIdleCallback(() => setLive(true), { timeout: 600 }) : window.setTimeout(() => setLive(true), 200);
+    };
+    const waiting = document.documentElement.classList.contains("mw");
+    const fallback = waiting ? window.setTimeout(start, INTRO_FALLBACK_MS) : 0;
+    if (waiting) window.addEventListener(INTRO_DONE_EVENT, start, { once: true });
+    else start();
     return () => {
+      window.removeEventListener(INTRO_DONE_EVENT, start);
+      window.clearTimeout(fallback);
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
       else window.clearTimeout(idle);
     };
   }, []);
 
+  useEffect(() => {
+    if (ready) window.dispatchEvent(new Event(CLOCK_READY_EVENT));
+  }, [ready]);
+
   return (
     <div className={`clock-stage${ready ? " is-live" : ""}`} aria-hidden="true">
       <Image className="clock-still" src="/3d/clock.png" alt="" width={720} height={720} loading="eager" sizes="(min-width: 768px) 34vw, 56vw" />
-      {live && <ClockScene onReady={() => setReady(true)} />}
+      {live && (
+        <div className="clock-fly">
+          <ClockScene onReady={() => setReady(true)} />
+        </div>
+      )}
     </div>
   );
 }

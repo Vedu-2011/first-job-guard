@@ -1,0 +1,130 @@
+"use client";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import { CLOCK_READY_EVENT, setupGsap } from "./gsap";
+
+/** Dim fill for words that have not been "read" yet. Only -webkit-text-fill-color changes, `color` stays full
+ *  contrast, so axe and screen readers always see the real color. */
+const DIM = "rgb(251 250 244 / 0.26)";
+const LIT = "rgb(251 250 244 / 1)";
+const CLOCK_SIZE_IN_SCENE = 0.5; // the clock arrives at half size where the first panel will appear
+const SEGMENT_VH = 0.75; // scroll length of one pinned step, in screen heights
+const HANDOVER = 0.7; // share of the first step the clock takes to shrink away
+
+function splitFill(el: HTMLElement, splits: SplitText[]) {
+  const s = SplitText.create(el, { type: "words", wordsClass: "w", aria: "none" });
+  splits.push(s);
+  setupGsap().set(s.words, { webkitTextFillColor: DIM });
+  return s.words as HTMLElement[];
+}
+
+/** Phones and tablets: each step title fills in word by word as it scrolls up the screen. */
+export function stepFills(splits: SplitText[]) {
+  const gsap = setupGsap();
+  document.querySelectorAll<HTMLElement>("[data-fill]").forEach((el) => {
+    const words = splitFill(el, splits);
+    gsap.to(words, { webkitTextFillColor: LIT, stagger: 0.1, ease: "none",
+      scrollTrigger: { trigger: el, start: "top 88%", end: "top 55%", scrub: 0.5 } });
+  });
+}
+
+/** The dark scene opens like a rounded window growing to full screen as it scrolls in. */
+export function frameWipe(sec: HTMLElement) {
+  setupGsap().fromTo(sec, { clipPath: "inset(7% 5% 0% 5% round 48px)" },
+    { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "top top", scrub: 0.4 } });
+}
+
+/**
+ * Wide screens: the "how it works" section pins; the 3D clock flies in from the hero, shrinks into the spot where the
+ * time card appears, and hands over to it (see clockBridge). Then the shift result and the drafted message slide up over it.
+ * Each step title fills word by word during its own segment. Returns a cleanup.
+ */
+export function pinnedScenes(sec: HTMLElement, splits: SplitText[]) {
+  const gsap = setupGsap();
+  sec.classList.add("is-pinned");
+  const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", sec);
+  const inner = panels.map((p) => p.querySelector<HTMLElement>("[data-tilt]") ?? p);
+  const steps = gsap.utils.toArray<HTMLElement>("[data-step]", sec);
+  const fills = gsap.utils.toArray<HTMLElement>("[data-fill]", sec).map((el) => splitFill(el, splits));
+  const setActive = (i: number) => steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
+  setActive(0);
+  gsap.set(panels.slice(1), { yPercent: 115, rotate: 3 });
+
+  const segments = panels.length; // one per step
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: sec, start: "top top", end: `+=${segments * SEGMENT_VH * 100}%`, pin: true, scrub: 0.6,
+      onUpdate: (self) => setActive(Math.min(segments - 1, Math.floor(self.progress * segments * 1.1))),
+    },
+  });
+  // segment 1: the clock hands over to the time card
+  tl.addLabel("s0")
+    .fromTo(inner[0], { scale: 0.3, clipPath: "inset(38% 38% 38% 38% round 40px)" },
+      { scale: 1, clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "power2.out", duration: 1 }, "s0");
+  if (fills[0]) tl.to(fills[0], { webkitTextFillColor: LIT, stagger: 0.08, ease: "none", duration: 0.6 }, "s0");
+  // segments 2..n: the next panel slides up over the last
+  panels.slice(1).forEach((p, i) => {
+    tl.addLabel(`s${i + 1}`)
+      .to(p, { yPercent: 0, rotate: i % 2 ? 1.2 : -1.2, ease: "none", duration: 1 }, `s${i + 1}`)
+      .to(panels[i], { scale: 0.92, ease: "none", duration: 1 }, `s${i + 1}`);
+    const words = fills[i + 1];
+    if (words) tl.to(words, { webkitTextFillColor: LIT, stagger: 0.08, ease: "none", duration: 0.6 }, `s${i + 1}`);
+  });
+  tl.to({}, { duration: 0.4 });
+  const bridge = clockBridge(sec, panels[0]);
+  ScrollTrigger.refresh();
+  return () => {
+    bridge();
+    sec.classList.remove("is-pinned");
+    steps.forEach((s) => s.classList.remove("is-on"));
+  };
+}
+
+/**
+ * The bridge: as the scene scrolls in, the hero's clock travels to where the first panel sits (and stays put while the
+ * scene is pinned, by cancelling out the page scroll). Driven straight from the scroll position, so it is reversible
+ * and has no end state to get stuck in. Works whether the live clock is already there or arrives later.
+ */
+function clockBridge(sec: HTMLElement, target: HTMLElement) {
+  const gsap = setupGsap();
+  const stage = document.querySelector<HTMLElement>(".hero .clock-stage");
+  if (!stage) return () => {};
+  const ease = gsap.parseEase("power2.inOut");
+  const path = { dx: 0, dy: 0, from: 0, to: 0 };
+  const clamp = gsap.utils.clamp(0, 1);
+  const apply = (scroll: number) => {
+    const fly = stage.querySelector<HTMLElement>(".clock-fly");
+    if (!fly) return;
+    const p = ease(clamp((scroll - path.from) / Math.max(1, path.to - path.from)));
+    const gone = clamp((scroll - path.to) / (window.innerHeight * SEGMENT_VH * HANDOVER)); // shrinks into the time card
+    gsap.set(fly, {
+      x: path.dx * p,
+      y: path.dy * p + Math.max(0, scroll - path.to),
+      scale: (1 + (CLOCK_SIZE_IN_SCENE - 1) * p) * (1 - gone),
+      rotate: 25 * gone,
+      visibility: gone >= 1 ? "hidden" : "visible",
+    });
+  };
+  const st = ScrollTrigger.create({
+    trigger: sec, start: "top bottom", end: "top top",
+    onRefresh: (self) => {
+      const s = stage.getBoundingClientRect();
+      const t = target.getBoundingClientRect();
+      const h = sec.getBoundingClientRect();
+      const sy = window.scrollY;
+      path.from = self.start;
+      path.to = self.end; // = where the scene pins
+      path.dx = t.left + t.width / 2 - (s.left + s.width / 2);
+      path.dy = self.end + (t.top - h.top) + t.height / 2 - (s.top + sy + s.height / 2);
+      apply(self.scroll());
+    },
+  });
+  const tick = () => apply(st.scroll());
+  gsap.ticker.add(tick);
+  window.addEventListener(CLOCK_READY_EVENT, tick);
+  return () => {
+    st.kill();
+    gsap.ticker.remove(tick);
+    window.removeEventListener(CLOCK_READY_EVENT, tick);
+  };
+}

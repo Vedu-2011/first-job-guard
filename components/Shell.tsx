@@ -26,6 +26,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
       <a className="skip" href="#main">{d.skip}</a>
       <div className="band">
       <header className="wrap-wide top">
+        <div className="capsule">
         <Link className="brand" href={href(lang, "/")} aria-label={d.app}>
           <span className="logo-chip"><Mark /></span>
           <span>{d.app}</span>
@@ -36,7 +37,6 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
           <Link href={href(lang, "/near-me")} aria-current={cur("/near-me")}>{d.nav.near}</Link>
           <Link href={href(lang, "/method")} aria-current={cur("/method")}>{d.nav.how}</Link>
         </nav>
-        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           <a className="pill" href={otherLangPath(lang, href(lang, path))} hrefLang={lang === "en" ? "es" : "en"} lang={lang === "en" ? "es" : "en"}>
             {d.langPill}
             <span className="sr-only"> — {d.langPillLabel}</span>
@@ -47,7 +47,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
       <main id="main" tabIndex={-1}>{children}</main>
       <ClientChrome lang={lang} />
       <footer className="site">
-        <div className="wrap">
+        <div className="wrap-wide">
           <p>{d.disclaimer} {d.footer}</p>
           <nav aria-label="Footer">
             <Link href={href(lang, "/method")}>{d.nav.how}</Link>

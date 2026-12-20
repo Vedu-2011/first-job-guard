@@ -6,7 +6,7 @@ import { MAYA_NAME, MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
 import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { Shell } from "../Shell";
-import { Calendar } from "../Icons";
+import { Calendar, Mark } from "../Icons";
 import { ShiftCard } from "../ShiftCard";
 import { TimeCard } from "../TimeCard";
 import { LoadSampleButton } from "../LoadSampleButton";
@@ -31,7 +31,6 @@ export function HomePage({ lang }: { lang: Lang }) {
     <figure key="dr" className="draft-card">
       <div className="tc-top">
         <p className="tc-title">{d.home.r2.draftTitle}</p>
-        <span className="sample">{d.sampleTag}</span>
       </div>
       <pre className="draft-text" lang={lang}>{draft}</pre>
     </figure>,
@@ -40,11 +39,12 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} path="/">
       <HomeMotion lang={lang} />
+      <div className="preload" aria-hidden="true"><span className="logo-chip"><Mark /></span><span>{d.app}</span></div>
       <section className="hero" aria-labelledby="claim">
         <div className="wrap-wide hero-in">
           <h1 id="claim" className="claim" data-intro="lines">
             <span className="claim-a">{d.home.claimA.trim()}</span>{" "}
-            <mark className="claim-b">{d.home.claimB}</mark>
+            <span className="claim-b">{d.home.claimB}</span>
           </h1>
           <div className="hero-row">
             <div className="hero-copy">
@@ -65,9 +65,12 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </span>
               </p>
               {week.limit !== null && <p className="hr-of" aria-hidden="true">{d.home.r2.ofLimit(String(week.limit))}</p>}
-              <span className={`stamp stamp-hero stamp-${verdictClass}`} data-intro="stamp">{d.verdict[week.verdict]}</span>
+              <p className="holes" aria-hidden="true" data-intro="holes">
+                {result.shifts.map((sv) => <span key={sv.shift.date} className={`hole hole-${sv.verdict}`} />)}
+              </p>
+              <span className={`verdict-hero verdict-${verdictClass}`} data-intro="verdict">{d.verdict[week.verdict]}</span>
             </div>
-            <ClockStage />
+            <div className="clock-slot" data-intro="clock"><ClockStage /></div>
           </div>
         </div>
       </section>
@@ -75,18 +78,16 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section className="how" aria-labelledby="how-title" data-how>
         <div className="wrap-wide how-in">
           <div className="how-head">
-            <p className="how-kick">{d.home.r2.stepsLabel}</p>
             <h2 id="how-title" className="how-title" data-reveal="lines">{d.home.r2.howTitle}</h2>
           </div>
           <div className="how-grid">
             {d.home.steps.map(([title, text], i) => (
               <div className="how-step" key={title} data-step={i}>
                 <div className="how-text">
-                  <span className="how-n tnum" aria-hidden="true">{i + 1}</span>
-                  <h3 className="how-h">{title}</h3>
+                  <h3 className="how-h" data-fill>{title}</h3>
                   <p>{text}</p>
                 </div>
-                <div className="how-panel" data-panel={i}>{panels[i]}</div>
+                <div className="how-panel" data-panel={i}><div className="tilt" data-tilt>{panels[i]}</div></div>
               </div>
             ))}
           </div>
@@ -96,7 +97,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="stat stat-r2" aria-label="Child labor numbers">
+      <section className="stat stat-r2" aria-label="Child labor numbers" data-stat>
         <div className="wrap-wide stat-grid">
           <p className="num tnum">
             <span className="sr-only">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</span>
@@ -109,20 +110,20 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <div className="wrap-wide">
-        <section className="s plain-2">
-          <div className="stack">
-            <h2 className="h2">{d.home.yoursTitle}</h2>
-            <p>{d.home.yoursText}</p>
-          </div>
-          <div className="stack">
-            <h2 className="h2">{d.home.parents.replace(/:$/, "")}</h2>
-            <p>{d.home.parentsText.charAt(0).toUpperCase() + d.home.parentsText.slice(1)}</p>
-            <p className="small"><Link href={href(lang, "/method")}>{d.nav.how} →</Link></p>
-          </div>
-        </section>
-        <p className="small muted" style={{ marginTop: 32 }}>{d.home.adults}</p>
-      </div>
+      <section className="big-s big-yours" aria-labelledby="yours-title">
+        <div className="wrap-wide">
+          <h2 id="yours-title" className="big-h" data-reveal="lines">{d.home.yoursTitle}</h2>
+          <p className="big-p">{d.home.yoursText}</p>
+        </div>
+      </section>
+      <section className="big-s big-parents" aria-labelledby="parents-title">
+        <div className="wrap-wide">
+          <h2 id="parents-title" className="big-h" data-reveal="lines">{d.home.parents.replace(/:$/, "")}</h2>
+          <p className="big-p">{d.home.parentsText.charAt(0).toUpperCase() + d.home.parentsText.slice(1)}</p>
+          <p className="big-links"><Link className="text-link" href={href(lang, "/method")}>{d.nav.how}</Link></p>
+          <p className="small big-adults">{d.home.adults}</p>
+        </div>
+      </section>
     </Shell>
   );
 }

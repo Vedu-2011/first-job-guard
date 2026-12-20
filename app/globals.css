@@ -458,3 +458,121 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .stat.stat-r2 .num { font-size: clamp(110px, 30vw, 420px); line-height: 0.82; letter-spacing: -0.06em; }
 .stat.stat-r2 .stat-text { font-size: clamp(26px, 3.6vw, 56px); max-width: 22ch; }
 .stat.stat-r2 .src { max-width: 70ch; }
+
+/* ---------- Round 3: modern surface + motion (docs/DESIGN-CRITIQUE.md round 3) ----------
+   The artifact keeps the 3D clock and ONE motif (the punched-hole row). Everything else is a modern surface:
+   warm field, soft edge glow, huge tight grotesk, one glass capsule, flat buttons, no paper/stamp cosplay. */
+:root { --r: 14px; --glass: rgb(21 19 15 / 0.82); --lift: 0 1px 2px rgb(21 19 15 / 0.06), 0 24px 60px -28px rgb(21 19 15 / 0.45); }
+
+/* one floating glass capsule: logo, 4 links, language */
+.band .top { justify-content: center; height: auto; }
+.capsule { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: space-between; padding: 6px; border-radius: 999px;
+  background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 18px 40px -20px rgb(0 0 0 / 0.6); pointer-events: auto; }
+.capsule .brand { background: none; box-shadow: none; min-height: 44px; padding: 4px 14px 4px 4px; border-radius: 999px; color: var(--stock); }
+.capsule .logo-chip { border-radius: 999px; }
+.capsule .nav { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; }
+.capsule .pill { background: var(--stock); color: var(--ink); border-radius: 999px; min-height: 44px; box-shadow: none; }
+.capsule .pill:hover { transform: none; background: var(--vest); }
+@media (min-width: 900px) { .capsule { width: auto; gap: 14px; } }
+
+/* flat buttons: no press lip, a small squeeze on press */
+.btn { border-radius: 999px; }
+.btn-ink, .btn-ink:hover, .btn-ink:active, .btn-white, .btn-white:active, .btn-vest, .btn-vest:active { box-shadow: none; }
+.btn-ink { background: var(--ink); color: var(--stock); }
+.btn-ink:hover { background: #2a261e; }
+.btn-vest:hover { background: #ffdc5e; }
+.btn:active { transform: scale(0.97); }
+.btn:hover { transform: none; }
+.btn-ghost { border-radius: 6px; }
+
+/* verdict chips: modern, flat, no rubber-stamp mask/tilt/caps */
+.stamp, .stamp-big, .stamp-flag, .stamp-hero { -webkit-mask-image: none; mask-image: none; transform: none; rotate: 0deg; border: 0; border-radius: 999px;
+  text-transform: none; letter-spacing: 0; font: 700 14px/1.1 var(--body); padding: 6px 11px; }
+.stamp-flag { background: var(--flag-tint); color: var(--flag); }
+.stamp-ok { background: var(--ok-tint); color: var(--ok); }
+.stamp-unsure { background: var(--unsure-tint); color: var(--unsure); }
+.stamp-big { font-size: 16px; padding: 8px 14px; }
+.sample { border-radius: 999px; text-transform: none; letter-spacing: 0; font-stretch: 100%; padding: 3px 10px; background: rgb(21 19 15 / 0.1); color: var(--ink); }
+
+/* the app panels: clean white surfaces, rounded, soft lift (no card stock, no tilt) */
+.tc, .draft-card { background: #fff; border-radius: 20px; box-shadow: var(--lift); rotate: 0deg; }
+.tc-title { text-transform: none; letter-spacing: -0.02em; }
+.tc-meta { background: #f6f4ee; border-radius: 12px; }
+.tc-meta small, .tc-grid th { text-transform: none; letter-spacing: 0; font-stretch: 87.5%; font-size: 13px; }
+.tc-grid tbody tr:nth-child(odd) td { background: #f6f4ee; }
+.tc-grid tbody tr:nth-child(odd) td:first-child { border-radius: 10px 0 0 10px; }
+.tc-grid tbody tr:nth-child(odd) td:last-child { border-radius: 0 10px 10px 0; }
+.tc-grid td.day { text-transform: none; letter-spacing: 0; }
+.draft-text { background: #f6f4ee; border-radius: 12px; }
+
+/* preloader: desktop first visit only (class `pl` from the head script); GSAP wipes it up */
+.preload { display: none; }
+.mw.pl .preload { display: flex; position: fixed; inset: 0; z-index: 60; align-items: center; justify-content: center; gap: 14px; background: var(--ink); color: var(--stock);
+  font: 400 30px/1 var(--display); letter-spacing: -0.03em; clip-path: inset(0 0 0 0); }
+.preload .logo-chip { width: 52px; height: 52px; border-radius: 999px; }
+.preload svg { width: 38px; height: 38px; }
+
+/* hero type: two widths of the same family instead of a black highlight box */
+.claim { letter-spacing: -0.04em; }
+.claim-b { display: block; font-family: var(--body); font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; }
+.hero-result { gap: 4px; }
+
+/* the motif: one punched hole per shift (red = may break a rule) */
+.holes { display: flex; gap: 8px; margin-top: 14px; }
+.hole { width: 16px; height: 16px; border-radius: 999px; background: var(--ink); box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.5); }
+.hole-may_break { background: var(--flag); }
+.hole-unknown { background: var(--unsure); }
+.verdict-hero { display: inline-flex; margin-top: 14px; padding: 9px 16px; border-radius: 999px; font: 800 18px/1.1 var(--body); background: var(--ink); color: var(--stock); }
+.verdict-hero.verdict-flag { background: var(--flag); color: #fff; }
+.verdict-hero.verdict-ok { background: var(--ok); color: #fff; }
+.verdict-hero.verdict-unsure { background: var(--unsure); color: #fff; }
+
+/* the 3D clock: the live scene sits in .clock-fly, which HomeMotion moves into the first scene (so the hero must not
+   clip it or isolate it: the horizontal clip moves to body, and the hero's own layers get explicit z-indexes) */
+body { overflow-x: clip; }
+.hero { overflow: visible; isolation: auto; }
+.hero::before { z-index: 0; }
+.hero-copy { position: relative; z-index: 2; }
+.clock-slot { position: relative; z-index: 1; }
+.clock-fly { position: absolute; inset: 0; z-index: 1; pointer-events: none; will-change: transform; }
+.clock-fly .clock-canvas { -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+.clock-stage::before { content: ""; position: absolute; inset: 8% 6% 12%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 140 0 / 0.55), rgb(255 176 0 / 0.18) 60%, transparent); filter: blur(24px); }
+
+/* how it works: dark scenes, amber light behind the real app, no left bars or numbered steps */
+.how { background: var(--ink); color: var(--stock); isolation: isolate; overflow: clip; }
+.how::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 55% at 74% 52%, rgb(255 160 0 / 0.32), transparent 70%), radial-gradient(30% 40% at 10% 100%, rgb(255 120 0 / 0.16), transparent 70%); }
+.how-title { color: var(--stock); }
+.how-text p { color: #d9d3c2; }
+.how-h { color: var(--stock); }
+.how .btn-vest:focus-visible, .how :focus-visible { outline-color: var(--vest); }
+.how-h[data-fill] .w { -webkit-text-fill-color: currentColor; }
+.tilt { transform-style: preserve-3d; will-change: transform; }
+@media (min-width: 1024px) {
+  .how.is-pinned .how-text, .how.is-pinned .is-on .how-text { box-shadow: none; padding-left: 0; }
+  .how.is-pinned .how-h { font-size: clamp(30px, 2.6vw, 44px); margin: 10px 0 4px; letter-spacing: -0.03em; }
+  .how.is-pinned .how-text p { font-size: 18px; }
+}
+
+/* the number gets a whole screen */
+.stat.stat-r2 { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; background: #0f0d0a; }
+.stat.stat-r2 > .wrap-wide { width: 100%; }
+
+/* closing statements: few words, very big */
+.big-s { padding: clamp(80px, 16vw, 220px) 0; }
+.big-yours { background: var(--vest); }
+.big-parents { background: var(--page); }
+.big-h { font: 400 clamp(46px, 9vw, 168px)/0.9 var(--display); letter-spacing: -0.045em; max-width: 12ch; }
+.big-p { font-size: clamp(19px, 1.6vw, 24px); max-width: 38ch; margin-top: clamp(20px, 3vw, 40px); }
+.big-links { margin-top: 18px; }
+.big-adults { margin-top: 28px; max-width: 60ch; color: var(--ink-2); }
+
+/* light: softer, warmer edge glow + very light grain */
+body::after { box-shadow: inset 0 0 90px 4px rgb(255 150 40 / 0.22); }
+@media (min-width: 768px) { body::after { box-shadow: inset 0 0 180px 10px rgb(255 150 40 / 0.26); } }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 34; opacity: 0.05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+footer.site { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .tilt { will-change: auto; } .clock-fly { will-change: auto; } }

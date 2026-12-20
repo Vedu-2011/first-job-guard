@@ -5,15 +5,17 @@ import { ContactShadows, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
 /* The 3D signature object (DESIGN-GUIDE section 6): a punch card dropping into a time clock.
-   Soft clay, warm amber rim light, slow drift, leans toward the cursor, the card slides further in as you scroll. */
+   Soft clay, warm amber rim light, slow drift, leans toward the cursor; scrolling turns it and pushes the card into the slot.
+   On wide screens it flies with the page from the hero into the "how it works" scenes (ClockStage + HomeMotion). */
 
 const C = { stock: "#fbf3e1", ink: "#15130f", vest: "#ffd43b", flag: "#b42318", rim: "#ffb000" };
 const DROP_S = 1.6; // the card has landed by 1.6 s (every intro piece is still by 2.5 s)
 const SLOT_Y = 1.42;
+const MAX_TURN = 4.2; // scroll (in screens) after which the clock stops turning: the end of the scenes
 
 interface Input { px: number; py: number; scroll: number }
 
-/** Card face drawn on a canvas: yellow header band, punched rows, one red stamp. No words, so nothing to translate. */
+/** Card face drawn on a canvas: yellow header band, punched rows, a row of punched holes. No words, so nothing to translate. */
 function useCardTexture() {
   return useMemo(() => {
     const cv = document.createElement("canvas");
@@ -34,10 +36,11 @@ function useCardTexture() {
         g.fillRect(290, y + 6, 110, 26);
       }
     }
-    g.save(); g.translate(300, 690); g.rotate(-0.12);
-    g.strokeStyle = C.flag; g.lineWidth = 12; g.strokeRect(-150, -42, 300, 84);
-    g.fillStyle = C.flag; g.fillRect(-118, -12, 236, 24);
-    g.restore();
+    // a row of punched holes along the bottom edge, two of them red (the motif from the hero)
+    for (let i = 0; i < 6; i++) {
+      g.fillStyle = i === 1 || i === 4 ? C.flag : C.ink;
+      g.beginPath(); g.arc(76 + i * 72, 700, 20, 0, Math.PI * 2); g.fill();
+    }
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 4;
@@ -54,7 +57,6 @@ function Clock({ input, onReady }: { input: React.RefObject<Input>; onReady: () 
   const card = useRef<THREE.Group>(null);
   const big = useRef<THREE.Mesh>(null);
   const small = useRef<THREE.Mesh>(null);
-  const floaters = useRef<THREE.Group>(null);
   const tex = useCardTexture();
   const t0 = useRef<number | null>(null);
   const told = useRef(false);
@@ -68,7 +70,7 @@ function Clock({ input, onReady }: { input: React.RefObject<Input>; onReady: () 
     const r = root.current;
     if (r) {
       const k = 1 - Math.pow(0.002, dt);
-      r.rotation.y += ((-0.38 + px * 0.35 + scroll * 0.6) - r.rotation.y) * k;
+      r.rotation.y += ((-0.38 + px * 0.35 + Math.sin(scroll * 1.5) * 0.6) - r.rotation.y) * k; // swings side to side as the scenes pass, face stays toward you
       r.rotation.x += ((0.06 - py * 0.18) - r.rotation.x) * k;
       r.position.y = Math.sin(t * 0.8) * 0.06;
     }
@@ -84,7 +86,6 @@ function Clock({ input, onReady }: { input: React.RefObject<Input>; onReady: () 
     }
     if (big.current) big.current.rotation.z = -t * 0.35;
     if (small.current) small.current.rotation.z = -t * 0.05 - 1.1;
-    if (floaters.current) floaters.current.rotation.y = t * 0.12;
   });
 
   return (
@@ -116,12 +117,6 @@ function Clock({ input, onReady }: { input: React.RefObject<Input>; onReady: () 
           <mesh position={[0, 0, 0.019]}><planeGeometry args={[1.04, 1.56]} /><meshStandardMaterial map={tex} roughness={0.85} /></mesh>
         )}
       </group>
-      {/* small clay pieces drifting around, like stray stamps and pins on a break-room board */}
-      <group ref={floaters}>
-        <mesh position={[-1.9, 1.5, 0.4]} rotation={[0.4, 0.2, 0.9]}><capsuleGeometry args={[0.16, 0.42, 8, 16]} /><Clay color={C.vest} /></mesh>
-        <mesh position={[1.85, -0.2, 0.8]}><sphereGeometry args={[0.22, 32, 32]} /><Clay color={C.flag} rough={0.45} /></mesh>
-        <RoundedBox args={[0.38, 0.38, 0.38]} radius={0.1} position={[-1.7, -1.3, 0.9]} rotation={[0.5, 0.6, 0.2]}><Clay color={C.ink} rough={0.4} /></RoundedBox>
-      </group>
     </group>
   );
 }
@@ -137,7 +132,7 @@ export default function ClockScene({ onReady }: { onReady: () => void }) {
       input.current.px = (e.clientX / window.innerWidth) * 2 - 1;
       input.current.py = (e.clientY / window.innerHeight) * 2 - 1;
     };
-    const scroll = () => { input.current.scroll = Math.min(1.5, window.scrollY / window.innerHeight); };
+    const scroll = () => { input.current.scroll = Math.min(MAX_TURN, window.scrollY / window.innerHeight); };
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("scroll", scroll, { passive: true });
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
