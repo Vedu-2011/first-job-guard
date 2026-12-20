@@ -26,9 +26,13 @@ Full data notes: `~/Hackathons/_data/cosmo/data/CREDITS.md` and `DATA.md` (lane 
 Next.js 16.5 · React 19.3 · TypeScript · Tailwind CSS 4.3 · zod 4.6 · Anthropic TypeScript SDK 1.23 · vitest 5.1 ·
 Playwright 1.66 · axe-core / @axe-core/playwright 4.14 · ESLint. Licenses are in each package in `node_modules`.
 
+## Motion and 3D
+GSAP 3.15 with ScrollTrigger and SplitText (GreenSock, free "no charge" GSAP license) · Lenis 1.3 smooth scroll (MIT,
+darkroom.engineering) · three.js 0.187 (MIT) · React Three Fiber 9 and drei 10 (MIT, Poimandres). The 3D time clock is
+built in code from simple shapes in `components/three/ClockScene.tsx`; its still image is a render of that same scene.
+
 ## Fonts
-Bricolage Grotesque (SIL Open Font License) and Atkinson Hyperlegible (SIL Open Font License, Braille Institute),
-both loaded through `next/font/google`.
+Archivo Black and Archivo (SIL Open Font License, Omnibus-Type), both loaded through `next/font/google`.
 
 ## AI tools
 - **In the app:** Claude (Anthropic), model `claude-opus-5-5`, reads photos of schedules and paystubs into fields.
