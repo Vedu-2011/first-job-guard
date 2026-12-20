@@ -327,3 +327,14 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   const codeFound = proven.filter((f) => !verified.includes(f));
   return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch };
 }
+
+/** Counts per tier. "Worth asking about" (ask) is its own tier: never counted as "may break a rule". */
+export function tierCounts(r: Pick<HybridResult, "verified" | "codeFound" | "ask" | "cleared">): { may_break: number; cant_tell: number; worth_asking: number; looks_ok: number } {
+  const found = [...r.verified, ...r.codeFound];
+  return {
+    may_break: found.filter((f) => f.verdict === "may_break").length,
+    cant_tell: found.filter((f) => f.verdict === "cant_tell").length,
+    worth_asking: r.ask.length,
+    looks_ok: r.cleared.length,
+  };
+}

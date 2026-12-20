@@ -136,12 +136,12 @@ export function StoryView({ lang }: { lang: Lang }) {
         </section>
         {r.ask.length > 0 && (
           <section className="stack-12" aria-labelledby="story-ask">
-            <h2 className="h2" id="story-ask">{s.askTitle}</h2>
+            <h2 className="h2" id="story-ask">{s.askTitle(r.ask.length)}</h2>
             <p className="read">{s.askLead}</p>
             {r.ask.map((a) => (
               <div key={a.rule_id} className="finding fill-cant_tell stack">
-                <p className="what">{lang === "en" ? a.question : a.question_es}</p>
-                <p className="small">{lang === "en" ? a.rule_words : a.rule_words_es}</p>
+                <p className="what">{lang === "en" ? a.rule_words : a.rule_words_es}</p>
+                <p className="small">{s.askSettle} {lang === "en" ? a.question : a.question_es}</p>
                 {a.relied_on && <p className="small muted">{s.because} “{a.relied_on}”</p>}
                 <a className="small" href={a.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
               </div>
