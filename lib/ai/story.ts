@@ -47,15 +47,20 @@ function errorFor(err: unknown): ReadError {
   return "server";
 }
 
+/** The exact request the app sends. The proof scorer (scripts/proof/hybrid.mjs) sends the same one. */
+export function storyParams(req: StoryRequest) {
+  return {
+    model: MODEL,
+    max_tokens: STORY_MAX_TOKENS,
+    output_config: { effort: "low" as const, format: zodOutputFormat(StoryAi) },
+    system: storySystem(req),
+    messages: [{ role: "user" as const, content: `<story>\n${req.text}\n</story>` }],
+  };
+}
+
 export async function readStory(req: StoryRequest, client: ParseClient): Promise<ReadResponse<StoryRead>> {
   try {
-    const res = await client.messages.parse({
-      model: MODEL,
-      max_tokens: STORY_MAX_TOKENS,
-      output_config: { effort: "low", format: zodOutputFormat(StoryAi) },
-      system: storySystem(req),
-      messages: [{ role: "user", content: `<story>\n${req.text}\n</story>` }],
-    });
+    const res = await client.messages.parse(storyParams(req));
     if (res.stop_reason === "refusal" || res.stop_reason === "max_tokens" || !res.parsed_output) return { ok: false, error: "unreadable" };
     const strict = StoryRead.safeParse(res.parsed_output);
     if (!strict.success || !strict.data.readable) return { ok: false, error: "unreadable" };

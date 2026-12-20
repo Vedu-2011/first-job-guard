@@ -4,6 +4,7 @@
 //   node --env-file=.env.local scripts/score-proof.mjs probe            one temperature call (expected to be rejected)
 //   node --env-file=.env.local scripts/score-proof.mjs run dev          stage: dev | heldout | heldout_ca | synthetic
 //   node scripts/score-proof.mjs freeze                                  after dev: freeze mapping + engine before held-out
+//   node --env-file=.env.local scripts/score-proof.mjs --mode hybrid --split dev|synthetic   hybrid mode (job 040), dev + synthetic only
 //   node scripts/score-proof.mjs report                                  rebuild docs/proof/RESULTS.md from the saved runs
 //
 // The app side is the app's own engine (no AI). The baseline calls are cached in docs/proof/baseline-cache.json.
@@ -18,6 +19,8 @@ import { runFact, runWeek, runStub } from "./proof/appRun.mjs";
 import * as B from "./proof/baseline.mjs";
 import { LABELS } from "./proof/score.mjs";
 import { buildReport, buildSummary } from "./proof/report.mjs";
+import * as HY from "./proof/hybrid.mjs";
+import { scoreSystem } from "./proof/score.mjs";
 
 const DATA = path.join(os.homedir(), "Hackathons", "_data", "cosmo", "data");
 const PROOF = path.join(DATA, "proof");
@@ -222,8 +225,49 @@ function freeze() {
   process.stdout.write(`frozen: mapping ${st.mapping_sha} · rules tree ${st.rules_tree_sha.slice(0, 10)}\n`);
 }
 
+/** Hybrid mode (job 040): DEV and synthetic weeks only. Held-out splits are used up and refused here. */
+async function hybrid(split) {
+  if (!HY.HYBRID_SPLITS.includes(split)) throw new Error(`Refusing: hybrid scoring runs on ${HY.HYBRID_SPLITS.join(" / ")} only (held-out is used up)`);
+  verifyFreeze();
+  const log = (m) => process.stdout.write(m + "\n");
+  const H = await HY.loadHybrid();
+  const client = HY.makeClient();
+  const cache = HY.loadCache();
+  const outDir = path.join(OUT, "hybrid");
+  fs.mkdirSync(outDir, { recursive: true });
+  const before = HY.spent(cache);
+  if (split === "dev") {
+    const frozen = readJson(path.join(findRun("dev"), "rows.json"));
+    const rows = await HY.runDev(H, client, cache, frozen, log);
+    const views = ["strict", "covered"];
+    const pick = (r) => ({ facts: r.facts, tp: r.tp, fp: r.fp, fn: r.fn, precision: r.precision, recall: r.recall, f1: r.f1, fully_found: r.fully_found, false_alarms: r.falseAlarms.map((f) => `${f.row.case_id}#${f.row.fact_idx} ${f.code}`), misses: r.misses.map((m) => `${m.row.case_id}#${m.row.fact_idx} ${m.code}`) });
+    const scores = {};
+    for (const v of views) {
+      scores[v] = {
+        app_rules_only: pick(scoreSystem(frozen, "app", v)),
+        hybrid_verified: pick(scoreSystem(rows.map((r) => r.verified), "app", v)),
+        hybrid_plus_code_found: pick(scoreSystem(rows.map((r) => r.combined), "app", v)),
+        plain_llm_baseline: pick(scoreSystem(frozen, "base", v)),
+      };
+    }
+    fs.writeFileSync(path.join(outDir, "dev.json"), JSON.stringify({ at: new Date().toISOString(), split, scores, facts: rows.map((r) => r.detail) }, null, 1) + "\n");
+  } else {
+    const weeks = readJson(path.join(PROOF, "synthetic", "weeks.json")).items;
+    const rows = await HY.runWeeks(H, client, cache, weeks, log);
+    fs.writeFileSync(path.join(outDir, "synthetic-weeks.json"), JSON.stringify({ at: new Date().toISOString(), split, rows }, null, 1) + "\n");
+  }
+  log(`hybrid ${split} done · this run $${(HY.spent(cache) - before).toFixed(3)} · hybrid total $${HY.spent(cache).toFixed(3)}`);
+}
+
 async function main() {
-  const [cmd, arg] = process.argv.slice(2);
+  const argv = process.argv.slice(2);
+  if (argv[0] === "--mode") {
+    const mode = argv[1];
+    const split = argv[argv.indexOf("--split") + 1];
+    if (mode !== "hybrid" || !argv.includes("--split")) throw new Error("usage: --mode hybrid --split dev|synthetic");
+    return hybrid(split);
+  }
+  const [cmd, arg] = argv;
   fs.mkdirSync(RUNS, { recursive: true });
   if (cmd === "probe") return probe();
   if (cmd === "run") return runStage(arg);
