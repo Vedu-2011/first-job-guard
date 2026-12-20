@@ -1,0 +1,161 @@
+{
+ "note": "Audit tags for v2 false alarms, written AFTER the run, one AI's judgment (lane jg1). a = follows logically from the facts as stated; b = not supported. Same tag for every system. Labels were NOT edited.",
+ "all": {
+  "whd20190924-0|3|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "age range 13-15 includes 13-year-olds"
+  },
+  "whd20190924-0|3|H_GT18_SCHOOL_WEEK": {
+   "tag": "b",
+   "why": "the release gives 40 hours in a (non-school) week and 3 hours on a school day; no school-week total"
+  },
+  "whd20201230|0|CA_HAZ_JOB": {
+   "tag": "b",
+   "why": "California-only code on a case where the fact gives no California rule"
+  },
+  "whd20201230|0|T_BALER": {
+   "tag": "b",
+   "why": "a compactor is not a baler; PROOF-V2 calls this a judgment-call false alarm"
+  },
+  "whd20210208|0|T_BALER": {
+   "tag": "b",
+   "why": "trash compactors and bottle recycling machines; no baler named"
+  },
+  "whd20210525|1|H_GT18_SCHOOL_WEEK": {
+   "tag": "b",
+   "why": "no school week stated; 8 h/day and 40 h/week are non-school limits"
+  },
+  "whd20210713|0|T_MEAT_POULTRY": {
+   "tag": "a",
+   "why": "power-driven meat mixers and grinders are meat-processing machines (HO 10) as well as power machinery"
+  },
+  "whd20220207|1|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "the fact says the worker is 13"
+  },
+  "whd20220314-0~abq|0|H_AFTER_7PM": {
+   "tag": "a",
+   "why": "worked beyond 9 p.m. in a school-day context, which is also after 7 p.m."
+  },
+  "whd20220407-0|0|T_BAKING_COOKING": {
+   "tag": "b",
+   "why": "a dough mixer is its own code; baking/cooking is a different task"
+  },
+  "whd20220719|0|H_AFTER_7PM": {
+   "tag": "b",
+   "why": "no season given; 10:15 p.m. breaks the 9 p.m. limit, the 7 p.m. limit only applies in the school year"
+  },
+  "whd20230208-0~jab|0|H_DURING_SCHOOL": {
+   "tag": "b",
+   "why": "not stated"
+  },
+  "whd20230208-0~jab|0|H_GT3_SCHOOL_DAY": {
+   "tag": "b",
+   "why": "not stated (the release gives weekly and time-of-day limits)"
+  },
+  "whd20230208-0~threegrls|0|H_AFTER_7PM": {
+   "tag": "b",
+   "why": "the late time is a summer one (9 p.m.); no school-year time given"
+  },
+  "whd20230328-0|0|H_GT18_SCHOOL_WEEK": {
+   "tag": "a",
+   "why": "46 hours in a week exceeds the 18-hour school-week limit as well as the 40-hour limit"
+  },
+  "whd20230328-0|1|H_BEFORE_7AM": {
+   "tag": "a",
+   "why": "began work after midnight means a start between midnight and 7 a.m."
+  },
+  "whd20230502-0~archways|0|H_AFTER_7PM": {
+   "tag": "b",
+   "why": "'earlier or later than permitted' does not say which"
+  },
+  "whd20230502-0~archways|0|H_BEFORE_7AM": {
+   "tag": "b",
+   "why": "'earlier or later than permitted' does not say which"
+  },
+  "whd20230502-0~bauer|1|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "the fact says 10-year-olds"
+  },
+  "whd20230502-0~bauer|2|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "the fact says 10-year-olds"
+  },
+  "whd20230907|0|T_POWER_MACHINERY": {
+   "tag": "a",
+   "why": "a chop saw and rip saw are power-driven machinery; the labeller used the more specific wood code (PROOF-V2 convention note)"
+  },
+  "whd20231030-0|0|H_AFTER_7PM": {
+   "tag": "a",
+   "why": "until 10 p.m. on school days (>3 h on school days) is after 7 p.m."
+  },
+  "whd20240722-0~blaze|0|T_BAKING_COOKING": {
+   "tag": "b",
+   "why": "a dough mixer is its own code"
+  },
+  "whd20240722-0~blaze|1|H_AFTER_9PM": {
+   "tag": "a",
+   "why": "as late as 10:30 p.m. is after 9 p.m. (PROOF-V2 predicted this tag)"
+  },
+  "whd20250728|2|H_AFTER_7PM": {
+   "tag": "b",
+   "why": "no season; the 7 p.m. limit applies only in the school year"
+  },
+  "whd20250728|2|H_BEFORE_7AM": {
+   "tag": "a",
+   "why": "overnight shifts running until 7 a.m. include hours before 7 a.m."
+  },
+  "whd20260225|1|H_AFTER_7PM": {
+   "tag": "b",
+   "why": "release says limits were not itemized: no code is supported"
+  },
+  "whd20260225|1|H_AFTER_9PM": {
+   "tag": "b",
+   "why": "release says limits were not itemized: no code is supported"
+  },
+  "whd20260225|1|H_GT18_SCHOOL_WEEK": {
+   "tag": "b",
+   "why": "release says limits were not itemized: no code is supported"
+  },
+  "whd20260225|1|H_GT3_SCHOOL_DAY": {
+   "tag": "b",
+   "why": "release says limits were not itemized: no code is supported"
+  },
+  "whd20260225|1|H_GT40_NONSCHOOL_WEEK": {
+   "tag": "b",
+   "why": "release says limits were not itemized: no code is supported"
+  },
+  "whd20260225|1|H_GT8_NONSCHOOL_DAY": {
+   "tag": "b",
+   "why": "release says limits were not itemized: no code is supported"
+  },
+  "whd20160718|1|T_POWER_MACHINERY": {
+   "tag": "b",
+   "why": "gas pressure washers, grills, rotisseries and pizza ovens: cooking equipment, not named power machinery"
+  },
+  "whd20180719|1|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "age range 13-14 includes 13-year-olds"
+  },
+  "whd20190924-0|1|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "the fact says the worker is 13"
+  },
+  "whd20190924-0|2|AGE_UNDER_14": {
+   "tag": "a",
+   "why": "age range 13-15 includes 13-year-olds"
+  },
+  "whd20190924-0|2|H_BEFORE_7AM": {
+   "tag": "b",
+   "why": "the fact gives late times only"
+  },
+  "mn-tonydowns-2023|0|T_DOUGH_MIXER": {
+   "tag": "b",
+   "why": "the fact is meat-processing equipment (grinders); no dough mixer"
+  },
+  "mn-tonydowns-2023|0|T_MEAT_SLICER": {
+   "tag": "b",
+   "why": "grinders are not slicers; the closer code is the meat-processing one"
+  }
+ }
+}

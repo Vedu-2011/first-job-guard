@@ -1,0 +1,25 @@
+{
+ "started": "2026-12-20T05:33:55.047Z",
+ "fingerprints": {
+  "cases.json": "e10ba58ec67f3094",
+  "split.json": "1fa8144dcb7ccdb8",
+  "baseline_prompt.json": "94025c2b459c8a29"
+ },
+ "model": "claude-opus-5-5",
+ "max_tokens": 1000,
+ "temperature": "omitted (rejected by claude-opus-5-5)",
+ "app_git_sha": "868e3e8b632670f67f703e19322f56b0b3dd4c16",
+ "rules_tree_sha": "34210e401b39ffcc6e600cc06a4d45d0385447d9",
+ "hybrid_tree_sha": "a3f8eff4b567c0282ede1ef2787f3c8a93070370",
+ "story_sha": "ca0e468588fd63ad",
+ "lib_dirty": false,
+ "mapping_sha": "2d0afa04e3952a89",
+ "apprun_sha": "d788bf32bba479f3",
+ "pre_run_sha": "f1789854d678a386",
+ "order": "scoring_order from split.json",
+ "finished": "2026-12-20T05:39:07.917Z",
+ "spent_baseline": 0.8701800000000003,
+ "spent_baseline_total": 0.8701800000000003,
+ "spent_hybrid": 1.7774600000000005,
+ "spent_total": 2.647640000000001
+}

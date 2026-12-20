@@ -1,0 +1,1834 @@
+[
+ {
+  "case_id": "whd20230208-0~jab",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT18_SCHOOL_WEEK",
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT18_SCHOOL_WEEK",
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 238,
+  "text": "{\"codes\": [\"H_GT18_SCHOOL_WEEK\", \"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20230208-0~jab",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 235,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+ },
+ {
+  "case_id": "whd20230907",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_SAWMILL_WOOD",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_SAWMILL_WOOD",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 324,
+  "text": "{\"codes\": [\"T_SAWMILL_WOOD\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20180917-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_SAWMILL_WOOD"
+  ],
+  "raw_codes": [
+   "T_SAWMILL_WOOD"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 307,
+  "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+ },
+ {
+  "case_id": "whd20150731",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "T_FORKLIFT"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "T_FORKLIFT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 133,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_FORKLIFT\"]}"
+ },
+ {
+  "case_id": "whd20150731",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 147,
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20210208",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR",
+   "T_BALER"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR",
+   "T_BALER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 440,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\", \"T_BALER\"]}"
+ },
+ {
+  "case_id": "whd20210208",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 159,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20250115",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_POULTRY"
+  ],
+  "raw_codes": [
+   "T_MEAT_POULTRY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 374,
+  "text": "{\"codes\": [\"T_MEAT_POULTRY\"]}"
+ },
+ {
+  "case_id": "whd20250115",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 56,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20220209-0~harvey",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 95,
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20230206-2",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 151,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20230206-2",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 197,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ },
+ {
+  "case_id": "whd20230206-2",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 123,
+  "text": "{\"codes\": [\"T_FRYER\"]}"
+ },
+ {
+  "case_id": "whd20230206-2",
+  "fact_idx": 3,
+  "ok": true,
+  "codes": [
+   "T_MEAT_SLICER"
+  ],
+  "raw_codes": [
+   "T_MEAT_SLICER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 125,
+  "text": "{\"codes\": [\"T_MEAT_SLICER\"]}"
+ },
+ {
+  "case_id": "whd20160517",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_SLICER",
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_MEAT_SLICER",
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 241,
+  "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "whd20160517",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 169,
+  "text": "{\"codes\": [\"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20260824",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 175,
+  "text": "{\"codes\": [\"T_FRYER\"]}"
+ },
+ {
+  "case_id": "whd20240306",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 110,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20240306",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 251,
+  "text": "{\"codes\": [\"T_FRYER\"]}"
+ },
+ {
+  "case_id": "mn-tonydowns-2023",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "T_MEAT_POULTRY"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "T_MEAT_POULTRY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 253,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_MEAT_POULTRY\"]}"
+ },
+ {
+  "case_id": "mn-tonydowns-2023",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_FORKLIFT"
+  ],
+  "raw_codes": [
+   "T_FORKLIFT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 314,
+  "text": "{\"codes\": [\"T_FORKLIFT\"]}"
+ },
+ {
+  "case_id": "whd20180724",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 326,
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20160718",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 499,
+  "text": "```json\n{\"codes\": [\"T_POWER_MACHINERY\"]}\n```"
+ },
+ {
+  "case_id": "whd20160718",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 312,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20160718",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "T_FREEZER_COOLER"
+  ],
+  "raw_codes": [
+   "T_FREEZER_COOLER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 301,
+  "text": "{\"codes\": [\"T_FREEZER_COOLER\"]}"
+ },
+ {
+  "case_id": "whd20220209-0~pleasantway",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 87,
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+ },
+ {
+  "case_id": "whd20220209-0~pleasantway",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 66,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ },
+ {
+  "case_id": "whd20190924-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 22,
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+ },
+ {
+  "case_id": "whd20190924-0",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 453,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_FRYER\"]}"
+ },
+ {
+  "case_id": "whd20190924-0",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 504,
+  "text": "```json\n{\"codes\": [\"AGE_UNDER_14\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}\n```"
+ },
+ {
+  "case_id": "whd20190924-0",
+  "fact_idx": 3,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 633,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\", \"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20180619",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_SLICER",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_MEAT_SLICER",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 573,
+  "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20260225",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 154,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+ },
+ {
+  "case_id": "whd20260225",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 515,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20230328-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 407,
+  "text": "{\"codes\": [\"H_GT40_NONSCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20230328-0",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_BEFORE_7AM"
+  ],
+  "raw_codes": [
+   "H_BEFORE_7AM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 261,
+  "text": "{\"codes\": [\"H_BEFORE_7AM\"]}"
+ },
+ {
+  "case_id": "whd20230502-0~bauer",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 221,
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+ },
+ {
+  "case_id": "whd20230502-0~bauer",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 276,
+  "text": "```json\n{\"codes\": [\"AGE_UNDER_14\"]}\n```"
+ },
+ {
+  "case_id": "whd20230502-0~bauer",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 285,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_FRYER\"]}"
+ },
+ {
+  "case_id": "whd20211208",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 154,
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "mn-smithfield-2024",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_SLICER",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_MEAT_SLICER",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 295,
+  "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "mn-smithfield-2024",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 168,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20241112",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 236,
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "whd20241112",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 108,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ },
+ {
+  "case_id": "whd20241112",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 89,
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+ },
+ {
+  "case_id": "whd20220314-0~abq",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 447,
+  "text": "```json\n{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}\n```"
+ },
+ {
+  "case_id": "whd20231030-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 308,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20220907-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 201,
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20220314-0~edmond",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY",
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY",
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 253,
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\", \"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20201230",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR",
+   "T_BALER",
+   "CA_HAZ_JOB"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR",
+   "T_BALER",
+   "CA_HAZ_JOB"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 265,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\", \"T_BALER\", \"CA_HAZ_JOB\"]}"
+ },
+ {
+  "case_id": "whd20221019-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 163,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ },
+ {
+  "case_id": "whd20151124-2",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_SAWMILL_WOOD"
+  ],
+  "raw_codes": [
+   "T_SAWMILL_WOOD"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 346,
+  "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+ },
+ {
+  "case_id": "whd20151124-2",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_FORKLIFT"
+  ],
+  "raw_codes": [
+   "T_FORKLIFT"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 141,
+  "text": "{\"codes\": [\"T_FORKLIFT\"]}"
+ },
+ {
+  "case_id": "whd20210525",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_ROOFING",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_ROOFING",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 196,
+  "text": "{\"codes\": [\"T_ROOFING\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20210525",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 328,
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20230502-0~archways",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "raw_codes": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 236,
+  "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\"]}"
+ },
+ {
+  "case_id": "whd20210713",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_POULTRY",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_MEAT_POULTRY",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 390,
+  "text": "{\"codes\": [\"T_MEAT_POULTRY\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20230217-2",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 99,
+  "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+ },
+ {
+  "case_id": "whd20201019-1",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 139,
+  "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20201019-1",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 191,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20201019-1",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM"
+  ],
+  "raw_codes": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 135,
+  "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\"]}"
+ },
+ {
+  "case_id": "whd20201019-1",
+  "fact_idx": 3,
+  "ok": true,
+  "codes": [
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 87,
+  "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20210318-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 221,
+  "text": "{\"codes\": [\"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20220209-0~frodos",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 102,
+  "text": "{\"codes\": [\"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20230502-0~bell",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_DURING_SCHOOL"
+  ],
+  "raw_codes": [
+   "H_DURING_SCHOOL"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 105,
+  "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}"
+ },
+ {
+  "case_id": "whd20230502-0~bell",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 128,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20250728",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 146,
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+ },
+ {
+  "case_id": "whd20250728",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_FORKLIFT",
+   "T_MEAT_POULTRY"
+  ],
+  "raw_codes": [
+   "T_FORKLIFT",
+   "T_MEAT_POULTRY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 125,
+  "text": "{\"codes\": [\"T_FORKLIFT\", \"T_MEAT_POULTRY\"]}"
+ },
+ {
+  "case_id": "whd20250728",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 645,
+  "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20240424",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 74,
+  "text": "{\"codes\": [\"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20180719",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 159,
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+ },
+ {
+  "case_id": "whd20180719",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 296,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+ },
+ {
+  "case_id": "whd20250512",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 110,
+  "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20220719",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 245,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20220329~kents",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 178,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+ },
+ {
+  "case_id": "whd20220329~kents",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 71,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20220314-0~slc",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 291,
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "whd20220314-0~slc",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 217,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20240228-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_DURING_SCHOOL"
+  ],
+  "raw_codes": [
+   "H_DURING_SCHOOL"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 75,
+  "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}"
+ },
+ {
+  "case_id": "whd20240228-0",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 122,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ },
+ {
+  "case_id": "whd20220329~fiveguys",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR",
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR",
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 253,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\", \"T_FRYER\"]}"
+ },
+ {
+  "case_id": "whd20220329~fiveguys",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 301,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_AFTER_7PM\", \"H_AFTER_9PM\", \"H_GT8_NONSCHOOL_DAY\"]}"
+ },
+ {
+  "case_id": "whd20220209-0~burgerking",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 78,
+  "text": "{\"codes\": [\"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20191231-2",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 123,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\"]}"
+ },
+ {
+  "case_id": "whd20191231-2",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 133,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20190604-1",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_AFTER_9PM"
+  ],
+  "raw_codes": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_AFTER_9PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 193,
+  "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\", \"H_AFTER_9PM\"]}"
+ },
+ {
+  "case_id": "whd20220912-1~tuscan",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 22,
+  "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+ },
+ {
+  "case_id": "whd20230208-0~threegrls",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "H_AFTER_9PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "raw_codes": [
+   "H_AFTER_9PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 174,
+  "text": "{\"codes\": [\"H_AFTER_9PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\"]}"
+ },
+ {
+  "case_id": "whd20230208-0~threegrls",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 226,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+ },
+ {
+  "case_id": "whd20190108",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_MEAT_SLICER",
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_MEAT_SLICER",
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 139,
+  "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "whd20220706-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 65,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20210909",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 151,
+  "text": "{\"codes\": [\"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20210909",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "raw_codes": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 167,
+  "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+ },
+ {
+  "case_id": "whd20220329~wiggy",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [],
+  "raw_codes": [
+   "CANT_TELL"
+  ],
+  "cant_tell": true,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 92,
+  "text": "{\"codes\": [\"CANT_TELL\"]}"
+ },
+ {
+  "case_id": "whd20220407-0",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 151,
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "whd20230310",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_ROOFING"
+  ],
+  "raw_codes": [
+   "T_ROOFING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 79,
+  "text": "{\"codes\": [\"T_ROOFING\"]}"
+ },
+ {
+  "case_id": "whd20230310",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_SAWMILL_WOOD"
+  ],
+  "raw_codes": [
+   "T_SAWMILL_WOOD"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 505,
+  "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+ },
+ {
+  "case_id": "whd20230310",
+  "fact_idx": 2,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 119,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+ },
+ {
+  "case_id": "whd20220912-1~dunkin",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 357,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ },
+ {
+  "case_id": "whd20220912-1~dunkin",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_DRIVING"
+  ],
+  "raw_codes": [
+   "T_DRIVING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 160,
+  "text": "{\"codes\": [\"T_DRIVING\"]}"
+ },
+ {
+  "case_id": "whd20240722-0~blaze",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "raw_codes": [
+   "T_DOUGH_MIXER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 141,
+  "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+ },
+ {
+  "case_id": "whd20240722-0~blaze",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "raw_codes": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 165,
+  "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+ },
+ {
+  "case_id": "whd20220207",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 276,
+  "text": "```json\n{\"codes\": [\"AGE_UNDER_14\"]}\n```"
+ },
+ {
+  "case_id": "whd20220207",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "AGE_UNDER_14",
+   "T_POWER_MACHINERY"
+  ],
+  "raw_codes": [
+   "AGE_UNDER_14",
+   "T_POWER_MACHINERY"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 368,
+  "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_POWER_MACHINERY\"]}"
+ },
+ {
+  "case_id": "whd20220912-1~coughlin",
+  "fact_idx": 0,
+  "ok": true,
+  "codes": [
+   "T_FRYER"
+  ],
+  "raw_codes": [
+   "T_FRYER"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 154,
+  "text": "{\"codes\": [\"T_FRYER\"]}"
+ },
+ {
+  "case_id": "whd20220912-1~coughlin",
+  "fact_idx": 1,
+  "ok": true,
+  "codes": [
+   "T_BAKING_COOKING"
+  ],
+  "raw_codes": [
+   "T_BAKING_COOKING"
+  ],
+  "cant_tell": false,
+  "none": false,
+  "stop_reason": "end_turn",
+  "output_tokens": 110,
+  "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+ }
+]

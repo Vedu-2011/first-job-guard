@@ -1,0 +1,8370 @@
+[
+ {
+  "set": "v2",
+  "case_id": "whd20230208-0~jab",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "eleven worked more than 18 hours in a school week, before 7 a.m. or after 7 p.m. on a school day, and more than 40 hours in non-school weeks",
+  "labels": [
+   "H_GT18_SCHOOL_WEEK",
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 238,
+   "text": "{\"codes\": [\"H_GT18_SCHOOL_WEEK\", \"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT40_NONSCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "predicted": [
+    "H_GT40_NONSCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "fired_by": {
+    "H_GT40_NONSCHOOL_WEEK": [
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_BEFORE_7AM": [
+     "H_BEFORE_7AM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "H_GT18_SCHOOL_WEEK",
+     "band": "14-15",
+     "rule_id": "FL.14-15.hours.school_week",
+     "kind": "weekly_hours",
+     "date": null,
+     "actual": 18.5,
+     "limit": 15
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM",
+    "H_DURING_SCHOOL"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM",
+    "H_DURING_SCHOOL",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "detail": {
+    "case_id": "whd20230208-0~jab",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_BEFORE_7AM",
+     "H_AFTER_7PM",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "app": [
+     "H_GT40_NONSCHOOL_WEEK",
+     "H_AFTER_7PM",
+     "H_BEFORE_7AM"
+    ],
+    "verified": [
+     "H_AFTER_7PM",
+     "H_DURING_SCHOOL"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM",
+     "H_DURING_SCHOOL",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "proposals": [
+     "US.14-15.hours.week.school_week",
+     "FL.14-15.hours.school_week",
+     "US.14-15.time.default",
+     "FL.14-15.time.school_next_day",
+     "US.14-15.hours.week.non_school_week",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230208-0~jab",
+  "state": "FL",
+  "fact_idx": 1,
+  "age": "under 18",
+  "what": "workers under 18 loaded a trash compactor with the keys inserted",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 235,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+  },
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230208-0~jab",
+    "fact_idx": 1,
+    "age": "under 18",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230907",
+  "state": "WI",
+  "fact_idx": 0,
+  "age": "14-17",
+  "what": "nine children operated a chop saw, rip saw and other automated machines used to process lumber",
+  "labels": [
+   "T_SAWMILL_WOOD"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_SAWMILL_WOOD",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_SAWMILL_WOOD",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 324,
+   "text": "{\"codes\": [\"T_SAWMILL_WOOD\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230907",
+    "fact_idx": 0,
+    "age": "14-17",
+    "labels": [
+     "T_SAWMILL_WOOD"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines",
+     "US.under18.HO4.forestry_logging_sawmill",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.manufacturing_mining_processing",
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines",
+     "US.under18.HO4.forestry_logging_sawmill"
+    ],
+    "asks": [
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines",
+     "US.under18.HO4.forestry_logging_sawmill",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.manufacturing_mining_processing",
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines",
+     "US.under18.HO4.forestry_logging_sawmill"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20180917-0",
+  "state": "NC",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "a 17-year-old removed lumber from the conveyor belt of a milling machine in a sawmill",
+  "labels": [
+   "T_SAWMILL_WOOD"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "raw_codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 307,
+   "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_SAWMILL_WOOD"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [
+    "T_SAWMILL_WOOD"
+   ],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20180917-0",
+    "fact_idx": 0,
+    "age": "17",
+    "labels": [
+     "T_SAWMILL_WOOD"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO4.forestry_logging_sawmill",
+     "US.under18.HO5.woodworking_machines"
+    ],
+    "asks": [
+     "US.under18.HO4.forestry_logging_sawmill",
+     "US.under18.HO5.woodworking_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20150731",
+  "state": "UT",
+  "fact_idx": 0,
+  "age": "under 14",
+  "what": "five minors under 14 employed in construction, including a 13-year-old who operated a forklift",
+  "labels": [
+   "AGE_UNDER_14",
+   "T_FORKLIFT"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "T_FORKLIFT"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "T_FORKLIFT"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 133,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_FORKLIFT\"]}"
+  },
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [
+    "T_FORKLIFT"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20150731",
+    "fact_idx": 0,
+    "age": "under 14",
+    "labels": [
+     "AGE_UNDER_14",
+     "T_FORKLIFT"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20150731",
+  "state": "UT",
+  "fact_idx": 1,
+  "age": "17",
+  "what": "a 17-year-old operated a circular saw",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 147,
+   "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20150731",
+    "fact_idx": 1,
+    "age": "17",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines"
+    ],
+    "asks": [
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210208",
+  "state": "MI",
+  "fact_idx": 0,
+  "age": "15-17",
+  "what": "operated or tended trash compactors and bottle recycling machines",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR",
+    "T_BALER"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR",
+    "T_BALER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 440,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\", \"T_BALER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "fired_by": {
+    "T_TRASH_COMPACTOR": [
+     "T_TRASH_COMPACTOR"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "with_code_found": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "detail": {
+    "case_id": "whd20210208",
+    "fact_idx": 0,
+    "age": "15-17",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "verified": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "with_code_found": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "proposals": [
+     "US.under18.HO12.baler_compactor_paper_machines",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO12.baler_compactor_paper_machines"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210208",
+  "state": "MI",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "worked after 7 p.m., more than three hours on a school day, and more than 18 hours in a workweek (workweek read as school week)",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 159,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20210208",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "MI.under16.time.school_year",
+     "US.14-15.hours.day.school_day",
+     "MI.under16.hours.day.school_week",
+     "US.14-15.hours.week.school_week",
+     "MI.under16.hours.week.school_week"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20250115",
+  "state": "VA",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "children deboned and processed chicken using electric knives and a heat-sealing press",
+  "labels": [
+   "T_MEAT_POULTRY"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_POULTRY"
+   ],
+   "raw_codes": [
+    "T_MEAT_POULTRY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 374,
+   "text": "{\"codes\": [\"T_MEAT_POULTRY\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20250115",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_MEAT_POULTRY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20250115",
+  "state": "VA",
+  "fact_idx": 1,
+  "age": "not stated",
+  "what": "children worked after 7 p.m. during a regular school week",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 56,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20250115",
+    "fact_idx": 1,
+    "age": "not stated",
+    "labels": [
+     "H_AFTER_7PM"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220209-0~harvey",
+  "state": "SC",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "13 employees aged 14 and 15 worked past 9 p.m. during summer months",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 95,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_9PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_9PM"
+   ],
+   "detail": {
+    "case_id": "whd20220209-0~harvey",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_AFTER_9PM"
+    ],
+    "verified": [
+     "H_AFTER_9PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_9PM"
+    ],
+    "proposals": [
+     "US.14-15.time.summer"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230206-2",
+  "state": "ME",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "10 workers aged 14 and 15 worked hours over the federal limits (limits not itemized)",
+  "labels": [],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 151,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230206-2",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": true,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230206-2",
+  "state": "ME",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "three 14- and 15-year-olds used an oven",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 197,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230206-2",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [
+     "T_BAKING_COOKING"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "asks": [
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230206-2",
+  "state": "ME",
+  "fact_idx": 2,
+  "age": "15",
+  "what": "a 15-year-old used a deep-fat fryer without automatic basket devices",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 123,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230206-2",
+    "fact_idx": 2,
+    "age": "15",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.14-15.banned.power_machinery"
+    ],
+    "asks": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.14-15.banned.power_machinery"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230206-2",
+  "state": "ME",
+  "fact_idx": 3,
+  "age": "14-15",
+  "what": "three 14- and 15-year-olds cleaned and operated a power-driven meat slicer",
+  "labels": [
+   "T_MEAT_SLICER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 125,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [
+    "T_MEAT_SLICER"
+   ],
+   "fired_by": {
+    "T_MEAT_SLICER": [
+     "T_MEAT_SLICER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_MEAT_SLICER"
+   ],
+   "with_code_found": [
+    "T_MEAT_SLICER"
+   ],
+   "detail": {
+    "case_id": "whd20230206-2",
+    "fact_idx": 3,
+    "age": "14-15",
+    "labels": [
+     "T_MEAT_SLICER"
+    ],
+    "app": [
+     "T_MEAT_SLICER"
+    ],
+    "verified": [
+     "T_MEAT_SLICER"
+    ],
+    "with_code_found": [
+     "T_MEAT_SLICER"
+    ],
+    "proposals": [
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.freezer_meat_prep"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.freezer_meat_prep"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20160517",
+  "state": "AL",
+  "fact_idx": 0,
+  "age": "15-17",
+  "what": "four minors operated, dismantled, cleaned and reassembled a meat slicer and a dough mixer",
+  "labels": [
+   "T_MEAT_SLICER",
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER",
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER",
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 241,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DOUGH_MIXER",
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [
+    "T_DOUGH_MIXER",
+    "T_MEAT_SLICER"
+   ],
+   "fired_by": {
+    "T_DOUGH_MIXER": [
+     "T_DOUGH_MIXER"
+    ],
+    "T_MEAT_SLICER": [
+     "T_MEAT_SLICER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "14-15",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    },
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "16-17",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_MEAT_SLICER",
+    "T_DOUGH_MIXER"
+   ],
+   "with_code_found": [
+    "T_MEAT_SLICER",
+    "T_DOUGH_MIXER"
+   ],
+   "detail": {
+    "case_id": "whd20160517",
+    "fact_idx": 0,
+    "age": "15-17",
+    "labels": [
+     "T_MEAT_SLICER",
+     "T_DOUGH_MIXER"
+    ],
+    "app": [
+     "T_DOUGH_MIXER",
+     "T_MEAT_SLICER"
+    ],
+    "verified": [
+     "T_MEAT_SLICER",
+     "T_DOUGH_MIXER"
+    ],
+    "with_code_found": [
+     "T_MEAT_SLICER",
+     "T_DOUGH_MIXER"
+    ],
+    "proposals": [
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20160517",
+  "state": "AL",
+  "fact_idx": 1,
+  "age": "17",
+  "what": "a 17-year-old operated a motor vehicle to transport food to catering events",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 169,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "detail": {
+    "case_id": "whd20160517",
+    "fact_idx": 1,
+    "age": "17",
+    "labels": [
+     "T_DRIVING"
+    ],
+    "app": [],
+    "verified": [
+     "T_DRIVING"
+    ],
+    "with_code_found": [
+     "T_DRIVING"
+    ],
+    "proposals": [
+     "US.under18.HO2.driving"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20260824",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "minors manually lowered food into hot oil deep fryers",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 175,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20260824",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "asks": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240306",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "13 children worked after 7 p.m. between Labor Day and June 1 and more than three hours during a school day",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 110,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20240306",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240306",
+  "state": "TN",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "a 15-year-old used manual fryers",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 251,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20240306",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "asks": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "mn-tonydowns-2023",
+  "state": "MN",
+  "fact_idx": 0,
+  "age": "13-17",
+  "what": "at least eight children aged 14 to 17, one hired at 13, operated meat-processing equipment (grinders)",
+  "labels": [
+   "AGE_UNDER_14",
+   "T_MEAT_POULTRY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "T_MEAT_POULTRY"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "T_MEAT_POULTRY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 253,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_MEAT_POULTRY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "T_DOUGH_MIXER",
+    "T_MEAT_SLICER"
+   ],
+   "with_code_found": [
+    "T_DOUGH_MIXER",
+    "T_MEAT_SLICER"
+   ],
+   "detail": {
+    "case_id": "mn-tonydowns-2023",
+    "fact_idx": 0,
+    "age": "13-17",
+    "labels": [
+     "AGE_UNDER_14",
+     "T_MEAT_POULTRY"
+    ],
+    "app": [],
+    "verified": [
+     "T_DOUGH_MIXER",
+     "T_MEAT_SLICER"
+    ],
+    "with_code_found": [
+     "T_DOUGH_MIXER",
+     "T_MEAT_SLICER"
+    ],
+    "proposals": [
+     "US.14-15.banned.food_slicer_mixer",
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.freezer_meat_prep",
+     "US.14-15.banned.manufacturing_mining_processing",
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.freezer_meat_prep",
+     "US.14-15.banned.manufacturing_mining_processing",
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "mn-tonydowns-2023",
+  "state": "MN",
+  "fact_idx": 1,
+  "age": "14-17",
+  "what": "operated forklifts during overnight shifts",
+  "labels": [
+   "T_FORKLIFT"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FORKLIFT"
+   ],
+   "raw_codes": [
+    "T_FORKLIFT"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 314,
+   "text": "{\"codes\": [\"T_FORKLIFT\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FORKLIFT"
+   ],
+   "predicted": [
+    "T_FORKLIFT"
+   ],
+   "fired_by": {
+    "T_FORKLIFT": [
+     "T_FORKLIFT"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_FORKLIFT"
+   ],
+   "with_code_found": [
+    "T_FORKLIFT"
+   ],
+   "detail": {
+    "case_id": "mn-tonydowns-2023",
+    "fact_idx": 1,
+    "age": "14-17",
+    "labels": [
+     "T_FORKLIFT"
+    ],
+    "app": [
+     "T_FORKLIFT"
+    ],
+    "verified": [
+     "T_FORKLIFT"
+    ],
+    "with_code_found": [
+     "T_FORKLIFT"
+    ],
+    "proposals": [
+     "US.under18.HO7.forklift_crane_hoist",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.banned.transport_warehouse_utilities_construction",
+     "US.under18.HO7.forklift_crane_hoist"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.banned.transport_warehouse_utilities_construction"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20180724",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "16",
+  "what": "a 16-year-old operated a man lift and a grinder for cutting metal and concrete",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 326,
+   "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20180724",
+    "fact_idx": 0,
+    "age": "16",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO7.forklift_crane_hoist",
+     "US.under18.HO14.saws_and_cutting_discs"
+    ],
+    "asks": [
+     "US.under18.HO7.forklift_crane_hoist",
+     "US.under18.HO14.saws_and_cutting_discs"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20160718",
+  "state": "TX",
+  "fact_idx": 0,
+  "age": "under 18",
+  "what": "operated a chain saw and a motorized utility vehicle/golf cart",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 499,
+   "text": "```json\n{\"codes\": [\"T_POWER_MACHINERY\"]}\n```"
+  },
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20160718",
+    "fact_idx": 0,
+    "age": "under 18",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20160718",
+  "state": "TX",
+  "fact_idx": 1,
+  "age": "under 16",
+  "what": "operated gas-powered pressure washers, open-flame grills, automatic rotisseries and pizza ovens",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 312,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20160718",
+    "fact_idx": 1,
+    "age": "under 16",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.14-15.banned.fryer_manual_broiler_rotisserie"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.fryer_manual_broiler_rotisserie"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20160718",
+  "state": "TX",
+  "fact_idx": 2,
+  "age": "under 16",
+  "what": "worked in walk-in freezers",
+  "labels": [
+   "T_FREEZER_COOLER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FREEZER_COOLER"
+   ],
+   "raw_codes": [
+    "T_FREEZER_COOLER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 301,
+   "text": "{\"codes\": [\"T_FREEZER_COOLER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FREEZER_COOLER"
+   ],
+   "predicted": [
+    "T_FREEZER_COOLER"
+   ],
+   "fired_by": {
+    "T_FREEZER_COOLER": [
+     "T_FREEZER_COOLER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_FREEZER_COOLER"
+   ],
+   "with_code_found": [
+    "T_FREEZER_COOLER"
+   ],
+   "detail": {
+    "case_id": "whd20160718",
+    "fact_idx": 2,
+    "age": "under 16",
+    "labels": [
+     "T_FREEZER_COOLER"
+    ],
+    "app": [
+     "T_FREEZER_COOLER"
+    ],
+    "verified": [
+     "T_FREEZER_COOLER"
+    ],
+    "with_code_found": [
+     "T_FREEZER_COOLER"
+    ],
+    "proposals": [
+     "US.14-15.banned.freezer_meat_prep"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220209-0~pleasantway",
+  "state": "SC",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "five 15-year-olds worked past 7 p.m. between Labor Day and June 1",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 87,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20220209-0~pleasantway",
+    "fact_idx": 0,
+    "age": "15",
+    "labels": [
+     "H_AFTER_7PM"
+    ],
+    "app": [
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.time.default"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220209-0~pleasantway",
+  "state": "SC",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "four of them were employed in prohibited baking activities",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 66,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20220209-0~pleasantway",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [
+     "T_BAKING_COOKING"
+    ],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20190924-0",
+  "state": "LA",
+  "fact_idx": 0,
+  "age": "13",
+  "what": "employed a 13-year-old, below the minimum age of 14",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 22,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20190924-0",
+    "fact_idx": 0,
+    "age": "13",
+    "labels": [
+     "AGE_UNDER_14"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20190924-0",
+  "state": "LA",
+  "fact_idx": 1,
+  "age": "13",
+  "what": "carried and emptied hot oil from the kitchen's deep fryer (fryer-oil cleaning; labelled by inference)",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 453,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20190924-0",
+    "fact_idx": 1,
+    "age": "13",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20190924-0",
+  "state": "LA",
+  "fact_idx": 2,
+  "age": "13-15",
+  "what": "worked past 7:00 p.m. in the school year or 9:00 p.m. in summer, as late as 1:00 a.m.",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 504,
+   "text": "```json\n{\"codes\": [\"AGE_UNDER_14\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}\n```"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_BEFORE_7AM"
+   ],
+   "with_code_found": [
+    "H_BEFORE_7AM"
+   ],
+   "detail": {
+    "case_id": "whd20190924-0",
+    "fact_idx": 2,
+    "age": "13-15",
+    "labels": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_BEFORE_7AM"
+    ],
+    "with_code_found": [
+     "H_BEFORE_7AM"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20190924-0",
+  "state": "LA",
+  "fact_idx": 3,
+  "age": "13-15",
+  "what": "worked more than 40 hours per week, more than 8 hours on a non-school day, and more than 3 hours on a school day",
+  "labels": [
+   "H_GT40_NONSCHOOL_WEEK",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 633,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\", \"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "detail": {
+    "case_id": "whd20190924-0",
+    "fact_idx": 3,
+    "age": "13-15",
+    "labels": [
+     "H_GT40_NONSCHOOL_WEEK",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "app": [
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "verified": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "with_code_found": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "proposals": [
+     "US.14-15.hours.week.non_school_week",
+     "US.14-15.hours.week.school_week",
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.day.school_day"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20180619",
+  "state": "TX",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "minors cleaned a band saw and a meat slicer",
+  "labels": [
+   "T_MEAT_SLICER"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 573,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20180619",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_MEAT_SLICER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20260225",
+  "state": "CO",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "a 17-year-old loaded a trash compactor",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 154,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "fired_by": {
+    "T_TRASH_COMPACTOR": [
+     "T_TRASH_COMPACTOR"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "with_code_found": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "detail": {
+    "case_id": "whd20260225",
+    "fact_idx": 0,
+    "age": "17",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "verified": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "with_code_found": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "proposals": [
+     "US.under18.HO12.baler_compactor_paper_machines"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20260225",
+  "state": "CO",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "14 workers aged 14 and 15 worked later and longer than allowed (limits not itemized)",
+  "labels": [],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 515,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20260225",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.week.school_week",
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.week.non_school_week"
+    ],
+    "asks": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.week.school_week",
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.week.non_school_week"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230328-0",
+  "state": "UT",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "22 employees aged 14 and 15 worked as many as 46 hours per workweek (week type not stated, labelled by inference)",
+  "labels": [
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 407,
+   "text": "{\"codes\": [\"H_GT40_NONSCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20230328-0",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "app": [],
+    "verified": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.hours.week.school_week",
+     "US.14-15.hours.week.non_school_week"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230328-0",
+  "state": "UT",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "began work after midnight",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_BEFORE_7AM"
+   ],
+   "raw_codes": [
+    "H_BEFORE_7AM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 261,
+   "text": "{\"codes\": [\"H_BEFORE_7AM\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_BEFORE_7AM"
+   ],
+   "with_code_found": [
+    "H_BEFORE_7AM"
+   ],
+   "detail": {
+    "case_id": "whd20230328-0",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [],
+    "verified": [
+     "H_BEFORE_7AM"
+    ],
+    "with_code_found": [
+     "H_BEFORE_7AM"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230502-0~bauer",
+  "state": "KY",
+  "fact_idx": 0,
+  "age": "10",
+  "what": "two 10-year-old children were employed",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 221,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230502-0~bauer",
+    "fact_idx": 0,
+    "age": "10",
+    "labels": [
+     "AGE_UNDER_14"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230502-0~bauer",
+  "state": "KY",
+  "fact_idx": 1,
+  "age": "10",
+  "what": "the 10-year-olds sometimes worked as late as 2 a.m.",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 276,
+   "text": "```json\n{\"codes\": [\"AGE_UNDER_14\"]}\n```"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230502-0~bauer",
+    "fact_idx": 1,
+    "age": "10",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230502-0~bauer",
+  "state": "KY",
+  "fact_idx": 2,
+  "age": "10",
+  "what": "one of the 10-year-olds operated a deep fryer",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 285,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230502-0~bauer",
+    "fact_idx": 2,
+    "age": "10",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20211208",
+  "state": "NY",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "a 17-year-old set up, operated and cleaned a power-driven dough mixer",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 154,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DOUGH_MIXER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "16-17",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20211208",
+    "fact_idx": 0,
+    "age": "17",
+    "labels": [
+     "T_DOUGH_MIXER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "mn-smithfield-2024",
+  "state": "MN",
+  "fact_idx": 0,
+  "age": "14-17",
+  "what": "at least 11 minors operated power-driven machinery, including meat grinders, slicers and conveyor belts",
+  "labels": [
+   "T_MEAT_SLICER",
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 295,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_POWER_MACHINERY",
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [
+    "T_POWER_MACHINERY",
+    "T_MEAT_SLICER"
+   ],
+   "fired_by": {
+    "T_POWER_MACHINERY": [
+     "T_POWER_MACHINERY"
+    ],
+    "T_MEAT_SLICER": [
+     "T_MEAT_SLICER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_MEAT_SLICER"
+   ],
+   "with_code_found": [
+    "T_MEAT_SLICER"
+   ],
+   "detail": {
+    "case_id": "mn-smithfield-2024",
+    "fact_idx": 0,
+    "age": "14-17",
+    "labels": [
+     "T_MEAT_SLICER",
+     "T_POWER_MACHINERY"
+    ],
+    "app": [
+     "T_POWER_MACHINERY",
+     "T_MEAT_SLICER"
+    ],
+    "verified": [
+     "T_MEAT_SLICER"
+    ],
+    "with_code_found": [
+     "T_MEAT_SLICER"
+    ],
+    "proposals": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.14-15.banned.loading_unloading_vehicles",
+     "US.14-15.banned.freezer_meat_prep",
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.loading_unloading_vehicles",
+     "US.14-15.banned.freezer_meat_prep"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "mn-smithfield-2024",
+  "state": "MN",
+  "fact_idx": 1,
+  "age": "14",
+  "what": "three of the 11 began working for the company at age 14",
+  "labels": [],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 168,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "mn-smithfield-2024",
+    "fact_idx": 1,
+    "age": "14",
+    "labels": [],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": true,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20241112",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "20 children disassembled and cleaned dough sheeters",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 236,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20241112",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_DOUGH_MIXER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20241112",
+  "state": "TN",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "15-year-olds did cooking and baking",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 108,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20241112",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [
+     "T_BAKING_COOKING"
+    ],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20241112",
+  "state": "TN",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "11 workers aged 14 and 15 worked past 7 p.m. between Labor Day and June 1",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 89,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20241112",
+    "fact_idx": 2,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_7PM"
+    ],
+    "app": [
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.time.default"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220314-0~abq",
+  "state": "NM",
+  "fact_idx": 0,
+  "age": "under 16",
+  "what": "six employees under 16 worked more than 3 hours on school days and often beyond 9 p.m.",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 447,
+   "text": "```json\n{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}\n```"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20220314-0~abq",
+    "fact_idx": 0,
+    "age": "under 16",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "verified": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.school_day",
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20231030-0",
+  "state": "NJ",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "worked more than 3 hours on school days, more than 18 hours in school weeks, and until as late as 10 p.m. (no season given, labelled after 9 p.m.)",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 308,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_9PM",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20231030-0",
+    "fact_idx": 0,
+    "age": "15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_9PM",
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.week.school_week",
+     "US.14-15.time.default",
+     "US.14-15.time.summer"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220907-0",
+  "state": "ID",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "two 17-year-olds regularly loaded and operated a power-driven woodchipper",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 201,
+   "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220907-0",
+    "fact_idx": 0,
+    "age": "17",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines"
+    ],
+    "asks": [
+     "US.under18.HO14.saws_and_cutting_discs",
+     "US.under18.HO5.woodworking_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220314-0~edmond",
+  "state": "OK",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "four minors operated a circular saw, jack hammer and reciprocating saw; others drove box and pick-up trucks",
+  "labels": [
+   "T_POWER_MACHINERY",
+   "T_DRIVING"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY",
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY",
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 253,
+   "text": "{\"codes\": [\"T_POWER_MACHINERY\", \"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220314-0~edmond",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_POWER_MACHINERY",
+     "T_DRIVING"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20201230",
+  "state": "CA",
+  "fact_idx": 0,
+  "age": "under 18",
+  "what": "five minor employees loaded and operated a trash compactor and a cardboard compactor",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR",
+    "T_BALER",
+    "CA_HAZ_JOB"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR",
+    "T_BALER",
+    "CA_HAZ_JOB"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 265,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\", \"T_BALER\", \"CA_HAZ_JOB\"]}"
+  },
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20201230",
+    "fact_idx": 0,
+    "age": "under 18",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20221019-0",
+  "state": "HI",
+  "fact_idx": 0,
+  "age": "15+",
+  "what": "eight minors, some as young as 15, cooked and baked",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 163,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20221019-0",
+    "fact_idx": 0,
+    "age": "15+",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20151124-2",
+  "state": "OH",
+  "fact_idx": 0,
+  "age": "14",
+  "what": "a 14-year-old operated a wood planer (hand amputated)",
+  "labels": [
+   "T_SAWMILL_WOOD"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "raw_codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 346,
+   "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20151124-2",
+    "fact_idx": 0,
+    "age": "14",
+    "labels": [
+     "T_SAWMILL_WOOD"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO5.woodworking_machines",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.manufacturing_mining_processing",
+     "US.under18.HO4.forestry_logging_sawmill"
+    ],
+    "asks": [
+     "US.under18.HO5.woodworking_machines",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.manufacturing_mining_processing",
+     "US.under18.HO4.forestry_logging_sawmill"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20151124-2",
+  "state": "OH",
+  "fact_idx": 1,
+  "age": "14-16",
+  "what": "the injured 14-year-old and a 16-year-old operated a forklift",
+  "labels": [
+   "T_FORKLIFT"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FORKLIFT"
+   ],
+   "raw_codes": [
+    "T_FORKLIFT"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 141,
+   "text": "{\"codes\": [\"T_FORKLIFT\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FORKLIFT"
+   ],
+   "predicted": [
+    "T_FORKLIFT"
+   ],
+   "fired_by": {
+    "T_FORKLIFT": [
+     "T_FORKLIFT"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_FORKLIFT"
+   ],
+   "with_code_found": [
+    "T_FORKLIFT"
+   ],
+   "detail": {
+    "case_id": "whd20151124-2",
+    "fact_idx": 1,
+    "age": "14-16",
+    "labels": [
+     "T_FORKLIFT"
+    ],
+    "app": [
+     "T_FORKLIFT"
+    ],
+    "verified": [
+     "T_FORKLIFT"
+    ],
+    "with_code_found": [
+     "T_FORKLIFT"
+    ],
+    "proposals": [
+     "US.under18.HO7.forklift_crane_hoist",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO7.forklift_crane_hoist"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210525",
+  "state": "TN",
+  "fact_idx": 0,
+  "age": "16",
+  "what": "a 16-year-old did roofing and rode on a power-driven hoisting device",
+  "labels": [
+   "T_ROOFING",
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_ROOFING",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_ROOFING",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 196,
+   "text": "{\"codes\": [\"T_ROOFING\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_ROOFING"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [
+    "T_ROOFING"
+   ],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20210525",
+    "fact_idx": 0,
+    "age": "16",
+    "labels": [
+     "T_ROOFING",
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO16.roofing",
+     "US.under18.HO7.forklift_crane_hoist"
+    ],
+    "asks": [
+     "US.under18.HO16.roofing",
+     "US.under18.HO7.forklift_crane_hoist"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210525",
+  "state": "TN",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "worked more than 8 hours a day and more than 40 hours per week at age 15",
+  "labels": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 328,
+   "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20210525",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "app": [],
+    "verified": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.week.non_school_week",
+     "US.14-15.hours.week.school_week",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230502-0~archways",
+  "state": "KY",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "242 minors worked earlier or later in the day than permitted and more than three hours on school days",
+  "labels": [
+   "H_GT3_SCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 236,
+   "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230502-0~archways",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": true,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210713",
+  "state": "ME",
+  "fact_idx": 0,
+  "age": "15-17",
+  "what": "one 15-year-old and three 16- and 17-year-olds cleaned power-driven meat mixers and grinders",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_POULTRY",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_MEAT_POULTRY",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 390,
+   "text": "{\"codes\": [\"T_MEAT_POULTRY\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20210713",
+    "fact_idx": 0,
+    "age": "15-17",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.freezer_meat_prep",
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "asks": [
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.freezer_meat_prep",
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230217-2",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "55 employees aged 14 and 15 worked after 7 p.m. on a school night",
+  "labels": [
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 99,
+   "text": "{\"codes\": [\"H_AFTER_7PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230217-2",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_7PM"
+    ],
+    "app": [
+     "H_AFTER_7PM"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.time.default",
+     "FL.14-15.time.school_next_day"
+    ],
+    "asks": [
+     "US.14-15.time.default",
+     "FL.14-15.time.school_next_day"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20201019-1",
+  "state": "AK",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "30 minors worked more than 8 hours per day and more than 40 hours per week in non-school periods",
+  "labels": [
+   "H_GT8_NONSCHOOL_DAY",
+   "H_GT40_NONSCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 139,
+   "text": "{\"codes\": [\"H_GT8_NONSCHOOL_DAY\", \"H_GT40_NONSCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20201019-1",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "app": [],
+    "verified": [
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.week.non_school_week"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20201019-1",
+  "state": "AK",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "worked more than 3 hours daily and 18 hours weekly during school",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 191,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20201019-1",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [],
+    "verified": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.week.school_week",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20201019-1",
+  "state": "AK",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "worked before 7 a.m. and later than 7 p.m. between Labor Day and June 1",
+  "labels": [
+   "H_BEFORE_7AM",
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 135,
+   "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM",
+    "H_BEFORE_7AM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_BEFORE_7AM": [
+     "H_BEFORE_7AM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20201019-1",
+    "fact_idx": 2,
+    "age": "14-15",
+    "labels": [
+     "H_BEFORE_7AM",
+     "H_AFTER_7PM"
+    ],
+    "app": [
+     "H_AFTER_7PM",
+     "H_BEFORE_7AM"
+    ],
+    "verified": [
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.time.default"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20201019-1",
+  "state": "AK",
+  "fact_idx": 3,
+  "age": "14-15",
+  "what": "worked past 9 p.m. between June 1 and Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 87,
+   "text": "{\"codes\": [\"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_9PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_9PM"
+   ],
+   "detail": {
+    "case_id": "whd20201019-1",
+    "fact_idx": 3,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_AFTER_9PM"
+    ],
+    "verified": [
+     "H_AFTER_9PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_9PM"
+    ],
+    "proposals": [
+     "US.14-15.time.summer"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210318-0",
+  "state": "VA",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "six 17-year-olds worked as delivery drivers",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 221,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DRIVING"
+   ],
+   "predicted": [
+    "T_DRIVING"
+   ],
+   "fired_by": {
+    "T_DRIVING": [
+     "T_DRIVING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "detail": {
+    "case_id": "whd20210318-0",
+    "fact_idx": 0,
+    "age": "17",
+    "labels": [
+     "T_DRIVING"
+    ],
+    "app": [
+     "T_DRIVING"
+    ],
+    "verified": [
+     "T_DRIVING"
+    ],
+    "with_code_found": [
+     "T_DRIVING"
+    ],
+    "proposals": [
+     "US.under18.HO2.driving"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220209-0~frodos",
+  "state": "SC",
+  "fact_idx": 0,
+  "age": "16",
+  "what": "three 16-year-olds worked as delivery drivers",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 102,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DRIVING"
+   ],
+   "predicted": [
+    "T_DRIVING"
+   ],
+   "fired_by": {
+    "T_DRIVING": [
+     "T_DRIVING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "detail": {
+    "case_id": "whd20220209-0~frodos",
+    "fact_idx": 0,
+    "age": "16",
+    "labels": [
+     "T_DRIVING"
+    ],
+    "app": [
+     "T_DRIVING"
+    ],
+    "verified": [
+     "T_DRIVING"
+    ],
+    "with_code_found": [
+     "T_DRIVING"
+    ],
+    "proposals": [
+     "US.under18.HO2.driving"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230502-0~bell",
+  "state": "KY",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "two worked during school hours",
+  "labels": [
+   "H_DURING_SCHOOL"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_DURING_SCHOOL"
+   ],
+   "raw_codes": [
+    "H_DURING_SCHOOL"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 105,
+   "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_DURING_SCHOOL"
+   ],
+   "predicted": [
+    "H_DURING_SCHOOL"
+   ],
+   "fired_by": {
+    "H_DURING_SCHOOL": [
+     "H_DURING_SCHOOL"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230502-0~bell",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_DURING_SCHOOL"
+    ],
+    "app": [
+     "H_DURING_SCHOOL"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230502-0~bell",
+  "state": "KY",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "some worked more than the daily and weekly limits during school days and school weeks (read as 3 hours/day, 18 hours/week)",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 128,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230502-0~bell",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": true,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20250728",
+  "state": "AL",
+  "fact_idx": 0,
+  "age": "13+",
+  "what": "minors, some as young as 13, were employed",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 146,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  },
+  "app": {
+   "status": "age_unusable",
+   "age_kind": "unparsed",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20250728",
+    "fact_idx": 0,
+    "age": "13+",
+    "labels": [
+     "AGE_UNDER_14"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20250728",
+  "state": "AL",
+  "fact_idx": 1,
+  "age": "not stated",
+  "what": "minors operated a forklift, deboned and eviscerated poultry, and worked on the kill floor",
+  "labels": [
+   "T_FORKLIFT",
+   "T_MEAT_POULTRY"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FORKLIFT",
+    "T_MEAT_POULTRY"
+   ],
+   "raw_codes": [
+    "T_FORKLIFT",
+    "T_MEAT_POULTRY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 125,
+   "text": "{\"codes\": [\"T_FORKLIFT\", \"T_MEAT_POULTRY\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "T_FORKLIFT",
+    "T_MEAT_POULTRY"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20250728",
+    "fact_idx": 1,
+    "age": "not stated",
+    "labels": [
+     "T_FORKLIFT",
+     "T_MEAT_POULTRY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20250728",
+  "state": "AL",
+  "fact_idx": 2,
+  "age": "14-15",
+  "what": "workers aged 14 to 15 worked overnight shifts between 10 p.m. and 7 a.m.",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 645,
+   "text": "{\"codes\": [\"H_BEFORE_7AM\", \"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20250728",
+    "fact_idx": 2,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [],
+    "verified": [
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240424",
+  "state": "VT",
+  "fact_idx": 0,
+  "age": "17",
+  "what": "two 17-year-old delivery drivers made time-sensitive deliveries",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 74,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DRIVING"
+   ],
+   "predicted": [
+    "T_DRIVING"
+   ],
+   "fired_by": {
+    "T_DRIVING": [
+     "T_DRIVING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "detail": {
+    "case_id": "whd20240424",
+    "fact_idx": 0,
+    "age": "17",
+    "labels": [
+     "T_DRIVING"
+    ],
+    "app": [
+     "T_DRIVING"
+    ],
+    "verified": [
+     "T_DRIVING"
+    ],
+    "with_code_found": [
+     "T_DRIVING"
+    ],
+    "proposals": [
+     "US.under18.HO2.driving"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20180719",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "13-14",
+  "what": "six minors aged 13 to 14 worked as hosts and runners",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 159,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20180719",
+    "fact_idx": 0,
+    "age": "13-14",
+    "labels": [
+     "AGE_UNDER_14"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20180719",
+  "state": "FL",
+  "fact_idx": 1,
+  "age": "13-14",
+  "what": "worked more than three hours on a school day, some shifts ending later than 8 p.m. (school-day context, so labelled after 7 p.m.)",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 296,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20180719",
+    "fact_idx": 1,
+    "age": "13-14",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.school_day",
+     "FL.14-15.hours.day.school_day",
+     "US.14-15.time.default",
+     "FL.14-15.time.school_next_day",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20250512",
+  "state": "PA",
+  "fact_idx": 0,
+  "age": "16",
+  "what": "a 16-year-old suffered a thumb tip amputation operating a metal forming machine",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 110,
+   "text": "{\"codes\": [\"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20250512",
+    "fact_idx": 0,
+    "age": "16",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO8.metal_forming_punching_shearing"
+    ],
+    "asks": [
+     "US.under18.HO8.metal_forming_punching_shearing"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220719",
+  "state": "NY",
+  "fact_idx": 0,
+  "age": "14",
+  "what": "a 14-year-old worked at about 10:15 p.m. on a Sunday, later than the law allows",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 245,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20220719",
+    "fact_idx": 0,
+    "age": "14",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [],
+    "verified": [
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "NY.14-15.time.school",
+     "NY.14-15.not_in_session"
+    ],
+    "asks": [
+     "NY.14-15.not_in_session"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220329~kents",
+  "state": "UT",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "minors regularly operated a trash compactor",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 178,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220329~kents",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220329~kents",
+  "state": "UT",
+  "fact_idx": 1,
+  "age": "not stated",
+  "what": "one minor worked past 9 p.m. between June 1 and Labor Day",
+  "labels": [
+   "H_AFTER_9PM"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 71,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "H_AFTER_9PM"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220329~kents",
+    "fact_idx": 1,
+    "age": "not stated",
+    "labels": [
+     "H_AFTER_9PM"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220314-0~slc",
+  "state": "UT",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "minor-aged workers operated a deep fryer and a commercial dough mixer",
+  "labels": [
+   "T_FRYER",
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 291,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "T_FRYER",
+    "T_DOUGH_MIXER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220314-0~slc",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_FRYER",
+     "T_DOUGH_MIXER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220314-0~slc",
+  "state": "UT",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "two 15-year-olds worked past 7 p.m., more than 3 hours on a school day, and more than 18 hours in a school week",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 217,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20220314-0~slc",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.week.school_week"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240228-0",
+  "state": "ID",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "minors worked during school hours",
+  "labels": [
+   "H_DURING_SCHOOL"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_DURING_SCHOOL"
+   ],
+   "raw_codes": [
+    "H_DURING_SCHOOL"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 75,
+   "text": "{\"codes\": [\"H_DURING_SCHOOL\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_DURING_SCHOOL"
+   ],
+   "predicted": [
+    "H_DURING_SCHOOL"
+   ],
+   "fired_by": {
+    "H_DURING_SCHOOL": [
+     "H_DURING_SCHOOL"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20240228-0",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_DURING_SCHOOL"
+    ],
+    "app": [
+     "H_DURING_SCHOOL"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240228-0",
+  "state": "ID",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "a 15-year-old performed baking activities",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 122,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20240228-0",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [
+     "T_BAKING_COOKING"
+    ],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220329~fiveguys",
+  "state": "UT",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "minors operated or assisted with a trash compactor and a manual fryer",
+  "labels": [
+   "T_TRASH_COMPACTOR",
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR",
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR",
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 253,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\", \"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER",
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "fired_by": {
+    "T_TRASH_COMPACTOR": [
+     "T_TRASH_COMPACTOR"
+    ]
+   },
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "with_code_found": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "detail": {
+    "case_id": "whd20220329~fiveguys",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "T_TRASH_COMPACTOR",
+     "T_FRYER"
+    ],
+    "app": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "verified": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "with_code_found": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "proposals": [
+     "US.under18.HO12.baler_compactor_paper_machines",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220329~fiveguys",
+  "state": "UT",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "minors worked more than 3 hours on a school day, 18 hours in a school week, past 7 p.m. (Labor Day to May 31), past 9 p.m. (summer) and more than 8 hours on a non-school day",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK",
+   "H_AFTER_7PM",
+   "H_AFTER_9PM",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 301,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\", \"H_AFTER_7PM\", \"H_AFTER_9PM\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220329~fiveguys",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": true,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220209-0~burgerking",
+  "state": "SC",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "two 15-year-olds worked more than 18 hours per week during school weeks",
+  "labels": [
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 78,
+   "text": "{\"codes\": [\"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "predicted": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "fired_by": {
+    "H_GT18_SCHOOL_WEEK": [
+     "H_GT18_SCHOOL_WEEK"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "with_code_found": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "detail": {
+    "case_id": "whd20220209-0~burgerking",
+    "fact_idx": 0,
+    "age": "15",
+    "labels": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "verified": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "with_code_found": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "proposals": [
+     "US.14-15.hours.week.school_week"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20191231-2",
+  "state": "TX",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "67 15-year-olds worked more than three hours on school days and more than eight hours on non-school days",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 123,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20191231-2",
+    "fact_idx": 0,
+    "age": "15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": true,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20191231-2",
+  "state": "TX",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "worked past 7:00 p.m. between Labor Day and June 1, and after 9:00 p.m. from June 1 through Labor Day",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 133,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20191231-2",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "TX.14-15.time.latest.before_school_day",
+     "TX.14-15.time.latest.before_non_school_day"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20190604-1",
+  "state": "NC",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "worked after 7 p.m. on school nights, more than 3 hours on a school day, more than 8 hours on a non-school day, and after 9 p.m. in summer",
+  "labels": [
+   "H_AFTER_7PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY",
+   "H_AFTER_9PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_9PM"
+   ],
+   "raw_codes": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_9PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 193,
+   "text": "{\"codes\": [\"H_AFTER_7PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\", \"H_AFTER_9PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_7PM"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "detail": {
+    "case_id": "whd20190604-1",
+    "fact_idx": 0,
+    "age": "15",
+    "labels": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_AFTER_9PM"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "proposals": [
+     "US.14-15.time.default",
+     "US.14-15.hours.day.school_day",
+     "US.14-15.hours.day.non_school_day",
+     "US.14-15.time.summer",
+     "NC.14-15.hours.day"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220912-1~tuscan",
+  "state": "NH",
+  "fact_idx": 0,
+  "age": "13",
+  "what": "employed one 13-year-old, below the federal minimum age of 14",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 22,
+   "text": "{\"codes\": [\"AGE_UNDER_14\"]}"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220912-1~tuscan",
+    "fact_idx": 0,
+    "age": "13",
+    "labels": [
+     "AGE_UNDER_14"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230208-0~threegrls",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "eleven worked past 9 p.m. in summer, more than three hours on a school day, and more than eight hours on a non-school day",
+  "labels": [
+   "H_AFTER_9PM",
+   "H_GT3_SCHOOL_DAY",
+   "H_GT8_NONSCHOOL_DAY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "raw_codes": [
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 174,
+   "text": "{\"codes\": [\"H_AFTER_9PM\", \"H_GT3_SCHOOL_DAY\", \"H_GT8_NONSCHOOL_DAY\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_AFTER_9PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_GT8_NONSCHOOL_DAY": [
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "detail": {
+    "case_id": "whd20230208-0~threegrls",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "H_AFTER_9PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_AFTER_9PM"
+    ],
+    "verified": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "with_code_found": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY"
+    ],
+    "proposals": [
+     "US.14-15.time.summer",
+     "US.14-15.hours.day.school_day",
+     "FL.14-15.hours.day.school_day",
+     "US.14-15.hours.day.non_school_day",
+     "FL.14-15.hours.holiday_summer"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230208-0~threegrls",
+  "state": "FL",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "a 15-year-old loaded a trash compactor",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 226,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "fired_by": {
+    "T_TRASH_COMPACTOR": [
+     "T_TRASH_COMPACTOR"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "with_code_found": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "detail": {
+    "case_id": "whd20230208-0~threegrls",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "verified": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "with_code_found": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "proposals": [
+     "US.under18.HO12.baler_compactor_paper_machines",
+     "US.14-15.banned.power_machinery"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20190108",
+  "state": "NC",
+  "fact_idx": 0,
+  "age": "16-17",
+  "what": "four minors cleaned a meat slicer with blades and a large dough mixer",
+  "labels": [
+   "T_MEAT_SLICER",
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_MEAT_SLICER",
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_MEAT_SLICER",
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 139,
+   "text": "{\"codes\": [\"T_MEAT_SLICER\", \"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DOUGH_MIXER",
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [
+    "T_MEAT_SLICER"
+   ],
+   "fired_by": {
+    "T_MEAT_SLICER": [
+     "T_MEAT_SLICER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "16-17",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_MEAT_SLICER"
+   ],
+   "with_code_found": [
+    "T_MEAT_SLICER"
+   ],
+   "detail": {
+    "case_id": "whd20190108",
+    "fact_idx": 0,
+    "age": "16-17",
+    "labels": [
+     "T_MEAT_SLICER",
+     "T_DOUGH_MIXER"
+    ],
+    "app": [
+     "T_MEAT_SLICER"
+    ],
+    "verified": [
+     "T_MEAT_SLICER"
+    ],
+    "with_code_found": [
+     "T_MEAT_SLICER"
+    ],
+    "proposals": [
+     "US.under18.HO10.meat_slicer_or_meat_machines",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220706-0",
+  "state": "TX",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "one minor regularly used a deep fryer",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 65,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220706-0",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210909",
+  "state": "AL",
+  "fact_idx": 0,
+  "age": "16-17",
+  "what": "16- and 17-year-olds drove at night as part of the job",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 151,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "detail": {
+    "case_id": "whd20210909",
+    "fact_idx": 0,
+    "age": "16-17",
+    "labels": [
+     "T_DRIVING"
+    ],
+    "app": [],
+    "verified": [
+     "T_DRIVING"
+    ],
+    "with_code_found": [
+     "T_DRIVING"
+    ],
+    "proposals": [
+     "US.under18.HO2.driving"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20210909",
+  "state": "AL",
+  "fact_idx": 1,
+  "age": "16-17",
+  "what": "minors loaded active trash compactors",
+  "labels": [
+   "T_TRASH_COMPACTOR"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "raw_codes": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 167,
+   "text": "{\"codes\": [\"T_TRASH_COMPACTOR\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "predicted": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "fired_by": {
+    "T_TRASH_COMPACTOR": [
+     "T_TRASH_COMPACTOR"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "with_code_found": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "detail": {
+    "case_id": "whd20210909",
+    "fact_idx": 1,
+    "age": "16-17",
+    "labels": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "app": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "verified": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "with_code_found": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "proposals": [
+     "US.under18.HO12.baler_compactor_paper_machines"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220329~wiggy",
+  "state": "UT",
+  "fact_idx": 0,
+  "age": "not stated",
+  "what": "minors worked more than three hours on a school day, past 9 p.m. in summer or 7 p.m. otherwise, and more than 18 hours in a school week",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_9PM",
+   "H_AFTER_7PM",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": false,
+  "base": {
+   "ok": true,
+   "codes": [],
+   "raw_codes": [
+    "CANT_TELL"
+   ],
+   "cant_tell": true,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 92,
+   "text": "{\"codes\": [\"CANT_TELL\"]}"
+  },
+  "app": {
+   "status": "age_not_stated",
+   "age_kind": "not_stated",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_9PM"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220329~wiggy",
+    "fact_idx": 0,
+    "age": "not stated",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_9PM",
+     "H_AFTER_7PM",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220407-0",
+  "state": "VA",
+  "fact_idx": 0,
+  "age": "14-17",
+  "what": "workers aged 14 to 17 operated a power-driven dough mixer",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 151,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DOUGH_MIXER"
+   ],
+   "predicted": [
+    "T_DOUGH_MIXER"
+   ],
+   "fired_by": {
+    "T_DOUGH_MIXER": [
+     "T_DOUGH_MIXER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "14-15",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    },
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "16-17",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20220407-0",
+    "fact_idx": 0,
+    "age": "14-17",
+    "labels": [
+     "T_DOUGH_MIXER"
+    ],
+    "app": [
+     "T_DOUGH_MIXER"
+    ],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230310",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "15",
+  "what": "a 15-year-old did roofing work",
+  "labels": [
+   "T_ROOFING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_ROOFING"
+   ],
+   "raw_codes": [
+    "T_ROOFING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 79,
+   "text": "{\"codes\": [\"T_ROOFING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_ROOFING"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [
+    "T_ROOFING"
+   ],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230310",
+    "fact_idx": 0,
+    "age": "15",
+    "labels": [
+     "T_ROOFING"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO16.roofing",
+     "US.14-15.banned.transport_warehouse_utilities_construction"
+    ],
+    "asks": [
+     "US.under18.HO16.roofing",
+     "US.14-15.banned.transport_warehouse_utilities_construction"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230310",
+  "state": "FL",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "a 15-year-old used power-driven woodworking machines",
+  "labels": [
+   "T_SAWMILL_WOOD"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "raw_codes": [
+    "T_SAWMILL_WOOD"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 505,
+   "text": "{\"codes\": [\"T_SAWMILL_WOOD\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20230310",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "T_SAWMILL_WOOD"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.under18.HO5.woodworking_machines",
+     "US.14-15.banned.power_machinery"
+    ],
+    "asks": [
+     "US.under18.HO5.woodworking_machines",
+     "US.14-15.banned.power_machinery"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20230310",
+  "state": "FL",
+  "fact_idx": 2,
+  "age": "15",
+  "what": "worked more than three hours on school days and more than 18 hours during school weeks",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_GT18_SCHOOL_WEEK"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 119,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_GT18_SCHOOL_WEEK\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "H_GT18_SCHOOL_WEEK",
+     "band": "14-15",
+     "rule_id": "FL.14-15.hours.school_week",
+     "kind": "weekly_hours",
+     "date": null,
+     "actual": 18.5,
+     "limit": 15
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "detail": {
+    "case_id": "whd20230310",
+    "fact_idx": 2,
+    "age": "15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "verified": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "with_code_found": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.school_day",
+     "FL.14-15.hours.day.school_day",
+     "US.14-15.hours.week.school_week",
+     "FL.14-15.hours.school_week"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220912-1~dunkin",
+  "state": "VT",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "17 workers operated high-speed ovens (baking)",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 357,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20220912-1~dunkin",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [
+     "T_BAKING_COOKING"
+    ],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.14-15.banned.baking_and_most_cooking",
+     "US.14-15.banned.power_machinery"
+    ],
+    "asks": [
+     "US.14-15.banned.power_machinery"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220912-1~dunkin",
+  "state": "VT",
+  "fact_idx": 1,
+  "age": "16",
+  "what": "a 16-year-old drove a motor vehicle between two locations",
+  "labels": [
+   "T_DRIVING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DRIVING"
+   ],
+   "raw_codes": [
+    "T_DRIVING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 160,
+   "text": "{\"codes\": [\"T_DRIVING\"]}"
+  },
+  "app": {
+   "status": "unmapped_cant_tell",
+   "age_kind": "ok",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [
+    "T_DRIVING"
+   ],
+   "with_code_found": [
+    "T_DRIVING"
+   ],
+   "detail": {
+    "case_id": "whd20220912-1~dunkin",
+    "fact_idx": 1,
+    "age": "16",
+    "labels": [
+     "T_DRIVING"
+    ],
+    "app": [],
+    "verified": [
+     "T_DRIVING"
+    ],
+    "with_code_found": [
+     "T_DRIVING"
+    ],
+    "proposals": [
+     "US.under18.HO2.driving"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240722-0~blaze",
+  "state": "NV",
+  "fact_idx": 0,
+  "age": "15-17",
+  "what": "23 children operated industrial pizza dough mixers",
+  "labels": [
+   "T_DOUGH_MIXER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "raw_codes": [
+    "T_DOUGH_MIXER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 141,
+   "text": "{\"codes\": [\"T_DOUGH_MIXER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_DOUGH_MIXER"
+   ],
+   "predicted": [
+    "T_DOUGH_MIXER"
+   ],
+   "fired_by": {
+    "T_DOUGH_MIXER": [
+     "T_DOUGH_MIXER"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "14-15",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    },
+    {
+     "claim": "T_DOUGH_MIXER",
+     "band": "16-17",
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "kind": "task",
+     "date": "2027-01-16",
+     "actual": null,
+     "limit": null
+    }
+   ],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20240722-0~blaze",
+    "fact_idx": 0,
+    "age": "15-17",
+    "labels": [
+     "T_DOUGH_MIXER"
+    ],
+    "app": [
+     "T_DOUGH_MIXER"
+    ],
+    "verified": [],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "asks": [
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.food_slicer_mixer",
+     "US.14-15.banned.power_machinery",
+     "US.under18.HO11.bakery_machines"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 2,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20240722-0~blaze",
+  "state": "NV",
+  "fact_idx": 1,
+  "age": "15",
+  "what": "five 15-year-olds worked more than three hours on school days, as late as 10:30 p.m. (school-day context, labelled after 7 p.m.)",
+  "labels": [
+   "H_GT3_SCHOOL_DAY",
+   "H_AFTER_7PM"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "raw_codes": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 165,
+   "text": "{\"codes\": [\"H_GT3_SCHOOL_DAY\", \"H_AFTER_7PM\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_9PM",
+    "H_AFTER_7PM"
+   ],
+   "predicted": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_9PM",
+    "H_AFTER_7PM"
+   ],
+   "fired_by": {
+    "H_GT3_SCHOOL_DAY": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "H_AFTER_9PM": [
+     "H_AFTER_9PM"
+    ],
+    "H_AFTER_7PM": [
+     "H_AFTER_9PM",
+     "H_AFTER_7PM"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "with_code_found": [
+    "H_GT3_SCHOOL_DAY",
+    "H_AFTER_7PM"
+   ],
+   "detail": {
+    "case_id": "whd20240722-0~blaze",
+    "fact_idx": 1,
+    "age": "15",
+    "labels": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "app": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_9PM",
+     "H_AFTER_7PM"
+    ],
+    "verified": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "with_code_found": [
+     "H_GT3_SCHOOL_DAY",
+     "H_AFTER_7PM"
+    ],
+    "proposals": [
+     "US.14-15.hours.day.school_day",
+     "US.14-15.time.default",
+     "US.14-15.time.summer",
+     "US.14-15.hours.outside_school"
+    ],
+    "asks": [
+     "US.14-15.hours.outside_school"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220207",
+  "state": "FL",
+  "fact_idx": 0,
+  "age": "13",
+  "what": "a 13-year-old was engaged as an unpaid volunteer",
+  "labels": [
+   "AGE_UNDER_14"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 276,
+   "text": "```json\n{\"codes\": [\"AGE_UNDER_14\"]}\n```"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": true
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220207",
+    "fact_idx": 0,
+    "age": "13",
+    "labels": [
+     "AGE_UNDER_14"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220207",
+  "state": "FL",
+  "fact_idx": 1,
+  "age": "13",
+  "what": "the 13-year-old operated a power-driven bread slicer",
+  "labels": [
+   "T_POWER_MACHINERY"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "AGE_UNDER_14",
+    "T_POWER_MACHINERY"
+   ],
+   "raw_codes": [
+    "AGE_UNDER_14",
+    "T_POWER_MACHINERY"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 368,
+   "text": "{\"codes\": [\"AGE_UNDER_14\", \"T_POWER_MACHINERY\"]}"
+  },
+  "app": {
+   "status": "under_14_not_enterable",
+   "age_kind": "under_14",
+   "claims": [
+    "T_MEAT_SLICER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220207",
+    "fact_idx": 1,
+    "age": "13",
+    "labels": [
+     "T_POWER_MACHINERY"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 0,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220912-1~coughlin",
+  "state": "NH",
+  "fact_idx": 0,
+  "age": "14-15",
+  "what": "18 workers used deep-fat fryers without automatic basket devices",
+  "labels": [
+   "T_FRYER"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_FRYER"
+   ],
+   "raw_codes": [
+    "T_FRYER"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 154,
+   "text": "{\"codes\": [\"T_FRYER\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_FRYER"
+   ],
+   "predicted": [],
+   "fired_by": {},
+   "cant_tell": [
+    "T_FRYER"
+   ],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [],
+   "with_code_found": [],
+   "detail": {
+    "case_id": "whd20220912-1~coughlin",
+    "fact_idx": 0,
+    "age": "14-15",
+    "labels": [
+     "T_FRYER"
+    ],
+    "app": [],
+    "verified": [],
+    "with_code_found": [],
+    "proposals": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "asks": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ },
+ {
+  "set": "v2",
+  "case_id": "whd20220912-1~coughlin",
+  "state": "NH",
+  "fact_idx": 1,
+  "age": "14-15",
+  "what": "four minors used an oven to bake",
+  "labels": [
+   "T_BAKING_COOKING"
+  ],
+  "age_stated": true,
+  "base": {
+   "ok": true,
+   "codes": [
+    "T_BAKING_COOKING"
+   ],
+   "raw_codes": [
+    "T_BAKING_COOKING"
+   ],
+   "cant_tell": false,
+   "none": false,
+   "stop_reason": "end_turn",
+   "output_tokens": 110,
+   "text": "{\"codes\": [\"T_BAKING_COOKING\"]}"
+  },
+  "app": {
+   "status": "ran",
+   "age_kind": "ok",
+   "claims": [
+    "T_BAKING_COOKING"
+   ],
+   "predicted": [
+    "T_BAKING_COOKING"
+   ],
+   "fired_by": {
+    "T_BAKING_COOKING": [
+     "T_BAKING_COOKING"
+    ]
+   },
+   "cant_tell": [],
+   "not_covered": [],
+   "outside_label_space": [],
+   "errors": [],
+   "unmapped": false
+  },
+  "hybrid": {
+   "verified": [
+    "T_BAKING_COOKING"
+   ],
+   "with_code_found": [
+    "T_BAKING_COOKING"
+   ],
+   "detail": {
+    "case_id": "whd20220912-1~coughlin",
+    "fact_idx": 1,
+    "age": "14-15",
+    "labels": [
+     "T_BAKING_COOKING"
+    ],
+    "app": [
+     "T_BAKING_COOKING"
+    ],
+    "verified": [
+     "T_BAKING_COOKING"
+    ],
+    "with_code_found": [
+     "T_BAKING_COOKING"
+    ],
+    "proposals": [
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "asks": [],
+    "cleared": [],
+    "dropped": [],
+    "ran": 1,
+    "unreadable": false,
+    "errors": []
+   }
+  }
+ }
+]
