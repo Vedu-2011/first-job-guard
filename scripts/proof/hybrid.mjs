@@ -18,7 +18,10 @@ const PRICE_IN = 4 / 1e6; // Opus 5.5, $ per input token
 const PRICE_OUT = 20 / 1e6;
 const PRICE_CACHE_WRITE = PRICE_IN * 1.25;
 const PRICE_CACHE_READ = PRICE_IN * 0.1;
-export const SPEND_CAP = 1.8; // hybrid scoring stops before this (worst case per call reserved); the job cap is $2 in total
+// Hybrid scoring stops before the spend cap (worst case per call reserved). Defaults = job 040 (dev/synthetic, $1.8 of $2).
+const cfg = { cacheFile: CACHE_FILE, spendCap: 1.8, concurrency: 3 };
+/** Job 050 (v2 scoring) points the same code at its own cache file, spend cap and concurrency. */
+export const configure = (o) => Object.assign(cfg, o);
 const WORST_CALL = 9000 * PRICE_IN + 6000 * PRICE_OUT;
 const TASK_CODES = LABELS.filter((c) => c.startsWith("T_"));
 
@@ -33,8 +36,8 @@ export async function loadHybrid() {
 export const costOf = (u) =>
   (u?.input_tokens ?? 0) * PRICE_IN + (u?.output_tokens ?? 0) * PRICE_OUT +
   (u?.cache_creation_input_tokens ?? 0) * PRICE_CACHE_WRITE + (u?.cache_read_input_tokens ?? 0) * PRICE_CACHE_READ;
-export const loadCache = () => (fs.existsSync(CACHE_FILE) ? JSON.parse(fs.readFileSync(CACHE_FILE, "utf8")) : {});
-export const saveCache = (c) => fs.writeFileSync(CACHE_FILE, JSON.stringify(c, null, 1) + "\n");
+export const loadCache = () => (fs.existsSync(cfg.cacheFile) ? JSON.parse(fs.readFileSync(cfg.cacheFile, "utf8")) : {});
+export const saveCache = (c) => fs.writeFileSync(cfg.cacheFile, JSON.stringify(c, null, 1) + "\n");
 export const spent = (c) => Object.values(c).reduce((s, e) => s + (e.cost ?? 0), 0);
 const keyOf = (params) => createHash("sha256").update(JSON.stringify({ m: params.model, s: params.system, u: params.messages })).digest("hex");
 
@@ -48,7 +51,7 @@ async function readOnce(H, client, cache, req, tag) {
   const key = keyOf(params);
   if (!cache[key]) {
     if (cacheOnly) throw new Error("COST GUARD: cache-only re-score, no saved answer");
-    if (spent(cache) + (inflight + 1) * WORST_CALL > SPEND_CAP) throw new Error(`COST GUARD: spent $${spent(cache).toFixed(3)}; next call could pass $${SPEND_CAP}`);
+    if (spent(cache) + (inflight + 1) * WORST_CALL > cfg.spendCap) throw new Error(`COST GUARD: spent $${spent(cache).toFixed(3)}; next call could pass $${cfg.spendCap}`);
     inflight++;
     try {
       const res = await client.messages.parse(params);
@@ -97,7 +100,7 @@ export async function runDev(H, client, cache, frozenRows, log) {
     for (const band of age.bands) jobs.push({ row, band });
   }
   let done = 0;
-  await pool(jobs, 3, async (job) => {
+  await pool(jobs, cfg.concurrency, async (job) => {
     const where = whereOf(H, job.row.state);
     const req = H.StoryRequest.parse({ text: job.row.what, age_band: job.band, ...where, school_in_session: true });
     try {
