@@ -101,3 +101,17 @@ describe("B5: 18+ is not told 'I checked breaks and tasks'", () => {
     expect(r.shifts[0].findings[0].why).toMatch(/breaks and tasks/);
   });
 });
+
+describe("review fixes: overnight overlap and ZIP+4", () => {
+  test("two overnight shifts that overlap count the whole 20:00-06:00 once", async () => {
+    const { trimOverlaps } = await import("@/lib/rules/sanity");
+    const mk = (id: string, start: string, end: string) => ({ id, date: "2027-01-12", start, end, break_min: 0, tasks: [] }) as never;
+    const r = trimOverlaps([mk("a", "20:00", "02:00"), mk("b", "22:00", "06:00")]);
+    const total = [...r.countedMin.values()].reduce((x, y) => x + y, 0);
+    expect(total).toBe(600);
+  });
+  test("a full ZIP+4 is not flagged", async () => {
+    const { zipProblem } = await import("@/lib/zip");
+    expect(zipProblem("94601-1234")).toBeNull();
+  });
+});

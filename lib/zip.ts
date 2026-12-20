@@ -4,6 +4,7 @@ export type ZipProblem = "digits" | "short" | null;
 export function zipProblem(raw: string): ZipProblem {
   const text = raw.trim();
   if (text === "") return null;
+  if (/^\d{5}-\d{4}$/.test(text)) return null;
   if (/[^\d]/.test(text)) return "digits";
   return text.length < 5 ? "short" : null;
 }

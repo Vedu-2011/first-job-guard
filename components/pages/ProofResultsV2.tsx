@@ -40,8 +40,8 @@ export function ProofResultsV2({ lang }: { lang: Lang }) {
         </p>
         <p>
           {en
-            ? `${v2.factsWithAge} facts had an age written down. The plain AI model found the most: ${withRange(base.recall, lang)}. The rule table found ${withRange(strict.recall, lang)}. Hybrid mode found ${withRange(hybrid.recall, lang)}. So on this set I do not claim the app is more accurate. It is not.`
-            : `${v2.factsWithAge} hechos tenían una edad escrita. El modelo de IA sin reglas halló más: ${withRange(base.recall, lang)}. La tabla de reglas halló ${withRange(strict.recall, lang)}. El modo híbrido halló ${withRange(hybrid.recall, lang)}. Así que en este conjunto no afirmo que la app sea más precisa. No lo es.`}
+            ? `${v2.factsWithAge} facts had an age written down, with ${base.recall.n} labeled violations among them. The plain AI model found the most of those: ${withRange(base.recall, lang)}. The rule table found ${withRange(strict.recall, lang)}. Hybrid mode found ${withRange(hybrid.recall, lang)}. So on this set I do not claim the app is more accurate. It is not.`
+            : `${v2.factsWithAge} hechos tenían una edad escrita, con ${base.recall.n} infracciones etiquetadas entre ellos. El modelo de IA sin reglas halló más de esas: ${withRange(base.recall, lang)}. La tabla de reglas halló ${withRange(strict.recall, lang)}. El modo híbrido halló ${withRange(hybrid.recall, lang)}. Así que en este conjunto no afirmo que la app sea más precisa. No lo es.`}
         </p>
       </div>
       <div className="tbl-wrap">

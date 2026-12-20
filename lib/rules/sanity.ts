@@ -27,6 +27,8 @@ const dayNo = (date: string): number => {
   return Date.UTC(y, m - 1, d) / 86_400_000;
 };
 
+const nextDay = (date: string): string => new Date((dayNo(date) + 1) * 86_400_000).toISOString().slice(0, 10);
+
 const clock = (min: number): string => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 
 export interface Overlap { earlier: Shift; later: Shift }
@@ -58,12 +60,14 @@ export function trimOverlaps(shifts: readonly Shift[]): TrimResult {
       if (owner) overlaps.push({ earlier: owner, later: s });
       const startsOn = dayNo(s.date) * DAY;
       const newFrom = maxEnd;
-      if (to <= maxEnd || newFrom - startsOn >= DAY) {
+      if (to <= maxEnd) {
         counted.set(s, null);
         if (s.id) countedMin.set(s.id, 0);
       } else {
         const cut = to - newFrom;
-        counted.set(s, { ...s, start: clock(newFrom - startsOn) });
+        const into = newFrom - startsOn;
+        // The kept part may begin after midnight; then it belongs to the next calendar date.
+        counted.set(s, into >= DAY ? { ...s, date: nextDay(s.date), start: clock(into - DAY) } : { ...s, start: clock(into) });
         if (s.id) countedMin.set(s.id, Math.max(0, cut - (s.break_min ?? 0)));
       }
     }
