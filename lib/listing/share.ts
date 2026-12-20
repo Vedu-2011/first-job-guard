@@ -1,15 +1,16 @@
 import { z } from "zod";
 import { AgeBand, Task, type Profile } from "@/lib/schema";
-import type { ListingFacts, TimeRange } from "./read";
+import { LATE_ONE, type ListingFacts, type TimeRange } from "./read";
 
 /**
- * The extension opens the site's draft page with the FACTS it found (age band, state, task tags, times), never the listing text.
+ * The extension opens the site's draft page with the FACTS it found (age band, state, task tags, times), never the listing text
+ * or its title. They go after the "#" so they stay in the browser and never reach the server or its logs.
  * Everything in the link is checked again here before use, so a hand-edited link can't break the page.
  */
 
 export const SITE_URL = "https://first-job-guard.vercel.app";
 
-export interface SharedCheck { profile: Profile; facts: ListingFacts; job: string; lang: "en" | "es" }
+export interface SharedCheck { profile: Profile; facts: ListingFacts; lang: "en" | "es" }
 
 const DAYS = ["weekday", "weekend", "any"] as const;
 
@@ -23,7 +24,7 @@ export function encodeCheck(c: SharedCheck): string {
   if (c.facts.weekly_hours !== null) p.set("w", String(c.facts.weekly_hours));
   if (c.facts.min_age !== null) p.set("m", String(c.facts.min_age));
   if (c.facts.late_words.length) p.set("lw", c.facts.late_words.join("|"));
-  if (c.job.trim()) p.set("j", c.job.trim().slice(0, 80));
+  if (c.facts.unclear_times.length) p.set("u", c.facts.unclear_times.join("|"));
   return p.toString();
 }
 
@@ -47,11 +48,12 @@ export function decodeCheck(query: string | URLSearchParams, lang: "en" | "es"):
     const n = Number(p.get(k));
     return p.get(k) !== null && Number.isInteger(n) && n > 0 && n <= max ? n : null;
   };
-  const late = (p.get("lw") ?? "").split("|").map((w) => w.trim().toLowerCase()).filter((w) => /^[a-z -]{3,30}$/.test(w)).slice(0, 5);
+  // Only words the reader itself can produce, so a hand-made link can't put other text on the page.
+  const late = (p.get("lw") ?? "").split("|").map((w) => w.trim().toLowerCase()).filter((w) => w.length <= 30 && LATE_ONE.test(w)).slice(0, 5);
+  const unclear = (p.get("u") ?? "").split("|").map((w) => w.trim()).filter((w) => /^\d{1,2}(:\d{2})?\s?(-|–|—|to|until|till|thru|through)\s?\d{1,2}(:\d{2})?$/.test(w)).slice(0, 4);
   return {
     profile: { age_band: age.data, state: /^[A-Z]{2}$/.test(st) ? st : "", school_in_session: p.get("sc") !== "0" },
-    facts: { tasks: [...new Set(tasks)], ranges, weekly_hours: num("w", 80), min_age: num("m", 21), late_words: late },
-    job: (p.get("j") ?? "").replace(/[<>]/g, "").slice(0, 80),
+    facts: { tasks: [...new Set(tasks)], ranges, weekly_hours: num("w", 80), min_age: num("m", 21), late_words: late, unclear_times: unclear },
     lang,
   };
 }

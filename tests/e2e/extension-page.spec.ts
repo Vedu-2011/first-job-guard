@@ -7,11 +7,11 @@ async function seriousViolations(page: Page) {
     .map((v) => `${v.id}: ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`);
 }
 
-// What the extension sends for the saved hazard listing (16-17, Texas): tasks + times, never the listing text.
-const HAZARD = "a=16-17&s=TX&sc=1&t=food_slicer%2Cbaler_compactor&r=900-1260-any&w=25&m=16&j=Deli+Clerk";
+// What the extension sends for the saved hazard listing (16-17, Texas), after "#": tasks + times, never the listing text or title.
+const HAZARD = "a=16-17&s=TX&sc=1&t=food_slicer%2Cbaler_compactor&r=900-1260-any&w=25&m=16";
 
 test.describe("extension pages (job 070)", () => {
-  for (const path of ["/extension", "/es/extension", `/extension/draft?${HAZARD}`, `/es/extension/draft?${HAZARD}`, "/extension/draft"]) {
+  for (const path of ["/extension", "/es/extension", `/extension/draft#${HAZARD}`, `/es/extension/draft#${HAZARD}`, "/extension/draft"]) {
     test(`axe 0 serious/critical ${path}`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("main h1")).toBeVisible();
@@ -36,18 +36,17 @@ test.describe("extension pages (job 070)", () => {
   });
 
   test("draft page: rechecks the facts and drafts polite questions", async ({ page }) => {
-    await page.goto(`/extension/draft?${HAZARD}`);
+    await page.goto(`/extension/draft#${HAZARD}`);
     await expect(page.getByText("May break a rule").first()).toBeVisible();
     const draft = page.getByLabel("Your message");
-    await expect(draft).toHaveValue(/Deli Clerk/);
     await expect(draft).toHaveValue(/slicer/i);
     await expect(page.locator("aside a.src-chip").first()).toHaveAttribute("href", /^https:\/\//);
   });
 
   test("draft page in Spanish, and a broken link shows a friendly message", async ({ page }) => {
-    await page.goto(`/es/extension/draft?${HAZARD}`);
+    await page.goto(`/es/extension/draft#${HAZARD}`);
     await expect(page.getByLabel("Tu mensaje")).toHaveValue(/Hola/);
-    await page.goto("/extension/draft?a=bogus");
+    await page.goto("/extension/draft#a=bogus");
     await expect(page.getByRole("heading", { name: "This link doesn't have a listing check in it." })).toBeVisible();
   });
 });

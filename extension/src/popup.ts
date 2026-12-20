@@ -170,9 +170,10 @@ function runCheck(text: string, title: string) {
 
 function openDraft() {
   if (!last) return;
-  const q = encodeCheck({ profile: profile(), facts: last.result.facts, job: last.title, lang: settings.lang });
+  // Facts only (no listing text, no job title), after "#" so they never reach the server.
+  const q = encodeCheck({ profile: profile(), facts: last.result.facts, lang: settings.lang });
   const path = settings.lang === "es" ? "/es/extension/draft" : "/extension/draft";
-  chrome.tabs.create({ url: `${__SITE__}${path}?${q}` }).catch(() => undefined);
+  chrome.tabs.create({ url: `${__SITE__}${path}#${q}` }).catch(() => undefined);
 }
 
 async function targetTab(): Promise<number | null> {

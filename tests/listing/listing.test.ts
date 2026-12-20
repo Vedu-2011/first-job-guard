@@ -108,8 +108,9 @@ describe("checkListing on the three saved listings", () => {
 describe("draft link + questions", () => {
   test("encode → decode keeps the facts and never carries listing text", () => {
     const facts = readListing(listing("hazard-deli.html"));
-    const q = encodeCheck({ profile: P("16-17", "TX"), facts, job: "Deli Clerk", lang: "en" });
-    expect(q).not.toMatch(/Brightway|slice meats/i);
+    const q = encodeCheck({ profile: P("16-17", "TX"), facts, lang: "en" });
+    expect(q).not.toMatch(/Brightway|slice meats|Deli/i);
+    expect(q).not.toMatch(/(^|&)j=/);
     const back = decodeCheck(q, "en");
     expect(back?.facts.tasks).toEqual(facts.tasks);
     expect(back?.facts.ranges.map((r) => [r.start, r.end, r.days])).toEqual(facts.ranges.map((r) => [r.start, r.end, r.days]));
@@ -118,12 +119,13 @@ describe("draft link + questions", () => {
 
   test("a hand-edited link can't break it", () => {
     expect(decodeCheck("a=99", "en")).toBeNull();
-    const d = decodeCheck("a=16-17&s=tx&t=food_slicer,<script>,nope&r=900-1260-any,abc,9999-1-any&w=500&j=<b>hi</b>", "en");
+    const d = decodeCheck("a=16-17&s=tx&t=food_slicer,<script>,nope&r=900-1260-any,abc,9999-1-any&w=500&lw=closing|<b>hi</b>|buy now&u=7:00-9:30|<i>", "en");
     expect(d?.profile.state).toBe("TX");
     expect(d?.facts.tasks).toEqual(["food_slicer"]);
     expect(d?.facts.ranges).toHaveLength(1);
     expect(d?.facts.weekly_hours).toBeNull();
-    expect(d?.job).not.toContain("<");
+    expect(d?.facts.late_words).toEqual(["closing"]);
+    expect(d?.facts.unclear_times).toEqual(["7:00-9:30"]);
   });
 
   test("questions name the task and the rule, in English and Spanish", () => {
@@ -142,4 +144,66 @@ describe("draft link + questions", () => {
     expect(en).toMatch(/end by 7:00 PM/);
     expect(en).toMatch(/18 hours a week or less/);
   });
+});
+
+describe("review fixes: never a false 'Looks OK' (job 070 review)", () => {
+  const verdict = (text: string, p = P("14-15", "CA")) => checkListing(readListing(text), p).verdict;
+  test.each([
+    "Cashier. Shifts 4pm-close on school nights.",
+    "Cashier. Work until 11pm on weekdays.",
+    "Cashier. Must work late, until midnight.",
+    "Cashier. Shifts 7:00-9:30.",
+    "Cashier. Hours 7a-3p or 3p-11p.",
+    "Cashier. Shifts 1600-2300.",
+    "Cashier. 40 hours weekly, full-time.",
+    "Cashier. Full time position, Monday-Friday 9-5.",
+    "Cashier needed. Friendly team!",
+  ])("%s → not OK for a 14-year-old", (text) => {
+    expect(verdict(text)).not.toBe("ok");
+  });
+
+  test("a range found does not hide closing words", () => {
+    const r = checkListing(readListing("Cashier. Saturday 10am-2pm, plus closing shifts."), P("16-17", "TX"));
+    expect(r.items.some((i) => i.rule_id === "listing.late_words")).toBe(true);
+    expect(r.verdict).toBe("cant_tell");
+  });
+
+  test("times with no AM/PM are unclear, never guessed", () => {
+    const f = readListing("Cashier. Shifts 7:00-9:30, also 10:00-2:00 Saturdays.");
+    expect(f.ranges).toEqual([]);
+    expect(f.unclear_times).toEqual(["7:00-9:30", "10:00-2:00"]);
+    expect(readRanges("Shifts 16:00-22:00")).toHaveLength(1);
+  });
+
+  test("midnight and crossing ends pick the short forward reading", () => {
+    expect(readRanges("Shifts 6pm-12").map((r) => [r.start, r.end])).toEqual([[1080, 0]]);
+    expect(readRanges("Shifts 5pm-12:00").map((r) => [r.start, r.end])).toEqual([[1020, 0]]);
+    expect(readRanges("Shifts 11-7am").map((r) => [r.start, r.end])).toEqual([[1380, 420]]);
+    expect(readRanges("Shifts 7a-3p").map((r) => [r.start, r.end])).toEqual([[420, 900]]);
+    expect(readRanges("Shifts 10-2pm").map((r) => [r.start, r.end])).toEqual([[600, 840]]);
+  });
+
+  test("each time takes the nearest day word, even across a comma", () => {
+    const r = readRanges("Weekdays 4-9pm, Saturday 10am-6pm");
+    expect(r.map((x) => x.days)).toEqual(["weekday", "weekend"]);
+    expect(readRanges("Saturday, 9am-3pm").map((x) => x.days)).toEqual(["weekend"]);
+  });
+
+  test("interview and lunch times are not shifts", () => {
+    expect(readRanges("Walk-in interviews 1-2 pm. Lunch 12-1pm.")).toEqual([]);
+  });
+
+  test("an adult is never told 'can't tell' only because hours are missing", () => {
+    expect(verdict("Cashier needed. Friendly team!", P("18+", "CA"))).toBe("ok");
+  });
+
+  test("the three saved listings keep their verdicts", () => {
+    expect(checkListing(readListing(listing("fine-cashier.html")), P("14-15", "CA")).verdict).toBe("ok");
+    expect(checkListing(readListing(listing("hazard-deli.html")), P("16-17", "TX")).verdict).toBe("may_break");
+    expect(checkListing(readListing(listing("vague-team.html")), P("16-17", "CA")).verdict).toBe("cant_tell");
+  });
+});
+
+test("'Afternoon and weekend shifts, 3pm-9pm' is checked on both kinds of day", () => {
+  expect(readRanges("Afternoon and weekend shifts, typically 3pm-9pm.").map((r) => r.days)).toEqual(["any"]);
 });

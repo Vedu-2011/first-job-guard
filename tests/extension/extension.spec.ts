@@ -17,7 +17,11 @@ const SHOTS = process.env.SHOTS === "1";
 const extensionId = (dir: string) =>
   createHash("sha256").update(dir).digest("hex").slice(0, 32).split("").map((c) => String.fromCharCode(97 + parseInt(c, 16))).join("");
 
+const SITE_PORT = 3071; // EXT_SITE of the test build
 let server: Server;
+let site: Server;
+/** Every address the stand-in site was asked for: proves the facts never reach the server. */
+const siteHits: string[] = [];
 let ctx: BrowserContext;
 
 test.beforeAll(async () => {
@@ -28,6 +32,11 @@ test.beforeAll(async () => {
     if (body === null || !name.endsWith(".html")) { res.writeHead(404).end("not found"); return; }
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(body);
   }).listen(PORT, "127.0.0.1");
+  // A stand-in for the site so the draft tab really loads. Port 3071 must be free while this runs.
+  site = createServer((req, res) => {
+    siteHits.push(req.url ?? ""); res.writeHead(200, { "content-type": "text/html" }).end("<title>site</title>"); });
+  site.on("error", () => undefined);
+  site.listen(SITE_PORT, "127.0.0.1");
   ctx = await chromium.launchPersistentContext("", {
     channel: "chromium",
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`],
@@ -37,6 +46,7 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   await ctx?.close();
   server?.close();
+  site?.close();
 });
 
 async function openPopup(file: string): Promise<{ listing: Page; popup: Page }> {
@@ -93,16 +103,20 @@ test("hazard listing: a 16-year-old in Texas → May break a rule, with rule, qu
   for (const h of hrefs) expect(h).toMatch(/^https:\/\/(www\.)?(ecfr\.gov|dol\.gov)/);
   await shot(popup, "shot-hazard");
 
-  // Draft button opens the site's draft page with the facts (never the listing text).
-  const [req] = await Promise.all([ctx.waitForEvent("request", (r) => r.url().includes("/extension/draft")), popup.locator("#draft").click()]);
-  const url = new URL(req.url());
+  // Draft button opens the site's draft page with the facts after "#" (never the listing text or title; the server sees no facts).
+  const [draftPage] = await Promise.all([ctx.waitForEvent("page"), popup.locator("#draft").click()]);
+  await draftPage.waitForURL(/\/extension\/draft#/);
+  expect(siteHits.filter((u) => u.startsWith("/extension/draft"))).toEqual(["/extension/draft"]);
+  const url = new URL(draftPage.url());
   expect(url.pathname).toBe("/extension/draft");
-  expect(url.searchParams.get("a")).toBe("16-17");
-  expect(url.searchParams.get("s")).toBe("TX");
-  expect(url.searchParams.get("t")).toContain("food_slicer");
-  expect(url.searchParams.get("t")).toContain("baler_compactor");
-  expect(req.url()).not.toContain("Brightway");
-  await req.frame().page().close();
+  const facts = new URLSearchParams(url.hash.slice(1));
+  expect(facts.get("a")).toBe("16-17");
+  expect(facts.get("s")).toBe("TX");
+  expect(facts.get("t")).toContain("food_slicer");
+  expect(facts.get("t")).toContain("baler_compactor");
+  expect(facts.get("j")).toBeNull();
+  expect(draftPage.url()).not.toMatch(/Brightway|Deli/i);
+  await draftPage.close();
   await listing.close();
   await popup.close();
 });

@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { checkListing } from "@/lib/listing/check";
 import { decodeCheck } from "@/lib/listing/share";
 import { buildQuestions } from "@/lib/listing/questions";
@@ -11,21 +10,29 @@ import { Copy, Mail } from "../Icons";
 import { VerdictChip } from "../VerdictChip";
 import { DRAFT_COPY } from "./extensionCopy";
 
-/** The extension sends the facts it found (never the listing text). This page checks them again and drafts the questions. */
+const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
+const readHash = () => window.location.hash.replace(/^#/, "");
+const serverHash = () => null;
+
+/**
+ * The extension sends the facts it found (never the listing text or title) after the "#", so they stay in the browser.
+ * This page checks them again and drafts the questions.
+ */
 export function ExtensionDraft({ lang }: { lang: Lang }) {
   const c = DRAFT_COPY[lang];
   const d = t(lang);
-  const params = useSearchParams();
-  const query = params.toString();
+  const query = useSyncExternalStore(onHash, readHash, serverHash);
   const data = useMemo(() => {
+    if (query === null) return undefined;
     const shared = decodeCheck(query, lang);
     if (!shared) return null;
     const result = checkListing(shared.facts, shared.profile);
-    return { result, text: buildQuestions(result, shared.profile, lang, shared.job) };
+    return { result, text: buildQuestions(result, shared.profile, lang) };
   }, [query, lang]);
   const [edited, setEdited] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
+  if (data === undefined) return <div className="skeleton" aria-hidden="true" style={{ height: 200 }} />;
   if (!data) {
     return (
       <div className="stack-20">

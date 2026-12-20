@@ -158,7 +158,10 @@ function lateItem(profile: Profile, words: string[]): ListingItem {
   const list = words.join(", ");
   return {
     verdict: "cant_tell", topic: "late",
-    text: { en: `The listing mentions “${list}” but shows no clock times.`, es: `El anuncio menciona “${list}” pero no muestra horas.` },
+    text: {
+      en: `The listing mentions “${list}”. I can't tell exactly when those shifts start and end.`,
+      es: `El anuncio menciona “${list}”. No puedo saber exactamente cuándo empiezan y terminan esos turnos.`,
+    },
     why: {
       en: "Teens have limits on how late they can work. Ask what time these shifts end, then check them here.",
       es: "Los menores tienen límites de qué tan tarde pueden trabajar. Pregunta a qué hora terminan estos turnos y revísalos aquí.",
@@ -180,6 +183,38 @@ const VAGUE: ListingItem = {
   cite: "", url: "https://www.dol.gov/agencies/whd/child-labor", quote: null,
 };
 
+const DOL_CHILD_LABOR = "https://www.dol.gov/agencies/whd/child-labor";
+
+/** Under 18 and the listing shows no shift times or weekly hours: hour limits can't be checked, so never "Looks OK". */
+const NO_HOURS: ListingItem = {
+  rule_id: "listing.no_hours", verdict: "cant_tell", topic: "vague",
+  text: {
+    en: "The listing doesn't show shift times or weekly hours I can check.",
+    es: "El anuncio no muestra horarios ni horas por semana que yo pueda revisar.",
+  },
+  why: {
+    en: "Teens have limits on hours and how late they can work. Ask what hours you would work, then check them here.",
+    es: "Los menores tienen límites de horas y de qué tan tarde pueden trabajar. Pregunta en qué horario trabajarías y revísalo aquí.",
+  },
+  cite: "", url: DOL_CHILD_LABOR, quote: null,
+};
+
+function unclearItem(times: string[]): ListingItem {
+  const list = times.join(", ");
+  return {
+    rule_id: "listing.unclear_times", verdict: "cant_tell", topic: "time",
+    text: {
+      en: `The listing shows times without AM or PM (“${list}”), so I can't check them.`,
+      es: `El anuncio muestra horas sin AM ni PM (“${list}”), así que no puedo revisarlas.`,
+    },
+    why: {
+      en: "Ask if those times are morning or evening. Then check again or log the shifts in the app.",
+      es: "Pregunta si esas horas son de mañana o de tarde. Luego revisa otra vez o anota los turnos en la app.",
+    },
+    cite: "", url: DOL_CHILD_LABOR, quote: null,
+  };
+}
+
 const itemKey = (i: ListingItem) => `${i.rule_id}|${i.topic}|${i.verdict}|${i.text.en}`;
 
 export function checkListing(facts: ListingFacts, profile: Profile): ListingResult {
@@ -189,9 +224,12 @@ export function checkListing(facts: ListingFacts, profile: Profile): ListingResu
   const items: ListingItem[] = [...taskItems];
   for (const r of facts.ranges) items.push(...checkTimes(profile, r));
   if (facts.weekly_hours !== null) items.push(...checkWeek(profile, facts.weekly_hours));
-  if (youth && facts.ranges.length === 0 && facts.late_words.length > 0) items.push(lateItem(profile, facts.late_words));
-  const nothingToCheck = tasks.length === 0 && facts.ranges.length === 0 && facts.weekly_hours === null && facts.late_words.length === 0;
-  if (nothingToCheck) items.push(VAGUE);
+  const unclear = facts.unclear_times ?? [];
+  if (youth && facts.late_words.length > 0) items.push(lateItem(profile, facts.late_words));
+  if (youth && unclear.length > 0) items.push(unclearItem(unclear));
+  const noHours = facts.ranges.length === 0 && facts.weekly_hours === null && facts.late_words.length === 0 && unclear.length === 0;
+  if (noHours && tasks.length === 0) items.push(VAGUE);
+  else if (noHours && youth) items.push(NO_HOURS);
   items.push(...notes);
   const unique = [...new Map(items.map((i) => [itemKey(i), i])).values()];
   const order: Record<Verdict, number> = { may_break: 0, cant_tell: 1, ok: 2 };

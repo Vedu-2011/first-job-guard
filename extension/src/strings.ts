@@ -22,7 +22,7 @@ export const S = {
     quote: "The rule says", source: "Official source", readOn: "read",
     draft: "Draft my questions for the employer",
     adult: "At 18 or older, child labor hour and task limits don't apply. Pay rules still do.",
-    privacy: "Runs in your browser. Nothing is sent anywhere. Information, not legal advice.",
+    privacy: "Runs in your browser. The listing text never leaves it, and nothing is tracked. Information, not legal advice.",
     lang: "Español", langLabel: "Ver en español",
   },
   es: {
@@ -45,7 +45,7 @@ export const S = {
     quote: "La regla dice", source: "Fuente oficial", readOn: "leída",
     draft: "Escribir mis preguntas para el empleador",
     adult: "A los 18 o más, los límites de horas y tareas para menores no aplican. Las reglas de pago sí.",
-    privacy: "Funciona en tu navegador. No se envía nada. Es información, no consejo legal.",
+    privacy: "Funciona en tu navegador. El texto del anuncio nunca sale de él y no se rastrea nada. Es información, no consejo legal.",
     lang: "English", langLabel: "View in English",
   },
 } satisfies Record<Lang, unknown>;
