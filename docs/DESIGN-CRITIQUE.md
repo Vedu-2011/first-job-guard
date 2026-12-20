@@ -44,3 +44,45 @@ Subagent (S), impeccable critique (I), taste skill (T), craft floor (C), and my 
 23. M: there's no scrubbed text fill, no parallax and no hover tilt → add all three (off with reduced motion).
 24. T: "glow" is on the taste skill's skip list, but Vedhanth's brief asks for an edge glow, and the brief wins. Same with grain (craft floor says no feTurbulence grain; the job asks for subtle grain, so it stays subtle: 4–5% opacity).
 25. Detector: `impeccable detect --json` on HomePage, TimeCard, ShiftCard and Shell returned [] (no mechanical findings).
+
+## Round 3 loops 1–3 — blind re-scores (Dec 20 2026, 12:00–12:20 AM PT)
+
+Each loop got a new subagent that saw only frames: 9 load frames (0.3–4 s), 10 scroll frames, 375 + 1440 shots, plus the
+SOTD benchmark captures. It did not see code or the earlier scores. Frames: `_coord/design/after/first-job-guard-r3-loop{1,2,3}/`.
+
+| Criterion | Round 0 | Loop 1 (84ea3e5) | Loop 2 (92adf66) | Loop 3 (b9f919d) |
+|---|---|---|---|---|
+| First-5-seconds motion | 4 | 5 | 4 | 5 |
+| Scroll motion | 3 | 4 | 5 | 4 |
+| Type | 5 | 6 | 6 | 6 |
+| Color / glow / depth | 3 | 5 | 5 | 5 |
+| 3D object | 4 | 5 | 4 | 5 |
+| Looks dated (lower is better) | 6 | 4 | 4 | 4 |
+| Looks AI-made (lower is better) | 7 | 6 | 6 | 6 |
+
+**Result: the target (every score 8+, dated/AI-made ≤3) was NOT reached after the 3 allowed loops.** Dated and AI-made
+moved down from round 0, and the craft scores moved up 1–2 points, but none reached 8.
+
+What each loop fixed (from the findings before it):
+- Loop 1 → 2: the old cached still clock with floaters (Next's image cache served the old file, so I gave it a new path); the
+  clock bridge now arrives full size (it used to shrink to a thumbnail); the first panel no longer shows as a stray chip; the
+  preloader closes to a slot instead of leaving a black bar; the closing screens fill the width; a final "Check my shifts"
+  button; the capsule turns light and the edge glow goes off over dark scenes.
+- Loop 2 → 3: the clock vanished from 1.8 s to 2.5 s (`clearProps: "all"` also cleared the intro's `visibility`), now fixed;
+  the blur-to-sharp lines are no longer cut by a line mask; only one light source in the dark scene; the "+" is small;
+  the 5,272 grows on scroll and the privacy screen rises over it with a rounded top.
+- After loop 3 (not re-scored): the hero counter starts the moment it appears, so there is no "0.0+ h" frame.
+
+Findings still open after loop 3 (most important first; these are the next round's work list):
+1. The clock should stay through the pinned scene (for example, print the time card that becomes the first panel)
+   instead of handing over and disappearing. Its canvas still cuts the contact shadow at the bottom right.
+2. The intro blur lasts too long (still heavy at 1.2 s), and the sub line is still masking in after the CTA and stat are done.
+   Shorten the blur to about 0.4 s and reveal in strict order: headline, sub, CTA, stat.
+3. Hard flat cuts between the stat, privacy, Parents and footer screens. Use one scroll-tied transition everywhere
+   (the dark window wipe is the model).
+4. "Parents" as one huge word reads like a leftover label (the copy is fixed; a layout or type change is needed). The
+   cream break in the palette reads washed out.
+5. The 5,272 screen has an empty right half. A FY2013 → FY2025 bar that draws on scroll would show "almost 4×"
+   (both numbers are already on the page, from the DOL chart).
+6. Template signals: sticky-left / swap-right steps, pill nav, a repeated "SAMPLE" chip on every card, a soft halo behind the
+   cards. Give the step titles a moving progress mark.
