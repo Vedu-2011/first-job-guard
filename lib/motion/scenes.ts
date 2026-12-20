@@ -71,7 +71,7 @@ export function pinnedScenes(sec: HTMLElement, splits: SplitText[]) {
     if (words) tl.to(words, { webkitTextFillColor: LIT, stagger: 0.08, ease: "none", duration: 0.6 }, `s${i + 1}`);
   });
   tl.to({}, { duration: 0.4 });
-  const bridge = clockBridge(sec, panels[0]);
+  const bridge = clockBridge(sec, panels[0], tl.scrollTrigger);
   ScrollTrigger.refresh();
   return () => {
     bridge();
@@ -81,49 +81,41 @@ export function pinnedScenes(sec: HTMLElement, splits: SplitText[]) {
 }
 
 /**
- * The bridge: as the scene scrolls in, the hero's clock travels to where the first panel sits (and stays put while the
- * scene is pinned, by cancelling out the page scroll). Driven straight from the scroll position, so it is reversible
- * and has no end state to get stuck in. Works whether the live clock is already there or arrives later.
+ * The bridge: as the scene scrolls in, the hero's clock travels to where the first panel sits, stays there while the
+ * scene is pinned, then shrinks away as the time card grows out of the same spot. Everything is measured live each
+ * frame from where things are on screen, so it never drifts after fonts load or the window resizes, it reverses
+ * cleanly, and it works whether the live clock is already there or arrives later.
  */
-function clockBridge(sec: HTMLElement, target: HTMLElement) {
+function clockBridge(sec: HTMLElement, target: HTMLElement, pin: ScrollTrigger | undefined) {
   const gsap = setupGsap();
   const stage = document.querySelector<HTMLElement>(".hero .clock-stage");
   if (!stage) return () => {};
   const ease = gsap.parseEase("power2.inOut");
-  const path = { dx: 0, dy: 0, from: 0, to: 0 };
   const clamp = gsap.utils.clamp(0, 1);
-  const apply = (scroll: number) => {
+  const segments = Math.max(1, sec.querySelectorAll("[data-panel]").length);
+  const tick = () => {
     const fly = stage.querySelector<HTMLElement>(".clock-fly");
     if (!fly) return;
-    const p = ease(clamp((scroll - path.from) / Math.max(1, path.to - path.from)));
-    const gone = clamp((scroll - path.to) / (window.innerHeight * SEGMENT_VH * HANDOVER)); // shrinks into the time card
+    const s = stage.getBoundingClientRect(); // the stage itself never moves with the bridge
+    const h = sec.getBoundingClientRect();
+    const t = target.getBoundingClientRect();
+    if (h.top > window.innerHeight) { gsap.set(fly, { x: 0, y: 0, scale: 1, rotate: 0, visibility: "visible" }); return; }
+    const p = ease(clamp(1 - h.top / window.innerHeight)); // 0 when the scene enters, 1 when it pins
+    const gone = clamp(((pin?.progress ?? 0) * segments) / HANDOVER); // shrinks into the time card
+    // where the panel's center will be once the scene is pinned (scene top at 0), relative to the stage center now
+    const tx = t.left + t.width / 2 - (s.left + s.width / 2);
+    const ty = t.top - h.top + t.height / 2 - (s.top + s.height / 2);
     gsap.set(fly, {
-      x: path.dx * p,
-      y: path.dy * p + Math.max(0, scroll - path.to),
+      x: tx * p,
+      y: ty * p,
       scale: (1 + (CLOCK_SIZE_IN_SCENE - 1) * p) * (1 - gone),
       rotate: 25 * gone,
       visibility: gone >= 1 ? "hidden" : "visible",
     });
   };
-  const st = ScrollTrigger.create({
-    trigger: sec, start: "top bottom", end: "top top",
-    onRefresh: (self) => {
-      const s = stage.getBoundingClientRect();
-      const t = target.getBoundingClientRect();
-      const h = sec.getBoundingClientRect();
-      const sy = window.scrollY;
-      path.from = self.start;
-      path.to = self.end; // = where the scene pins
-      path.dx = t.left + t.width / 2 - (s.left + s.width / 2);
-      path.dy = self.end + (t.top - h.top) + t.height / 2 - (s.top + sy + s.height / 2);
-      apply(self.scroll());
-    },
-  });
-  const tick = () => apply(st.scroll());
   gsap.ticker.add(tick);
   window.addEventListener(CLOCK_READY_EVENT, tick);
   return () => {
-    st.kill();
     gsap.ticker.remove(tick);
     window.removeEventListener(CLOCK_READY_EVENT, tick);
   };

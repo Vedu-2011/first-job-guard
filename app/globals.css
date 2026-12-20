@@ -515,7 +515,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 
 /* hero type: two widths of the same family instead of a black highlight box */
 .claim { letter-spacing: -0.04em; }
-.claim-b { display: block; font-family: var(--body); font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; }
+.claim-b { display: block; font-family: var(--body); font-weight: 900; font-stretch: 62.5%; font-size: 1.32em; line-height: 0.8; letter-spacing: -0.03em; word-spacing: 0.14em; text-transform: uppercase; }
 .hero-result { gap: 4px; }
 
 /* the motif: one punched hole per shift (red = may break a rule) */
@@ -547,6 +547,7 @@ body { overflow-x: clip; }
 .how-title { color: var(--stock); }
 .how-text p { color: #d9d3c2; }
 .how-h { color: var(--stock); }
+.how-panel { color: var(--ink); } /* the real app panels keep their own dark-on-white text */
 .how .btn-vest:focus-visible, .how :focus-visible { outline-color: var(--vest); }
 .how-h[data-fill] .w { -webkit-text-fill-color: currentColor; }
 .tilt { transform-style: preserve-3d; will-change: transform; }
@@ -576,3 +577,10 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 footer.site { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .tilt { will-change: auto; } .clock-fly { will-change: auto; } }
+/* the same flat chip everywhere (shift cards, results, tables) */
+.chip { -webkit-mask-image: none; mask-image: none; border: 0; border-radius: 999px; text-transform: none; letter-spacing: 0; font-stretch: 100%; font-size: 14px; padding: 6px 12px 6px 9px; transform: none; }
+.chip-cant_tell { border-style: none; background: var(--unsure-tint); }
+.shift { background: #fff; border-radius: 20px; }
+.shift .day, .fields small { text-transform: none; letter-spacing: 0; font-stretch: 87.5%; }
+.fields { background: #f6f4ee; border-radius: 12px; }
+.finding { border-radius: 12px; }
