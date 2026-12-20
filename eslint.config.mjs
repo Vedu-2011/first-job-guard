@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Built Chrome extension bundles (scripts/build-extension.mjs).
+    "extension/dist/**",
+    "extension/dist-test/**",
   ]),
 ]);
 
