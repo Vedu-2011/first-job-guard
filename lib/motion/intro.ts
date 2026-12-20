@@ -21,7 +21,8 @@ export function heroIntro(splits: SplitText[]) {
 
   const pre = q(".preload");
   if (hasPreloader && pre) {
-    tl.to(pre, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: EASE.rise }, 0.15)
+    // closes to a thin slot in the middle, like a time card pulled out of the clock
+    tl.to(pre, { clipPath: "inset(50% 0% 50% 0%)", duration: 0.5, ease: "power3.inOut" }, 0.15)
       .set(pre, { display: "none" });
   }
 
@@ -33,7 +34,7 @@ export function heroIntro(splits: SplitText[]) {
   const clock = q(".hero [data-intro='clock']");
   if (clock) {
     tl.set(clock, { visibility: "visible" }, base)
-      .fromTo(clock, { y: 90, scale: 0.8, rotate: -8, filter: "blur(16px)" },
+      .fromTo(clock, { y: 90, scale: 0.8, rotate: -8, filter: "blur(6px)" },
         { y: 0, scale: 1, rotate: 0, filter: "blur(0px)", duration: 1.15, clearProps: "all" }, base + 0.2);
   }
 

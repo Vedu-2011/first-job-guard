@@ -51,7 +51,7 @@ export function ClockStage() {
 
   return (
     <div className={`clock-stage${ready ? " is-live" : ""}`} aria-hidden="true">
-      <Image className="clock-still" src="/3d/clock.png" alt="" width={720} height={720} loading="eager" sizes="(min-width: 768px) 34vw, 56vw" />
+      <Image className="clock-still" src="/3d/clock-r3.png" alt="" width={720} height={720} loading="eager" sizes="(min-width: 768px) 34vw, 56vw" />
       {live && (
         <div className="clock-fly">
           <ClockScene onReady={() => setReady(true)} />

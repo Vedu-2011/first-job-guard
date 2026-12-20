@@ -5,9 +5,9 @@ import { CLOCK_READY_EVENT, setupGsap } from "./gsap";
 
 /** Dim fill for words that have not been "read" yet. Only -webkit-text-fill-color changes, `color` stays full
  *  contrast, so axe and screen readers always see the real color. */
-const DIM = "rgb(251 250 244 / 0.26)";
+const DIM = "rgb(251 250 244 / 0.42)";
 const LIT = "rgb(251 250 244 / 1)";
-const CLOCK_SIZE_IN_SCENE = 0.5; // the clock arrives at half size where the first panel will appear
+const CLOCK_SIZE_IN_SCENE = 1.05; // the clock arrives full size where the first panel will appear
 const SEGMENT_VH = 0.75; // scroll length of one pinned step, in screen heights
 const HANDOVER = 0.7; // share of the first step the clock takes to shrink away
 
@@ -59,7 +59,7 @@ export function pinnedScenes(sec: HTMLElement, splits: SplitText[]) {
   });
   // segment 1: the clock hands over to the time card
   tl.addLabel("s0")
-    .fromTo(inner[0], { scale: 0.3, clipPath: "inset(38% 38% 38% 38% round 40px)" },
+    .fromTo(inner[0], { scale: 0.6, clipPath: "inset(50% 50% 50% 50% round 40px)" },
       { scale: 1, clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "power2.out", duration: 1 }, "s0");
   if (fills[0]) tl.to(fills[0], { webkitTextFillColor: LIT, stagger: 0.08, ease: "none", duration: 0.6 }, "s0");
   // segments 2..n: the next panel slides up over the last
@@ -119,4 +119,22 @@ function clockBridge(sec: HTMLElement, target: HTMLElement, pin: ScrollTrigger |
     gsap.ticker.remove(tick);
     window.removeEventListener(CLOCK_READY_EVENT, tick);
   };
+}
+
+const NAV_LINE = 60; // px from the top: where the floating capsule sits
+
+/** While a dark scene is under the floating capsule, <html> gets `on-dark` (the capsule turns light and the edge glow
+ *  goes away). Created after the pinned scene so its start/end include the pin spacing. Returns a cleanup. */
+export function darkNav() {
+  const under = new Set<Element>();
+  const root = document.documentElement;
+  const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-dark], footer.site")).map((el) =>
+    ScrollTrigger.create({
+      trigger: el, start: `top ${NAV_LINE}px`, end: `bottom ${NAV_LINE}px`,
+      onToggle: (self) => {
+        if (self.isActive) under.add(el); else under.delete(el);
+        root.classList.toggle("on-dark", under.size > 0);
+      },
+    }));
+  return () => { triggers.forEach((t) => t.kill()); root.classList.remove("on-dark"); };
 }

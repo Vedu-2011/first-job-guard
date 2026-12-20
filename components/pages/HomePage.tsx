@@ -75,7 +75,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="how" aria-labelledby="how-title" data-how>
+      <section className="how" aria-labelledby="how-title" data-how data-dark>
         <div className="wrap-wide how-in">
           <div className="how-head">
             <h2 id="how-title" className="how-title" data-reveal="lines">{d.home.r2.howTitle}</h2>
@@ -97,7 +97,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className="stat stat-r2" aria-label="Child labor numbers" data-stat>
+      <section className="stat stat-r2" aria-label="Child labor numbers" data-stat data-dark>
         <div className="wrap-wide stat-grid">
           <p className="num tnum">
             <span className="sr-only">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</span>
@@ -113,15 +113,18 @@ export function HomePage({ lang }: { lang: Lang }) {
       <section className="big-s big-yours" aria-labelledby="yours-title">
         <div className="wrap-wide">
           <h2 id="yours-title" className="big-h" data-reveal="lines">{d.home.yoursTitle}</h2>
-          <p className="big-p">{d.home.yoursText}</p>
+          <p className="big-p big-p-end">{d.home.yoursText}</p>
         </div>
       </section>
       <section className="big-s big-parents" aria-labelledby="parents-title">
         <div className="wrap-wide">
           <h2 id="parents-title" className="big-h" data-reveal="lines">{d.home.parents.replace(/:$/, "")}</h2>
+          <div className="big-side">
           <p className="big-p">{d.home.parentsText.charAt(0).toUpperCase() + d.home.parentsText.slice(1)}</p>
           <p className="big-links"><Link className="text-link" href={href(lang, "/method")}>{d.nav.how}</Link></p>
           <p className="small big-adults">{d.home.adults}</p>
+          <p className="big-cta"><Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link></p>
+          </div>
         </div>
       </section>
     </Shell>

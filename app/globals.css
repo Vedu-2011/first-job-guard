@@ -584,3 +584,25 @@ footer.site { margin-top: 0; }
 .shift .day, .fields small { text-transform: none; letter-spacing: 0; font-stretch: 87.5%; }
 .fields { background: #f6f4ee; border-radius: 12px; }
 .finding { border-radius: 12px; }
+
+/* ---------- Round 3 loop 2 (critique loop 1 fixes) ---------- */
+/* the closing statements fill the width instead of leaving half the screen empty */
+.big-yours .big-h { max-width: none; font-size: clamp(52px, 12.4vw, 230px); line-height: 0.86; }
+@media (min-width: 1024px) {
+  .big-p-end { margin-left: auto; margin-right: 0; font-size: clamp(22px, 2vw, 30px); }
+  .big-parents .wrap-wide { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 120px); align-items: end; }
+  .big-parents .big-h { font-size: clamp(90px, 13vw, 240px); }
+  .big-parents .big-p { margin-top: 0; }
+}
+.big-cta { margin-top: 32px; }
+/* the big number's comma no longer touches the sentence under it */
+.stat.stat-r2 .stat-grid { gap: clamp(28px, 4vw, 64px); }
+/* the cream gap the frame wipe opens is the hero's yellow, so the dark window grows out of the hero */
+main:has([data-how]) { background: var(--vest); }
+/* over dark scenes: no edge glow (it read as dirty corners), and the capsule turns light so it keeps its edge */
+html.on-dark body::after { box-shadow: none; }
+.capsule { transition: background-color 0.35s ease, color 0.35s ease; }
+html.on-dark .capsule { background: rgb(251 250 244 / 0.88); }
+html.on-dark .capsule .brand, html.on-dark .capsule .nav a { color: var(--ink); }
+html.on-dark .capsule .pill { background: var(--ink); color: var(--stock); }
+.big-cta .btn { width: auto; display: inline-flex; }
