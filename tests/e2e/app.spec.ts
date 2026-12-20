@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const PAGES = ["/", "/start", "/shifts", "/shifts/check", "/paystub", "/act", "/near-me", "/method", "/research", "/about", "/more",
-  "/es", "/es/shifts", "/es/paystub", "/es/act"];
+  "/story", "/es", "/es/shifts", "/es/paystub", "/es/act", "/es/research", "/es/story"];
 
 async function seriousViolations(page: Page) {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -147,4 +147,16 @@ test("home and research show the official trend with its source", async ({ page 
   await page.goto("/research");
   await expect(page.getByText("1,393").first()).toBeVisible();
   await expect(page.getByText(/Source: U\.S\. Department of Labor yearly chart/).first()).toBeVisible();
+});
+
+test("story (demo, no AI key): facts to confirm, then code verifies the proposal with a law link", async ({ page }) => {
+  await loadMaya(page);
+  await page.goto("/story");
+  await page.getByLabel("What happened at work?").fill("My manager has me close every Friday till 11.");
+  await page.getByRole("button", { name: "Read my story" }).click();
+  await expect(page.getByRole("heading", { name: "Here's what I understood" })).toBeVisible();
+  await page.getByRole("button", { name: "Yes, that's right — check it" }).click();
+  await expect(page.getByRole("heading", { name: "What the rules say" })).toBeVisible();
+  await expect(page.getByText("May break a rule").first()).toBeVisible();
+  expect(await seriousViolations(page)).toEqual([]);
 });
