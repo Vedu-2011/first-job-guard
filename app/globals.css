@@ -144,6 +144,7 @@ footer.site nav a, .small a { text-decoration: underline; text-underline-offset:
 .stat .src { font-size: 15px; color: #e9e3cf; }
 .stat .src a.link { color: var(--vest); }
 .stat .extra { display: none; }
+div.stat { padding: 28px 24px; border-radius: var(--r); display: grid; gap: 12px; justify-items: start; }
 .ink-block { background: var(--ink); color: var(--stock); border-radius: var(--r); padding: 22px; }
 .ink-block a { color: var(--vest); }
 
@@ -189,6 +190,7 @@ section.s { padding: 52px 0 8px; }
 .fields strong { font-size: 17px; overflow-wrap: anywhere; }
 .finding { margin-top: 12px; padding: 14px; border-radius: 2px; display: grid; gap: 6px; }
 .finding .what { font-weight: 700; }
+.finding > .chip, .stack > .chip, .stack-12 > .chip { justify-self: start; width: fit-content; }
 .src-chip { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 700; background: var(--stock); border-radius: 2px; padding: 6px 12px; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
 .src-chip:hover { text-decoration-thickness: 3px; }
 .src-chip::after { content: " ↗"; white-space: pre; }
