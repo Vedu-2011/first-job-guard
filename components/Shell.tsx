@@ -25,9 +25,9 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
     <>
       <a className="skip" href="#main">{d.skip}</a>
       <div className="band">
-      <header className="wrap top">
+      <header className="wrap-wide top">
         <Link className="brand" href={href(lang, "/")} aria-label={d.app}>
-          <Mark />
+          <span className="logo-chip"><Mark /></span>
           <span>{d.app}</span>
         </Link>
         <nav className="nav" aria-label="Main">
@@ -44,8 +44,8 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
         </div>
       </header>
       </div>
-      <ClientChrome lang={lang} />
       <main id="main" tabIndex={-1}>{children}</main>
+      <ClientChrome lang={lang} />
       <footer className="site">
         <div className="wrap">
           <p>{d.disclaimer} {d.footer}</p>

@@ -39,13 +39,13 @@ export function endIntroWait() {
 }
 
 /** Lines rise out of a mask and un-blur. Returns the SplitText so the caller can revert it. Never touches opacity (axe-safe). */
-export function splitLines(el: Element, opts: { delay?: number; stagger?: number; duration?: number } = {}) {
+export function splitLines(el: Element, opts: { delay?: number; stagger?: number; duration?: number; scroll?: boolean } = {}) {
   const g = setupGsap();
   return SplitText.create(el, {
     type: "lines",
     mask: "lines",
     autoSplit: true,
-    aria: "auto",
+    aria: "none", // the split pieces keep their real text, so screen readers read it as before (no aria-label on <p>)
     onSplit(self) {
       g.set(el, { visibility: "visible" });
       return g.from(self.lines, {
@@ -56,6 +56,7 @@ export function splitLines(el: Element, opts: { delay?: number; stagger?: number
         stagger: opts.stagger ?? 0.08,
         delay: opts.delay ?? 0,
         clearProps: "filter",
+        scrollTrigger: opts.scroll ? { trigger: el, start: "top 88%", once: true } : undefined,
       });
     },
   });
@@ -67,7 +68,7 @@ export function splitWords(el: Element, opts: { delay?: number; stagger?: number
   return SplitText.create(el, {
     type: "words",
     mask: "words",
-    aria: "auto",
+    aria: "none", // the split pieces keep their real text, so screen readers read it as before (no aria-label on <p>)
     onSplit(self) {
       g.set(el, { visibility: "visible" });
       return g.from(self.words, { yPercent: 110, duration: 0.7, ease: EASE.out, stagger: opts.stagger ?? 0.03, delay: opts.delay ?? 0 });

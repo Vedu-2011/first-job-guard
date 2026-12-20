@@ -24,10 +24,8 @@ export function rootMetadata(lang: Lang): Metadata {
 export function RootDoc({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
-      </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
         {children}
         <Motion />
       </body>
