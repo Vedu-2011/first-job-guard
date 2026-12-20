@@ -30,6 +30,13 @@ Playwright 1.66 · axe-core / @axe-core/playwright 4.14 · ESLint. Licenses are 
 GSAP 3.15 with ScrollTrigger and SplitText (GreenSock, free "no charge" GSAP license) · Lenis 1.3 smooth scroll (MIT,
 darkroom.engineering) · three.js 0.187 (MIT) · React Three Fiber 9 and drei 10 (MIT, Poimandres). The 3D time clock is
 built in code from simple shapes in `components/three/ClockScene.tsx`; its still image is a render of that same scene.
+Its studio lighting uses drei's `Environment`, `Lightformer` and `ContactShadows`. CustomEase (GSAP) makes the three house eases.
+
+## Videos on the home page
+The short clips in `public/clips/` are my own screen recordings of this app checking Maya's made-up sample week. They are
+recorded frame by frame with Playwright (`scripts/record-clips.mjs`) and encoded with ffmpeg (LGPL/GPL tool, not shipped).
+No outside footage, images or music. The reference site I studied for motion ideas (juanmora.co) was inspiration only:
+none of its code, images, videos, fonts or text is used.
 
 ## Fonts
 Archivo Black and Archivo (SIL Open Font License, Omnibus-Type), both loaded through `next/font/google`.

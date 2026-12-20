@@ -160,3 +160,26 @@ test("story (demo, no AI key): facts to confirm, then code verifies the proposal
   await expect(page.getByText("May break a rule").first()).toBeVisible();
   expect(await seriousViolations(page)).toEqual([]);
 });
+
+test("home flagship: app clips link to the real pages, nothing overflows sideways, and the page passes axe after scrolling", async ({ page }) => {
+  await page.goto("/");
+  const reel = page.locator("[data-reel]");
+  await expect(reel.getByRole("link")).toHaveCount(5);
+  await expect(reel.getByRole("link", { name: /Paystub/ })).toHaveAttribute("href", "/paystub");
+  await expect(page.locator(".fx-tile video")).toHaveAttribute("poster", "/clips/check.jpg");
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 600) { await page.mouse.wheel(0, 600); await page.waitForTimeout(60); }
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  expect(await seriousViolations(page)).toEqual([]);
+});
+
+test("home with reduced motion: everything is shown at once, nothing is pinned, clips stay still", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".fx-claim-show")).toBeVisible();
+  await expect(page.getByText("May break a rule").first()).toBeVisible();
+  await expect(page.locator("[data-punch]")).not.toHaveClass(/is-pinned/);
+  for (const step of await page.locator("[data-punch] .fx-step-h").all()) await expect(step).toBeVisible();
+  expect(await page.locator(".fx-tile video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+});
