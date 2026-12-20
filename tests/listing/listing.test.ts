@@ -207,3 +207,33 @@ describe("review fixes: never a false 'Looks OK' (job 070 review)", () => {
 test("'Afternoon and weekend shifts, 3pm-9pm' is checked on both kinds of day", () => {
   expect(readRanges("Afternoon and weekend shifts, typically 3pm-9pm.").map((r) => r.days)).toEqual(["any"]);
 });
+
+describe("second review pass (job 070)", () => {
+  const v = (text: string, p: Profile) => checkListing(readListing(text), p).verdict;
+  const PROFILES = [P("14-15", "TX"), P("14-15", "TX", false), P("16-17", "CA")];
+  test.each([
+    "Saturday 9am-3pm. Weeknights 5pm-10pm with a break.",
+    "Weekend shifts 9am-3pm. Weekday shifts 3pm-10pm, paid breaks.",
+    "Saturday 9am-3pm. Weeknights 4pm-close.",
+    "Shifts 4pm-10:30pm Sun-Thurs.",
+    "Shifts 4pm-10:30pm Sunday through Thursday.",
+    "Shifts 4pm-10:30pm Saturday, Sunday and school nights.",
+    "Saturday 9am-3pm. Full-time position.",
+    "Saturday 9am-3pm. 25-30 hours.",
+    "Cashier. Shifts 10am-11.",
+  ])("%s → never OK for any teen profile", (text) => {
+    for (const p of PROFILES) expect(v(text, p), `${p.age_band} ${p.state} school=${p.school_in_session}`).not.toBe("ok");
+  });
+
+  test("a lunch shift is still a shift; an interview time is not", () => {
+    expect(readRanges("Lunch shifts 11am-2pm weekdays")).toHaveLength(1);
+    expect(readRanges("Saturday 9am-3pm. Lunch shifts 11am-2pm weekdays.").map((r) => r.days)).toEqual(["weekend", "weekday"]);
+    expect(readRanges("Walk-in interviews Tuesday 1-2 pm.")).toEqual([]);
+  });
+
+  test("'20-25 hours a week' is weekly hours, not a vague word", () => {
+    const f = readListing("Cashier. 20-25 hours a week.");
+    expect(f.weekly_hours).toBe(25);
+    expect(f.late_words).toEqual([]);
+  });
+});

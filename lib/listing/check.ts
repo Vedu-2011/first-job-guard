@@ -159,12 +159,12 @@ function lateItem(profile: Profile, words: string[]): ListingItem {
   return {
     verdict: "cant_tell", topic: "late",
     text: {
-      en: `The listing mentions “${list}”. I can't tell exactly when those shifts start and end.`,
-      es: `El anuncio menciona “${list}”. No puedo saber exactamente cuándo empiezan y terminan esos turnos.`,
+      en: `The listing mentions “${list}”. I can't tell the exact hours from that.`,
+      es: `El anuncio menciona “${list}”. Con eso no puedo saber las horas exactas.`,
     },
     why: {
-      en: "Teens have limits on how late they can work. Ask what time these shifts end, then check them here.",
-      es: "Los menores tienen límites de qué tan tarde pueden trabajar. Pregunta a qué hora terminan estos turnos y revísalos aquí.",
+      en: "Teens have limits on hours and how late they can work. Ask what days and times you would work, then check them here.",
+      es: "Los menores tienen límites de horas y de qué tan tarde pueden trabajar. Pregunta qué días y horas trabajarías y revísalos aquí.",
     },
     rule_id: "listing.late_words", cite: "", url, quote: null,
   };

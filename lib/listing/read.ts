@@ -55,15 +55,15 @@ const WORD_CLOCK = String.raw`(noon|midnight)`;
 const ONE = String.raw`(?:${CLOCK}|${WORD_CLOCK})`;
 const RANGE = new RegExp(String.raw`(?<![\d$:.,])${ONE}[^\S\n]*(?:-|–|—|to|until|till|thru|through)[^\S\n]*${ONE}(?![\d%])`, "gi");
 
-const DAY_WORD = /\b(sat(?:urday)?s?|sun(?:day)?s?|weekends?)\b|\b(weekdays?|week\s*nights?|mon(?:day)?s?\s*(?:-|–|to|through|thru)\s*fri(?:day)?s?|after[- ]school|school\s+(?:days?|nights?)|afternoons?|evenings?)\b/gi;
-/** Times next to these words are not shifts ("interview 1-2 pm", "lunch 12-1 pm"). */
-const NOT_SHIFT = /\b(interviews?|open\s+house|hiring\s+(event|fair)|job\s+fair|office\s+hours|lunch|breaks?|call\s+(us|between)|phone|orientation|webinar|info(rmation)?\s+session|store\s+hours|we('| a)re\s+open|open\s+(daily|from))\b/i;
+const DAY_WORD = /\b(sat(?:urday)?s?|sun(?:day)?s?|weekends?)\b|\b(weekdays?|week\s*nights?|mon(?:day)?s?|tue(?:s|sday)?s?|wed(?:nesday)?s?|thu(?:rs?|rsday)?s?|fri(?:day)?s?|after[- ]school|school\s+(?:days?|nights?)|afternoons?|evenings?)\b/gi;
+/** A time RIGHT AFTER these words is not a shift ("Walk-in interviews 1-2 pm"). Only words before the time count. */
+const NOT_SHIFT = /\b(interviews?|open\s+house|hiring\s+(event|fair)|job\s+fair|orientation|webinar|info(rmation)?\s+session|call\s+(us|between)|office\s+hours|store\s+hours|we('| a)re\s+open|open\s+(daily|from))\b[^.\n]{0,25}$/i;
 
-/** The part of the text a time belongs to: from the previous time (or line / sentence start) up to this one, and a bit after. */
-function segments(text: string, start: number, end: number, prevEnd: number): { before: string; after: string } {
+/** The part of the text a time belongs to: from the previous time (or line / sentence start) up to this one, and on to the next time. */
+function segments(text: string, start: number, end: number, prevEnd: number, nextStart: number): { before: string; after: string } {
   const from = Math.max(prevEnd, start - 80);
   const before = (text.slice(from, start).split(/\n|[.;!?•](?=\s)/).pop() ?? "");
-  const after = (text.slice(end, end + 40).split(/\n|[.;!?•](?=\s|$)/)[0] ?? "");
+  const after = (text.slice(end, Math.min(nextStart, end + 60)).split(/\n|[.;!?•](?=\s|$)/)[0] ?? "");
   return { before, after };
 }
 
@@ -79,7 +79,7 @@ function daysFor(before: string, after: string): TimeRange["days"] {
     const wd = ms.some((m) => m[2]);
     return we && wd ? "any" : we ? "weekend" : "weekday";
   };
-  return pick(before) ?? pick(after.split(/,/)[0]) ?? "any";
+  return pick(before) ?? pick(after) ?? "any";
 }
 
 type Mer = "am" | "pm" | null;
@@ -97,12 +97,17 @@ function toMin(h: string | undefined, m: string | undefined, ap: string | undefi
 }
 
 const len = (start: number, end: number) => ((end - start + 1440) % 1440) || 1440;
-/** The 12-hour reading of a time with no am/pm that gives the shorter forward shift against the other time. */
-function pickHalf(h: number, mm: number, other: number, isStart: boolean): number {
+/**
+ * The 12-hour reading of a time with no am/pm that gives the shorter forward shift against the other time.
+ * null when both readings are believable shifts and the short one is under 2 hours ("10am-11": 11 AM or 11 PM?).
+ */
+function pickHalf(h: number, mm: number, other: number, isStart: boolean): number | null {
   const am = (h % 12) * 60 + mm;
   const pm = am + 720;
   const l = (x: number) => (isStart ? len(x, other) : len(other, x));
-  return l(am) <= l(pm) ? am : pm;
+  const [short, long] = l(am) <= l(pm) ? [am, pm] : [pm, am];
+  if (l(short) < 120 && l(long) <= 16 * 60) return null;
+  return short;
 }
 /** 24-hour time when an hour is over 12 or written with a leading 0 ("16:00", "07:30"). */
 const is24 = (h: string | undefined) => h !== undefined && (Number(h) > 12 || (h.length === 2 && h.startsWith("0")));
@@ -119,16 +124,17 @@ export function readRangesFull(text: string): RangeRead {
   const unclear: string[] = [];
   const spans: [number, number][] = [];
   let prevEnd = 0;
-  for (const m of text.matchAll(RANGE)) {
+  const all = [...text.matchAll(RANGE)];
+  for (const [k, m] of all.entries()) {
     const [whole, h1, m1, ap1, w1, h2, m2, ap2, w2] = m;
     const at = m.index ?? 0;
     const a = toMin(h1, m1, ap1, w1);
     const b = toMin(h2, m2, ap2, w2);
-    const { before, after } = segments(text, at, at + whole.length, prevEnd);
+    const { before, after } = segments(text, at, at + whole.length, prevEnd, all[k + 1]?.index ?? text.length);
     prevEnd = at + whole.length;
     if (!a || !b) continue;
     if (!(ap1 || ap2 || w1 || w2 || m1 || m2)) continue;
-    if (NOT_SHIFT.test(before.slice(-50)) || NOT_SHIFT.test(after.slice(0, 30))) continue;
+    if (NOT_SHIFT.test(before)) continue;
     spans.push([at, at + whole.length]);
     const label = whole.trim().replace(/[.,;]$/, "");
     let start = a.min;
@@ -136,10 +142,14 @@ export function readRangesFull(text: string): RangeRead {
     if (a.ap === null && b.ap === null) {
       // No am/pm on either side: only trust it as 24-hour time.
       if (!(is24(h1) || is24(h2))) { if (!unclear.includes(label)) unclear.push(label); continue; }
-    } else if (a.ap === null) {
-      if (!is24(h1)) start = pickHalf(a.h, a.mm, end, true);
-    } else if (b.ap === null) {
-      if (!is24(h2)) end = pickHalf(b.h, b.mm, start, false);
+    } else if (a.ap === null && !is24(h1)) {
+      const x = pickHalf(a.h, a.mm, end, true);
+      if (x === null) { if (!unclear.includes(label)) unclear.push(label); continue; }
+      start = x;
+    } else if (b.ap === null && !is24(h2)) {
+      const x = pickHalf(b.h, b.mm, start, false);
+      if (x === null) { if (!unclear.includes(label)) unclear.push(label); continue; }
+      end = x;
     }
     const length = len(start, end);
     if (length > 16 * 60 || length < 60) continue;
@@ -176,9 +186,13 @@ export function readMinAge(text: string): number | null {
   return ok.length ? Math.min(...ok) : null;
 }
 
-/** Words for late, overnight or closing work, and a lone end time ("until 11pm"). Read AFTER the clock ranges are blanked out. */
-const LATE_SRC = String.raw`overnight|over-night|graveyard|night\s+shifts?|closing(?:\s+shifts?)?|close\s+the\s+(?:store|restaurant|shop)|(?:until|till|til|to|-|–)\s*close\b|late\s+nights?|third\s+shift|midnight|(?:until|till|til)\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)`;
-const LATE = new RegExp(String.raw`(?<![a-z])(?:${LATE_SRC})(?![a-z])`, "gi");
+/**
+ * Words that hide the real hours: late, overnight or closing work, a lone end time ("until 11pm"), "full-time" and
+ * hour counts not said per week ("25-30 hours"). Read AFTER the clock ranges are blanked out.
+ */
+const LATE_SRC = String.raw`full[- ]time|\d{1,2}\s*(?:-|–|to)\s*\d{1,2}\s*(?:hours|hrs)(?!\s*(?:per|a|\/|each|every|weekly)\b)|overnight|over-night|graveyard|night\s+shifts?|closing(?:\s+shifts?)?|close\s+the\s+(?:store|restaurant|shop)|(?:until|till|til|to|-|–)\s*close\b|late\s+nights?|third\s+shift|midnight|(?:until|till|til)\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)`;
+// "-close" may sit right after "4pm" (no space), so it gets its own branch without the letter guard.
+const LATE = new RegExp(String.raw`(?<![a-z\d])(?:${LATE_SRC})(?![a-z])|[-–]\s*close(?![a-z])`, "gi");
 /** One late word on its own (checks a draft link). */
 export const LATE_ONE = new RegExp(String.raw`^(?:${LATE_SRC})$`, "i");
 
