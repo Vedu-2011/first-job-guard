@@ -72,6 +72,7 @@ export function StoryView({ lang }: { lang: Lang }) {
   const clock = (v: string) => fmtClock(toMin(v), lang);
   const shiftLine = (x: StoryShift) => {
     const parts: string[] = [x.weekday ? s.days[x.weekday] : s.aDay];
+    if (x.date) parts.push(x.date);
     const q = (k: string) => (k === "before" ? `${s.before} ` : k === "after" ? `${s.after} ` : k === "about" ? `${s.about} ` : "");
     if (x.start) parts.push(`${s.starts} ${q(x.start_q)}${clock(x.start)}`);
     if (x.end) parts.push(`${s.ends} ${q(x.end_q)}${clock(x.end)}`);
@@ -91,7 +92,10 @@ export function StoryView({ lang }: { lang: Lang }) {
         <h2 className="h3">{s.understood}</h2>
         {empty ? <p>{s.nothingRead}</p> : (
           <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>
+            {read.age !== null && <li>{s.ageSaid(read.age)}</li>}
+            {read.school_in_session !== null && <li>{read.school_in_session ? s.schoolYear : s.summerTime}</li>}
             {read.shifts.map((x, i) => <li key={i}>{shiftLine(x)}</li>)}
+            {read.week_is_school_week !== null && <li>{read.week_is_school_week ? s.schoolWeekYes : s.schoolWeekNo}</li>}
             {read.week_hours !== null && <li>{s.weekHours(String(read.week_hours), read.week_hours_q === "more_than")}</li>}
             {read.tasks.length > 0 && <li>{s.tasksLabel}: {read.tasks.map((k) => d.tasks[k]).join(", ")}</li>}
             {read.other_tasks.length > 0 && <li>{s.otherLabel}: {read.other_tasks.join(", ")}</li>}
@@ -108,7 +112,7 @@ export function StoryView({ lang }: { lang: Lang }) {
           {head}
           {facts}
           <div className="btn-row row-lg">
-            {!empty && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(profile, read) })}>{s.confirm}</button>}
+            {!empty && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(profile, read, text) })}>{s.confirm}</button>}
             {typeLink}
             <button className="btn btn-ghost" onClick={restart}>{s.again}</button>
           </div>
@@ -124,6 +128,7 @@ export function StoryView({ lang }: { lang: Lang }) {
         {facts}
         <section className="stack-12" aria-labelledby="story-results">
           <h2 className="h2" id="story-results">{s.resultsTitle}</h2>
+          {r.ageMismatch !== null && <p className="tint read" role="note">{s.ageMismatch(r.ageMismatch, d.start.ages[profile.age_band])}</p>}
           {found.length === 0 && r.ask.length === 0 && <p className="read">{s.noneFound}</p>}
           {r.verified.map((f, i) => <FindingBlock key={`v-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
           {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
@@ -137,7 +142,7 @@ export function StoryView({ lang }: { lang: Lang }) {
               <div key={a.rule_id} className="finding fill-cant_tell stack">
                 <p className="what">{lang === "en" ? a.question : a.question_es}</p>
                 <p className="small">{lang === "en" ? a.rule_words : a.rule_words_es}</p>
-                <p className="small muted">{s.because} “{a.relied_on}”</p>
+                {a.relied_on && <p className="small muted">{s.because} “{a.relied_on}”</p>}
                 <a className="small" href={a.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
               </div>
             ))}

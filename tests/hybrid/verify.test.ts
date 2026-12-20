@@ -158,3 +158,39 @@ describe("hybrid: the story route", () => {
     expect(body.demo).toBe(true);
   });
 });
+
+describe("hybrid: review fixes (job 040) — 'looks OK' only when code really checked it", () => {
+  const base = CACHED.shortShift;
+  test("'till after 6' is only a bound: it never clears the time rule", () => {
+    const r = verifyStory(teen, { ...base, shifts: [{ ...base.shifts[0], end_q: "after" as const }] });
+    expect(r.cleared).toEqual([]);
+    expect(ids(r.ask)).toEqual(["US.14-15.time.default"]);
+  });
+
+  test("'more than 2 hours' never clears a daily-hours rule", () => {
+    const more = { ...base, shifts: [{ ...base.shifts[0], end: null, hours: 2, hours_q: "more_than" as const }],
+      proposals: [{ rule_id: "US.14-15.hours.day.school_day", relied_on: "4 to 6 after school" }] };
+    const r = verifyStory(teen, more);
+    expect(r.cleared).toEqual([]);
+  });
+
+  test("a rule that never applied (summer rule on a school-day story) is not 'checked, looks OK'", () => {
+    const r = verifyStory(teen, { ...base, proposals: [{ rule_id: "US.14-15.time.summer", relied_on: "4 to 6 after school" }] });
+    expect(ids(r.cleared)).not.toContain("US.14-15.time.summer");
+    expect(ids(r.ask)).toEqual(["US.14-15.time.summer"]);
+  });
+
+  test("an AI quote that isn't in the story is not shown", () => {
+    const fake = { ...base, shifts: [{ ...base.shifts[0], end: null }], proposals: [{ rule_id: "US.14-15.time.default", relied_on: "your boss broke the law" }] };
+    expect(verifyStory(teen, fake, "I work 4 to 6 after school on Tuesday").ask[0].relied_on).toBe("");
+    const real = { ...fake, proposals: [{ rule_id: "US.14-15.time.default", relied_on: "4 to 6 after school" }] };
+    expect(verifyStory(teen, real, "I work 4 to 6 after school on Tuesday").ask[0].relied_on).toBe("4 to 6 after school");
+  });
+
+  test("a story age that doesn't fit the profile clears nothing and is reported", () => {
+    const r = verifyStory({ ...teen, age_band: "16-17" as const }, { ...base, age: 14, proposals: [] });
+    expect(r.ageMismatch).toBe(14);
+    expect(r.cleared).toEqual([]);
+    expect(verifyStory(teen, { ...base, age: 14 }).ageMismatch).toBeNull();
+  });
+});

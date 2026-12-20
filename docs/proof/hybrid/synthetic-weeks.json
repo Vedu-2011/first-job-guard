@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T01:59:00.965Z",
+ "at": "2026-12-20T02:07:50.941Z",
  "split": "synthetic",
  "rows": [
   {
@@ -475,15 +475,15 @@
    "code_found": [],
    "asks": [
     "US.14-15.hours.week.school_week",
-    "CA.14-15.hours.week.school_week"
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "CA.14-15.time.default"
    ],
    "cleared": [
     "US.14-15.hours.day.school_day",
     "CA.14-15.hours.day.school_day",
     "US.14-15.time.summer",
     "CA.14-15.time.summer",
-    "US.14-15.time.default",
-    "CA.14-15.time.default",
     "US.14-15.hours.outside_school",
     "US.14-15.hours.day.non_school_day",
     "CA.14-15.hours.day.non_school_day"

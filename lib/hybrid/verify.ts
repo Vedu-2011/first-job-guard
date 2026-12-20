@@ -6,7 +6,9 @@
  */
 import type { Finding, Profile, Shift } from "@/lib/schema";
 import { checkShifts } from "@/lib/rules/checkShifts";
-import { ruleWords } from "@/lib/rules/live/adapt";
+import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
+import { ruleApplies } from "@/lib/rules/live/engine";
+import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
 
@@ -31,6 +33,8 @@ interface Built {
   shift: Shift;
   allowed: Set<Kind>;
   approx: boolean;
+  /** A number that is only a bound ("after 6", "more than 2 hours"): fine for proving a problem, never for clearing one. */
+  open: boolean;
 }
 
 export interface HybridResult {
@@ -48,6 +52,8 @@ export interface HybridResult {
   shifts: Shift[];
   /** True when code had to place a shift without a stated day and checked it both as a school day and not. */
   placedBothWays: boolean;
+  /** The age the story states when it doesn't fit the profile's age band (then nothing is cleared). */
+  ageMismatch: number | null;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -60,21 +66,24 @@ const nudge = (q: string) => (q === "before" ? -1 : q === "after" ? 1 : 0);
 const hoursMin = (h: number, q: string) => Math.round(h * 60) + (q === "more_than" ? 1 : 0);
 
 /** One story shift -> start/end minutes + what it can prove. null = nothing to build. */
-function times(s: StoryShift, schoolDay: boolean): { start: number; end: number; allowed: Kind[]; approx: boolean } | null {
+function times(s: StoryShift, schoolDay: boolean): { start: number; end: number; allowed: Kind[]; approx: boolean; open: boolean } | null {
   const approx = s.start_q === "about" || s.end_q === "about" || s.hours_q === "about";
+  const open = (s.start !== null && (s.start_q === "before" || s.start_q === "after"))
+    || (s.end !== null && (s.end_q === "before" || s.end_q === "after"))
+    || (s.hours !== null && s.hours_q === "more_than");
   const st = s.start ? toMin(s.start) + nudge(s.start_q) : null;
   const en = s.end ? toMin(s.end) + nudge(s.end_q) : null;
   const len = s.hours !== null ? hoursMin(s.hours, s.hours_q) : null;
-  if (st !== null && en !== null) return { start: st, end: en, allowed: ALL_KINDS, approx };
-  if (st !== null && len !== null) return { start: st, end: st + len, allowed: ALL_KINDS, approx };
-  if (en !== null && len !== null) return { start: en - len, end: en, allowed: ALL_KINDS, approx };
+  if (st !== null && en !== null) return { start: st, end: en, allowed: ALL_KINDS, approx, open };
+  if (st !== null && len !== null) return { start: st, end: st + len, allowed: ALL_KINDS, approx, open };
+  if (en !== null && len !== null) return { start: en - len, end: en, allowed: ALL_KINDS, approx, open };
   // Only one edge is known: a one-minute shift proves a time-window rule and nothing else.
-  if (st !== null) return { start: st, end: st + 1, allowed: ["time_window", "task"], approx };
-  if (en !== null) return { start: en - 1, end: en, allowed: ["time_window", "task"], approx };
+  if (st !== null) return { start: st, end: st + 1, allowed: ["time_window", "task"], approx, open };
+  if (en !== null) return { start: en - 1, end: en, allowed: ["time_window", "task"], approx, open };
   // Only the hours are known: the clock times are code's guess, so only hour rules count.
   if (len !== null) {
     const start = schoolDay ? toMin("15:00") : toMin("07:00");
-    return { start, end: start + len, allowed: HOUR_KINDS, approx };
+    return { start, end: start + len, allowed: HOUR_KINDS, approx, open };
   }
   return null;
 }
@@ -103,11 +112,11 @@ function buildShifts(read: StoryRead, school: boolean, unplacedSchool: boolean):
       id: `story-${i}`, date, start: hhmm(t.start), end: hhmm(t.end), tasks: [...read.tasks],
       ...(schoolDay !== undefined ? { school_day: schoolDay } : {}),
     };
-    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx });
+    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open });
   });
   if (out.length === 0 && read.tasks.length) {
     const date = week[1];
-    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false });
+    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false, open: false });
   }
   return out;
 }
@@ -127,6 +136,7 @@ function weekShifts(read: StoryRead, school: boolean, realMinutes: number): { bu
       shift: { id: `story-week-${k}`, date: week[k], start: hhmm(start), end: hhmm(start + len), tasks: [], school_day: inSchool },
       allowed: new Set<Kind>(["weekly_hours"]),
       approx: read.week_hours_q === "about",
+      open: read.week_hours_q === "more_than",
     };
   });
   return { built, school: inSchool };
@@ -205,10 +215,26 @@ function clearKinds(profile: Profile, built: Built[], school: boolean, weekState
     // A one-edge shift ("started at 4") can prove a late finish but never clear one: clearing needs both ends.
     const usable = built.filter((b) => b.allowed.has(k) && (k === "weekly_hours" || b.allowed.has("daily_hours")) && (k === "daily_hours" || k === "weekly_hours" || b.allowed.has("time_window")));
     if (k !== "weekly_hours" && usable.length !== built.length) continue;
-    if (!usable.length || usable.some((b) => b.approx) || flagged.has(k)) continue;
+    if (!usable.length || usable.some((b) => b.approx || b.open) || flagged.has(k)) continue;
     out.add(k);
   }
   return out;
+}
+
+/** Did the engine actually test this rule on these shifts (its season, school and day conditions held)? */
+function testedOn(rule: Rule, profile: Profile, built: Built[], school: boolean): boolean {
+  if (!built.length) return false;
+  const p = { ...profile, school_in_session: school };
+  return groupByWeek(built.map((b) => b.shift)).some((wk) =>
+    agesFor(profile.age_band).some((age) => ruleApplies(rule, engineInput(wk, p, age, "1900-01-01"))));
+}
+
+const squash = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** The AI's "based on these words" is shown only if those words really are in the story. */
+function quoteFrom(story: string | undefined, reliedOn: string): string {
+  if (story === undefined) return reliedOn;
+  const q = squash(reliedOn);
+  return q.length > 0 && squash(story).includes(q) ? reliedOn : "";
 }
 
 function intersect(maps: Map<string, Finding>[]): Map<string, Finding> {
@@ -239,7 +265,7 @@ export function splitIfInconsistent(s: StoryShift): StoryShift[] {
 }
 
 /** Check one story read for one profile. Pure: no AI, no network. */
-export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
+export function verifyStory(profile: Profile, input: StoryRead, story?: string): HybridResult {
   const read: StoryRead = { ...input, shifts: input.shifts.flatMap(splitIfInconsistent) };
   const school = read.school_in_session ?? profile.school_in_session;
   const needsBoth = school && read.shifts.some((s) => !s.date && !s.weekday && s.school_day === null && (s.start || s.end || s.hours !== null));
@@ -251,10 +277,13 @@ export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
     if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, f);
     const weekStated = read.week_hours !== null;
     const clear = clearKinds(profile, wk ? [...built, ...wk.built] : built, wk?.school ?? school, weekStated);
-    return { built, proven, clear };
+    const all = wk ? [...built, ...wk.built] : built;
+    return { built, proven, clear, tested: (r: Rule) => testedOn(r, profile, all, wk?.school ?? school) };
   });
   const proven = [...intersect(runs.map((r) => r.proven)).values()];
-  const clearAll = new Set(CLEARABLE.concat("weekly_hours").filter((k) => runs.every((r) => r.clear.has(k))));
+  const ageMismatch = read.age !== null && !agesFor(profile.age_band).includes(read.age) ? read.age : null;
+  // A story age that doesn't fit the profile: the profile's rules may be the wrong ones, so nothing is cleared.
+  const clearAll = new Set(ageMismatch !== null ? [] : CLEARABLE.concat("weekly_hours").filter((k) => runs.every((r) => r.clear.has(k))));
   const cleared: HybridResult["cleared"] = [];
 
   const rules = new Map(candidateRules(profile).map((r) => [r.id, r]));
@@ -282,16 +311,17 @@ export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
       for (const f of hits) if (!verified.includes(f)) verified.push(f);
       continue;
     }
-    if (kind !== "task" && clearAll.has(kind as Kind)) {
+    // Only a rule the engine really tested in every scenario can be "checked, looks OK".
+    if (kind !== "task" && clearAll.has(kind as Kind) && runs.every((r) => r.tested(rule))) {
       cleared.push({ rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"), source_url: rule.url });
       continue;
     }
     const q = questionFor(rule);
     ask.push({
       rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"),
-      question: q.en, question_es: q.es, relied_on: p.relied_on, source_url: rule.url,
+      question: q.en, question_es: q.es, relied_on: quoteFrom(story, p.relied_on), source_url: rule.url,
     });
   }
   const codeFound = proven.filter((f) => !verified.includes(f));
-  return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth };
+  return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch };
 }

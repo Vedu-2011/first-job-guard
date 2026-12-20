@@ -67,8 +67,9 @@ What the numbers mean:
   - Each one ended with 0 findings.
 - **Ask cards on legal weeks:**
   - The AI made 164 proposals (0 dropped).
-  - 124 ended as "checked, looks OK".
-  - 40 ended as "Ask about this". Every one of those 40 was a weekly-hours rule: a story lists shifts but never says they were *all* the week's shifts, so code asks for the weekly total instead of assuming it.
+  - 122 ended as "checked, looks OK".
+  - 42 ended as "Ask about this". 40 of them were weekly-hours rules: a story lists shifts but never says they were *all* the week's shifts, so code asks for the weekly total instead of assuming it. The other 2 were time rules on a shift whose time was only a bound ("after …"), which can never be cleared.
+  - Re-scored from saved answers ($0) after the job-040 review fixes: a time that is only a bound ("after 6", "more than 2 hours") never clears a rule, a rule clears only if code really tested it on those days (no summer rule on a school-day story), a story age that doesn't fit the profile clears nothing, and the AI's "based on" words are shown only if they are really in the story. The dev scores did not change.
 
 ## Changes made during dev scoring (code only; no prompt change, no held-out data)
 

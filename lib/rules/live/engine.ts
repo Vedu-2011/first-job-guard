@@ -340,6 +340,24 @@ function evalPayRules(input: EngineInput, allRules: Rule[], rules: Rule[], shift
   return { hits: out, note };
 }
 
+/**
+ * Did this rule actually apply to at least one shift in the input (its season / school / day conditions held)?
+ * Hybrid mode uses this so "checked, looks OK" is only said about a rule the engine really tested.
+ */
+export function ruleApplies(rule: Rule, input: EngineInput): boolean {
+  if (!rule.ages.includes(input.profile.age)) return false;
+  const c = rule.check as Chk;
+  const ctx = new Ctx(input, !rule.id.startsWith("US") && rule.id.split(".")[0] === "CA" ? "CA" : "US");
+  const ignore = new Set<string>();
+  const dates = [...new Set(ctx.shifts.map((s) => s.date))];
+  const t = c.type as string;
+  if (t === "max_hours_day") return dates.some((d) => whenOk(rule, ctx, d, ignore) && dayOk(c, ctx, d));
+  if (t === "max_hours_week") return weekOk(c.week_type, ctx) || Boolean(c.max_hours_non_school_week && !ctx.schoolWeek());
+  if (t === "time_window") return dates.some((d) => whenOk(rule, ctx, d, ignore));
+  if (t === "outside_school_hours") return dates.some((d) => ctx.school(d));
+  return false;
+}
+
 /** The rules for a state: federal + that state's file, with repeats (duplicate_of) left out. */
 export function allRulesFor(state: string): Rule[] {
   const files = [loadRuleFile("US"), ...(isStateCode(state) ? [loadRuleFile(state)] : [])];
