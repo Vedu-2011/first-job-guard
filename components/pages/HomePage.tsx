@@ -48,14 +48,12 @@ export function HomePage({ lang }: { lang: Lang }) {
           </h1>
           <div className="hero-row">
             <div className="hero-copy">
-              <p className="sub" data-intro="words">{d.home.sub}</p>
+              <p className="sub" data-intro="words">{d.home.r2.sub}</p>
               <div className="ctas" data-intro="rise">
                 <Magnetic>
                   <Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
                 </Magnetic>
-                <Link className="text-link" href={href(lang, "/paystub")}>{d.home.orPaystub}</Link>
               </div>
-              <p className="trust" data-intro="rise">{d.home.trust.map((x) => <span key={x}>{x}</span>)}</p>
             </div>
             <div className="hero-result" data-intro="rise">
               <p className="hr-label"><span>{d.home.tc.total}</span><span className="sample">{d.sampleTag}</span></p>

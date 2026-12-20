@@ -36,7 +36,7 @@ export const en = {
     parents: "Parents:",
     parentsText: "this checks the same rules the U.S. Labor Department enforces and links to each one. It's information, not legal advice.",
     adults: "Not a teen? The paystub check works for any hourly job.",
-    r2: { ofLimit: (lim: string) => `of ${lim} h allowed`, howTitle: "Three steps. About 30 seconds.", stepsLabel: "How it works", draftTitle: "The message it drafts" },
+    r2: { sub: "See if your hours and pay follow the law for your age.", ofLimit: (lim: string) => `of ${lim} h allowed`, howTitle: "Three steps. About 30 seconds.", stepsLabel: "How it works", draftTitle: "The message it drafts" },
     orPaystub: "or check a paystub",
     tc: { title: "Time card", name: "Name", age: "Age", job: "Job", week: "Week of", day: "Day", in: "In", out: "Out", hours: "Hours", off: "Off", total: "Total this week", how: "How I got this" },
   },

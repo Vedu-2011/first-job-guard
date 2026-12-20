@@ -92,3 +92,12 @@ tool that competes with Webflow's visual animation builders, which this app is n
 - **Capsule nav**: ink capsule (radius 999 — the one pill shape, asked for by the job), logo chip, language chip (radius 10). Still 4 links. Phones keep the bottom tab bar.
 - **Edge glow**: fixed inset amber box-shadow on `body::after`, below the nav, pointer-events none.
 - The old "a real week" section was folded into "How it works" (same data); its strings are kept in i18n, unused.
+
+### Round 2 subtraction pass + slop check (DESIGN-GUIDE §5)
+Cut from the first screen: the "Free · No sign-up · Photos never saved" row (the privacy section says it), the second link "or check a paystub" (Paystub is in the nav and tab bar; the hero keeps one action), and the subline went from 21 to 12 words (new `home.r2.sub`, EN + ES; the old `home.sub` string is kept, unused).
+- [x] Squint test: yellow page, slab "rules too." block, a time clock with a punch card. Reads as a time card / first job, not a cream page with a number.
+- [x] Swap test: "Your boss has rules too" + the time clock does not fit Wattch, By the Book, Second Look or Owed.
+- [x] Grep of the round-2 diff: no indigo/violet/purple, no Inter, no border-gray, no transition-all, no uppercase eyebrows. The draft message is a figure, not a card wrapping a non-clickable block for decoration (it is the real output).
+- [x] Hero shows real data (Maya's 25.5 h of 18 h from the rules engine, stamp from the real verdict) and one action ("Check my shifts").
+- [x] Small text on the first screen: subline 12 + "Total this week" 3 + sample tag 4 + "of 18 h allowed" 4 = 23 words (< 25).
+- [ ] Screenshots + gate: see the handoff (depend on `next build`).
