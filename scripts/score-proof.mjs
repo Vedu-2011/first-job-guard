@@ -4,7 +4,7 @@
 //   node --env-file=.env.local scripts/score-proof.mjs probe            one temperature call (expected to be rejected)
 //   node --env-file=.env.local scripts/score-proof.mjs run dev          stage: dev | heldout | heldout_ca | synthetic
 //   node scripts/score-proof.mjs freeze                                  after dev: freeze mapping + engine before held-out
-//   node --env-file=.env.local scripts/score-proof.mjs --mode hybrid --split dev|synthetic   hybrid mode (job 040), dev + synthetic only
+//   node --env-file=.env.local scripts/score-proof.mjs --mode hybrid --split dev|synthetic [--cache-only]   hybrid mode (job 040), dev + synthetic only
 //   node scripts/score-proof.mjs report                                  rebuild docs/proof/RESULTS.md from the saved runs
 //
 // The app side is the app's own engine (no AI). The baseline calls are cached in docs/proof/baseline-cache.json.
@@ -231,6 +231,7 @@ async function hybrid(split) {
   verifyFreeze();
   const log = (m) => process.stdout.write(m + "\n");
   const H = await HY.loadHybrid();
+  HY.setCacheOnly(process.argv.includes("--cache-only"));
   const client = HY.makeClient();
   const cache = HY.loadCache();
   const outDir = path.join(OUT, "hybrid");

@@ -152,6 +152,8 @@ export const en = {
     askTitle: "Ask about this",
     askLead: "The AI thought this rule might matter, but your story doesn't have the facts to check it. Answer this and add your shifts:",
     askLaw: "Read the rule",
+    clearedTitle: "Checked — looks OK",
+    clearedLead: "The AI thought these rules might matter. The rules checked the times you gave and found no problem with them:",
     because: "Based on:",
     noneFound: "Nothing I could check breaks a rule. That's not a promise — add your real shifts for a full check.",
     addShifts: "Add my real shifts",

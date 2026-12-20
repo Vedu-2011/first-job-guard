@@ -155,6 +155,8 @@ export const es: typeof en = {
     askTitle: "Pregunta sobre esto",
     askLead: "La IA pensó que esta regla podría importar, pero tu historia no tiene los datos para revisarla. Responde esto y agrega tus turnos:",
     askLaw: "Leer la regla",
+    clearedTitle: "Revisado — parece estar bien",
+    clearedLead: "La IA pensó que estas reglas podían importar. Las reglas revisaron las horas que diste y no encontraron ningún problema:",
     because: "Basado en:",
     noneFound: "Nada de lo que pude revisar rompe una regla. No es una promesa: agrega tus turnos reales para una revisión completa.",
     addShifts: "Agregar mis turnos reales",

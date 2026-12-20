@@ -40,6 +40,8 @@ export interface HybridResult {
   codeFound: Finding[];
   /** Proposals the facts can't prove either way: a question, never a verdict. */
   ask: AskCard[];
+  /** Proposals the stated shifts fully answer with no problem: code checked them and they look OK. */
+  cleared: { rule_id: string; rule_words: string; rule_words_es: string; source_url: string }[];
   /** Proposals that named a rule that isn't in the table for this person. Dropped. */
   dropped: { rule_id: string; relied_on: string }[];
   /** The shifts code built from the story (shown on the confirm screen). */
@@ -184,6 +186,31 @@ function provenFindings(profile: Profile, built: Built[], school: boolean): Map<
   return out;
 }
 
+/** Kinds a story can clear: the engine checked them on fully stated shifts and found nothing. */
+const CLEARABLE: Kind[] = ["daily_hours", "time_window", "school_hours"];
+
+/** Which kinds the stated facts fully answer with no problem. Weekly totals clear only when the story gives one. */
+function clearKinds(profile: Profile, built: Built[], school: boolean, weekStated: boolean): Set<Kind> {
+  const out = new Set<Kind>();
+  if (!built.length) return out;
+  let findings: Finding[];
+  try {
+    findings = checkShifts({ ...profile, school_in_session: school }, built.map((b) => b.shift)).findings;
+  } catch {
+    return out;
+  }
+  const flagged = new Set(findings.filter((f) => f.verdict !== "ok").map((f) => f.evidence.kind));
+  const kinds: Kind[] = weekStated ? [...CLEARABLE, "weekly_hours"] : CLEARABLE;
+  for (const k of kinds) {
+    // A one-edge shift ("started at 4") can prove a late finish but never clear one: clearing needs both ends.
+    const usable = built.filter((b) => b.allowed.has(k) && (k === "weekly_hours" || b.allowed.has("daily_hours")) && (k === "daily_hours" || k === "weekly_hours" || b.allowed.has("time_window")));
+    if (k !== "weekly_hours" && usable.length !== built.length) continue;
+    if (!usable.length || usable.some((b) => b.approx) || flagged.has(k)) continue;
+    out.add(k);
+  }
+  return out;
+}
+
 function intersect(maps: Map<string, Finding>[]): Map<string, Finding> {
   const [first, ...rest] = maps;
   const out = new Map<string, Finding>();
@@ -222,9 +249,13 @@ export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
     const proven = provenFindings(profile, built, school);
     const wk = weekShifts(read, school, built.filter((b) => b.allowed.has("weekly_hours")).reduce((n, b) => n + shiftMinutes(b.shift), 0));
     if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, f);
-    return { built, proven };
+    const weekStated = read.week_hours !== null;
+    const clear = clearKinds(profile, wk ? [...built, ...wk.built] : built, wk?.school ?? school, weekStated);
+    return { built, proven, clear };
   });
   const proven = [...intersect(runs.map((r) => r.proven)).values()];
+  const clearAll = new Set(CLEARABLE.concat("weekly_hours").filter((k) => runs.every((r) => r.clear.has(k))));
+  const cleared: HybridResult["cleared"] = [];
 
   const rules = new Map(candidateRules(profile).map((r) => [r.id, r]));
   const verified: Finding[] = [];
@@ -251,6 +282,10 @@ export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
       for (const f of hits) if (!verified.includes(f)) verified.push(f);
       continue;
     }
+    if (kind !== "task" && clearAll.has(kind as Kind)) {
+      cleared.push({ rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"), source_url: rule.url });
+      continue;
+    }
     const q = questionFor(rule);
     ask.push({
       rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"),
@@ -258,5 +293,5 @@ export function verifyStory(profile: Profile, input: StoryRead): HybridResult {
     });
   }
   const codeFound = proven.filter((f) => !verified.includes(f));
-  return { verified, codeFound, ask, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth };
+  return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth };
 }

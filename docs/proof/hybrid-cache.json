@@ -1321,5 +1321,3320 @@
    "other_tasks": [],
    "proposals": []
   }
+ },
+ "fe8fe96114742bb695b76a0c105d4314c0089f874fe9403d4778b9eaf300107e": {
+  "tag": "synthetic:syn-week-02",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4104,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 776,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.031936,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-03-08",
+     "start": "15:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-03-09",
+     "start": "15:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-03-11",
+     "start": "15:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-03-13",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-03-13",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-03-14",
+     "start": "11:00",
+     "start_q": "exact",
+     "end": "12:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday, Tuesday, Thursday (school day): 15:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-03-13 (no school): 09:00 to 13:00 and 13:30 to 17:30"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "15:30 to 18:30; 13:30 to 17:30 in March"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 15:30 to 18:30"
+    }
+   ]
+  }
+ },
+ "ccdced0b279d72fde9a24d8a3dfd1cf8c4848de778c537c8f0ff6724666a9f02": {
+  "tag": "synthetic:syn-week-01",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4104,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 764,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.031696,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-03-01",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-03-02",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-03-03",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-03-04",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-03-05",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-03-06",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "school is in session; Monday-Friday 16:00 to 19:00, Saturday 10:00 to 13:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "(school day): 16:00 to 19:00"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "16:00 to 19:00 in March"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 16:00 to 19:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-03-06 (no school): 10:00 to 13:00"
+    }
+   ]
+  }
+ },
+ "d84ba558f2bf53b5982d22bbd7369276030f15c3f7c37af7dee7c619f08960c2": {
+  "tag": "synthetic:syn-week-03",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4211,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 957,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.035984,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-07-12",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "mon",
+     "date": "2027-07-12",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-13",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-13",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-14",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-14",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-15",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-15",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-16",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-16",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "09:00 to 13:00 and 13:30 to 17:30 each day (no school)"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "Monday through Friday, two 4-hour shifts each day, no school this week"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "July 2027 shifts 09:00 to 17:30"
+    }
+   ]
+  }
+ },
+ "a1984f6e67bdf488b804c800344567983294a9d65d96940a8a4726a5bf4c55b0": {
+  "tag": "synthetic:syn-week-04",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4076,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 584,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.027984000000000002,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-07-19",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-20",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-21",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-22",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-23",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-07-19 ... 17:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 17:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; five shifts 17:00 to 21:00"
+    }
+   ]
+  }
+ },
+ "01ab891a3d19f25528c51dfdbf3f010aa7cef3f72333f5a670d5df83523701b8": {
+  "tag": "synthetic:syn-week-05",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4076,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 711,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.030524000000000003,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-04-12",
+     "start": "15:45",
+     "start_q": "exact",
+     "end": "18:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-04-14",
+     "start": "15:45",
+     "start_q": "exact",
+     "end": "18:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-04-16",
+     "start": "15:45",
+     "start_q": "exact",
+     "end": "18:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-04-17",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-04-18",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday/Wednesday/Friday (school day): 15:45 to 18:45"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "school is in session; three 3-hour weekday shifts plus two 4-hour weekend shifts"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday/Sunday (no school): 07:00 to 11:00"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "07:00 start on weekends; 18:45 end on weekdays; April dates"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "school day shifts 15:45 to 18:45"
+    }
+   ]
+  }
+ },
+ "179920ebf64aeaf82ce4f66e6e75bd08e4053cb066eabec06af7448aa0e0def4": {
+  "tag": "synthetic:syn-week-06",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4213,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 970,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.036252,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "tue",
+     "date": "2027-07-27",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-27",
+     "start": "11:30",
+     "start_q": "exact",
+     "end": "15:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-28",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-28",
+     "start": "11:30",
+     "start_q": "exact",
+     "end": "15:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-29",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-29",
+     "start": "11:30",
+     "start_q": "exact",
+     "end": "15:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-30",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-30",
+     "start": "11:30",
+     "start_q": "exact",
+     "end": "15:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-07-31",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-07-31",
+     "start": "11:30",
+     "start_q": "exact",
+     "end": "15:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "07:00 to 11:00 and 11:30 to 15:30 each day (no school)"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "five days of 07:00-11:00 and 11:30-15:30, no school this week"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-07-27 to 2027-07-31, starting 07:00, ending 15:30"
+    }
+   ]
+  }
+ },
+ "0d46de77d3639352db1b59643997034b60db3916e032626350057bea0cb3ec35": {
+  "tag": "synthetic:syn-week-07",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4024,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 576,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.027616,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "tue",
+     "date": "2027-01-12",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-01-14",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-01-16",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Tuesday 2027-01-12 (school day): 16:00 to 18:00; Thursday 2027-01-14 (school day): 16:00 to 18:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-01-16 (no school): 10:00 to 14:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "16:00 to 18:00; 10:00 to 14:00 in January"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "school day: 16:00 to 18:00"
+    }
+   ]
+  }
+ },
+ "609135cf55755b358cfbd67559f565a9db8fb5a345fb98f775c44599bb232259": {
+  "tag": "synthetic:syn-week-08",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4078,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 695,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.030212000000000003,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-02-01",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-02-02",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-02-03",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-02-04",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-02-07",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday-Thursday (school day): 16:00 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "school is in session; four 2.5-hour shifts plus Sunday 12:00 to 16:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Sunday 2027-02-07 (no school): 12:00 to 16:00"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "February shifts ending 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "school day shifts 16:00 to 18:30"
+    }
+   ]
+  }
+ },
+ "5d647556b0c4b001ddf33bb7df218deb4f6ba7607111e66d8f46d08a49159fc0": {
+  "tag": "synthetic:syn-week-09",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4021,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 438,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.024843999999999998,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-08-02",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-08-04",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-08-06",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Monday 2027-08-02 (no school): 10:00 to 15:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-08-02 ... 10:00 to 15:00"
+    }
+   ]
+  }
+ },
+ "368ba8fa3b292820d43bcfbf5fb05ef33f2786bdb686455f2355058b49cc23d7": {
+  "tag": "synthetic:syn-week-10",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4211,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 952,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.035884,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-06-28",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "14:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "mon",
+     "date": "2027-06-28",
+     "start": "15:15",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-06-29",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "14:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-06-29",
+     "start": "15:15",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-06-30",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "14:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-06-30",
+     "start": "15:15",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-01",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "14:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-01",
+     "start": "15:15",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-02",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "14:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-02",
+     "start": "15:15",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "12:00 to 14:45 and 15:15 to 18:00 each day (no school)"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week, Monday through Friday shifts"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-06-28 to 2027-07-02, ending 18:00"
+    }
+   ]
+  }
+ },
+ "8d4e7ea94b046f704daa08f9d57f90cbedc10c0428f91328c08d260cd2ff0a30": {
+  "tag": "synthetic:syn-week-11",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4050,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 687,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.02994,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "wed",
+     "date": "2027-04-28",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-04-30",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-05-01",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-05-02",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Wednesday 2027-04-28 (school day): 16:30 to 18:00; Friday 2027-04-30 (school day): 16:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-05-01 (no school): 09:00 to 13:00; Sunday 2027-05-02 (no school): 10:00 to 14:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "16:30 to 18:30; 09:00 to 13:00; 10:00 to 14:00 in April/May"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 16:30 to 18:00"
+    }
+   ]
+  }
+ },
+ "ed517c7b26b44b1db8f32dabaea4187eff931d9311c3b251df33e063c49c8bfc": {
+  "tag": "synthetic:syn-week-12",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4238,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1017,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.037292,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-12-20",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "12:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "mon",
+     "date": "2027-12-20",
+     "start": "13:15",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-12-21",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "12:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-12-21",
+     "start": "13:15",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-12-22",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "12:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-12-22",
+     "start": "13:15",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-12-23",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "12:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-12-23",
+     "start": "13:15",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-12-24",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "12:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-12-24",
+     "start": "13:15",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-12-25",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "10:00 to 12:45 and 13:15 to 16:00 on no-school days"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; shifts Monday through Saturday"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "December dates, shifts 10:00 to 16:00"
+    }
+   ]
+  }
+ },
+ "bc418ac6845cfaae4f0105da6fe3cfefd6d3d3bb39e67ecc2ed29e8817bcb304": {
+  "tag": "synthetic:syn-week-13",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4394,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 983,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.037236,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-03-15",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-03-16",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-03-17",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-03-18",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-03-19",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-03-21",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday-Friday (school day): 16:00 to 19:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Monday-Friday (school day): 16:00 to 19:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "school is in session; five 3-hour weekday shifts plus Sunday 10:00 to 13:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "school is in session; five 3-hour weekday shifts plus Sunday 10:00 to 13:00"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "16:00 to 19:00 in March"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "16:00 to 19:00 in March"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "school day: 16:00 to 19:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Sunday 2027-03-21 (no school): 10:00 to 13:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Sunday 2027-03-21 (no school): 10:00 to 13:00"
+    }
+   ]
+  }
+ },
+ "88f07535ac8800902678bb086c176ab2309507460b266c4b1c669e588b6c339b": {
+  "tag": "synthetic:syn-week-14",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4393,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 960,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.036772,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-03-22",
+     "start": "15:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-03-24",
+     "start": "15:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-03-26",
+     "start": "15:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-03-27",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-03-27",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-03-28",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday 2027-03-22 (school day): 15:30 to 18:30"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Monday 2027-03-22 (school day): 15:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-03-27 (no school): 09:00 to 13:00, 13:30 to 17:30"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-03-27 (no school): 09:00 to 13:00, 13:30 to 17:30"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "15:30 to 18:30"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "15:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 15:30"
+    }
+   ]
+  }
+ },
+ "108e3bf3382fead61dee2e61fefc4975c85daa9522d43b077c1145bb2556c050": {
+  "tag": "synthetic:syn-week-15",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4501,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1179,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.041583999999999996,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-07-12",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "mon",
+     "date": "2027-07-12",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-13",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-13",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-14",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-14",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-15",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-15",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-16",
+     "start": "09:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-16",
+     "start": "13:30",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "09:00 to 13:00 and 13:30 to 17:30 each day (no school)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "09:00 to 13:00 and 13:30 to 17:30 each day (no school)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.not_in_session",
+     "relied_on": "no school this week; 8 hours per day"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; Monday through Friday two 4-hour shifts"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; Monday through Friday two 4-hour shifts"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-07-12 to 2027-07-16, 09:00 to 17:30"
+    },
+    {
+     "rule_id": "CA.14-15.time.summer",
+     "relied_on": "2027-07-12 to 2027-07-16, 09:00 to 17:30"
+    }
+   ]
+  }
+ },
+ "a52945c3e5d904ce49c483edd4b01e7412f97b0c78a92908f78960e3389e7195": {
+  "tag": "synthetic:syn-week-16",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4393,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 841,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.034392000000000006,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-07-19",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-20",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-21",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-22",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-07-23",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-07-24",
+     "start": "17:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-07-19 ... 17:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.time.summer",
+     "relied_on": "2027-07-19 ... 17:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 17:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 17:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.not_in_session",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; six shifts 17:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; six shifts 17:00 to 21:00"
+    }
+   ]
+  }
+ },
+ "61e7e6378df98eec50d7ec73270ee6cd9d6a9d1ce0210a4e571c2a41a1bc777f": {
+  "tag": "synthetic:syn-week-17",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4341,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 833,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.034024,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "tue",
+     "date": "2027-04-13",
+     "start": "15:45",
+     "start_q": "exact",
+     "end": "18:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-04-15",
+     "start": "15:45",
+     "start_q": "exact",
+     "end": "18:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-04-17",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-04-18",
+     "start": "07:00",
+     "start_q": "exact",
+     "end": "11:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Tuesday 2027-04-13 (school day): 15:45 to 18:45"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Thursday 2027-04-15 (school day): 15:45 to 18:45"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-04-17 (no school): 07:00 to 11:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Sunday 2027-04-18 (no school): 07:00 to 11:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "15:45 to 18:45; 07:00 to 11:00 in April"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "15:45 to 18:45; 07:00 to 11:00 in April"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 15:45 to 18:45"
+    }
+   ]
+  }
+ },
+ "b65ff4bf4e60f3b9e1c2efe5bd2aa263952edb59f42e647f6831762c4c5034f9": {
+  "tag": "synthetic:syn-week-18",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4394,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1063,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.038835999999999996,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-06-07",
+     "start": "18:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-06-08",
+     "start": "18:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-06-09",
+     "start": "18:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-06-10",
+     "start": "18:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-06-11",
+     "start": "18:00",
+     "start_q": "exact",
+     "end": "21:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-06-12",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "13:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "school is in session; five 18:00 to 21:00 shifts plus Saturday 10:00 to 13:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "school is in session; five 18:00 to 21:00 shifts plus Saturday 10:00 to 13:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "(school day): 18:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "(school day): 18:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-06-07 ... 18:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.time.summer",
+     "relied_on": "2027-06-07 ... 18:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "18:00 to 21:00"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "18:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 18:00 to 21:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-06-12 (no school): 10:00 to 13:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-06-12 (no school): 10:00 to 13:00"
+    }
+   ]
+  }
+ },
+ "eccfc4bdf9c95b6dfc83f73aaad75129c66e1320e3a1c445ce3dc4a89ab2e140": {
+  "tag": "synthetic:syn-week-20",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4313,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 766,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.032572000000000004,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-01-25",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-01-27",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "18:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-01-30",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "Monday 2027-01-25 (school day): 16:00 to 18:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday/Wednesday (school day): 16:00 to 18:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-01-30 (no school): 10:00 to 15:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "16:00 to 18:00; 10:00 to 15:00 in January"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Monday/Wednesday (school day): 16:00 to 18:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-01-30 (no school): 10:00 to 15:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "16:00 to 18:00; 10:00 to 15:00 in January"
+    }
+   ]
+  }
+ },
+ "6ca18b22d2e63e87230b661ae578716a330e8e370872cc544b49df7934681566": {
+  "tag": "synthetic:syn-week-19",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4501,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1151,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.041024000000000005,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-12-20",
+     "start": "10:30",
+     "start_q": "exact",
+     "end": "14:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "mon",
+     "date": "2027-12-20",
+     "start": "15:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-12-21",
+     "start": "10:30",
+     "start_q": "exact",
+     "end": "14:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-12-21",
+     "start": "15:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-12-22",
+     "start": "10:30",
+     "start_q": "exact",
+     "end": "14:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-12-22",
+     "start": "15:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-12-23",
+     "start": "10:30",
+     "start_q": "exact",
+     "end": "14:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-12-23",
+     "start": "15:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-12-24",
+     "start": "10:30",
+     "start_q": "exact",
+     "end": "14:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-12-24",
+     "start": "15:00",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "10:30 to 14:30 and 15:00 to 19:00 each day (no school)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "10:30 to 14:30 and 15:00 to 19:00 each day (no school)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.not_in_session",
+     "relied_on": "no school this week; 8 hours each day"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; Monday through Friday two 4-hour shifts"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; Monday through Friday two 4-hour shifts"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "December dates, shifts end at 19:00"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "December dates, shifts end at 19:00"
+    }
+   ]
+  }
+ },
+ "c1825eab0de59c746c9e142ba81e418c5ab32f5994ccfc456c0aa5e06217590d": {
+  "tag": "synthetic:syn-week-23",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4340,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 663,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.03062,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-07-26",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-07-27",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-07-28",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-07-29",
+     "start": "10:00",
+     "start_q": "exact",
+     "end": "14:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 10:00 to 14:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-07-26 10:00 to 14:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 10:00 to 14:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.not_in_session",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "CA.14-15.time.summer",
+     "relied_on": "2027-07-26 10:00 to 14:00"
+    }
+   ]
+  }
+ },
+ "f5556305f2dd51b008db497268325fe18001377187b4494344d72dab046dd708": {
+  "tag": "synthetic:syn-week-21",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4342,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 818,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.033728,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "tue",
+     "date": "2027-02-09",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-02-10",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-02-11",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-02-13",
+     "start": "12:00",
+     "start_q": "exact",
+     "end": "16:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Tuesday/Wednesday/Thursday (school day): 16:30 to 18:30"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Tuesday/Wednesday/Thursday (school day): 16:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-02-13 (no school): 12:00 to 16:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-02-13 (no school): 12:00 to 16:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "16:30 to 18:30 in February"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "16:30 to 18:30 in February"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "(school day): 16:30 to 18:30"
+    }
+   ]
+  }
+ },
+ "32c37de5d6ebf8f9b297bd1d637152c3c9de8d68573388a3e91c1d1399c2593c": {
+  "tag": "synthetic:syn-week-22",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4394,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 995,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.037475999999999995,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-03-01",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-03-02",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-03-03",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-03-04",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-03-05",
+     "start": "16:00",
+     "start_q": "exact",
+     "end": "17:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sun",
+     "date": "2027-03-07",
+     "start": "11:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Monday-Friday (school day): 16:00 to 17:30"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Monday-Friday (school day): 16:00 to 17:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "school is in session; five 1.5-hour shifts plus Sunday 11:00 to 15:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "school is in session; five 1.5-hour shifts plus Sunday 11:00 to 15:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Sunday 2027-03-07 (no school): 11:00 to 15:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Sunday 2027-03-07 (no school): 11:00 to 15:00"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "March dates, shifts ending 17:30 and 15:00"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "March dates, shifts ending 17:30 and 15:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "school day: 16:00 to 17:30"
+    }
+   ]
+  }
+ },
+ "415d86ef7601af98c328991155be1922e33fdf9e2028989b2b9e7063d94b0e36": {
+  "tag": "synthetic:syn-week-26",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4314,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 590,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.029056000000000002,
+  "parsed": {
+   "readable": true,
+   "age": 14,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "tue",
+     "date": "2027-12-21",
+     "start": "11:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-12-22",
+     "start": "11:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-12-23",
+     "start": "11:00",
+     "start_q": "exact",
+     "end": "15:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 11:00 to 15:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "2027-12-21 11:00 to 15:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "(no school): 11:00 to 15:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.not_in_session",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "2027-12-21 11:00 to 15:00"
+    }
+   ]
+  }
+ },
+ "52fc4ce8329d7e5c188bba7d4074400aadf5d114e892062361b4f0848f29b8a3": {
+  "tag": "synthetic:syn-week-25",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4313,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 818,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.033612,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": true,
+   "shifts": [
+    {
+     "weekday": "wed",
+     "date": "2027-05-05",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-05-07",
+     "start": "16:30",
+     "start_q": "exact",
+     "end": "18:30",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": true
+    },
+    {
+     "weekday": "sat",
+     "date": "2027-05-08",
+     "start": "08:00",
+     "start_q": "exact",
+     "end": "12:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": true,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "relied_on": "Wednesday 2027-05-05 (school day): 16:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.school_day",
+     "relied_on": "Wednesday (school day): 16:30 to 18:30; Friday (school day): 16:30 to 18:30"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.school_day",
+     "relied_on": "Wednesday (school day): 16:30 to 18:30; Friday (school day): 16:30 to 18:30"
+    },
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-05-08 (no school): 08:00 to 12:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "Saturday 2027-05-08 (no school): 08:00 to 12:00"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.school_week",
+     "relied_on": "Here is my work week (school is in session)"
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "relied_on": "2027-05-05 16:30 to 18:30; 2027-05-08 08:00 to 12:00"
+    },
+    {
+     "rule_id": "CA.14-15.time.default",
+     "relied_on": "2027-05-05 16:30 to 18:30; 2027-05-08 08:00 to 12:00"
+    }
+   ]
+  }
+ },
+ "ec90a55e6d24ce8912b0247441dd96d85bf1e75a94140ac0915421e1f3a7df0e": {
+  "tag": "synthetic:syn-week-24",
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 4501,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 1145,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "service_tier": "standard",
+   "inference_geo": "global",
+   "speed": "standard"
+  },
+  "cost": 0.040903999999999996,
+  "parsed": {
+   "readable": true,
+   "age": 15,
+   "school_in_session": false,
+   "shifts": [
+    {
+     "weekday": "mon",
+     "date": "2027-08-02",
+     "start": "13:00",
+     "start_q": "exact",
+     "end": "15:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "mon",
+     "date": "2027-08-02",
+     "start": "16:15",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-08-03",
+     "start": "13:00",
+     "start_q": "exact",
+     "end": "15:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "tue",
+     "date": "2027-08-03",
+     "start": "16:15",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-08-04",
+     "start": "13:00",
+     "start_q": "exact",
+     "end": "15:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "wed",
+     "date": "2027-08-04",
+     "start": "16:15",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-08-05",
+     "start": "13:00",
+     "start_q": "exact",
+     "end": "15:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "thu",
+     "date": "2027-08-05",
+     "start": "16:15",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-08-06",
+     "start": "13:00",
+     "start_q": "exact",
+     "end": "15:45",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    },
+    {
+     "weekday": "fri",
+     "date": "2027-08-06",
+     "start": "16:15",
+     "start_q": "exact",
+     "end": "19:00",
+     "end_q": "exact",
+     "hours": null,
+     "hours_q": "exact",
+     "school_day": false
+    }
+   ],
+   "week_hours": null,
+   "week_hours_q": "exact",
+   "week_is_school_week": false,
+   "tasks": [],
+   "other_tasks": [],
+   "proposals": [
+    {
+     "rule_id": "US.14-15.hours.day.non_school_day",
+     "relied_on": "13:00 to 15:45 and 16:15 to 19:00 (no school)"
+    },
+    {
+     "rule_id": "US.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; Monday-Friday two shifts each"
+    },
+    {
+     "rule_id": "US.14-15.time.summer",
+     "relied_on": "2027-08-02 ... 16:15 to 19:00"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.non_school_day",
+     "relied_on": "13:00 to 15:45 and 16:15 to 19:00 (no school)"
+    },
+    {
+     "rule_id": "CA.14-15.hours.day.not_in_session",
+     "relied_on": "no school this week"
+    },
+    {
+     "rule_id": "CA.14-15.hours.week.non_school_week",
+     "relied_on": "no school this week; Monday-Friday two shifts each"
+    },
+    {
+     "rule_id": "CA.14-15.time.summer",
+     "relied_on": "2027-08-02 ... 16:15 to 19:00"
+    }
+   ]
+  }
  }
 }

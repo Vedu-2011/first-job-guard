@@ -125,9 +125,9 @@ export function StoryView({ lang }: { lang: Lang }) {
         <section className="stack-12" aria-labelledby="story-results">
           <h2 className="h2" id="story-results">{s.resultsTitle}</h2>
           {found.length === 0 && r.ask.length === 0 && <p className="read">{s.noneFound}</p>}
-          {r.verified.map((f) => <FindingBlock key={f.rule_id} f={f} lang={lang} chip />)}
+          {r.verified.map((f, i) => <FindingBlock key={`v-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
           {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
-          {r.codeFound.map((f) => <FindingBlock key={f.rule_id} f={f} lang={lang} chip />)}
+          {r.codeFound.map((f, i) => <FindingBlock key={`c-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
         </section>
         {r.ask.length > 0 && (
           <section className="stack-12" aria-labelledby="story-ask">
@@ -141,6 +141,20 @@ export function StoryView({ lang }: { lang: Lang }) {
                 <a className="small" href={a.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
               </div>
             ))}
+          </section>
+        )}
+        {r.cleared.length > 0 && (
+          <section className="stack-12" aria-labelledby="story-cleared">
+            <h2 className="h2" id="story-cleared">{s.clearedTitle}</h2>
+            <p className="read">{s.clearedLead}</p>
+            <ul className="stack read">
+              {r.cleared.map((c) => (
+                <li key={c.rule_id}>
+                  {lang === "en" ? c.rule_words : c.rule_words_es}{" "}
+                  <a className="small" href={c.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
         <p className="small muted read">{s.howItWorks}</p>

@@ -18,7 +18,7 @@ const PRICE_IN = 4 / 1e6; // Opus 5.5, $ per input token
 const PRICE_OUT = 20 / 1e6;
 const PRICE_CACHE_WRITE = PRICE_IN * 1.25;
 const PRICE_CACHE_READ = PRICE_IN * 0.1;
-export const SPEND_CAP = 1.6; // hybrid scoring stops before this; the job cap is $2 in total
+export const SPEND_CAP = 1.8; // hybrid scoring stops before this (worst case per call reserved); the job cap is $2 in total
 const WORST_CALL = 9000 * PRICE_IN + 6000 * PRICE_OUT;
 const TASK_CODES = LABELS.filter((c) => c.startsWith("T_"));
 
@@ -39,11 +39,15 @@ export const spent = (c) => Object.values(c).reduce((s, e) => s + (e.cost ?? 0),
 const keyOf = (params) => createHash("sha256").update(JSON.stringify({ m: params.model, s: params.system, u: params.messages })).digest("hex");
 
 let inflight = 0;
+let cacheOnly = false;
+/** Re-score from saved answers only: a story with no saved answer is reported "not run", never sent. */
+export const setCacheOnly = (v) => (cacheOnly = Boolean(v));
 /** One cached story read. Returns { read, entry } where read is the strict StoryRead or null (unreadable). */
 async function readOnce(H, client, cache, req, tag) {
   const params = H.storyParams(req);
   const key = keyOf(params);
   if (!cache[key]) {
+    if (cacheOnly) throw new Error("COST GUARD: cache-only re-score, no saved answer");
     if (spent(cache) + (inflight + 1) * WORST_CALL > SPEND_CAP) throw new Error(`COST GUARD: spent $${spent(cache).toFixed(3)}; next call could pass $${SPEND_CAP}`);
     inflight++;
     try {
@@ -114,6 +118,7 @@ export async function runDev(H, client, cache, frozenRows, log) {
     const verified = new Set();
     const withCode = new Set();
     const asks = [];
+    const cleared = [];
     const dropped = [];
     const proposals = [];
     for (const j of mine) {
@@ -127,6 +132,7 @@ export async function runDev(H, client, cache, frozenRows, log) {
         if (c) withCode.add(c);
       }
       asks.push(...j.result.ask.map((a) => a.rule_id));
+      cleared.push(...j.result.cleared.map((c) => c.rule_id));
       dropped.push(...j.result.dropped.map((d) => d.rule_id));
       proposals.push(...(j.read?.proposals ?? []).map((p) => p.rule_id));
     }
@@ -136,7 +142,7 @@ export async function runDev(H, client, cache, frozenRows, log) {
     return {
       verified: { ...common, app: { ...row.app, status, predicted: [...verified] } },
       combined: { ...common, app: { ...row.app, status, predicted: [...withCode] } },
-      detail: { case_id: row.case_id, fact_idx: row.fact_idx, age: row.age, labels: row.labels, app: row.app.predicted, verified: [...verified], with_code_found: [...withCode], proposals, asks, dropped, ran: mine.length, unreadable, errors: mine.map((j) => j.error).filter(Boolean) },
+      detail: { case_id: row.case_id, fact_idx: row.fact_idx, age: row.age, labels: row.labels, app: row.app.predicted, verified: [...verified], with_code_found: [...withCode], proposals, asks, cleared, dropped, ran: mine.length, unreadable, errors: mine.map((j) => j.error).filter(Boolean) },
     };
   });
 }
@@ -168,7 +174,7 @@ export async function runWeeks(H, client, cache, weeks, log) {
       const { read, entry } = await readOnce(H, client, cache, req, `synthetic:${w.id}`);
       if (read) {
         const r = H.verifyStory(profile, read);
-        row = { ...row, ran: true, proposals: read.proposals.map((p) => p.rule_id), verified: r.verified.map((f) => f.rule_id), code_found: r.codeFound.map((f) => f.rule_id), asks: r.ask.map((a) => a.rule_id), dropped: r.dropped.map((d) => d.rule_id) };
+        row = { ...row, ran: true, proposals: read.proposals.map((p) => p.rule_id), verified: r.verified.map((f) => f.rule_id), code_found: r.codeFound.map((f) => f.rule_id), asks: r.ask.map((a) => a.rule_id), cleared: r.cleared.map((c) => c.rule_id), dropped: r.dropped.map((d) => d.rule_id) };
       } else row = { ...row, unreadable: true, error: entry.error ?? null };
     } catch (e) {
       if (!/COST GUARD/.test(e.message)) throw e;

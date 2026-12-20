@@ -35,12 +35,28 @@ describe("hybrid: code verifies every AI proposal", () => {
     expect(r.verified.every((f) => f.verdict === "may_break")).toBe(true);
   });
 
-  test("the AI can't create a finding: an over-eager proposal becomes a question", () => {
+  test("the AI can't create a finding: an over-eager proposal on a fully stated shift is checked and looks OK", () => {
     const r = verifyStory(teen, CACHED.shortShift);
     expect(r.verified).toEqual([]);
     expect(r.codeFound).toEqual([]);
+    expect(r.ask).toEqual([]);
+    expect(ids(r.cleared)).toEqual(["US.14-15.time.default"]);
+  });
+
+  test("the AI can't create a finding: a proposal with a missing time becomes a question, not a verdict", () => {
+    const onlyStart = { ...CACHED.shortShift, shifts: [{ ...CACHED.shortShift.shifts[0], end: null }] };
+    const r = verifyStory(teen, onlyStart);
+    expect(r.verified).toEqual([]);
+    expect(r.cleared).toEqual([]);
     expect(ids(r.ask)).toEqual(["US.14-15.time.default"]);
     expect(r.ask[0].question).toMatch(/What time did you start and finish/);
+  });
+
+  test("an 'about' time near a limit never clears: it stays a question", () => {
+    const about = { ...CACHED.shortShift, shifts: [{ ...CACHED.shortShift.shifts[0], end: "18:50", end_q: "about" as const }] };
+    const r = verifyStory(teen, about);
+    expect(r.cleared).toEqual([]);
+    expect(ids(r.ask)).toEqual(["US.14-15.time.default"]);
   });
 
   test("a rule id that isn't in the table is dropped", () => {

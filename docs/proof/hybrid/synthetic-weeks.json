@@ -1,0 +1,862 @@
+{
+ "at": "2026-12-20T01:59:00.965Z",
+ "split": "synthetic",
+ "rows": [
+  {
+   "id": "syn-week-01",
+   "age": 14,
+   "state": "federal",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.week.school_week",
+    "US.14-15.hours.day.school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.non_school_day"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.non_school_day"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-02",
+   "age": 15,
+   "state": "federal",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-03",
+   "age": 14,
+   "state": "federal",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-04",
+   "age": 15,
+   "state": "federal",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.time.summer",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.time.summer",
+    "US.14-15.hours.day.non_school_day"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-05",
+   "age": 14,
+   "state": "federal",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-06",
+   "age": 15,
+   "state": "federal",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-07",
+   "age": 14,
+   "state": "federal",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-08",
+   "age": 15,
+   "state": "federal",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-09",
+   "age": 14,
+   "state": "federal",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-10",
+   "age": 15,
+   "state": "federal",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-11",
+   "age": 15,
+   "state": "federal",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-12",
+   "age": 14,
+   "state": "federal",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.default"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-13",
+   "age": 15,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-14",
+   "age": 14,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-15",
+   "age": 15,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer",
+    "CA.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "US.14-15.time.summer",
+    "CA.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-16",
+   "age": 14,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.time.summer",
+    "CA.14-15.time.summer",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.time.summer",
+    "CA.14-15.time.summer",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-17",
+   "age": 15,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-18",
+   "age": 15,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.time.summer",
+    "CA.14-15.time.summer",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.time.summer",
+    "CA.14-15.time.summer",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-19",
+   "age": 14,
+   "state": "CA",
+   "at_limit": true,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week",
+    "US.14-15.time.default",
+    "CA.14-15.time.default"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "US.14-15.time.default",
+    "CA.14-15.time.default"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-20",
+   "age": 15,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "CA.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.week.school_week",
+    "CA.14-15.time.default"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.time.default"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-21",
+   "age": 14,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-22",
+   "age": 15,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default",
+    "US.14-15.hours.outside_school"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-23",
+   "age": 14,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "CA.14-15.hours.week.non_school_week",
+    "CA.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.summer",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "CA.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-24",
+   "age": 15,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.summer",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "CA.14-15.hours.week.non_school_week",
+    "CA.14-15.time.summer"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.summer",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "CA.14-15.time.summer"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-25",
+   "age": 15,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week",
+    "US.14-15.time.default",
+    "CA.14-15.time.default"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.school_week",
+    "CA.14-15.hours.week.school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.outside_school",
+    "US.14-15.hours.day.school_day",
+    "CA.14-15.hours.day.school_day",
+    "US.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.time.default"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-26",
+   "age": 14,
+   "state": "CA",
+   "at_limit": false,
+   "ran": true,
+   "proposals": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.hours.week.non_school_week",
+    "US.14-15.time.default",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "CA.14-15.hours.week.non_school_week",
+    "CA.14-15.time.default"
+   ],
+   "verified": [],
+   "code_found": [],
+   "asks": [
+    "US.14-15.hours.week.non_school_week",
+    "CA.14-15.hours.week.non_school_week"
+   ],
+   "cleared": [
+    "US.14-15.hours.day.non_school_day",
+    "US.14-15.time.default",
+    "CA.14-15.hours.day.non_school_day",
+    "CA.14-15.hours.day.not_in_session",
+    "CA.14-15.time.default"
+   ],
+   "dropped": []
+  },
+  {
+   "id": "syn-week-27",
+   "age": 16,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-28",
+   "age": 17,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-29",
+   "age": 17,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-30",
+   "age": 16,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-31",
+   "age": 17,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-32",
+   "age": 16,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-33",
+   "age": 17,
+   "state": "CA",
+   "at_limit": true,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-34",
+   "age": 16,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-35",
+   "age": 17,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-36",
+   "age": 16,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-37",
+   "age": 17,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-38",
+   "age": 16,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-39",
+   "age": 17,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  },
+  {
+   "id": "syn-week-40",
+   "age": 16,
+   "state": "CA",
+   "at_limit": false,
+   "ran": false,
+   "not_run": "COST GUARD: cache-only re-score, no saved answer"
+  }
+ ]
+}
