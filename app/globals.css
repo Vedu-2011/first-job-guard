@@ -115,6 +115,7 @@ footer.site nav a, .small a { text-decoration: underline; text-underline-offset:
 .tc-grid tbody tr:nth-child(odd) td { background: var(--paper); }
 .tc-grid td.day { font: 700 15px/1 var(--body); font-stretch: 75%; letter-spacing: 0.08em; text-transform: uppercase; width: 3.2em; }
 .tc-grid td.hrs, .tc-grid th.hrs { text-align: right; }
+.tc-grid td.punch { white-space: nowrap; }
 .tc-grid td.late { color: var(--flag); }
 .tc-grid td.unk { color: var(--unsure); }
 .tc-grid tr.off td { color: var(--ink-2); }
@@ -238,6 +239,8 @@ section.s { padding: 52px 0 8px; }
 .tbl th { text-align: left; font: 700 13px/1.2 var(--body); font-stretch: 75%; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); padding: 4px 12px; }
 .tbl td { background: var(--stock); padding: 12px; vertical-align: top; }
 .tbl tbody tr:nth-child(even) td { background: var(--paper); }
+.tbl tbody th.row-h { background: var(--stock); text-align: left; padding: 12px; border-radius: 2px 0 0 2px; font-size: 16px; }
+.tbl tbody tr:nth-child(even) th.row-h { background: var(--paper); }
 .tbl td:first-child { border-radius: 2px 0 0 2px; } .tbl td:last-child { border-radius: 0 2px 2px 0; }
 .bars { display: grid; gap: 8px; }
 .barrow { background: var(--stock); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 6px; }
@@ -264,11 +267,13 @@ footer.site a { color: var(--vest); }
 .side { display: grid; gap: 14px; align-content: start; }
 
 /* one staggered load reveal on home: headline, then the card punches in row by row, then the stamps land */
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes punch { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
-@keyframes stamp { 0% { opacity: 0; transform: scale(1.8) rotate(-12deg); } 70% { opacity: 1; transform: scale(0.96) rotate(var(--rot, -4deg)); } 100% { opacity: 1; transform: scale(1) rotate(var(--rot, -4deg)); } }
+/* no opacity in any keyframe: text is never semi-transparent, so contrast holds at every frame */
+@keyframes rise { from { transform: translateY(18px); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(-20% -10% -40% -10%); } }
+@keyframes slide { from { transform: translateY(28px); } to { transform: none; } }
+@keyframes punch { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes stamp { 0% { transform: scale(2.2) rotate(-14deg); clip-path: circle(0% at 50% 50%); } 40% { clip-path: circle(80% at 50% 50%); } 75% { transform: scale(0.95) rotate(var(--rot, -4deg)); } 100% { transform: scale(1) rotate(var(--rot, -4deg)); clip-path: circle(80% at 50% 50%); } }
 .reveal { animation: rise 0.6s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
-.tc { animation: rise 0.7s var(--ease) 0.25s both; }
+.tc { animation: slide 0.7s var(--ease) 0.25s both; }
 .tc-grid tbody tr { animation: punch 0.4s var(--ease) both; animation-delay: calc(0.55s + var(--i, 0) * 80ms); }
 .tc .stamp-flag { --rot: -4deg; animation: stamp 0.35s var(--ease) both; animation-delay: calc(1.25s + var(--i, 0) * 120ms); }
 .tc .stamp-big { --rot: -7deg; }
@@ -290,7 +295,7 @@ footer.site a { color: var(--vest); }
   .sub { font-size: 23px; max-width: 28ch; }
   .ctas { margin: 34px 0 18px; }
   .ctas .btn { width: auto; padding: 16px 30px; font-size: 19px; }
-  .tc { transform: rotate(1.6deg); padding: 24px 24px 20px; }
+  .tc { rotate: 1.6deg; padding: 24px 24px 20px; }
   .tc-grid td { font-size: 22px; padding: 10px 10px; }
   .stat { padding: 40px 0; }
   .stat-grid { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; }
@@ -314,6 +319,10 @@ footer.site a { color: var(--vest); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .tbl-wrap { overflow-x: auto; }
 @media (max-width: 560px) {
+  .tc { padding: 14px 10px 12px; }
+  .tc-grid th, .tc-grid td { padding-left: 5px; padding-right: 5px; }
+  .tc-grid td { font-size: 17px; }
+  .tc-grid .stamp svg { width: 15px; height: 15px; }
   /* Pay table on a phone: each line is one card (name, stub, should, verdict), so nothing needs side-scrolling. */
   /* Rules list on a phone: one card per rule, the small facts wrap underneath. */
   .tbl-rules thead { position: absolute; left: -9999px; }

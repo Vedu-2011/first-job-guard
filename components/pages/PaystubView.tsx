@@ -129,7 +129,7 @@ function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; 
           <tbody>
             {r.lines.map((l, i) => (
               <tr key={`${l.key}-${i}`}>
-                <th scope="row" style={{ background: "var(--card)", textAlign: "left", padding: 12, borderRadius: "14px 0 0 14px", fontSize: 16 }}>{lang === "en" ? l.label : l.label_es}</th>
+                <th scope="row" className="row-h">{lang === "en" ? l.label : l.label_es}</th>
                 <td className="tnum" data-label={d.paystub.stub}>{l.stub}</td>
                 <td className="tnum" data-label={d.paystub.should}>{l.should ?? "—"}</td>
                 <td><VerdictChip v={l.verdict} lang={lang} /></td>

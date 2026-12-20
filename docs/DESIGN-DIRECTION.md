@@ -50,5 +50,16 @@ page, so the shifts page, paystub and act page all carry it. Gallery cards and t
 8. The tinted "Your stuff stays yours" box and the black "Parents" box → plain two-column text, no boxes.
 9. Rounded 24–28px corners and soft shadows on every block → 4px corners, cards only for documents and clickable things.
 
-## Slop check (DESIGN-GUIDE section 5) — filled in at step 6
-(see below)
+## Slop check (DESIGN-GUIDE section 5) — run Dec 19 2026 on the after shots
+| Check | Result | Notes / fix |
+|---|---|---|
+| Squint test | PASS | Blurred: a hi-vis yellow field with a black slab headline and a white time card with red marks. Reads as "work schedule", not "cream page with a number". |
+| Swap test | PASS | The hero is a punch-clock time card with stamped late punches; it only fits a job / hours app. "By the Book" or "Owed" on it would not make sense. |
+| Zero section-2 items | PASS (after fixes) | Diff grep for `indigo|violet|purple|Inter|border-gray-200|hairline`: one hit, the CSS comment "No hairline borders". Removed: 6-link nav (now 4 + ES), eyebrow above the headline, phone mock-up, rounded hero box, rounded stat card, 1-2-3 "How it works" card row, tinted/black boxes for privacy + parents, colored left stripe on shift cards, pill-shaped chips (now stamps). Cards are left only on documents (time card, shift slips, pay table) and clickable buttons/forms. |
+| Hero shows real data + one action | PASS | Maya's week from `lib/sample/maya.ts`, checked live by `checkShifts` (the same engine as /shifts). One button: "Check my shifts". The paystub path is a plain text link beside it. |
+| Under 25 words of small text on first screen | PASS | Small text: trust line (6 words) + time-card labels and the summary line (about 15). The sub line is body size. The long DOL source line sits in the ink band below the fold. |
+| Before/after shots 375 + 1440 | PASS | `_coord/design/after/first-job-guard-{375,1440}.jpg` |
+| Tests, typecheck, lint, Playwright + axe | PASS | see handoff for the real output lines |
+
+Fix made during the check: the first load animation faded rows in with opacity, and axe caught a row mid-fade (color-contrast).
+Every keyframe now uses transform/clip-path only, so text is never semi-transparent. The 375 time card wrapped "4:00 / PM"; fixed with nowrap + tighter cells.
