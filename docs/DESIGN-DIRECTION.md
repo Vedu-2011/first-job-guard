@@ -63,3 +63,22 @@ page, so the shifts page, paystub and act page all carry it. Gallery cards and t
 
 Fix made during the check: the first load animation faded rows in with opacity, and axe caught a row mid-fade (color-contrast).
 Every keyframe now uses transform/clip-path only, so text is never semi-transparent. The 375 time card wrapped "4:00 / PM"; fixed with nowrap + tighter cells.
+
+---
+
+# Round 2 — house style (VEDHANTH-TASTE.md, juanmora.co feel), ui6 job 020, Dec 19 2026
+
+Same data, numbers, sources, routes and Spanish as round 1. This round changes the look, motion and words per screen only.
+Inspiration only from juanmora.co: no code, images, video, fonts (Goga) or text copied.
+
+## Packages added (step 1)
+| Package | Version | Why |
+|---|---|---|
+| gsap | ^3.15.1 | ScrollTrigger, SplitText, CustomEase for the hero reveal, count-up and the pinned "how it works" |
+| lenis | ^1.3.32 | smooth scroll, synced to ScrollTrigger |
+| three, @react-three/fiber, @react-three/drei (+ @types/three dev) | ^0.187 / ^9.8 / ^10.7 | the 3D signature object (punch card dropping into a time clock) |
+
+**GSAP license note (read Dec 19 2026 in node_modules/gsap/README.md and package.json):** "GSAP is now 100% FREE including ALL of the
+bonus plugins like SplitText, MorphSVG … even for commercial use" (thanks to Webflow). package.json license field:
+"Standard 'no charge' license: https://gsap.com/standard-license". The only limit in that license is not using GSAP to build a
+tool that competes with Webflow's visual animation builders, which this app is not. So SplitText / ScrollTrigger / CustomEase are fine here.
