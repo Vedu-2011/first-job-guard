@@ -1,116 +1,145 @@
 "use client";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { CLOCK_READY_EVENT, setupGsap } from "./gsap";
+import { resetClockState, clockState } from "./clockState";
+import { CLOCK_READY_EVENT, EASE, setupGsap } from "./gsap";
 
-/** Dim fill for words that have not been "read" yet. Only -webkit-text-fill-color changes, `color` stays full
- *  contrast, so axe and screen readers always see the real color. */
-const DIM = "rgb(251 250 244 / 0.42)";
-const LIT = "rgb(251 250 244 / 1)";
-const CLOCK_SIZE_IN_SCENE = 1.05; // the clock arrives full size where the first panel will appear
-const SEGMENT_VH = 0.75; // scroll length of one pinned step, in screen heights
-const HANDOVER = 0.7; // share of the first step the clock takes to shrink away
+/** Word fills only change -webkit-text-fill-color. `color` stays full contrast, so axe and screen readers always
+ *  see the real color. */
+const FILL = {
+  dark: { dim: "rgb(251 250 244 / 0.3)", lit: "rgb(251 250 244 / 1)" }, // light words on a dark scene
+  light: { dim: "rgb(21 19 15 / 0.16)", lit: "rgb(21 19 15 / 1)" }, // ink words on a light scene
+} as const;
 
-function splitFill(el: HTMLElement, splits: SplitText[]) {
+/** The pinned scene's script, in timeline seconds (the scroll scrubs through it). */
+const T = {
+  punch: 0.45, // the card starts going into the clock
+  result: 1.2, // the real result comes out
+  message: 2.5, // the drafted message slides over
+  end: 3.5,
+} as const;
+const PIN_SCREENS = 3.2; // scroll length of the pinned scene, in screen heights
+const STEP_SWAP_SECONDS = 0.55;
+
+function splitWordsFill(el: HTMLElement, splits: SplitText[], dim: string): HTMLElement[] {
   const s = SplitText.create(el, { type: "words", wordsClass: "w", aria: "none" });
   splits.push(s);
-  setupGsap().set(s.words, { webkitTextFillColor: DIM });
+  setupGsap().set(s.words, { webkitTextFillColor: dim });
   return s.words as HTMLElement[];
 }
 
-/** Phones and tablets: each step title fills in word by word as it scrolls up the screen. */
-export function stepFills(splits: SplitText[]) {
+/** (a) The statement: its words fill from pale to ink as it crosses the screen, and the marker wipes in behind the number. */
+export function scrubStatement(splits: SplitText[]): void {
   const gsap = setupGsap();
-  document.querySelectorAll<HTMLElement>("[data-fill]").forEach((el) => {
-    const words = splitFill(el, splits);
-    gsap.to(words, { webkitTextFillColor: LIT, stagger: 0.1, ease: "none",
-      scrollTrigger: { trigger: el, start: "top 88%", end: "top 55%", scrub: 0.5 } });
+  document.querySelectorAll<HTMLElement>("[data-scrub-fill]").forEach((el) => {
+    const words = splitWordsFill(el, splits, FILL.light.dim);
+    const mark = el.querySelector<HTMLElement>(".fx-say-n");
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 84%", end: "bottom 64%", scrub: 0.5 } });
+    if (mark) tl.fromTo(mark, { "--mark": 0 }, { "--mark": 1, ease: "none", duration: 0.25 }, 0);
+    tl.to(words, { webkitTextFillColor: FILL.light.lit, stagger: 0.08, ease: "none", duration: 0.3 }, 0.05);
   });
 }
 
-/** The dark scene opens like a rounded window growing to full screen as it scrolls in. */
-export function frameWipe(sec: HTMLElement) {
-  setupGsap().fromTo(sec, { clipPath: "inset(7% 5% 0% 5% round 48px)" },
-    { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "top top", scrub: 0.4 } });
+/** Phones and tablets: the steps stay stacked. Each title fills word by word and its panel rises as it scrolls in. */
+export function stackedSteps(splits: SplitText[]): void {
+  const gsap = setupGsap();
+  document.querySelectorAll<HTMLElement>("[data-punch] .fx-step-h").forEach((el) => {
+    const words = splitWordsFill(el, splits, FILL.dark.dim);
+    gsap.to(words, { webkitTextFillColor: FILL.dark.lit, stagger: 0.1, ease: "none",
+      scrollTrigger: { trigger: el, start: "top 88%", end: "top 55%", scrub: 0.5 } });
+  });
+  document.querySelectorAll<HTMLElement>("[data-punch] [data-panel]").forEach((el) => {
+    gsap.fromTo(el, { y: 70, scale: 0.94, rotate: 1.5 }, { y: 0, scale: 1, rotate: 0, ease: "none",
+      scrollTrigger: { trigger: el, start: "top 96%", end: "top 62%", scrub: 0.5 } });
+  });
 }
 
 /**
- * Wide screens: the "how it works" section pins; the 3D clock flies in from the hero, shrinks into the spot where the
- * time card appears, and hands over to it (see clockBridge). Then the shift result and the drafted message slide up over it.
- * Each step title fills word by word during its own segment. Returns a cleanup.
+ * (b) Wide screens: the scene pins. The 3D clock flies in from the hero (clockBridge), the time card is pushed into it,
+ * the hands sweep to the end of the shift, the real result comes out of the clock, then the drafted message slides
+ * over it. One step text shows at a time. Returns a cleanup.
  */
-export function pinnedScenes(sec: HTMLElement, splits: SplitText[]) {
+export function punchScene(sec: HTMLElement): () => void {
   const gsap = setupGsap();
   sec.classList.add("is-pinned");
   const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", sec);
-  const inner = panels.map((p) => p.querySelector<HTMLElement>("[data-tilt]") ?? p);
   const steps = gsap.utils.toArray<HTMLElement>("[data-step]", sec);
-  const fills = gsap.utils.toArray<HTMLElement>("[data-fill]", sec).map((el) => splitFill(el, splits));
-  const setActive = (i: number) => steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
+  const texts = steps.map((s) => s.querySelector<HTMLElement>(".fx-step-text"));
+  const [cardPanel, resultPanel, messagePanel] = panels;
+  let active = -1;
+  const setActive = (i: number) => {
+    if (i === active) return;
+    active = i;
+    steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
+    const text = texts[i];
+    if (text) gsap.fromTo(text.children, { yPercent: 46, filter: "blur(12px)" },
+      { yPercent: 0, filter: "blur(0px)", duration: STEP_SWAP_SECONDS, ease: EASE.out, stagger: 0.06, overwrite: true, clearProps: "filter,transform" });
+  };
   setActive(0);
-  gsap.set(panels.slice(1), { yPercent: 115, rotate: 3 });
+  gsap.set([resultPanel, messagePanel].filter(Boolean), { visibility: "hidden" });
 
-  const segments = panels.length; // one per step
   const tl = gsap.timeline({
+    defaults: { ease: "none" },
     scrollTrigger: {
-      trigger: sec, start: "top top", end: `+=${segments * SEGMENT_VH * 100}%`, pin: true, scrub: 0.6,
-      onUpdate: (self) => setActive(Math.min(segments - 1, Math.floor(self.progress * segments * 1.1))),
+      trigger: sec, start: "top top", end: `+=${PIN_SCREENS * 100}%`, pin: true, scrub: 0.6,
+      onUpdate: () => { const t = tl.time(); setActive(t < T.result - 0.15 ? 0 : t < T.message + 0.2 ? 1 : 2); },
     },
   });
-  // segment 1: the clock hands over to the time card
-  tl.addLabel("s0")
-    .fromTo(inner[0], { scale: 0.6, clipPath: "inset(50% 50% 50% 50% round 40px)" },
-      { scale: 1, clipPath: "inset(0% 0% 0% 0% round 20px)", ease: "power2.out", duration: 1 }, "s0");
-  if (fills[0]) tl.to(fills[0], { webkitTextFillColor: LIT, stagger: 0.08, ease: "none", duration: 0.6 }, "s0");
-  // segments 2..n: the next panel slides up over the last
-  panels.slice(1).forEach((p, i) => {
-    tl.addLabel(`s${i + 1}`)
-      .to(p, { yPercent: 0, rotate: i % 2 ? 1.2 : -1.2, ease: "none", duration: 1 }, `s${i + 1}`)
-      .to(panels[i], { scale: 0.92, ease: "none", duration: 1 }, `s${i + 1}`);
-    const words = fills[i + 1];
-    if (words) tl.to(words, { webkitTextFillColor: LIT, stagger: 0.08, ease: "none", duration: 0.6 }, `s${i + 1}`);
-  });
-  tl.to({}, { duration: 0.4 });
-  const bridge = clockBridge(sec, panels[0], tl.scrollTrigger);
-  ScrollTrigger.refresh();
+  // the card goes in, the clock turns to face the result, the hands run to the end of the shift
+  tl.to(clockState, { punch: 1, duration: 0.7, ease: "power2.in" }, T.punch)
+    .to(clockState, { turn: 1, duration: 1.0, ease: "power1.inOut" }, T.punch)
+    .to(clockState, { sweep: 1, duration: 1.1, ease: "power2.inOut" }, T.punch + 0.55);
+  // the on-screen time card shrinks toward the clock's slot while the 3D card drops in
+  if (cardPanel) {
+    tl.to(cardPanel, { xPercent: -112, yPercent: -34, scale: 0.12, rotate: -10, duration: 0.7, ease: "power2.in" }, T.punch)
+      .set(cardPanel, { visibility: "hidden" }, T.punch + 0.7);
+  }
+  if (resultPanel) {
+    tl.set(resultPanel, { visibility: "visible" }, T.result)
+      .fromTo(resultPanel, { xPercent: -95, scale: 0.3, rotate: -9, clipPath: "inset(40% 40% 40% 40% round 60px)" },
+        { xPercent: 0, scale: 1, rotate: 0, clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 0.8, ease: "power3.out" }, T.result)
+      .to(resultPanel, { yPercent: -150, rotate: 4, scale: 0.9, duration: 0.7, ease: "power2.in" }, T.message);
+  }
+  if (messagePanel) {
+    tl.set(messagePanel, { visibility: "visible" }, T.message)
+      .fromTo(messagePanel, { yPercent: 150, rotate: 5 }, { yPercent: 0, rotate: 0, duration: 0.75, ease: "power3.out" }, T.message + 0.1);
+  }
+  tl.to({}, { duration: 0.01 }, T.end);
+
+  const bridge = clockBridge(sec);
   return () => {
     bridge();
+    resetClockState();
     sec.classList.remove("is-pinned");
     steps.forEach((s) => s.classList.remove("is-on"));
   };
 }
 
 /**
- * The bridge: as the scene scrolls in, the hero's clock travels to where the first panel sits, stays there while the
- * scene is pinned, then shrinks away as the time card grows out of the same spot. Everything is measured live each
- * frame from where things are on screen, so it never drifts after fonts load or the window resizes, it reverses
- * cleanly, and it works whether the live clock is already there or arrives later.
+ * The bridge: as the scene scrolls in, the hero's clock travels to its spot in the scene and stays glued there (through
+ * the pin and when the scene leaves). Everything is measured live each frame from where things are on screen, so it
+ * never drifts after fonts load or the window resizes, it reverses cleanly, and it works whether the live clock is
+ * already there or arrives later.
  */
-function clockBridge(sec: HTMLElement, target: HTMLElement, pin: ScrollTrigger | undefined) {
+function clockBridge(sec: HTMLElement): () => void {
   const gsap = setupGsap();
-  const stage = document.querySelector<HTMLElement>(".hero .clock-stage");
-  if (!stage) return () => {};
+  const stage = document.querySelector<HTMLElement>(".fx-hero .clock-stage");
+  const slot = sec.querySelector<HTMLElement>("[data-clock-slot]");
+  if (!stage || !slot) return () => {};
   const ease = gsap.parseEase("power2.inOut");
   const clamp = gsap.utils.clamp(0, 1);
-  const segments = Math.max(1, sec.querySelectorAll("[data-panel]").length);
   const tick = () => {
     const fly = stage.querySelector<HTMLElement>(".clock-fly");
     if (!fly) return;
+    const top = (sec.parentElement?.classList.contains("pin-spacer") ? sec.parentElement : sec).getBoundingClientRect().top;
+    if (top > window.innerHeight) { gsap.set(fly, { x: 0, y: 0, scale: 1 }); return; }
+    const p = ease(clamp(1 - top / window.innerHeight)); // 0 when the scene enters the screen, 1 when it pins
     const s = stage.getBoundingClientRect(); // the stage itself never moves with the bridge
-    const h = sec.getBoundingClientRect();
-    const t = target.getBoundingClientRect();
-    if (h.top > window.innerHeight) { gsap.set(fly, { x: 0, y: 0, scale: 1, rotate: 0, visibility: "visible" }); return; }
-    const p = ease(clamp(1 - h.top / window.innerHeight)); // 0 when the scene enters, 1 when it pins
-    const gone = clamp(((pin?.progress ?? 0) * segments) / HANDOVER); // shrinks into the time card
-    // where the panel's center will be once the scene is pinned (scene top at 0), relative to the stage center now
-    const tx = t.left + t.width / 2 - (s.left + s.width / 2);
-    const ty = t.top - h.top + t.height / 2 - (s.top + s.height / 2);
+    const t = slot.getBoundingClientRect();
     gsap.set(fly, {
-      x: tx * p,
-      y: ty * p,
-      scale: (1 + (CLOCK_SIZE_IN_SCENE - 1) * p) * (1 - gone),
-      rotate: 25 * gone,
-      visibility: gone >= 1 ? "hidden" : "visible",
+      x: (t.left + t.width / 2 - (s.left + s.width / 2)) * p,
+      y: (t.top + t.height / 2 - (s.top + s.height / 2)) * p,
+      scale: 1 + (t.height / s.height - 1) * p,
     });
   };
   gsap.ticker.add(tick);
@@ -118,14 +147,50 @@ function clockBridge(sec: HTMLElement, target: HTMLElement, pin: ScrollTrigger |
   return () => {
     gsap.ticker.remove(tick);
     window.removeEventListener(CLOCK_READY_EVENT, tick);
+    const fly = stage.querySelector<HTMLElement>(".clock-fly");
+    if (fly) gsap.set(fly, { clearProps: "transform" });
   };
+}
+
+/** (c) Wide screens: the row of app clips pins and slides sideways as you scroll. Phones swipe it (CSS scroll snap). */
+export function reelScene(sec: HTMLElement): () => void {
+  const gsap = setupGsap();
+  const view = sec.querySelector<HTMLElement>("[data-reel-view]");
+  const track = sec.querySelector<HTMLElement>("[data-reel-track]");
+  if (!view || !track) return () => {};
+  sec.classList.add("is-pinned");
+  const distance = () => Math.max(0, track.scrollWidth - view.clientWidth);
+  const cards = gsap.utils.toArray<HTMLElement>(".fx-card", track);
+  gsap.from(cards, { y: 120, rotate: 4, duration: 0.9, ease: EASE.out, stagger: 0.07, clearProps: "transform",
+    scrollTrigger: { trigger: sec, start: "top 55%", once: true } });
+  gsap.to(track, { x: () => -distance(), ease: "none",
+    scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+  return () => sec.classList.remove("is-pinned");
+}
+
+/** (d) The giant pale word behind the closing screen drifts sideways at its own speed. */
+export function backgroundWord(): void {
+  const gsap = setupGsap();
+  document.querySelectorAll<HTMLElement>("[data-bgword]").forEach((el) => {
+    const sec = el.closest("section") ?? el;
+    gsap.fromTo(el, { xPercent: 14 }, { xPercent: -22, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+  });
+}
+
+/** Each scene after the hero rises over the last one like a sheet: its rounded top flattens as it reaches the top. */
+export function sheetTops(): void {
+  const gsap = setupGsap();
+  document.querySelectorAll<HTMLElement>("[data-sheet]").forEach((el) => {
+    gsap.fromTo(el, { borderRadius: "56px 56px 0px 0px" },
+      { borderRadius: "0px 0px 0px 0px", ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 12%", scrub: 0.4 } });
+  });
 }
 
 const NAV_LINE = 60; // px from the top: where the floating capsule sits
 
 /** While a dark scene is under the floating capsule, <html> gets `on-dark` (the capsule turns light and the edge glow
- *  goes away). Created after the pinned scene so its start/end include the pin spacing. Returns a cleanup. */
-export function darkNav() {
+ *  goes away). Create it after the pinned scenes so its start/end include the pin spacing. Returns a cleanup. */
+export function darkNav(): () => void {
   const under = new Set<Element>();
   const root = document.documentElement;
   const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-dark], footer.site")).map((el) =>
@@ -137,16 +202,4 @@ export function darkNav() {
       },
     }));
   return () => { triggers.forEach((t) => t.kill()); root.classList.remove("on-dark"); };
-}
-
-/** The 5,272 grows from 80% to full size as its screen scrolls in, and the privacy screen rises over it like a sheet:
- *  its rounded top flattens as it reaches the top. Transform and border-radius only. */
-export function statAndSheet() {
-  const gsap = setupGsap();
-  const num = document.querySelector<HTMLElement>("[data-stat] .num");
-  if (num) gsap.fromTo(num, { scale: 0.8, transformOrigin: "0% 100%" },
-    { scale: 1, ease: "none", scrollTrigger: { trigger: num, start: "top bottom", end: "center center", scrub: 0.5 } });
-  const sheet = document.querySelector<HTMLElement>(".big-yours");
-  if (sheet) gsap.fromTo(sheet, { borderRadius: "64px 64px 0px 0px" },
-    { borderRadius: "0px 0px 0px 0px", ease: "none", scrollTrigger: { trigger: sheet, start: "top bottom", end: "top top", scrub: 0.4 } });
 }

@@ -1,19 +1,31 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, RoundedBox } from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { clockState } from "@/lib/motion/clockState";
 
-/* The 3D signature object (DESIGN-GUIDE section 6): a punch card dropping into a time clock.
-   Soft clay, warm amber rim light, slow drift, leans toward the cursor; scrolling turns it and pushes the card into the slot.
-   On wide screens it flies with the page from the hero into the "how it works" scenes (ClockStage + HomeMotion). */
+/* The 3D signature object (DESIGN-GUIDE section 6): a punch card going into a time clock.
+   Round 4 art direction: a lacquered body (clearcoat over a fine grain), a brushed-metal bezel and slot lip, a glass
+   face, lit only by a small "studio" of light panels (drei Lightformers) plus one key light, with a soft contact shadow.
+   It leans toward the cursor. On wide screens the scroll story drives it through lib/motion/clockState:
+   the card is pushed into the slot, the hands sweep to 11:30 (the end of Maya's late shift), and it turns to the result. */
 
-const C = { stock: "#fbf3e1", ink: "#15130f", vest: "#ffd43b", flag: "#b42318", rim: "#ffb000" };
-const DROP_S = 1.6; // the card has landed by 1.6 s (every intro piece is still by 2.5 s)
-const SLOT_Y = 1.42;
-const MAX_TURN = 4.2; // scroll (in screens) after which the clock stops turning: the end of the scenes
+const C = { body: "#f6efdc", ink: "#15130f", vest: "#ffd43b", flag: "#b42318", rim: "#ffb000", metal: "#cfc8b8" };
+const SLOT_Y = 1.45;
+const CARD_REST = SLOT_Y + 0.52; // card center while it waits in the slot
+const CARD_IN = SLOT_Y - 0.42; // card center once punched (its top edge still shows)
+const HERO_YAW = -0.42;
+const SCENE_YAW = 0.34;
+const SHIFT_END_HOUR = 11.5; // 11:30
+const MINUTE_AT_END = -Math.PI; // minute hand pointing at the 6
+const HOUR_AT_END = -(SHIFT_END_HOUR / 12) * Math.PI * 2;
+const SPIN_TURNS = 3; // extra full turns of the minute hand during the sweep
 
-interface Input { px: number; py: number; scroll: number }
+interface Input { px: number; py: number }
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 /** Card face drawn on a canvas: yellow header band, punched rows, a row of punched holes. No words, so nothing to translate. */
 function useCardTexture() {
@@ -43,88 +55,156 @@ function useCardTexture() {
     }
     const tex = new THREE.CanvasTexture(cv);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 4;
+    tex.anisotropy = 8;
     return tex;
   }, []);
 }
 
-function Clay({ color, rough = 0.62 }: { color: string; rough?: number }) {
-  return <meshPhysicalMaterial color={color} roughness={rough} clearcoat={0.35} clearcoatRoughness={0.5} sheen={0.6} sheenColor={C.rim} sheenRoughness={0.6} />;
+/** Fine grain for roughness + bump, so the lacquer catches light unevenly like a real moulded part. */
+function useGrainTexture() {
+  return useMemo(() => {
+    const size = 256;
+    const cv = document.createElement("canvas");
+    cv.width = size; cv.height = size;
+    const g = cv.getContext("2d");
+    if (!g) return null;
+    const img = g.createImageData(size, size);
+    let seed = 20261220; // fixed seed: the same fine grain every time, no Math.random in render
+    for (let i = 0; i < img.data.length; i += 4) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const v = 150 + (seed >>> 24) % 90;
+      img.data[i] = v; img.data[i + 1] = v; img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(5, 5);
+    return tex;
+  }, []);
+}
+
+function Lacquer({ color, grain, rough = 0.42 }: { color: string; grain: THREE.Texture | null; rough?: number }) {
+  return (
+    <meshPhysicalMaterial color={color} roughness={rough} roughnessMap={grain} bumpMap={grain} bumpScale={0.6}
+      clearcoat={1} clearcoatRoughness={0.16} envMapIntensity={1.15} />
+  );
+}
+
+function Metal() {
+  return <meshStandardMaterial color={C.metal} metalness={1} roughness={0.22} envMapIntensity={1.4} />;
 }
 
 function Clock({ input, onReady }: { input: React.RefObject<Input>; onReady: () => void }) {
   const root = useRef<THREE.Group>(null);
+  const body = useRef<THREE.Group>(null);
   const card = useRef<THREE.Group>(null);
-  const big = useRef<THREE.Mesh>(null);
-  const small = useRef<THREE.Mesh>(null);
-  const tex = useCardTexture();
-  const t0 = useRef<number | null>(null);
+  const minute = useRef<THREE.Group>(null);
+  const hour = useRef<THREE.Group>(null);
+  const lamp = useRef<THREE.MeshStandardMaterial>(null);
+  const cardTex = useCardTexture();
+  const grain = useGrainTexture();
   const told = useRef(false);
 
   useFrame(({ clock }, dt) => {
-    const now = clock.elapsedTime;
-    if (t0.current === null) t0.current = now;
-    const t = now - t0.current;
-    const { px, py, scroll } = input.current;
+    const t = clock.elapsedTime;
+    const { px, py } = input.current;
+    const { punch, sweep, turn } = clockState;
     if (!told.current) { told.current = true; onReady(); }
+    const k = 1 - Math.pow(0.002, dt);
     const r = root.current;
     if (r) {
-      const k = 1 - Math.pow(0.002, dt);
-      r.rotation.y += ((-0.38 + px * 0.35 + Math.sin(scroll * 1.5) * 0.6) - r.rotation.y) * k; // swings side to side as the scenes pass, face stays toward you
-      r.rotation.x += ((0.06 - py * 0.18) - r.rotation.x) * k;
-      r.position.y = Math.sin(t * 0.8) * 0.06;
+      const yaw = THREE.MathUtils.lerp(HERO_YAW, SCENE_YAW, smooth(turn)) + px * 0.3;
+      r.rotation.y += (yaw - r.rotation.y) * k;
+      r.rotation.x += ((0.07 - py * 0.16) - r.rotation.x) * k;
+      r.position.y = Math.sin(t * 0.8) * 0.05;
     }
-    const c = card.current;
-    if (c) {
-      // drop with a little settle, then bob; scrolling pushes the card down into the slot
-      const p = Math.min(1, t / DROP_S);
-      const drop = 1 - Math.pow(1 - p, 3);
-      const settle = p < 1 ? 0 : Math.sin((t - DROP_S) * 1.4) * 0.03;
-      const land = SLOT_Y + 0.34 - Math.min(scroll, 1) * 0.4;
-      c.position.y = THREE.MathUtils.lerp(4.6, land, drop) + settle;
-      c.rotation.z = (1 - drop) * 0.35;
+    // the body squashes a touch as the card hits the bottom of the slot
+    const hit = Math.sin(clamp01((punch - 0.72) / 0.28) * Math.PI);
+    if (body.current) body.current.scale.set(1 + hit * 0.02, 1 - hit * 0.035, 1 + hit * 0.02);
+    if (card.current) {
+      card.current.position.y = THREE.MathUtils.lerp(CARD_REST, CARD_IN, smooth(punch)) + (1 - punch) * Math.sin(t * 1.4) * 0.025;
+      card.current.rotation.z = (1 - punch) * Math.sin(t * 0.9) * 0.02;
     }
-    if (big.current) big.current.rotation.z = -t * 0.35;
-    if (small.current) small.current.rotation.z = -t * 0.05 - 1.1;
+    const s = smooth(sweep);
+    if (minute.current) minute.current.rotation.z = THREE.MathUtils.lerp(-t * 0.35, MINUTE_AT_END - (1 - s) * SPIN_TURNS * Math.PI * 2, s);
+    if (hour.current) hour.current.rotation.z = THREE.MathUtils.lerp(-t * 0.03 - 1.1, HOUR_AT_END, s);
+    if (lamp.current) lamp.current.emissiveIntensity = 0.35 + s * 3.2;
   });
 
   return (
-    <group ref={root} rotation={[0.06, -0.38, 0]}>
-      {/* body */}
-      <RoundedBox args={[2.3, 2.9, 1.35]} radius={0.24} smoothness={6}><Clay color={C.stock} /></RoundedBox>
-      {/* hi-vis band */}
-      <RoundedBox args={[2.34, 0.42, 1.39]} radius={0.12} position={[0, -0.95, 0]}><Clay color={C.vest} rough={0.5} /></RoundedBox>
-      {/* slot on top */}
-      <mesh position={[0, SLOT_Y + 0.02, 0.1]}><boxGeometry args={[1.35, 0.06, 0.16]} /><meshStandardMaterial color={C.ink} roughness={0.9} /></mesh>
-      {/* face */}
-      <group position={[0, 0.3, 0.69]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.72, 0.72, 0.08, 64]} /><Clay color={C.ink} rough={0.4} /></mesh>
-        {Array.from({ length: 12 }, (_, i) => (
-          <mesh key={i} position={[Math.sin((i / 12) * Math.PI * 2) * 0.58, Math.cos((i / 12) * Math.PI * 2) * 0.58, 0.05]}>
-            <sphereGeometry args={[i % 3 === 0 ? 0.045 : 0.025, 12, 12]} />
-            <meshStandardMaterial color={C.stock} />
+    <group ref={root} rotation={[0.07, HERO_YAW, 0]}>
+      <group ref={body}>
+        <RoundedBox args={[2.3, 2.9, 1.35]} radius={0.3} smoothness={8}><Lacquer color={C.body} grain={grain} /></RoundedBox>
+        {/* hi-vis plinth */}
+        <RoundedBox args={[2.5, 0.5, 1.55]} radius={0.16} smoothness={6} position={[0, -1.32, 0]}><Lacquer color={C.vest} grain={grain} rough={0.34} /></RoundedBox>
+        {/* slot: a dark recess with a metal lip either side */}
+        <mesh position={[0, SLOT_Y + 0.004, 0.1]}><boxGeometry args={[1.36, 0.02, 0.2]} /><meshStandardMaterial color="#070605" roughness={1} /></mesh>
+        <mesh position={[0, SLOT_Y + 0.02, 0.24]}><boxGeometry args={[1.5, 0.045, 0.06]} /><Metal /></mesh>
+        <mesh position={[0, SLOT_Y + 0.02, -0.04]}><boxGeometry args={[1.5, 0.045, 0.06]} /><Metal /></mesh>
+        {/* the lamp: glows when the check has run */}
+        <mesh position={[0.82, 1.12, 0.68]}>
+          <sphereGeometry args={[0.07, 24, 24]} />
+          <meshStandardMaterial ref={lamp} color={C.rim} emissive={C.rim} emissiveIntensity={0.35} roughness={0.3} />
+        </mesh>
+        {/* face */}
+        <group position={[0, 0.18, 0.68]}>
+          <mesh><torusGeometry args={[0.8, 0.07, 24, 96]} /><Metal /></mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.78, 0.78, 0.06, 96]} /><meshPhysicalMaterial color={C.ink} roughness={0.55} clearcoat={0.4} clearcoatRoughness={0.3} /></mesh>
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i / 12) * Math.PI * 2;
+            const major = i % 3 === 0;
+            return (
+              <mesh key={i} position={[Math.sin(a) * 0.62, Math.cos(a) * 0.62, 0.04]} rotation={[0, 0, -a]}>
+                <boxGeometry args={[major ? 0.05 : 0.025, major ? 0.16 : 0.09, 0.02]} />
+                <meshStandardMaterial color={major ? C.vest : C.body} roughness={0.5} />
+              </mesh>
+            );
+          })}
+          <group ref={hour} position={[0, 0, 0.06]}>
+            <mesh position={[0, 0.17, 0]}><boxGeometry args={[0.075, 0.42, 0.025]} /><meshStandardMaterial color={C.body} roughness={0.4} /></mesh>
+          </group>
+          <group ref={minute} position={[0, 0, 0.09]}>
+            <mesh position={[0, 0.25, 0]}><boxGeometry args={[0.05, 0.62, 0.025]} /><meshStandardMaterial color={C.vest} emissive={C.vest} emissiveIntensity={0.3} roughness={0.4} /></mesh>
+          </group>
+          <mesh position={[0, 0, 0.11]}><sphereGeometry args={[0.06, 24, 24]} /><Metal /></mesh>
+          {/* glass */}
+          <mesh position={[0, 0, 0.13]}>
+            <circleGeometry args={[0.76, 64]} />
+            <meshPhysicalMaterial color="#ffffff" transparent opacity={0.1} roughness={0.02} clearcoat={1} clearcoatRoughness={0.02} envMapIntensity={2.2} />
           </mesh>
-        ))}
-        <mesh ref={big} position={[0, 0, 0.07]}><boxGeometry args={[0.05, 0.9, 0.03]} /><meshStandardMaterial color={C.vest} emissive={C.vest} emissiveIntensity={0.25} /></mesh>
-        <mesh ref={small} position={[0, 0, 0.09]}><boxGeometry args={[0.07, 0.6, 0.03]} /><meshStandardMaterial color={C.stock} /></mesh>
+        </group>
       </group>
       {/* the punch card */}
-      <group ref={card} position={[0, 4.6, 0.1]}>
+      <group ref={card} position={[0, CARD_REST, 0.1]}>
         <RoundedBox args={[1.08, 1.62, 0.035]} radius={0.015} smoothness={2}>
-          <meshStandardMaterial attach="material" color="#fbfaf4" roughness={0.8} />
+          <meshStandardMaterial color="#fbfaf4" roughness={0.8} />
         </RoundedBox>
-        {tex && (
-          <mesh position={[0, 0, 0.019]}><planeGeometry args={[1.04, 1.56]} /><meshStandardMaterial map={tex} roughness={0.85} /></mesh>
+        {cardTex && (
+          <mesh position={[0, 0, 0.019]}><planeGeometry args={[1.04, 1.56]} /><meshStandardMaterial map={cardTex} roughness={0.85} /></mesh>
         )}
       </group>
     </group>
   );
 }
 
+/** The light: a few soft panels the lacquer and metal can reflect. Rendered once into a small cube map. */
+function Studio() {
+  return (
+    <Environment resolution={256} frames={1}>
+      <color attach="background" args={["#3a2c10"]} />
+      <Lightformer form="rect" intensity={5} color="#fff6e0" position={[-4, 5, 4]} scale={[7, 5, 1]} target={[0, 0, 0]} />
+      <Lightformer form="rect" intensity={3.2} color="#ffb000" position={[6, 1, -3]} scale={[3, 8, 1]} target={[0, 0, 0]} />
+      <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 2, 8]} scale={[10, 1.2, 1]} target={[0, 0, 0]} />
+      <Lightformer form="ring" intensity={4} color="#ff9a1f" position={[-5, -1, -6]} scale={5} target={[0, 0, 0]} />
+      <Lightformer form="rect" intensity={1.4} color="#ffd98a" position={[0, -6, 2]} scale={[12, 6, 1]} target={[0, 0, 0]} />
+    </Environment>
+  );
+}
+
 /** The canvas. `onReady` fires after the first frame so the static picture can step aside without a blank gap. */
 export default function ClockScene({ onReady }: { onReady: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const input = useRef<Input>({ px: 0, py: 0, scroll: 0 });
+  const input = useRef<Input>({ px: 0, py: 0 });
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -132,14 +212,11 @@ export default function ClockScene({ onReady }: { onReady: () => void }) {
       input.current.px = (e.clientX / window.innerWidth) * 2 - 1;
       input.current.py = (e.clientY / window.innerHeight) * 2 - 1;
     };
-    const scroll = () => { input.current.scroll = Math.min(MAX_TURN, window.scrollY / window.innerHeight); };
     window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("scroll", scroll, { passive: true });
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
     if (wrap.current) io.observe(wrap.current);
     return () => {
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("scroll", scroll);
       io.disconnect();
     };
   }, []);
@@ -148,18 +225,16 @@ export default function ClockScene({ onReady }: { onReady: () => void }) {
     <div ref={wrap} className="clock-canvas">
       <Canvas
         frameloop={visible ? "always" : "never"}
-        dpr={[1, 1.75]}
-        camera={{ position: [0, 0.9, 8.1], fov: 32 }}
+        dpr={[1, 2]}
+        camera={{ position: [0, 0.6, 8.2], fov: 32 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: true }}
       >
-        <hemisphereLight args={["#fff4d1", "#b88a1c", 0.9]} />
-        <directionalLight position={[-3, 4, 5]} intensity={1.7} color="#fff7e6" />
-        <pointLight position={[3.2, 1.6, -2.6]} intensity={42} distance={14} color={C.rim} />
-        <pointLight position={[-3.4, -1, -2]} intensity={18} distance={12} color={C.rim} />
-        <group position={[0, -0.45, 0]}>
+        <Studio />
+        <directionalLight position={[-3, 5, 5]} intensity={1.5} color="#fff3da" />
+        <group position={[0, -0.36, 0]} scale={0.92}>
           <Clock input={input} onReady={onReady} />
         </group>
-        <ContactShadows position={[0, -2.2, 0]} opacity={0.35} scale={7} blur={2.6} far={3} color="#6b4e00" />
+        <ContactShadows position={[0, -1.83, 0]} opacity={0.5} scale={8} blur={2.8} far={3} color="#5a3a00" />
       </Canvas>
     </div>
   );
