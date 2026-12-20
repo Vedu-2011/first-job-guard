@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { tasksFromWords } from "@/lib/rules/taskWords";
 import { checkShifts } from "@/lib/rules/checkShifts";
+import { checkPaystub } from "@/lib/rules/checkPaystub";
 import { allRulesFor } from "@/lib/rules/live/engine";
 import { getRules } from "@/lib/rules";
 import { verifyStory } from "@/lib/hybrid/verify";
@@ -125,5 +126,50 @@ describe("hybrid: other_tasks words reach the engine", () => {
 describe("fryer without automatic basket", () => {
   test("maps to the manual fryer task", () => {
     expect(tasksFromWords("I used the fryer without an automatic basket")).toContain("fryer_manual");
+  });
+});
+
+describe("task words: everyday phrases that are not the hazardous task (review fix)", () => {
+  const none: Array<[string, string]> = [
+    ["logging orders on the tablet", "logging_sawmill"], ["logging my hours", "logging_sawmill"],
+    ["rotisserie chicken packing", "fryer_manual"], ["broiler chickens", "fryer_manual"],
+    ["ice cream freezer", "freezer_meat_cooler"], ["stocking the freezer aisle", "freezer_meat_cooler"],
+    ["drove to work", "driving"], ["my mom drives me", "driving"], ["driving range attendant", "driving"],
+    ["driver's ed", "driving"], ["rooftop bar", "roofing"], ["data mining", "mining"],
+  ];
+  test.each(none)("%s is not %s", (text, tag) => {
+    expect(tasksFromWords(text)).not.toContain(tag);
+  });
+  const hit: Array<[string, string]> = [
+    ["logging crew", "logging_sawmill"], ["walk-in freezer", "freezer_meat_cooler"], ["I drive the delivery van", "driving"],
+    ["roofing", "roofing"], ["coal mining", "mining"], ["put chickens on the rotisserie", "fryer_manual"],
+  ];
+  test.each(hit)("%s is still %s", (text, tag) => {
+    expect(tasksFromWords(text)).toContain(tag);
+  });
+});
+
+describe("13 or younger: review fixes", () => {
+  const stub = { period_start: "2027-01-04", period_end: "2027-01-10", rate: 5, hours: 20, gross: 100, deductions: [], days_employed: 200 };
+  test("a paystub still gets the minimum wage check (no age floor), same as at 14", () => {
+    const young = checkPaystub(profile("under-14"), stub, undefined);
+    const fourteen = checkPaystub(profile("14-15"), stub, undefined);
+    expect(young.findings.some((f) => f.verdict === "may_break")).toBe(true);
+    expect(young.findings.map((f) => [f.rule_id, f.verdict])).toEqual(fourteen.findings.map((f) => [f.rule_id, f.verdict]));
+  });
+  const read: StoryRead = {
+    readable: true, age: 12, school_in_session: null, shifts: [], week_hours: null, week_hours_q: "exact",
+    week_is_school_week: null, tasks: ["cashier"], other_tasks: [], proposals: [],
+  };
+  test("story mode shows the 'most jobs start at 14' note", () => {
+    const r = verifyStory(profile("under-14"), read);
+    expect(r.codeFound.map((f) => f.rule_id)).toContain("US.min_age.14");
+  });
+  test("a story age of 12 fits '13 or younger'", () => {
+    expect(verifyStory(profile("under-14"), read).ageMismatch).toBeNull();
+    expect(verifyStory(profile("under-14"), { ...read, age: 15 }).ageMismatch).toBe(15);
+  });
+  test("older teens get no such note in story mode", () => {
+    expect(verifyStory(profile("16-17"), { ...read, age: 16 }).codeFound.map((f) => f.rule_id)).not.toContain("US.min_age.14");
   });
 });

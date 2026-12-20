@@ -6,7 +6,7 @@
  */
 import { mergeTasks } from "@/lib/rules/taskWords";
 import type { Finding, Profile, Shift } from "@/lib/schema";
-import { checkShifts } from "@/lib/rules/checkShifts";
+import { checkShifts, youngNote } from "@/lib/rules/checkShifts";
 import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
@@ -283,7 +283,9 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     return { built, proven, clear, tested: (r: Rule) => testedOn(r, profile, all, wk?.school ?? school) };
   });
   const proven = [...intersect(runs.map((r) => r.proven)).values()];
-  const ageMismatch = read.age !== null && !agesFor(profile.age_band).includes(read.age) ? read.age : null;
+  // "13 or younger" covers every age under 14, not only 13.
+  const fits = (age: number) => (profile.age_band === "under-14" ? age < 14 : agesFor(profile.age_band).includes(age));
+  const ageMismatch = read.age !== null && !fits(read.age) ? read.age : null;
   // A story age that doesn't fit the profile: the profile's rules may be the wrong ones, so nothing is cleared.
   const clearAll = new Set(ageMismatch !== null ? [] : CLEARABLE.concat("weekly_hours").filter((k) => runs.every((r) => r.clear.has(k))));
   const cleared: HybridResult["cleared"] = [];
@@ -324,7 +326,9 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
       question: q.en, question_es: q.es, relied_on: quoteFrom(story, p.relied_on), source_url: rule.url,
     });
   }
-  const codeFound = proven.filter((f) => !verified.includes(f));
+  // At 13 or younger most jobs aren't allowed yet: the profile alone settles that note, so code always adds it.
+  const young = youngNote(profile);
+  const codeFound = [...proven.filter((f) => !verified.includes(f)), ...(young && !verified.some((f) => f.rule_id === young.rule_id) ? [young] : [])];
   return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch };
 }
 

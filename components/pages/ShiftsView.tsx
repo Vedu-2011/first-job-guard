@@ -92,7 +92,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
     );
   }
 
-  const hasFlag = !!result && result.findings.some((f) => f.verdict === "may_break");
+  const hasFlag = !!result && [...result.findings, ...result.notes].some((f) => f.verdict === "may_break");
   return (
     <div className="two-col">
       <div className="stack-20">

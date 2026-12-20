@@ -34,7 +34,7 @@ counted as a found violation in the table above.
 - whd20230502-0~bauer #1 (age 10, "as late as 2 a.m."): labelled H_AFTER_9PM. Same reason: the 14-15 hours rules are not
   stretched to a 10-year-old. The minimum-age rule is flagged instead.
 
-## The 16 new false alarms (rule table) — and why
+## The 16 false alarms in total (rule table; 14 more than before) — and why
 
 Most are true rule breaks that the label just didn't list:
 - **AGE_UNDER_14 on 7 facts with a worker under 14** (ages 10, 13, "13-15", "13-14"). The case's minimum-age label sits on a

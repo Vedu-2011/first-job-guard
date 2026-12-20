@@ -31,7 +31,7 @@ export interface ShiftResult {
 const JOB_START_UNKNOWN = "1900-01-01";
 const UNDER_16 = (age: number) => age < 16;
 
-/** Check a person's shifts against every rule that applies (206 rules; see lib/rules/live/engine.ts).
+/** Check a person's shifts against every rule that applies (jg2's 206 rules + jg1's 3 extra hazardous orders; see lib/rules/live/engine.ts).
  * With `also_states` (works in two states), each state is checked and the answers are merged. */
 export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftResult {
   const profile = parseOrThrow(Profile, profileIn);
@@ -167,10 +167,16 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   const summary: Record<Verdict, number> = { ok: 0, cant_tell: 0, may_break: 0 };
   for (const v of shiftVerdicts) summary[v.verdict] += 1;
   const note = profile.age_band === "18+" ? null : stateNote(profile, isStateCode(profile.state), "hours");
-  const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
-  const young = profile.age_band === "under-14" && shifts.length > 0 && minAge ? underFourteenNote(minAge) : null;
+  const young = shifts.length > 0 ? youngNote(profile) : null;
   const notes = [young, note].filter((n): n is Finding => n !== null);
   return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
+}
+
+/** The "13 or younger" note (most jobs start at 14), or null for older teens. Story mode and the act page use it too. */
+export function youngNote(profile: Pick<Profile, "age_band">): Finding | null {
+  if (profile.age_band !== "under-14") return null;
+  const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
+  return minAge ? underFourteenNote(minAge) : null;
 }
 
 /** Used by the headline: how many weeks (by their total hours) may break a rule or can't be told. */

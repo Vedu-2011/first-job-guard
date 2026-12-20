@@ -21,7 +21,11 @@ function useFindings() {
     const out: Finding[] = [];
     let owed = 0;
     try {
-      if (profile && shifts.length) out.push(...checkShifts(profile, shifts).findings);
+      if (profile && shifts.length) {
+        const r = checkShifts(profile, shifts);
+        // The "13 or younger" note is a profile-level "may break", so it belongs in the message too.
+        out.push(...r.findings, ...r.notes.filter((n) => n.verdict === "may_break"));
+      }
       if (stub) {
         const p = checkPaystub(profile ?? ADULT, stub, shifts.length ? shifts : undefined);
         out.push(...p.findings);

@@ -162,12 +162,12 @@ const outsideClock = (c: Chk, s: PreShift, late: string | null | undefined = c.l
   Boolean((c.earliest && s.a < mins(c.earliest)) || (late && s.b > mins(late)));
 
 /**
- * Does a rule cover this age? jg1 addition (job 060): a hazardous order that bans a task until 18 also covers a worker under 14
+ * Does a rule cover this age? jg1 addition (job 060): a federal (US.*) hazardous order that bans a task also covers a worker under 14
  * (the tables list ages 14-17 only because younger teens can't hold most jobs at all). The 14-15 hour and task rules are NOT
- * stretched to under-14; the minimum-age note in checkShifts covers that.
+ * stretched to under-14, and neither are state task rules (their own age lists stand); the minimum-age note in checkShifts covers that.
  */
 export function coversAge(r: Rule, age: number): boolean {
-  return r.ages.includes(age) || (age < 14 && r.check.type === "hazardous_task");
+  return r.ages.includes(age) || (age < 14 && r.check.type === "hazardous_task" && r.id.startsWith("US."));
 }
 
 /** Every rule that can be checked from the shifts alone (hours, clock windows, meal breaks, tasks). */

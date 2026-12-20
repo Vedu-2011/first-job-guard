@@ -48,7 +48,8 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const loggedUnknown = spans.some((x) => x.span.workedMin === null);
 
   // ---- the live rules: minimum wage + overtime (one engine run per week of logged shifts) ----
-  const ages = agesFor(profile.age_band);
+  // Minimum wage and overtime have no age floor, but the wage rules start at 14: a 13-year-old is paid like a 14-year-old.
+  const ages = profile.age_band === "under-14" ? [14] : agesFor(profile.age_band);
   const stubDays = (Date.parse(stub.period_end) - Date.parse(stub.period_start)) / 86400000 + 1;
   const jobStart = new Date(Date.parse(stub.period_end) - ((stub.days_employed ?? 0) - 1) * 86400000).toISOString().slice(0, 10);
   const otGiven = stub.ot_hours ?? 0;
