@@ -35,7 +35,7 @@ export function heroIntro(splits: SplitText[]) {
   if (clock) {
     tl.set(clock, { visibility: "visible" }, base)
       .fromTo(clock, { y: 90, scale: 0.8, rotate: -8, filter: "blur(6px)" },
-        { y: 0, scale: 1, rotate: 0, filter: "blur(0px)", duration: 1.15, clearProps: "all" }, base + 0.2);
+        { y: 0, scale: 1, rotate: 0, filter: "blur(0px)", duration: 1.15, clearProps: "transform,filter" }, base + 0.2);
   }
 
   const rise = gsap.utils.toArray<HTMLElement>(".hero [data-intro='rise']");
@@ -56,7 +56,7 @@ export function heroIntro(splits: SplitText[]) {
   if (verdict) {
     tl.set(verdict, { visibility: "visible" }, base + 1.6)
       .fromTo(verdict, { scale: 0.7, clipPath: "inset(0% 100% 0% 0% round 999px)" },
-        { scale: 1, clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 0.42, ease: EASE.stamp, clearProps: "all" }, base + 1.6);
+        { scale: 1, clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 0.42, ease: EASE.stamp, clearProps: "transform,clipPath" }, base + 1.6);
   }
   return tl;
 }

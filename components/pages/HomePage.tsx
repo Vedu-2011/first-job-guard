@@ -61,7 +61,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <span className="sr-only">{week.limit === null ? `${hours}${week.unknown ? "+" : ""} h` : d.shifts.weekOf(`${hours}${week.unknown ? "+" : ""}`, String(week.limit))}</span>
                 <span aria-hidden="true">
                   <span data-count={week.hours} data-decimals={Number.isInteger(week.hours) ? 0 : 1}>{hours}</span>
-                  {week.unknown ? "+" : ""}<small> h</small>
+                  {week.unknown ? <span className="hr-plus">+</span> : ""}<small> h</small>
                 </span>
               </p>
               {week.limit !== null && <p className="hr-of" aria-hidden="true">{d.home.r2.ofLimit(String(week.limit))}</p>}

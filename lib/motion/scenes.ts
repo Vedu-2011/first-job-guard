@@ -138,3 +138,15 @@ export function darkNav() {
     }));
   return () => { triggers.forEach((t) => t.kill()); root.classList.remove("on-dark"); };
 }
+
+/** The 5,272 grows from 80% to full size as its screen scrolls in, and the privacy screen rises over it like a sheet:
+ *  its rounded top flattens as it reaches the top. Transform and border-radius only. */
+export function statAndSheet() {
+  const gsap = setupGsap();
+  const num = document.querySelector<HTMLElement>("[data-stat] .num");
+  if (num) gsap.fromTo(num, { scale: 0.8, transformOrigin: "0% 100%" },
+    { scale: 1, ease: "none", scrollTrigger: { trigger: num, start: "top bottom", end: "center center", scrub: 0.5 } });
+  const sheet = document.querySelector<HTMLElement>(".big-yours");
+  if (sheet) gsap.fromTo(sheet, { borderRadius: "64px 64px 0px 0px" },
+    { borderRadius: "0px 0px 0px 0px", ease: "none", scrollTrigger: { trigger: sheet, start: "top bottom", end: "top top", scrub: 0.4 } });
+}

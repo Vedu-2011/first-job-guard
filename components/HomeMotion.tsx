@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import type { SplitText } from "gsap/SplitText";
 import { endIntroWait, introAllowed, prefersReducedMotion, setupGsap, splitLines } from "@/lib/motion/gsap";
 import { heroIntro, heroParallax } from "@/lib/motion/intro";
-import { darkNav, frameWipe, pinnedScenes, stepFills } from "@/lib/motion/scenes";
+import { darkNav, frameWipe, pinnedScenes, statAndSheet, stepFills } from "@/lib/motion/scenes";
 import { attachTilt } from "@/lib/motion/tilt";
 import type { Lang } from "@/lib/i18n";
 
@@ -43,6 +43,7 @@ export function HomeMotion({ lang }: { lang: Lang }) {
       document.querySelectorAll<HTMLElement>("[data-reveal='lines']").forEach((el) => splits.push(splitLines(el, { scroll: true })));
       const sec = document.querySelector<HTMLElement>("[data-how]");
       if (sec) frameWipe(sec);
+      statAndSheet();
     });
 
     const mm = gsap.matchMedia();

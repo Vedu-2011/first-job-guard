@@ -49,19 +49,18 @@ export function splitLines(el: Element, opts: { delay?: number; stagger?: number
   const g = setupGsap();
   return SplitText.create(el, {
     type: "lines",
-    mask: "lines",
-    autoSplit: true,
+    autoSplit: true, // no mask: a mask would cut the blur into hard edges (loop 2 critique)
     aria: "none", // the split pieces keep their real text, so screen readers read it as before (no aria-label on <p>)
     onSplit(self) {
       g.set(el, { visibility: "visible" });
       return g.from(self.lines, {
-        yPercent: 112,
-        filter: "blur(10px)",
+        yPercent: 45,
+        filter: "blur(14px)",
         duration: opts.duration ?? 0.95,
         ease: EASE.rise,
         stagger: opts.stagger ?? 0.08,
         delay: opts.delay ?? 0,
-        clearProps: "filter",
+        clearProps: "filter,transform",
         scrollTrigger: opts.scroll ? { trigger: el, start: "top 88%", once: true } : undefined,
       });
     },
