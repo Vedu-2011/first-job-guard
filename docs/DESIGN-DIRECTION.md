@@ -82,3 +82,13 @@ Inspiration only from juanmora.co: no code, images, video, fonts (Goga) or text 
 bonus plugins like SplitText, MorphSVG … even for commercial use" (thanks to Webflow). package.json license field:
 "Standard 'no charge' license: https://gsap.com/standard-license". The only limit in that license is not using GSAP to build a
 tool that competes with Webflow's visual animation builders, which this app is not. So SplitText / ScrollTrigger / CustomEase are fine here.
+
+### Round 2 decisions (made headless, no one to ask — each can be undone)
+- **Hero**: the claim is the hero type (10.6vw desktop, 11.6vw phone, -0.055em tracking, two-tone: ink line + yellow-on-ink mark). The real number (Maya's 25.5 h of 18 h, from `checkShifts`) counts up; the "May break a rule" stamp slams in at 1.85 s. Whole intro ends by ~2.3 s. Phones get no hidden-then-revealed hero text, so the headline paints at once (LCP).
+- **3D object**: a clay time clock with a punch card dropping into its slot (react-three-fiber, no network assets; the card face is drawn on a canvas). Loads with `next/dynamic` `ssr:false` after idle. Under 768 px, without WebGL, or with reduced motion: the still `public/3d/clock.png` (rendered from the same scene). It is `aria-hidden` and `pointer-events:none`, so it never covers the main button.
+- **No opacity in reveals** (round 1 axe lesson): transform, clip-path and blur only.
+- **How it works**: one pinned ScrollTrigger section (≥1024 px) using the real app pieces: TimeCard, the open ShiftCard and the real drafted message (`buildDraft`). Below 1024 px it is a plain stacked list.
+- **No horizontal/parallax row**: the home page has no list of items, so the job's "if the page has a list" does not apply. Adding a fake list would be inventing content.
+- **Capsule nav**: ink capsule (radius 999 — the one pill shape, asked for by the job), logo chip, language chip (radius 10). Still 4 links. Phones keep the bottom tab bar.
+- **Edge glow**: fixed inset amber box-shadow on `body::after`, below the nav, pointer-events none.
+- The old "a real week" section was folded into "How it works" (same data); its strings are kept in i18n, unused.
