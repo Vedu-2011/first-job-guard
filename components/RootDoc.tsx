@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { body, display } from "@/lib/fonts";
 import type { Lang } from "@/lib/i18n";
+import { INTRO_WAIT_SCRIPT, Motion } from "./Motion";
 
 export const viewport: Viewport = { themeColor: "#FFD43B", width: "device-width", initialScale: 1 };
 
@@ -22,8 +23,14 @@ export function rootMetadata(lang: Lang): Metadata {
 
 export function RootDoc({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <html lang={lang} className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+    <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
+      </head>
+      <body>
+        {children}
+        <Motion />
+      </body>
     </html>
   );
 }

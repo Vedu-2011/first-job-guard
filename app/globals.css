@@ -341,3 +341,8 @@ footer.site a { color: var(--vest); }
   .tbl-pay td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 700; color: var(--ink-2); }
   .tbl-pay tr > td:last-child { grid-column: 1 / -1; }
 }
+
+/* ---------- Round 2: house style (docs/DESIGN-DIRECTION.md "Round 2") ---------- */
+/* motion wait: desktop + motion OK only (set by the head script); GSAP reveals each piece; a 2.6 s timer shows everything if JS is late */
+.mw [data-intro] { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .mw [data-intro] { visibility: visible; } }
