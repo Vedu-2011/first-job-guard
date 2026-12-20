@@ -152,14 +152,15 @@ async function run() {
 }
 
 async function report() {
-  const { buildReportV2 } = await import("./proof/reportV2.mjs");
+  const { buildReportV2, buildSummaryV2 } = await import("./proof/reportV2.mjs");
   const runsDir = path.join(OUT, "runs");
   const dirs = fs.readdirSync(runsDir).filter((d) => d.endsWith("-v2")).sort();
   if (!dirs.length) throw new Error("no v2 run folder");
   const dir = path.join(runsDir, dirs[dirs.length - 1]);
   const md = buildReportV2({ dir, readJson, tagsFile: path.join(OUT, "fp-tags.json"), labels: LABELS });
   fs.writeFileSync(path.join(REPO_ROOT, "docs", "proof", "RESULTS-V2.md"), md);
-  log("wrote docs/proof/RESULTS-V2.md");
+  fs.writeFileSync(path.join(REPO_ROOT, "lib", "proofResultsV2.json"), JSON.stringify(buildSummaryV2({ dir, readJson }), null, 1) + "\n");
+  log("wrote docs/proof/RESULTS-V2.md and lib/proofResultsV2.json");
 }
 
 const cmd = process.argv[2];

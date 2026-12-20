@@ -1,18 +1,8 @@
 import proof from "@/lib/proofResults.json";
 import { t, type Lang } from "@/lib/i18n";
 import { REPO_URL } from "../Shell";
-
-interface Side {
-  tp: number;
-  fp: number;
-  fn: number;
-  precision: { k: number; n: number };
-  recall: { k: number; n: number };
-}
-
-/** One decimal, never rounded up to a whole number, so "70.5%" never becomes "71%". */
-const pct = (k: number, n: number, lang: Lang): string =>
-  n === 0 ? "—" : `${((100 * k) / n).toFixed(1).replace(".", lang === "en" ? "." : ",")}%`;
+import { pct, type Side } from "./proofFormat";
+import { ProofResultsV2 } from "./ProofResultsV2";
 
 function Row({ name, s, lang }: { name: string; s: Side; lang: Lang }) {
   return (
@@ -90,6 +80,8 @@ export function ProofResults({ lang }: { lang: Lang }) {
             : `Lo que añade la app: cada hallazgo enlaza a la regla oficial y dice "no puedo saber" en vez de adivinar. Cuando no se dio la edad, el modelo sin reglas adivinó una infracción en ${proof.heldoutAgeNotStated?.baselineGuessed} de ${proof.heldoutAgeNotStated?.n} hechos; la app pidió la edad.`}
         </p>
       </div>
+      <ProofResultsV2 lang={lang} />
+      <h3 className="h3">{en ? "The first test (frozen Dec 19, 2026, earlier the same day)" : "La primera prueba (congelada el 19 de diciembre de 2026, más temprano ese día)"}</h3>
       <SplitTable lang={lang} title={en ? "Held-out real cases (scored once)" : "Casos reales reservados (calificados una vez)"} cases={ho.cases} app={ho.app} base={ho.base} />
       <SplitTable lang={lang} title={en ? "California real cases" : "Casos reales de California"} cases={ca.cases} app={ca.app} base={ca.base} />
       <section className="stack read" aria-label={en ? "False alarms on made-up weeks" : "Falsas alarmas en semanas inventadas"}>
