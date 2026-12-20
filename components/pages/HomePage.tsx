@@ -1,47 +1,45 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { checkShifts } from "@/lib/rules";
-import { MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
+import { MAYA_NAME, MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
 import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { Shell } from "../Shell";
-import { Calendar, Camera } from "../Icons";
+import { Calendar } from "../Icons";
 import { ShiftCard } from "../ShiftCard";
+import { TimeCard } from "../TimeCard";
 import { LoadSampleButton } from "../LoadSampleButton";
 
 const MAYA_FEATURED_DAY = "2027-01-12"; // Tuesday: 4 PM – 11:30 PM on a school night
+const MAYA_AGE = "15"; // lib/sample/maya.ts: "Maya, 15, cashier"
+const reveal = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function HomePage({ lang }: { lang: Lang }) {
   const d = t(lang);
   const result = checkShifts(MAYA_PROFILE, MAYA_SHIFTS);
   const featured = result.shifts.find((s) => s.shift.date === MAYA_FEATURED_DAY) ?? result.shifts[0];
-  const s = result.summary;
   return (
     <Shell lang={lang} path="/">
-      <div className="wrap">
-        <section className="hero" aria-labelledby="claim">
+      <section className="hero" aria-labelledby="claim">
+        <div className="wrap hero-grid">
           <div>
-            <p className="kicker">{d.home.kicker}</p>
-            <h1 id="claim" className="claim">
+            <h1 id="claim" className="claim reveal" style={reveal(0)}>
               {d.home.claimA}
               <mark>{d.home.claimB}</mark>
             </h1>
-            <p className="sub">{d.home.sub}</p>
-            <div className="ctas">
-              <Link className="btn btn-ink" href={href(lang, "/paystub")}><Camera />{d.home.ctaPaystub}</Link>
-              <Link className="btn btn-white" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
+            <p className="sub reveal" style={reveal(1)}>{d.home.sub}</p>
+            <div className="ctas reveal" style={reveal(2)}>
+              <Link className="btn btn-ink" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
+              <Link className="text-link" href={href(lang, "/paystub")}>{d.home.orPaystub}</Link>
             </div>
-            <p className="trust">{d.home.trust.map((x) => <span key={x}>{x}</span>)}</p>
+            <p className="trust reveal" style={reveal(3)}>{d.home.trust.map((x) => <span key={x}>{x}</span>)}</p>
           </div>
-          <div className="phone-wrap" aria-hidden="true" inert>
-            <div className="phone">
-              <p className="ph-head">{d.shifts.mayaTitle}</p>
-              <p className="ph-sum">{d.shifts.summary(s.may_break, s.ok, s.cant_tell)}</p>
-              <ShiftCard sv={featured} lang={lang} />
-            </div>
-          </div>
-        </section>
+          <TimeCard result={result} lang={lang} name={MAYA_NAME} age={MAYA_AGE} job={d.tasks.cashier} />
+        </div>
+      </section>
 
-        <section className="stat" aria-label="Child labor numbers">
+      <section className="stat" aria-label="Child labor numbers">
+        <div className="wrap stat-grid">
           <p className="num tnum">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</p>
           <div>
             <p>{d.home.statText}.</p>
@@ -51,41 +49,31 @@ export function HomePage({ lang }: { lang: Lang }) {
             {fmtInt(NUMBERS.N2_cases_fy2025, lang)} {d.home.statCases}
             <span>{d.home.statCasesYear}</span>
           </p>
-        </section>
+        </div>
+      </section>
 
+      <div className="wrap">
         <section className="s split">
           <div className="stack-12">
             <h2 className="sec-title">{d.home.realWeek}</h2>
             <p>{d.home.realWeekText}</p>
-            <p><span className="sample">{d.sampleTag}</span></p>
-            <LoadSampleButton lang={lang} label={d.home.tryMaya} to="/shifts" />
+            <div><LoadSampleButton lang={lang} label={d.home.tryMaya} to="/shifts" variant="btn-vest btn-sm" /></div>
           </div>
           <ShiftCard sv={featured} lang={lang} open />
         </section>
 
-        <section className="s" aria-labelledby="how">
-          <h2 id="how" className="sec-title">{d.home.howTitle}</h2>
-          <ol className="steps" style={{ listStyle: "none", padding: 0 }}>
-            {d.home.steps.map(([b, x], i) => (
-              <li className="step" key={b}>
-                <span className="n" aria-hidden="true">{i + 1}</span>
-                <span><b>{b}</b>{x}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="s split">
-          <div className="tint stack">
+        <section className="s plain-2">
+          <div className="stack">
             <h2 className="h2">{d.home.yoursTitle}</h2>
             <p>{d.home.yoursText}</p>
           </div>
-          <div className="ink-block stack">
-            <p><b>{d.home.parents}</b> {d.home.parentsText}</p>
+          <div className="stack">
+            <h2 className="h2">{d.home.parents.replace(/:$/, "")}</h2>
+            <p>{d.home.parentsText.charAt(0).toUpperCase() + d.home.parentsText.slice(1)}</p>
             <p className="small"><Link href={href(lang, "/method")}>{d.nav.how} →</Link></p>
           </div>
         </section>
-        <p className="small muted" style={{ marginTop: 24 }}>{d.home.adults}</p>
+        <p className="small muted" style={{ marginTop: 32 }}>{d.home.adults}</p>
       </div>
     </Shell>
   );

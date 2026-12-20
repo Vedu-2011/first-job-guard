@@ -39,6 +39,8 @@ export const es: typeof en = {
     parents: "Padres:",
     parentsText: "esto revisa las mismas reglas que aplica el Departamento de Trabajo de EE. UU. y enlaza a cada una. Es información, no asesoría legal.",
     adults: "¿No eres adolescente? La revisión del talón sirve para cualquier trabajo por hora.",
+    orPaystub: "o revisa un talón de pago",
+    tc: { title: "Tarjeta de horas", name: "Nombre", age: "Edad", job: "Trabajo", week: "Semana del", day: "Día", in: "Entrada", out: "Salida", hours: "Horas", off: "Libre", total: "Total de la semana", how: "Cómo lo calculé" },
   },
   start: {
     stepOf: (n: number) => `${n} de 3`,
