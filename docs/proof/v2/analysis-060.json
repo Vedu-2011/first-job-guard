@@ -1,0 +1,1401 @@
+{
+ "label": "ANALYSIS — v2 was read before these changes; not a held-out result",
+ "run": "docs/proof/v2/runs/20261220T053354Z-v2",
+ "spent_usd": 0,
+ "baseline_plain_ai": {
+  "facts": 95,
+  "tp": 129,
+  "fp": 28,
+  "fn": 2,
+  "precision": {
+   "p": 0.821656050955414,
+   "lo": 0.7543163585169562,
+   "hi": 0.8736306402694275,
+   "k": 129,
+   "n": 157
+  },
+  "recall": {
+   "p": 0.9847328244274809,
+   "lo": 0.9460425961812451,
+   "hi": 0.995803243678264,
+   "k": 129,
+   "n": 131
+  },
+  "perCode": {
+   "H_GT18_SCHOOL_WEEK": {
+    "tp": 9,
+    "fp": 2,
+    "fn": 0,
+    "labelled_facts": 9
+   },
+   "H_BEFORE_7AM": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 0,
+    "labelled_facts": 2
+   },
+   "H_AFTER_7PM": {
+    "tp": 13,
+    "fp": 6,
+    "fn": 0,
+    "labelled_facts": 13
+   },
+   "H_GT40_NONSCHOOL_WEEK": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 5
+   },
+   "T_TRASH_COMPACTOR": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 7
+   },
+   "T_SAWMILL_WOOD": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "T_POWER_MACHINERY": {
+    "tp": 9,
+    "fp": 2,
+    "fn": 0,
+    "labelled_facts": 9
+   },
+   "AGE_UNDER_14": {
+    "tp": 8,
+    "fp": 7,
+    "fn": 0,
+    "labelled_facts": 8
+   },
+   "T_FORKLIFT": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 3
+   },
+   "T_BALER": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 0,
+    "labelled_facts": 0
+   },
+   "H_GT3_SCHOOL_DAY": {
+    "tp": 15,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 15
+   },
+   "H_AFTER_9PM": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 2,
+    "labelled_facts": 13
+   },
+   "T_BAKING_COOKING": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 8
+   },
+   "T_FRYER": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 7
+   },
+   "T_MEAT_SLICER": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "T_DOUGH_MIXER": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 5
+   },
+   "T_DRIVING": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 6
+   },
+   "T_MEAT_POULTRY": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "T_FREEZER_COOLER": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "H_GT8_NONSCHOOL_DAY": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 7
+   },
+   "CA_HAZ_JOB": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 0
+   },
+   "T_ROOFING": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   },
+   "H_DURING_SCHOOL": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   }
+  }
+ },
+ "table_before": {
+  "facts": 95,
+  "tp": 72,
+  "fp": 2,
+  "fn": 59,
+  "precision": {
+   "p": 0.972972972972973,
+   "lo": 0.9067052877834563,
+   "hi": 0.9925568034376904,
+   "k": 72,
+   "n": 74
+  },
+  "recall": {
+   "p": 0.549618320610687,
+   "lo": 0.46421489769176977,
+   "hi": 0.6321945189867628,
+   "k": 72,
+   "n": 131
+  },
+  "perCode": {
+   "H_GT18_SCHOOL_WEEK": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 5,
+    "labelled_facts": 9
+   },
+   "H_BEFORE_7AM": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   },
+   "H_AFTER_7PM": {
+    "tp": 13,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 13
+   },
+   "H_GT40_NONSCHOOL_WEEK": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 5
+   },
+   "T_TRASH_COMPACTOR": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 7
+   },
+   "T_SAWMILL_WOOD": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 4
+   },
+   "AGE_UNDER_14": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "labelled_facts": 8
+   },
+   "T_FORKLIFT": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "labelled_facts": 3
+   },
+   "T_POWER_MACHINERY": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 8,
+    "labelled_facts": 9
+   },
+   "H_GT3_SCHOOL_DAY": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 15
+   },
+   "H_AFTER_9PM": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 6,
+    "labelled_facts": 13
+   },
+   "T_BAKING_COOKING": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 8
+   },
+   "T_FRYER": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "labelled_facts": 7
+   },
+   "T_MEAT_SLICER": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "T_DOUGH_MIXER": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 5
+   },
+   "T_DRIVING": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 3,
+    "labelled_facts": 6
+   },
+   "T_MEAT_POULTRY": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "labelled_facts": 1
+   },
+   "T_FREEZER_COOLER": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "H_GT8_NONSCHOOL_DAY": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 7
+   },
+   "T_ROOFING": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 2
+   },
+   "H_DURING_SCHOOL": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   }
+  }
+ },
+ "table_after": {
+  "facts": 95,
+  "tp": 128,
+  "fp": 16,
+  "fn": 3,
+  "precision": {
+   "p": 0.8888888888888888,
+   "lo": 0.8271263476769636,
+   "hi": 0.93044121111569,
+   "k": 128,
+   "n": 144
+  },
+  "recall": {
+   "p": 0.9770992366412213,
+   "lo": 0.934831923393151,
+   "hi": 0.9921816985158145,
+   "k": 128,
+   "n": 131
+  },
+  "perCode": {
+   "H_GT18_SCHOOL_WEEK": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 9
+   },
+   "H_BEFORE_7AM": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   },
+   "H_AFTER_7PM": {
+    "tp": 13,
+    "fp": 6,
+    "fn": 0,
+    "labelled_facts": 13
+   },
+   "H_GT40_NONSCHOOL_WEEK": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 5
+   },
+   "T_TRASH_COMPACTOR": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 7
+   },
+   "T_SAWMILL_WOOD": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "AGE_UNDER_14": {
+    "tp": 8,
+    "fp": 7,
+    "fn": 0,
+    "labelled_facts": 8
+   },
+   "T_FORKLIFT": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 3
+   },
+   "T_POWER_MACHINERY": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 9
+   },
+   "H_GT3_SCHOOL_DAY": {
+    "tp": 15,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 15
+   },
+   "H_AFTER_9PM": {
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "labelled_facts": 13
+   },
+   "T_BAKING_COOKING": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 8
+   },
+   "T_FRYER": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 7
+   },
+   "T_MEAT_SLICER": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "T_DOUGH_MIXER": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 5
+   },
+   "T_DRIVING": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 6
+   },
+   "T_MEAT_POULTRY": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "T_FREEZER_COOLER": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "H_GT8_NONSCHOOL_DAY": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 7
+   },
+   "T_ROOFING": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   },
+   "H_DURING_SCHOOL": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   }
+  }
+ },
+ "table_after_misses": [
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "T_FRYER"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 1,
+   "age": "10",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 2,
+   "age": "10",
+   "code": "T_FRYER"
+  }
+ ],
+ "table_after_false_alarms": [
+  {
+   "case_id": "mn-tonydowns-2023",
+   "fact_idx": 1,
+   "age": "14-17",
+   "code": "H_AFTER_9PM",
+   "what": "operated forklifts during overnight shifts"
+  },
+  {
+   "case_id": "mn-tonydowns-2023",
+   "fact_idx": 1,
+   "age": "14-17",
+   "code": "H_AFTER_7PM",
+   "what": "operated forklifts during overnight shifts"
+  },
+  {
+   "case_id": "whd20160718",
+   "fact_idx": 1,
+   "age": "under 16",
+   "code": "T_POWER_MACHINERY",
+   "what": "operated gas-powered pressure washers, open-flame grills, automatic rotisseries and pizza ovens"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "AGE_UNDER_14",
+   "what": "carried and emptied hot oil from the kitchen's deep fryer (fryer-oil cleaning; labelled by inference)"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 2,
+   "age": "13-15",
+   "code": "AGE_UNDER_14",
+   "what": "worked past 7:00 p.m. in the school year or 9:00 p.m. in summer, as late as 1:00 a.m."
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 3,
+   "age": "13-15",
+   "code": "AGE_UNDER_14",
+   "what": "worked more than 40 hours per week, more than 8 hours on a non-school day, and more than 3 hours on a school day"
+  },
+  {
+   "case_id": "whd20230328-0",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_AFTER_7PM",
+   "what": "began work after midnight"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 1,
+   "age": "10",
+   "code": "AGE_UNDER_14",
+   "what": "the 10-year-olds sometimes worked as late as 2 a.m."
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 2,
+   "age": "10",
+   "code": "AGE_UNDER_14",
+   "what": "one of the 10-year-olds operated a deep fryer"
+  },
+  {
+   "case_id": "whd20220314-0~abq",
+   "fact_idx": 0,
+   "age": "under 16",
+   "code": "H_AFTER_7PM",
+   "what": "six employees under 16 worked more than 3 hours on school days and often beyond 9 p.m."
+  },
+  {
+   "case_id": "whd20231030-0",
+   "fact_idx": 0,
+   "age": "15",
+   "code": "H_AFTER_7PM",
+   "what": "worked more than 3 hours on school days, more than 18 hours in school weeks, and until as late as 10 p.m. (no season given, labelled after 9 p.m.)"
+  },
+  {
+   "case_id": "whd20250728",
+   "fact_idx": 2,
+   "age": "14-15",
+   "code": "H_AFTER_7PM",
+   "what": "workers aged 14 to 15 worked overnight shifts between 10 p.m. and 7 a.m."
+  },
+  {
+   "case_id": "whd20180719",
+   "fact_idx": 1,
+   "age": "13-14",
+   "code": "AGE_UNDER_14",
+   "what": "worked more than three hours on a school day, some shifts ending later than 8 p.m. (school-day context, so labelled after 7 p.m.)"
+  },
+  {
+   "case_id": "whd20220719",
+   "fact_idx": 0,
+   "age": "14",
+   "code": "H_AFTER_7PM",
+   "what": "a 14-year-old worked at about 10:15 p.m. on a Sunday, later than the law allows"
+  },
+  {
+   "case_id": "whd20240722-0~blaze",
+   "fact_idx": 1,
+   "age": "15",
+   "code": "H_AFTER_9PM",
+   "what": "five 15-year-olds worked more than three hours on school days, as late as 10:30 p.m. (school-day context, labelled after 7 p.m.)"
+  },
+  {
+   "case_id": "whd20220207",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "AGE_UNDER_14",
+   "what": "the 13-year-old operated a power-driven bread slicer"
+  }
+ ],
+ "table_new_false_alarms": [
+  {
+   "case_id": "mn-tonydowns-2023",
+   "fact_idx": 1,
+   "age": "14-17",
+   "code": "H_AFTER_9PM",
+   "what": "operated forklifts during overnight shifts"
+  },
+  {
+   "case_id": "mn-tonydowns-2023",
+   "fact_idx": 1,
+   "age": "14-17",
+   "code": "H_AFTER_7PM",
+   "what": "operated forklifts during overnight shifts"
+  },
+  {
+   "case_id": "whd20160718",
+   "fact_idx": 1,
+   "age": "under 16",
+   "code": "T_POWER_MACHINERY",
+   "what": "operated gas-powered pressure washers, open-flame grills, automatic rotisseries and pizza ovens"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "AGE_UNDER_14",
+   "what": "carried and emptied hot oil from the kitchen's deep fryer (fryer-oil cleaning; labelled by inference)"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 2,
+   "age": "13-15",
+   "code": "AGE_UNDER_14",
+   "what": "worked past 7:00 p.m. in the school year or 9:00 p.m. in summer, as late as 1:00 a.m."
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 3,
+   "age": "13-15",
+   "code": "AGE_UNDER_14",
+   "what": "worked more than 40 hours per week, more than 8 hours on a non-school day, and more than 3 hours on a school day"
+  },
+  {
+   "case_id": "whd20230328-0",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_AFTER_7PM",
+   "what": "began work after midnight"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 1,
+   "age": "10",
+   "code": "AGE_UNDER_14",
+   "what": "the 10-year-olds sometimes worked as late as 2 a.m."
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 2,
+   "age": "10",
+   "code": "AGE_UNDER_14",
+   "what": "one of the 10-year-olds operated a deep fryer"
+  },
+  {
+   "case_id": "whd20220314-0~abq",
+   "fact_idx": 0,
+   "age": "under 16",
+   "code": "H_AFTER_7PM",
+   "what": "six employees under 16 worked more than 3 hours on school days and often beyond 9 p.m."
+  },
+  {
+   "case_id": "whd20250728",
+   "fact_idx": 2,
+   "age": "14-15",
+   "code": "H_AFTER_7PM",
+   "what": "workers aged 14 to 15 worked overnight shifts between 10 p.m. and 7 a.m."
+  },
+  {
+   "case_id": "whd20180719",
+   "fact_idx": 1,
+   "age": "13-14",
+   "code": "AGE_UNDER_14",
+   "what": "worked more than three hours on a school day, some shifts ending later than 8 p.m. (school-day context, so labelled after 7 p.m.)"
+  },
+  {
+   "case_id": "whd20220719",
+   "fact_idx": 0,
+   "age": "14",
+   "code": "H_AFTER_7PM",
+   "what": "a 14-year-old worked at about 10:15 p.m. on a Sunday, later than the law allows"
+  },
+  {
+   "case_id": "whd20220207",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "AGE_UNDER_14",
+   "what": "the 13-year-old operated a power-driven bread slicer"
+  }
+ ],
+ "hybrid_verified_before": {
+  "facts": 95,
+  "tp": 58,
+  "fp": 14,
+  "fn": 73,
+  "precision": {
+   "p": 0.8055555555555556,
+   "lo": 0.6996702472161007,
+   "hi": 0.8804862895658236,
+   "k": 58,
+   "n": 72
+  },
+  "recall": {
+   "p": 0.44274809160305345,
+   "lo": 0.36052389996139655,
+   "hi": 0.5282344654095275,
+   "k": 58,
+   "n": 131
+  },
+  "perCode": {
+   "H_GT18_SCHOOL_WEEK": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 4,
+    "labelled_facts": 9
+   },
+   "H_BEFORE_7AM": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 2,
+    "labelled_facts": 2
+   },
+   "H_AFTER_7PM": {
+    "tp": 10,
+    "fp": 5,
+    "fn": 3,
+    "labelled_facts": 13
+   },
+   "H_GT40_NONSCHOOL_WEEK": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 5
+   },
+   "H_DURING_SCHOOL": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "labelled_facts": 2
+   },
+   "T_TRASH_COMPACTOR": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 7
+   },
+   "T_SAWMILL_WOOD": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 4
+   },
+   "AGE_UNDER_14": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "labelled_facts": 8
+   },
+   "T_FORKLIFT": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "labelled_facts": 3
+   },
+   "T_POWER_MACHINERY": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9,
+    "labelled_facts": 9
+   },
+   "H_GT3_SCHOOL_DAY": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 15
+   },
+   "H_AFTER_9PM": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 11,
+    "labelled_facts": 13
+   },
+   "T_BAKING_COOKING": {
+    "tp": 6,
+    "fp": 1,
+    "fn": 2,
+    "labelled_facts": 8
+   },
+   "T_FRYER": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 7,
+    "labelled_facts": 7
+   },
+   "T_MEAT_SLICER": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "T_DOUGH_MIXER": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 4,
+    "labelled_facts": 5
+   },
+   "T_DRIVING": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 6
+   },
+   "T_MEAT_POULTRY": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "labelled_facts": 1
+   },
+   "T_FREEZER_COOLER": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "H_GT8_NONSCHOOL_DAY": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "labelled_facts": 7
+   },
+   "T_ROOFING": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 2
+   }
+  }
+ },
+ "hybrid_verified_after": {
+  "facts": 95,
+  "tp": 81,
+  "fp": 13,
+  "fn": 50,
+  "precision": {
+   "p": 0.8617021276595744,
+   "lo": 0.7776378977292479,
+   "hi": 0.9173630016836808,
+   "k": 81,
+   "n": 94
+  },
+  "recall": {
+   "p": 0.6183206106870229,
+   "lo": 0.5328829804383026,
+   "hi": 0.6970163977951209,
+   "k": 81,
+   "n": 131
+  },
+  "perCode": {
+   "H_GT18_SCHOOL_WEEK": {
+    "tp": 7,
+    "fp": 3,
+    "fn": 2,
+    "labelled_facts": 9
+   },
+   "H_BEFORE_7AM": {
+    "tp": 0,
+    "fp": 2,
+    "fn": 2,
+    "labelled_facts": 2
+   },
+   "H_AFTER_7PM": {
+    "tp": 10,
+    "fp": 5,
+    "fn": 3,
+    "labelled_facts": 13
+   },
+   "H_GT40_NONSCHOOL_WEEK": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 5
+   },
+   "H_DURING_SCHOOL": {
+    "tp": 0,
+    "fp": 1,
+    "fn": 2,
+    "labelled_facts": 2
+   },
+   "T_TRASH_COMPACTOR": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "labelled_facts": 7
+   },
+   "T_SAWMILL_WOOD": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "AGE_UNDER_14": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8,
+    "labelled_facts": 8
+   },
+   "T_FORKLIFT": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 1,
+    "labelled_facts": 3
+   },
+   "T_POWER_MACHINERY": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 9
+   },
+   "H_GT3_SCHOOL_DAY": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 4,
+    "labelled_facts": 15
+   },
+   "H_AFTER_9PM": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 11,
+    "labelled_facts": 13
+   },
+   "T_BAKING_COOKING": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "labelled_facts": 8
+   },
+   "T_FRYER": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 3,
+    "labelled_facts": 7
+   },
+   "T_MEAT_SLICER": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 4
+   },
+   "T_DOUGH_MIXER": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 5
+   },
+   "T_DRIVING": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 6
+   },
+   "T_MEAT_POULTRY": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "T_FREEZER_COOLER": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 1
+   },
+   "H_GT8_NONSCHOOL_DAY": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "labelled_facts": 7
+   },
+   "T_ROOFING": {
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "labelled_facts": 2
+   }
+  }
+ },
+ "hybrid_reads_reverified": 91,
+ "hybrid_reads_unreadable": 6,
+ "tiers_after": {
+  "may_break": 118,
+  "cant_tell": 0,
+  "worth_asking": 68,
+  "looks_ok": 0
+ },
+ "worth_asking_before": 103,
+ "worth_asking_after": 68,
+ "hybrid_after_misses": [
+  {
+   "case_id": "whd20230208-0~jab",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_BEFORE_7AM"
+  },
+  {
+   "case_id": "whd20230208-0~jab",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_GT40_NONSCHOOL_WEEK"
+  },
+  {
+   "case_id": "whd20230208-0~jab",
+   "fact_idx": 1,
+   "age": "under 18",
+   "code": "T_TRASH_COMPACTOR"
+  },
+  {
+   "case_id": "whd20150731",
+   "fact_idx": 0,
+   "age": "under 14",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20150731",
+   "fact_idx": 0,
+   "age": "under 14",
+   "code": "T_FORKLIFT"
+  },
+  {
+   "case_id": "whd20260824",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "T_FRYER"
+  },
+  {
+   "case_id": "mn-tonydowns-2023",
+   "fact_idx": 0,
+   "age": "13-17",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20160718",
+   "fact_idx": 0,
+   "age": "under 18",
+   "code": "T_POWER_MACHINERY"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 0,
+   "age": "13",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "T_FRYER"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 2,
+   "age": "13-15",
+   "code": "H_AFTER_7PM"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 2,
+   "age": "13-15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 3,
+   "age": "13-15",
+   "code": "H_GT40_NONSCHOOL_WEEK"
+  },
+  {
+   "case_id": "whd20230328-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_GT40_NONSCHOOL_WEEK"
+  },
+  {
+   "case_id": "whd20230328-0",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 0,
+   "age": "10",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 1,
+   "age": "10",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20230502-0~bauer",
+   "fact_idx": 2,
+   "age": "10",
+   "code": "T_FRYER"
+  },
+  {
+   "case_id": "mn-smithfield-2024",
+   "fact_idx": 0,
+   "age": "14-17",
+   "code": "T_POWER_MACHINERY"
+  },
+  {
+   "case_id": "whd20220314-0~abq",
+   "fact_idx": 0,
+   "age": "under 16",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20231030-0",
+   "fact_idx": 0,
+   "age": "15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20201230",
+   "fact_idx": 0,
+   "age": "under 18",
+   "code": "T_TRASH_COMPACTOR"
+  },
+  {
+   "case_id": "whd20221019-0",
+   "fact_idx": 0,
+   "age": "15+",
+   "code": "T_BAKING_COOKING"
+  },
+  {
+   "case_id": "whd20210525",
+   "fact_idx": 0,
+   "age": "16",
+   "code": "T_POWER_MACHINERY"
+  },
+  {
+   "case_id": "whd20210525",
+   "fact_idx": 1,
+   "age": "15",
+   "code": "H_GT8_NONSCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20210525",
+   "fact_idx": 1,
+   "age": "15",
+   "code": "H_GT40_NONSCHOOL_WEEK"
+  },
+  {
+   "case_id": "whd20230502-0~archways",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_GT3_SCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20230217-2",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_AFTER_7PM"
+  },
+  {
+   "case_id": "whd20201019-1",
+   "fact_idx": 2,
+   "age": "14-15",
+   "code": "H_BEFORE_7AM"
+  },
+  {
+   "case_id": "whd20230502-0~bell",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_DURING_SCHOOL"
+  },
+  {
+   "case_id": "whd20230502-0~bell",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_GT3_SCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20230502-0~bell",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_GT18_SCHOOL_WEEK"
+  },
+  {
+   "case_id": "whd20250728",
+   "fact_idx": 0,
+   "age": "13+",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20250728",
+   "fact_idx": 2,
+   "age": "14-15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20180719",
+   "fact_idx": 0,
+   "age": "13-14",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20220719",
+   "fact_idx": 0,
+   "age": "14",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20240228-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_DURING_SCHOOL"
+  },
+  {
+   "case_id": "whd20220329~fiveguys",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_GT3_SCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20220329~fiveguys",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_GT18_SCHOOL_WEEK"
+  },
+  {
+   "case_id": "whd20220329~fiveguys",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_AFTER_7PM"
+  },
+  {
+   "case_id": "whd20220329~fiveguys",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20220329~fiveguys",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_GT8_NONSCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20191231-2",
+   "fact_idx": 0,
+   "age": "15",
+   "code": "H_GT3_SCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20191231-2",
+   "fact_idx": 0,
+   "age": "15",
+   "code": "H_GT8_NONSCHOOL_DAY"
+  },
+  {
+   "case_id": "whd20191231-2",
+   "fact_idx": 1,
+   "age": "15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20190604-1",
+   "fact_idx": 0,
+   "age": "15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20220912-1~tuscan",
+   "fact_idx": 0,
+   "age": "13",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20230208-0~threegrls",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_AFTER_9PM"
+  },
+  {
+   "case_id": "whd20220207",
+   "fact_idx": 0,
+   "age": "13",
+   "code": "AGE_UNDER_14"
+  },
+  {
+   "case_id": "whd20220207",
+   "fact_idx": 1,
+   "age": "13",
+   "code": "T_POWER_MACHINERY"
+  }
+ ],
+ "hybrid_after_false_alarms": [
+  {
+   "case_id": "whd20230208-0~jab",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_DURING_SCHOOL",
+   "what": "eleven worked more than 18 hours in a school week, before 7 a.m. or after 7 p.m. on a school day, and more than 40 hours in non-school weeks"
+  },
+  {
+   "case_id": "whd20160718",
+   "fact_idx": 1,
+   "age": "under 16",
+   "code": "T_FRYER",
+   "what": "operated gas-powered pressure washers, open-flame grills, automatic rotisseries and pizza ovens"
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 2,
+   "age": "13-15",
+   "code": "H_BEFORE_7AM",
+   "what": "worked past 7:00 p.m. in the school year or 9:00 p.m. in summer, as late as 1:00 a.m."
+  },
+  {
+   "case_id": "whd20190924-0",
+   "fact_idx": 3,
+   "age": "13-15",
+   "code": "H_GT18_SCHOOL_WEEK",
+   "what": "worked more than 40 hours per week, more than 8 hours on a non-school day, and more than 3 hours on a school day"
+  },
+  {
+   "case_id": "whd20230328-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_GT18_SCHOOL_WEEK",
+   "what": "22 employees aged 14 and 15 worked as many as 46 hours per workweek (week type not stated, labelled by inference)"
+  },
+  {
+   "case_id": "whd20230328-0",
+   "fact_idx": 1,
+   "age": "14-15",
+   "code": "H_BEFORE_7AM",
+   "what": "began work after midnight"
+  },
+  {
+   "case_id": "whd20220314-0~abq",
+   "fact_idx": 0,
+   "age": "under 16",
+   "code": "H_AFTER_7PM",
+   "what": "six employees under 16 worked more than 3 hours on school days and often beyond 9 p.m."
+  },
+  {
+   "case_id": "whd20231030-0",
+   "fact_idx": 0,
+   "age": "15",
+   "code": "H_AFTER_7PM",
+   "what": "worked more than 3 hours on school days, more than 18 hours in school weeks, and until as late as 10 p.m. (no season given, labelled after 9 p.m.)"
+  },
+  {
+   "case_id": "whd20210525",
+   "fact_idx": 1,
+   "age": "15",
+   "code": "H_GT18_SCHOOL_WEEK",
+   "what": "worked more than 8 hours a day and more than 40 hours per week at age 15"
+  },
+  {
+   "case_id": "whd20250728",
+   "fact_idx": 2,
+   "age": "14-15",
+   "code": "H_AFTER_7PM",
+   "what": "workers aged 14 to 15 worked overnight shifts between 10 p.m. and 7 a.m."
+  },
+  {
+   "case_id": "whd20220719",
+   "fact_idx": 0,
+   "age": "14",
+   "code": "H_AFTER_7PM",
+   "what": "a 14-year-old worked at about 10:15 p.m. on a Sunday, later than the law allows"
+  },
+  {
+   "case_id": "whd20230208-0~threegrls",
+   "fact_idx": 0,
+   "age": "14-15",
+   "code": "H_AFTER_7PM",
+   "what": "eleven worked past 9 p.m. in summer, more than three hours on a school day, and more than eight hours on a non-school day"
+  },
+  {
+   "case_id": "whd20220407-0",
+   "fact_idx": 0,
+   "age": "14-17",
+   "code": "T_BAKING_COOKING",
+   "what": "workers aged 14 to 17 operated a power-driven dough mixer"
+  }
+ ],
+ "status_counts_after": {
+  "ran": 92,
+  "age_not_stated": 12,
+  "unmapped_cant_tell": 3
+ }
+}

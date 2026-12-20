@@ -113,9 +113,11 @@ function hoursAtoms(text) {
 
 function lateAtom(endMin, summerHint) {
   // A night shift that ends at endMin (minutes; past midnight is > 1440): entered as 21:00 -> end, overnight when needed.
+  // Two hours long, so a late shift does not also read as "more than 3 hours on a school day" (analysis fix, job 060).
   const end = hhmm(endMin % 1440);
-  const out = [{ claim: "H_AFTER_9PM", school_in_session: false, shifts: [shift(SUMMER_TUE, "20:00", end)] }];
-  if (!summerHint) out.push({ claim: "H_AFTER_9PM", school_in_session: true, shifts: [shift(SCHOOL_TUE, "20:00", end)] });
+  const start = hhmm((endMin - 120 + 1440) % 1440);
+  const out = [{ claim: "H_AFTER_9PM", school_in_session: false, shifts: [shift(SUMMER_TUE, start, end)] }];
+  if (!summerHint) out.push({ claim: "H_AFTER_9PM", school_in_session: true, shifts: [shift(SCHOOL_TUE, start, end)] });
   return out;
 }
 
@@ -168,15 +170,15 @@ const TASKS = [
   [/\bovens?\b|baking|\bbak(?:e|ed|es)\b|\bcook(?:ed|ing)?\b/, "T_BAKING_COOKING", "baking"],
   [/dough mixer|dough sheeter|batter mixer/, "T_DOUGH_MIXER", "dough_mixer"],
   [/bread slicer/, "T_POWER_MACHINERY", "food_slicer"],
-  [/meat slicer|\bslicers?\b/, "T_MEAT_SLICER", "food_slicer"],
+  [/meat slicer|(?<!bread )\bslicers?\b/, "T_MEAT_SLICER", "food_slicer"],
   [/chop saw|rip saw|planer|woodworking|milling machine|sawmill|lumber/, "T_SAWMILL_WOOD", "woodworking_machine"],
   [/sawmill|logging/, "T_SAWMILL_WOOD", "logging_sawmill"],
   [/chain ?saw|circular saw|wood ?chipper|abrasive/, "T_POWER_MACHINERY", "power_saw"],
   [/man ?lift|hoist|crane/, "T_POWER_MACHINERY", "crane_hoist"],
   [/metal forming|punch press|press brake|grinder for cutting metal/, "T_POWER_MACHINERY", "metal_machine"],
-  [/meat mixers?|power-driven meat/, "T_POWER_MACHINERY", "meat_grinder"],
+  [/meat mixers?|power-driven meat (?:mixers?|grinders?)/, "T_POWER_MACHINERY", "meat_grinder"],
   [/power-driven machinery|power driven machinery|golf cart|motorized utility vehicle|pressure washer/, "T_POWER_MACHINERY", "power_mower"],
-  [/meat-processing|meat processing|poultry|slaughter|\bgrinders?\b(?! for cutting)/, "T_MEAT_POULTRY", "meat_grinder"],
+  [/meat-processing|meat processing|poultry|slaughter/, "T_MEAT_POULTRY", "meat_grinder"],
   [/roofing|\broofs?\b/, "T_ROOFING", "roofing"],
   [/delivery driver|\bdriv(?:er|ing|e)\b(?![- ]?thr)|\bdrove\b|motor vehicle/, "T_DRIVING", "driving"],
   [/forklift/, "T_FORKLIFT", "forklift"],
