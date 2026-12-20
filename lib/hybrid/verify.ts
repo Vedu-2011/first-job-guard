@@ -1,0 +1,227 @@
+/**
+ * Hybrid mode, part 3: CODE checks every AI proposal. Facts from the story become shifts; the normal rule
+ * engine (checkShifts) runs on them. A proposal becomes a finding only if the engine itself says "may break"
+ * for that rule AND every fact the finding rests on was stated in the story (not filled in by code).
+ * Everything else becomes an "Ask about this" card with a question. The AI can never create a finding.
+ */
+import type { Finding, Profile, Shift } from "@/lib/schema";
+import { checkShifts } from "@/lib/rules/checkShifts";
+import { ruleWords } from "@/lib/rules/live/adapt";
+import { candidateRules, questionFor } from "./catalog";
+import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
+
+/* Reference weeks (Mon..Sun) used when the story gives a weekday but no date. Same weeks as the proof mapping. */
+const SCHOOL_WEEK = ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15", "2027-01-16", "2027-01-17"];
+const SUMMER_WEEK = ["2027-07-12", "2027-07-13", "2027-07-14", "2027-07-15", "2027-07-16", "2027-07-17", "2027-07-18"];
+const APPROX_MINUTES = 30;
+const APPROX_HOURS = 0.5;
+const DAY_MIN = 1440;
+
+type Kind = NonNullable<Finding["evidence"]["kind"]>;
+const ALL_KINDS: Kind[] = ["daily_hours", "work_plus_school", "weekly_hours", "days_week", "time_window", "school_hours", "task", "meal"];
+const HOUR_KINDS: Kind[] = ["daily_hours", "work_plus_school", "weekly_hours", "days_week", "task"];
+
+/** What code knows about one built shift: which kinds of finding it may support, and whether a number was "about". */
+interface Built {
+  shift: Shift;
+  allowed: Set<Kind>;
+  approx: boolean;
+}
+
+export interface HybridResult {
+  /** AI proposals the engine confirmed from stated facts (normal findings with the law link). */
+  verified: Finding[];
+  /** "May break" findings the engine found on the same facts that the AI did not propose. Still code's verdict. */
+  codeFound: Finding[];
+  /** Proposals the facts can't prove either way: a question, never a verdict. */
+  ask: AskCard[];
+  /** Proposals that named a rule that isn't in the table for this person. Dropped. */
+  dropped: { rule_id: string; relied_on: string }[];
+  /** The shifts code built from the story (shown on the confirm screen). */
+  shifts: Shift[];
+  /** True when code had to place a shift without a stated day and checked it both as a school day and not. */
+  placedBothWays: boolean;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const hhmm = (m: number) => {
+  const x = ((Math.round(m) % DAY_MIN) + DAY_MIN) % DAY_MIN;
+  return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`;
+};
+const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+const nudge = (q: string) => (q === "before" ? -1 : q === "after" ? 1 : 0);
+const hoursMin = (h: number, q: string) => Math.round(h * 60) + (q === "more_than" ? 1 : 0);
+
+/** One story shift -> start/end minutes + what it can prove. null = nothing to build. */
+function times(s: StoryShift, schoolDay: boolean): { start: number; end: number; allowed: Kind[]; approx: boolean } | null {
+  const approx = s.start_q === "about" || s.end_q === "about" || s.hours_q === "about";
+  const st = s.start ? toMin(s.start) + nudge(s.start_q) : null;
+  const en = s.end ? toMin(s.end) + nudge(s.end_q) : null;
+  const len = s.hours !== null ? hoursMin(s.hours, s.hours_q) : null;
+  if (st !== null && en !== null) return { start: st, end: en, allowed: ALL_KINDS, approx };
+  if (st !== null && len !== null) return { start: st, end: st + len, allowed: ALL_KINDS, approx };
+  if (en !== null && len !== null) return { start: en - len, end: en, allowed: ALL_KINDS, approx };
+  // Only one edge is known: a one-minute shift proves a time-window rule and nothing else.
+  if (st !== null) return { start: st, end: st + 1, allowed: ["time_window", "task"], approx };
+  if (en !== null) return { start: en - 1, end: en, allowed: ["time_window", "task"], approx };
+  // Only the hours are known: the clock times are code's guess, so only hour rules count.
+  if (len !== null) {
+    const start = schoolDay ? toMin("15:00") : toMin("07:00");
+    return { start, end: start + len, allowed: HOUR_KINDS, approx };
+  }
+  return null;
+}
+
+/** Build every shift for one scenario. `unplacedSchool` = how to treat shifts with no day stated. */
+function buildShifts(read: StoryRead, school: boolean, unplacedSchool: boolean): Built[] {
+  const week = school ? SCHOOL_WEEK : SUMMER_WEEK;
+  const used = new Set<string>();
+  const out: Built[] = [];
+  const placed = read.shifts.map((s) => (s.date ? s.date : s.weekday ? week[WEEKDAYS.indexOf(s.weekday)] : null));
+  placed.forEach((d) => d && used.add(d));
+  const freeOrder = unplacedSchool ? [0, 1, 2, 3, 4, 5, 6] : [5, 6, 0, 1, 2, 3, 4];
+  read.shifts.forEach((s, i) => {
+    let date = placed[i];
+    let schoolDay: boolean | undefined = s.school_day ?? undefined;
+    if (!date) {
+      const free = freeOrder.map((k) => week[k]).find((d) => !used.has(d)) ?? week[1];
+      date = free;
+      used.add(free);
+      schoolDay = s.school_day ?? (school ? unplacedSchool : false);
+    }
+    const isSchool = schoolDay ?? (school && WEEKDAYS.indexOf(s.weekday ?? "tue") < 5);
+    const t = times(s, isSchool);
+    if (!t) return;
+    const shift: Shift = {
+      id: `story-${i}`, date, start: hhmm(t.start), end: hhmm(t.end), tasks: [...read.tasks],
+      ...(schoolDay !== undefined ? { school_day: schoolDay } : {}),
+    };
+    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx });
+  });
+  if (out.length === 0 && read.tasks.length) {
+    const date = week[1];
+    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false });
+  }
+  return out;
+}
+
+/** A stated weekly total with no day-by-day hours: spread over Mon–Fri. Only the weekly-hours rule may use it. */
+function weekShifts(read: StoryRead, school: boolean, realMinutes: number): { built: Built[]; school: boolean } | null {
+  if (read.week_hours === null) return null;
+  const total = hoursMin(read.week_hours, read.week_hours_q);
+  if (realMinutes >= total) return null;
+  const inSchool = read.week_is_school_week ?? school;
+  const week = inSchool ? SCHOOL_WEEK : SUMMER_WEEK;
+  const base = Math.floor(total / 5);
+  const built = [0, 1, 2, 3, 4].map((k): Built => {
+    const len = base + (k === 0 ? total - base * 5 : 0);
+    const start = inSchool ? toMin("15:00") : toMin("07:00");
+    return {
+      shift: { id: `story-week-${k}`, date: week[k], start: hhmm(start), end: hhmm(start + len), tasks: [], school_day: inSchool },
+      allowed: new Set<Kind>(["weekly_hours"]),
+      approx: read.week_hours_q === "about",
+    };
+  });
+  return { built, school: inSchool };
+}
+
+const shiftMinutes = (s: Shift) => {
+  const a = toMin(s.start);
+  const b = s.end ? toMin(s.end) : a;
+  return b > a ? b - a : b + DAY_MIN - a;
+};
+
+/** Far enough from the limit that an "about" number can't flip it. */
+function clearOfLimit(f: Finding): boolean {
+  const a = typeof f.evidence.actual === "number" ? f.evidence.actual : null;
+  const l = typeof f.evidence.limit === "number" ? f.evidence.limit : null;
+  if (a === null || l === null) return false;
+  const gap = Math.abs(a - l);
+  return f.evidence.kind === "time_window" ? gap >= APPROX_MINUTES : gap >= APPROX_HOURS;
+}
+
+/** Does every built fact this finding rests on support its kind? */
+function supported(f: Finding, built: Built[]): boolean {
+  const kind = f.evidence.kind;
+  if (!kind) return false;
+  const ev = f.evidence;
+  const onDate = ev.date ? built.filter((b) => b.shift.date === ev.date) : [];
+  const inWeek = ev.week_start ? built.filter((b) => b.shift.date >= ev.week_start! && b.shift.date < addDays(ev.week_start!, 7)) : [];
+  const pool = onDate.length ? onDate : inWeek.length ? inWeek : built;
+  if (!pool.length) return false;
+  if (!pool.every((b) => b.allowed.has(kind))) return false;
+  if (pool.some((b) => b.approx) && !clearOfLimit(f)) return false;
+  return true;
+}
+
+function addDays(iso: string, n: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** Engine "may break" findings that rest only on stated facts. Keyed by rule id. */
+function provenFindings(profile: Profile, built: Built[], school: boolean): Map<string, Finding> {
+  const out = new Map<string, Finding>();
+  if (!built.length) return out;
+  let findings: Finding[];
+  try {
+    findings = checkShifts({ ...profile, school_in_session: school }, built.map((b) => b.shift)).findings;
+  } catch {
+    return out;
+  }
+  for (const f of findings) {
+    if (f.verdict !== "may_break" || out.has(f.rule_id)) continue;
+    if (supported(f, built)) out.set(f.rule_id, f);
+  }
+  return out;
+}
+
+function intersect(maps: Map<string, Finding>[]): Map<string, Finding> {
+  const [first, ...rest] = maps;
+  const out = new Map<string, Finding>();
+  for (const [id, f] of first ?? []) if (rest.every((m) => m.has(id))) out.set(id, f);
+  return out;
+}
+
+/** Check one story read for one profile. Pure: no AI, no network. */
+export function verifyStory(profile: Profile, read: StoryRead): HybridResult {
+  const school = read.school_in_session ?? profile.school_in_session;
+  const needsBoth = school && read.shifts.some((s) => !s.date && !s.weekday && s.school_day === null && (s.start || s.end || s.hours !== null));
+  const scenarios = needsBoth ? [true, false] : [school];
+  const runs = scenarios.map((unplaced) => {
+    const built = buildShifts(read, school, unplaced);
+    const proven = provenFindings(profile, built, school);
+    const wk = weekShifts(read, school, built.filter((b) => b.allowed.has("weekly_hours")).reduce((n, b) => n + shiftMinutes(b.shift), 0));
+    if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, f);
+    return { built, proven };
+  });
+  const proven = intersect(runs.map((r) => r.proven));
+
+  const rules = new Map(candidateRules(profile).map((r) => [r.id, r]));
+  const verified: Finding[] = [];
+  const ask: AskCard[] = [];
+  const dropped: HybridResult["dropped"] = [];
+  const seen = new Set<string>();
+  for (const p of read.proposals) {
+    if (seen.has(p.rule_id)) continue;
+    seen.add(p.rule_id);
+    const rule = rules.get(p.rule_id);
+    if (!rule) {
+      dropped.push({ rule_id: p.rule_id, relied_on: p.relied_on });
+      continue;
+    }
+    const f = proven.get(p.rule_id);
+    if (f) {
+      verified.push(f);
+      continue;
+    }
+    const q = questionFor(rule);
+    ask.push({
+      rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"),
+      question: q.en, question_es: q.es, relied_on: p.relied_on, source_url: rule.url,
+    });
+  }
+  const codeFound = [...proven.values()].filter((f) => !seen.has(f.rule_id));
+  return { verified, codeFound, ask, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth };
+}

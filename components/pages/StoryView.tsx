@@ -1,0 +1,181 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import type { ReadError, ReadResponse } from "@/lib/schema/read";
+import type { Profile } from "@/lib/schema";
+import { STORY_MAX_CHARS, type StoryRead, type StoryShift } from "@/lib/hybrid/schema";
+import { verifyStory, type HybridResult } from "@/lib/hybrid/verify";
+import { useHydrated, useProfile } from "@/lib/client/store";
+import { fmtClock } from "@/lib/rules/format";
+import { href, t, type Lang } from "@/lib/i18n";
+import { FindingBlock } from "../FindingBlock";
+
+type Phase =
+  | { k: "write" }
+  | { k: "reading" }
+  | { k: "confirm"; read: StoryRead; demo: boolean }
+  | { k: "result"; read: StoryRead; result: HybridResult }
+  | { k: "error"; error: ReadError };
+
+const toMin = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
+
+async function sendStory(text: string, p: Profile): Promise<ReadResponse<StoryRead>> {
+  try {
+    const res = await fetch("/api/read-story", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text, age_band: p.age_band, state: p.state, also_states: p.also_states, school_in_session: p.school_in_session }),
+    });
+    return (await res.json()) as ReadResponse<StoryRead>;
+  } catch {
+    return { ok: false, error: "server" };
+  }
+}
+
+/** Free-text story → AI pulls out facts + proposes rules → the person confirms → code checks each proposal. */
+export function StoryView({ lang }: { lang: Lang }) {
+  const d = t(lang);
+  const s = d.story;
+  const hydrated = useHydrated();
+  const profile = useProfile();
+  const [text, setText] = useState("");
+  const [phase, setPhase] = useState<Phase>({ k: "write" });
+
+  if (!hydrated) return <div className="skeleton" aria-hidden="true" style={{ height: 200 }} />;
+
+  const head = (
+    <div className="page-head">
+      <h1 className="h1">{s.title}</h1>
+      <p className="read">{s.lead}</p>
+    </div>
+  );
+
+  if (!profile) {
+    return (
+      <div className="stack-20">
+        {head}
+        <div className="tint stack-12">
+          <p className="h3">{s.needProfile}</p>
+          <Link className="btn btn-ink" href={href(lang, "/start")}>{d.shifts.setProfile}</Link>
+        </div>
+      </div>
+    );
+  }
+
+  const submit = async () => {
+    setPhase({ k: "reading" });
+    const res = await sendStory(text, profile);
+    if (!res.ok) return setPhase({ k: "error", error: res.error });
+    setPhase({ k: "confirm", read: res.data, demo: res.demo });
+  };
+
+  const clock = (v: string) => fmtClock(toMin(v), lang);
+  const shiftLine = (x: StoryShift) => {
+    const parts: string[] = [x.weekday ? s.days[x.weekday] : s.aDay];
+    const q = (k: string) => (k === "before" ? `${s.before} ` : k === "after" ? `${s.after} ` : k === "about" ? `${s.about} ` : "");
+    if (x.start) parts.push(`${s.starts} ${q(x.start_q)}${clock(x.start)}`);
+    if (x.end) parts.push(`${s.ends} ${q(x.end_q)}${clock(x.end)}`);
+    if (x.hours !== null) parts.push(s.hours(String(x.hours), x.hours_q === "more_than"));
+    if (x.school_day !== null) parts.push(x.school_day ? s.schoolDay : s.noSchoolDay);
+    return parts.join(" · ");
+  };
+
+  const restart = () => setPhase({ k: "write" });
+  const typeLink = <Link className="btn btn-white" href={href(lang, "/shifts")}>{s.typeInstead}</Link>;
+
+  if (phase.k === "confirm" || phase.k === "result") {
+    const read = phase.read;
+    const empty = read.shifts.length === 0 && read.week_hours === null && read.tasks.length === 0;
+    const facts = (
+      <div className="tint stack-12">
+        <h2 className="h3">{s.understood}</h2>
+        {empty ? <p>{s.nothingRead}</p> : (
+          <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>
+            {read.shifts.map((x, i) => <li key={i}>{shiftLine(x)}</li>)}
+            {read.week_hours !== null && <li>{s.weekHours(String(read.week_hours), read.week_hours_q === "more_than")}</li>}
+            {read.tasks.length > 0 && <li>{s.tasksLabel}: {read.tasks.map((k) => d.tasks[k]).join(", ")}</li>}
+            {read.other_tasks.length > 0 && <li>{s.otherLabel}: {read.other_tasks.join(", ")}</li>}
+          </ul>
+        )}
+        {phase.k === "confirm" && phase.demo && <p className="small muted">{d.camera.demo}</p>}
+        {phase.k === "confirm" && <p className="small muted">{s.understoodHint}</p>}
+      </div>
+    );
+
+    if (phase.k === "confirm") {
+      return (
+        <div className="stack-20">
+          {head}
+          {facts}
+          <div className="btn-row row-lg">
+            {!empty && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(profile, read) })}>{s.confirm}</button>}
+            {typeLink}
+            <button className="btn btn-ghost" onClick={restart}>{s.again}</button>
+          </div>
+        </div>
+      );
+    }
+
+    const r = phase.result;
+    const found = [...r.verified, ...r.codeFound];
+    return (
+      <div className="stack-20">
+        {head}
+        {facts}
+        <section className="stack-12" aria-labelledby="story-results">
+          <h2 className="h2" id="story-results">{s.resultsTitle}</h2>
+          {found.length === 0 && r.ask.length === 0 && <p className="read">{s.noneFound}</p>}
+          {r.verified.map((f) => <FindingBlock key={f.rule_id} f={f} lang={lang} chip />)}
+          {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
+          {r.codeFound.map((f) => <FindingBlock key={f.rule_id} f={f} lang={lang} chip />)}
+        </section>
+        {r.ask.length > 0 && (
+          <section className="stack-12" aria-labelledby="story-ask">
+            <h2 className="h2" id="story-ask">{s.askTitle}</h2>
+            <p className="read">{s.askLead}</p>
+            {r.ask.map((a) => (
+              <div key={a.rule_id} className="finding fill-cant_tell stack">
+                <p className="what">{lang === "en" ? a.question : a.question_es}</p>
+                <p className="small">{lang === "en" ? a.rule_words : a.rule_words_es}</p>
+                <p className="small muted">{s.because} “{a.relied_on}”</p>
+                <a className="small" href={a.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
+              </div>
+            ))}
+          </section>
+        )}
+        <p className="small muted read">{s.howItWorks}</p>
+        <p className="small muted read">{d.disclaimer}</p>
+        <div className="btn-row row-lg">
+          <Link className="btn btn-ink" href={href(lang, "/shifts")}>{s.addShifts}</Link>
+          <button className="btn btn-ghost" onClick={restart}>{s.again}</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="stack-20">
+      {head}
+      <div className="field">
+        <label htmlFor="story">{s.label}</label>
+        <textarea
+          id="story" className="input" rows={5} maxLength={STORY_MAX_CHARS} value={text}
+          placeholder={s.placeholder} onChange={(e) => setText(e.target.value)} disabled={phase.k === "reading"}
+        />
+        <p className="small muted">{s.thrownAway}</p>
+      </div>
+      {phase.k === "error" && (
+        <div className="tint stack" role="alert">
+          <p>{phase.error === "unreadable" ? s.unreadable : phase.error === "daily_cap" ? d.camera.dailyCap : d.camera.error}</p>
+        </div>
+      )}
+      <div className="btn-row row-lg">
+        <button className="btn btn-ink" onClick={submit} disabled={phase.k === "reading" || text.trim().length < 5}>
+          {phase.k === "reading" ? s.reading : s.read}
+        </button>
+        {typeLink}
+      </div>
+      <p className="small muted read">{s.howItWorks}</p>
+    </div>
+  );
+}

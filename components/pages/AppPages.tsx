@@ -8,6 +8,7 @@ import { SnapFlow } from "./SnapFlow";
 import { PaystubView } from "./PaystubView";
 import { ActView } from "./ActView";
 import { NearMe } from "./NearMe";
+import { StoryView } from "./StoryView";
 
 interface PageProps { lang: Lang }
 
@@ -19,6 +20,9 @@ export function ShiftsPage({ lang }: PageProps) {
 }
 export function CheckPage({ lang }: PageProps) {
   return <PageBody lang={lang} path="/shifts/check"><SnapFlow lang={lang} /></PageBody>;
+}
+export function StoryPage({ lang }: PageProps) {
+  return <PageBody lang={lang} path="/story"><StoryView lang={lang} /></PageBody>;
 }
 export function PaystubPage({ lang }: PageProps) {
   return <PageBody lang={lang} path="/paystub" wide><PaystubView lang={lang} /></PageBody>;

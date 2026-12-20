@@ -56,6 +56,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
         <button className="btn btn-ink" onClick={() => setAdding(true)}><Plus />{d.shifts.add}</button>
       )}
       <Link className="btn btn-white" href={href(lang, "/shifts/check")}><Camera />{d.shifts.snap}</Link>
+      <Link className="btn btn-white" href={href(lang, "/story")}>{d.shifts.story}</Link>
       {!isSample && <button className="btn btn-ghost" onClick={loadSample}>{d.shifts.trySample}</button>}
       {shifts.length > 0 && (
         <button className="btn btn-ghost" onClick={() => (isSample ? clearAll() : saveShifts([]))}>
