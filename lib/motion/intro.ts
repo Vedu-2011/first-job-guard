@@ -44,7 +44,7 @@ export function heroIntro(splits: SplitText[]) {
 
   const num = q(".hero [data-count]");
   const count = num ? countUp(num, { duration: 1.0, locale: "en-US" }) : null;
-  if (count) tl.add(count, base + 0.7);
+  if (count) tl.add(count, base + 0.45); // counts from the moment it appears, never sits at 0
 
   const holes = q(".hero [data-intro='holes']");
   if (holes) {
