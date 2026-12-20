@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
     "sync:rules": "node scripts/sync-rules.mjs",
-    "build:data": "node scripts/build-public-data.mjs"
+    "build:data": "node scripts/build-public-data.mjs",
+    "build:ext": "node scripts/build-extension.mjs",
+    "e2e:ext": "EXT_TEST=1 node scripts/build-extension.mjs && playwright test -c playwright.extension.config.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

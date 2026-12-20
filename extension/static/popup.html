@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Job Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <img src="icons/icon-32.png" width="28" height="28" alt="">
+      <span class="brand">First Job Guard</span>
+      <button id="lang" class="lang" type="button">Español</button>
+    </header>
+    <h1 id="title">Is this job OK for my age?</h1>
+    <div class="form">
+      <label class="field"><span id="age-label">My age</span><select id="age"></select></label>
+      <label class="field"><span id="state-label">My state</span><select id="state"></select></label>
+      <label class="check"><input id="school" type="checkbox"> <span id="school-label">School is in session</span></label>
+    </div>
+    <button id="check" class="btn btn-vest" type="button">Check this listing</button>
+    <p id="status" class="status" role="status" hidden></p>
+    <details id="paste">
+      <summary id="paste-toggle">Or paste the job text</summary>
+      <label class="field"><span id="paste-label">Job listing text</span><textarea id="paste-text" rows="5"></textarea></label>
+      <button id="check-pasted" class="btn btn-white" type="button">Check pasted text</button>
+    </details>
+    <section id="result" class="result" aria-live="polite" hidden></section>
+    <p id="privacy" class="privacy">Runs in your browser. Nothing is sent anywhere. Information, not legal advice.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

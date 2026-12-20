@@ -1,0 +1,204 @@
+import type { Finding, Profile, ShiftInput, Task, Verdict } from "@/lib/schema";
+import { checkShifts, worstOf } from "@/lib/rules";
+import { allRulesFor } from "@/lib/rules/live/engine";
+import { fmtClock, fmtDate, type Lang } from "@/lib/rules/format";
+import { TASK_TO_RULE_TAGS } from "@/lib/rules/live/adapt";
+import { t } from "@/lib/i18n";
+import type { ListingFacts, TimeRange } from "./read";
+
+/**
+ * Checks what a job listing says against the SAME rules the site uses (lib/rules: federal + the person's state).
+ * The listing has no dates, so each shift time is checked on an example school day (or summer weekday) and an example Saturday.
+ * Code decides every verdict; nothing here calls AI or the network.
+ */
+
+export type Topic = "task" | "time" | "week" | "late" | "vague" | "profile";
+
+export interface ListingItem {
+  rule_id: string;
+  verdict: Verdict;
+  topic: Topic;
+  text: Record<Lang, string>;
+  why: Record<Lang, string>;
+  cite: string;
+  url: string;
+  /** Short words copied from the official page (from the rule file), when the item comes from one rule. */
+  quote: string | null;
+  /** Listing tasks this item is about (task items only). */
+  tasks?: Task[];
+  /** Listing time range for time items, e.g. "4pm-11pm". */
+  range?: string;
+  /** For time and week items: what kind of limit, the example day, and the numbers (hours, or minutes after midnight). */
+  fact?: { kind: string; day: DayKey | "week"; actual: number | null; limit: number | null };
+}
+
+export type DayKey = "weekday" | "summer" | "saturday";
+
+export interface ListingResult {
+  verdict: Verdict;
+  items: ListingItem[];
+  facts: ListingFacts;
+  /** The job asks for an age older than the person (not a law issue, shown as a note). */
+  asks_older: number | null;
+}
+
+// Example dates: a school week in January 2027 and a summer week in July 2027 (no holidays on these days).
+const DAYS = {
+  school: { weekday: "2027-01-12", saturday: "2027-01-16", weekStart: "2027-01-11" },
+  summer: { weekday: "2027-07-13", saturday: "2027-07-17", weekStart: "2027-07-12" },
+} as const;
+
+const LOW_AGE: Record<Profile["age_band"], number> = { "under-14": 13, "14-15": 14, "16-17": 16, "18+": 18 };
+const TIME_KINDS = new Set(["time_window", "daily_hours", "work_plus_school", "school_hours"]);
+const hhmm = (min: number) => `${String(Math.floor((min % 1440) / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+
+const DAY_WORDS: Record<DayKey, Record<Lang, string>> = {
+  weekday: { en: "a school day", es: "un día de escuela" },
+  summer: { en: "a summer weekday", es: "un día entre semana en verano" },
+  saturday: { en: "a Saturday", es: "un sábado" },
+};
+
+/** "On Tue, Jan 12 your shift…" → "On a school day your shift…" (the listing has no real dates). */
+export function undate(s: string, date: string, label: Record<Lang, string>, lang: Lang): string {
+  const d = fmtDate(date, lang);
+  if (lang === "es") {
+    return s.replaceAll(`El ${d}`, `En ${label.es}`).replaceAll(`el ${d}`, `en ${label.es}`).replaceAll(`del ${d}`, `de ${label.es}`).replaceAll(d, label.es);
+  }
+  return s.replaceAll(d, label.en);
+}
+
+function quoteFor(state: string, ruleId: string): string | null {
+  return allRulesFor(state).find((r) => r.id === ruleId)?.quote ?? null;
+}
+
+function toItem(f: Finding, topic: Topic, state: string, day?: { date: string; label: Record<Lang, string> }, extra?: Partial<ListingItem>): ListingItem {
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const fix = (s: string, lang: Lang) => (day ? cap(undate(s, day.date, day.label, lang)) : s);
+  return {
+    rule_id: f.rule_id, verdict: f.verdict, topic,
+    text: { en: fix(f.plain_words, "en"), es: fix(f.plain_words_es, "es") },
+    why: { en: f.why, es: f.why_es },
+    cite: f.cite, url: f.source_url, quote: quoteFor(state, f.rule_id), ...extra,
+  };
+}
+
+const realFindings = (fs: Finding[]) => fs.filter((f) => f.verdict !== "ok");
+
+function checkTimes(profile: Profile, r: TimeRange): ListingItem[] {
+  const days = profile.school_in_session ? DAYS.school : DAYS.summer;
+  const out: ListingItem[] = [];
+  const weekdayKey = profile.school_in_session ? ("weekday" as const) : ("summer" as const);
+  const plan: [string, DayKey][] = [];
+  if (r.days !== "weekend") plan.push([days.weekday, weekdayKey]);
+  if (r.days !== "weekday") plan.push([days.saturday, "saturday"]);
+  for (const [date, key] of plan) {
+    const shift: ShiftInput = { id: "t", date, start: hhmm(r.start), end: hhmm(r.end), break_min: 0, tasks: [] };
+    const res = checkShifts(profile, [shift]);
+    for (const f of realFindings(res.findings)) {
+      if (!TIME_KINDS.has(f.evidence.kind ?? "")) continue;
+      const num = (v: unknown) => (typeof v === "number" ? v : null);
+      const fact = { kind: f.evidence.kind ?? "", day: key, actual: num(f.evidence.actual), limit: num(f.evidence.limit) };
+      out.push(toItem(f, "time", profile.state, { date, label: DAY_WORDS[key] }, { range: r.text, fact }));
+    }
+  }
+  return out;
+}
+
+/** Weekly hours spread evenly over 7 days; only the weekly total is kept from this made-up week. */
+function checkWeek(profile: Profile, hours: number): ListingItem[] {
+  const days = profile.school_in_session ? DAYS.school : DAYS.summer;
+  const perDay = Math.round((hours * 60) / 7);
+  const [y, m, d] = days.weekStart.split("-").map(Number);
+  const shifts: ShiftInput[] = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10);
+    const start = i < 5 ? 16 * 60 : 10 * 60;
+    return { id: `w${i}`, date, start: hhmm(start), end: hhmm(start + perDay), break_min: 0, tasks: [] };
+  });
+  const res = checkShifts(profile, shifts);
+  const weekLabel = { en: "a week like this", es: "una semana así" };
+  return realFindings(res.findings).filter((f) => f.evidence.kind === "weekly_hours").map((f) => {
+    const item = toItem(f, "week", profile.state, { date: days.weekStart, label: weekLabel });
+    const limit = typeof f.evidence.limit === "number" ? f.evidence.limit : null;
+    return {
+      ...item,
+      fact: { kind: "weekly_hours", day: "week" as const, actual: hours, limit },
+      text: {
+        en: `The listing says up to ${hours} hours a week. The limit for your age is ${f.evidence.limit} hours in a week.`,
+        es: `El anuncio dice hasta ${hours} horas por semana. El límite para tu edad es ${f.evidence.limit} horas por semana.`,
+      },
+    };
+  });
+}
+
+/** One example Saturday shift with every task the listing names; task findings and the profile notes come from it. */
+function checkTasks(profile: Profile, tasks: Task[]): { items: ListingItem[]; notes: ListingItem[] } {
+  const days = profile.school_in_session ? DAYS.school : DAYS.summer;
+  const date = days.saturday;
+  const res = checkShifts(profile, [{ id: "k", date, start: "10:00", end: "12:00", break_min: 0, tasks }]);
+  const items = realFindings(res.findings).filter((f) => f.evidence.kind === "task").map((f) => {
+    const item = toItem(f, "task", profile.state, { date, label: DAY_WORDS.saturday });
+    const ruleTask = (allRulesFor(profile.state).find((r) => r.id === f.rule_id)?.check as { task?: string } | undefined)?.task;
+    // The 14–15 "some cooking" can't-tell comes from the grill/fryer tag, which has no rule tag of its own.
+    const cooking = ruleTask === "baking_and_most_cooking" && f.verdict === "cant_tell" && tasks.includes("cooking_grill_fryer");
+    const named = cooking ? (["cooking_grill_fryer"] as Task[]) : tasks.filter((k) => ruleTask !== undefined && TASK_TO_RULE_TAGS[k].includes(ruleTask));
+    if (!named.length) return item;
+    const list = (lang: Lang) => named.map((k) => t(lang).tasks[k].toLowerCase()).join(", ");
+    const text = f.verdict === "may_break"
+      ? { en: `The listing mentions: ${list("en")}. That may not be allowed at your age.`, es: `El anuncio menciona: ${list("es")}. Puede que no esté permitido a tu edad.` }
+      : { en: `The listing mentions: ${list("en")}. Some of this is allowed at your age and some isn't.`, es: `El anuncio menciona: ${list("es")}. Una parte está permitida a tu edad y otra no.` };
+    return { ...item, text, tasks: named };
+  });
+  const notes = res.notes.filter((n) => n.verdict !== "ok").map((n) => toItem(n, "profile", profile.state));
+  return { items, notes };
+}
+
+function lateItem(profile: Profile, words: string[]): ListingItem {
+  const url = allRulesFor(profile.state).find((r) => (r.check as { type?: string }).type === "time_window")?.url
+    ?? "https://www.dol.gov/agencies/whd/child-labor";
+  const list = words.join(", ");
+  return {
+    verdict: "cant_tell", topic: "late",
+    text: { en: `The listing mentions “${list}” but shows no clock times.`, es: `El anuncio menciona “${list}” pero no muestra horas.` },
+    why: {
+      en: "Teens have limits on how late they can work. Ask what time these shifts end, then check them here.",
+      es: "Los menores tienen límites de qué tan tarde pueden trabajar. Pregunta a qué hora terminan estos turnos y revísalos aquí.",
+    },
+    rule_id: "listing.late_words", cite: "", url, quote: null,
+  };
+}
+
+const VAGUE: ListingItem = {
+  rule_id: "listing.vague", verdict: "cant_tell", topic: "vague",
+  text: {
+    en: "The listing doesn't name tasks or shift times I can check.",
+    es: "El anuncio no nombra tareas ni horarios que yo pueda revisar.",
+  },
+  why: {
+    en: "Ask what you would do and what hours you would work. Then check again or log the shifts in the app.",
+    es: "Pregunta qué harías y en qué horario. Luego revisa otra vez o anota los turnos en la app.",
+  },
+  cite: "", url: "https://www.dol.gov/agencies/whd/child-labor", quote: null,
+};
+
+const itemKey = (i: ListingItem) => `${i.rule_id}|${i.topic}|${i.verdict}|${i.text.en}`;
+
+export function checkListing(facts: ListingFacts, profile: Profile): ListingResult {
+  const tasks = facts.tasks.filter((t) => t !== "other");
+  const { items: taskItems, notes } = checkTasks(profile, tasks);
+  const youth = profile.age_band !== "18+";
+  const items: ListingItem[] = [...taskItems];
+  for (const r of facts.ranges) items.push(...checkTimes(profile, r));
+  if (facts.weekly_hours !== null) items.push(...checkWeek(profile, facts.weekly_hours));
+  if (youth && facts.ranges.length === 0 && facts.late_words.length > 0) items.push(lateItem(profile, facts.late_words));
+  const nothingToCheck = tasks.length === 0 && facts.ranges.length === 0 && facts.weekly_hours === null && facts.late_words.length === 0;
+  if (nothingToCheck) items.push(VAGUE);
+  items.push(...notes);
+  const unique = [...new Map(items.map((i) => [itemKey(i), i])).values()];
+  const order: Record<Verdict, number> = { may_break: 0, cant_tell: 1, ok: 2 };
+  unique.sort((a, b) => order[a.verdict] - order[b.verdict]);
+  const asks = facts.min_age !== null && facts.min_age > LOW_AGE[profile.age_band] ? facts.min_age : null;
+  return { verdict: worstOf(unique.map((i) => i.verdict)), items: unique, facts, asks_older: asks };
+}
+
+/** "4:00 PM–11:00 PM" for showing a range the listing named. */
+export const rangeLabel = (r: TimeRange, lang: Lang) => `${fmtClock(r.start, lang)}–${fmtClock(r.end, lang)}`;

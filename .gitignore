@@ -13,3 +13,7 @@ test-results/
 .DS_Store
 .vercel
 .claude/worktrees/
+
+# Chrome extension build output (the zip in public/extension is committed)
+/extension/dist/
+/extension/dist-test/

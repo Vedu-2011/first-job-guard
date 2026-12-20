@@ -1,0 +1,51 @@
+import type { Lang } from "@/lib/rules/format";
+
+/** Popup words, English + Spanish. Plain, short, 6th-grade. */
+export const S = {
+  en: {
+    title: "Is this job OK for my age?",
+    age: "My age", state: "My state", pickState: "Pick your state", school: "School is in session",
+    ages: { "under-14": "13 or younger", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
+    check: "Check this listing", checking: "Reading the page…",
+    paste: "Or paste the job text", pasteLabel: "Job listing text", checkPasted: "Check pasted text",
+    cantRead: "I can't read this page. Open a job listing, or paste the job text below.",
+    tooShort: "I didn't find job text on this page. Open the listing itself, select the job text, or paste it below.",
+    verdict: { ok: "Looks OK", may_break: "May break a rule", cant_tell: "Can't tell" },
+    lead: {
+      ok: "Nothing in this listing is outside the rules for your age that I checked.",
+      may_break: "Something in this listing may not be allowed at your age.",
+      cant_tell: "The listing doesn't say enough for me to check.",
+    },
+    found: "What I found in the listing", tasks: "Tasks", times: "Shift times", week: "Hours a week", none: "none named",
+    weekday: "weekdays", weekend: "weekends", any: "any day",
+    asksOlder: (n: number) => `This job asks for age ${n} or older.`,
+    quote: "The rule says", source: "Official source", readOn: "read",
+    draft: "Draft my questions for the employer",
+    adult: "At 18 or older, child labor hour and task limits don't apply. Pay rules still do.",
+    privacy: "Runs in your browser. Nothing is sent anywhere. Information, not legal advice.",
+    lang: "Español", langLabel: "Ver en español",
+  },
+  es: {
+    title: "¿Este trabajo está bien para mi edad?",
+    age: "Mi edad", state: "Mi estado", pickState: "Elige tu estado", school: "Hay clases ahora",
+    ages: { "under-14": "13 o menos", "14-15": "14 o 15", "16-17": "16 o 17", "18+": "18 o más" },
+    check: "Revisar este anuncio", checking: "Leyendo la página…",
+    paste: "O pega el texto del trabajo", pasteLabel: "Texto del anuncio", checkPasted: "Revisar el texto",
+    cantRead: "No puedo leer esta página. Abre un anuncio de trabajo o pega el texto abajo.",
+    tooShort: "No encontré texto de trabajo en esta página. Abre el anuncio, selecciona el texto o pégalo abajo.",
+    verdict: { ok: "Parece bien", may_break: "Puede romper una regla", cant_tell: "No se puede saber" },
+    lead: {
+      ok: "Nada de lo que revisé en este anuncio está fuera de las reglas para tu edad.",
+      may_break: "Algo en este anuncio puede no estar permitido a tu edad.",
+      cant_tell: "El anuncio no dice lo suficiente para revisarlo.",
+    },
+    found: "Lo que encontré en el anuncio", tasks: "Tareas", times: "Horarios", week: "Horas por semana", none: "no dice",
+    weekday: "entre semana", weekend: "fines de semana", any: "cualquier día",
+    asksOlder: (n: number) => `Este trabajo pide ${n} años o más.`,
+    quote: "La regla dice", source: "Fuente oficial", readOn: "leída",
+    draft: "Escribir mis preguntas para el empleador",
+    adult: "A los 18 o más, los límites de horas y tareas para menores no aplican. Las reglas de pago sí.",
+    privacy: "Funciona en tu navegador. No se envía nada. Es información, no consejo legal.",
+    lang: "English", langLabel: "View in English",
+  },
+} satisfies Record<Lang, unknown>;
