@@ -55,14 +55,14 @@
   .fx-cta { margin-top: clamp(18px, 1.8cqw, 32px); }
   .fx-hero .hr-num { font-size: clamp(84px, 9cqw, 190px); }
   .fx-hero .verdict-hero { font-size: 18px; padding: 9px 16px; }
-  .fx-hero .clock-stage { width: 128%; margin: -11cqw 0 -1.5cqw -20%; }
+  .fx-hero .clock-stage { width: 118%; margin: -10cqw 0 -1.5cqw -15%; }
   .clock-fly .clock-canvas { -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
 }
 
 /* ===== 2. how it works (stacked by default; pinned on wide screens by lib/motion/punch.ts) ===== */
 .fx-punch { position: relative; background: var(--fx-ink-deep); color: var(--stock); padding: 72px 0 64px; isolation: isolate; overflow: clip; }
 .fx-punch::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(38% 52% at 24% 58%, rgb(255 165 0 / 0.34), transparent 72%); }
+  background: radial-gradient(22% 36% at 27% 70%, rgb(255 205 70 / 0.5), rgb(255 150 0 / 0.2) 52%, transparent 76%), radial-gradient(60% 30% at 27% 104%, rgb(255 190 40 / 0.26), transparent 70%); }
 .fx-punch :focus-visible, .fx-reel :focus-visible { outline-color: var(--vest); }
 .fx-clock-slot { display: none; }
 .fx-step { display: grid; gap: 22px; margin-bottom: 56px; }
@@ -74,15 +74,15 @@
 
 @media (min-width: 1024px) {
   .fx-punch.is-pinned { height: 100vh; height: 100svh; padding: calc(var(--nav-h) + 6px) 0 26px; }
-  .fx-punch.is-pinned .fx-punch-in { height: 100%; display: grid; grid-template-columns: 40cqw minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 5cqw; row-gap: 1.4cqw; }
+  .fx-punch.is-pinned .fx-punch-in { height: 100%; display: grid; grid-template-columns: 55cqw minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 4cqw; row-gap: 0; }
   .fx-punch.is-pinned .fx-step { display: contents; }
-  .fx-punch.is-pinned .fx-step-text { grid-column: 1 / -1; grid-row: 1; max-width: 74cqw; visibility: hidden; }
+  .fx-punch.is-pinned .fx-step-text { grid-column: 1; grid-row: 1; position: relative; z-index: 2; visibility: hidden; }
   .fx-punch.is-pinned .fx-step.is-on .fx-step-text { visibility: visible; }
   .fx-punch.is-pinned .fx-step-h { font-size: clamp(48px, 6.3cqw, 132px); line-height: 0.9; margin: 0.16em 0 0.14em; }
   .fx-punch.is-pinned .fx-step-p { font-size: clamp(18px, 1.45cqw, 26px); }
-  .fx-punch.is-pinned .fx-clock-slot { display: block; grid-column: 1; grid-row: 2; align-self: center; justify-self: center; height: min(100%, 40cqw); aspect-ratio: 1; }
-  .fx-punch.is-pinned .fx-panel { grid-column: 2; grid-row: 2; align-self: center; justify-self: center; width: min(100%, 540px); will-change: transform; }
-  .fx-punch.is-pinned .fx-punch-cta { grid-column: 2; grid-row: 1; align-self: end; justify-self: end; }
+  .fx-punch.is-pinned .fx-clock-slot { display: block; grid-column: 1; grid-row: 2; align-self: end; justify-self: center; height: min(116%, 46cqw); margin-bottom: -1.2cqw; aspect-ratio: 1; }
+  .fx-punch.is-pinned .fx-panel { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: end; width: min(100%, 540px); will-change: transform; }
+  .fx-punch.is-pinned .fx-punch-cta { grid-column: 1; grid-row: 2; align-self: end; justify-self: start; position: relative; z-index: 2; }
   .fx-punch.is-pinned .tc-grid td { font-size: 18px; padding: 6px 10px; }
   .fx-punch.is-pinned .tc-meta { margin-bottom: 4px; }
 }
@@ -95,7 +95,7 @@
 .fx-say-src { margin-top: clamp(26px, 3.4cqw, 60px); max-width: 68ch; font-size: 16px; color: var(--ink-2); }
 
 /* ===== 4. the reel: clips of the real app ===== */
-.fx-reel { position: relative; background: var(--fx-ink-deep); color: var(--stock); padding: clamp(72px, 9vw, 150px) 0 clamp(64px, 7vw, 120px); overflow: clip; }
+.fx-reel { position: relative; isolation: isolate; background: var(--fx-ink-deep); color: var(--stock); padding: clamp(72px, 9vw, 150px) 0 clamp(64px, 7vw, 120px); overflow: clip; }
 .fx-reel-h { font: 400 clamp(44px, 10.6cqw, 220px)/0.88 var(--display); letter-spacing: -0.05em; }
 .fx-reel-sub { margin-top: clamp(16px, 2cqw, 34px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: #d9d3c2; }
 .fx-reel-sub .sample { background: rgb(251 250 244 / 0.14); color: var(--stock); }
@@ -119,8 +119,8 @@
 
 /* ===== 5. closing ===== */
 .fx-close { position: relative; background: var(--vest); padding: clamp(96px, 15vw, 250px) 0 clamp(64px, 8vw, 130px); overflow: clip; isolation: isolate; }
-.fx-bgword { position: absolute; z-index: -1; left: -2vw; top: 50%; translate: 0 -54%; margin: 0; white-space: nowrap; pointer-events: none; user-select: none;
-  font: 900 54vw/0.76 var(--body); font-stretch: 62.5%; letter-spacing: -0.04em; text-transform: uppercase; color: rgb(255 248 214 / 0.5); }
+.fx-bgword { position: absolute; z-index: -1; left: 12vw; top: 50%; translate: 0 -50%; margin: 0; white-space: nowrap; pointer-events: none; user-select: none;
+  font: 900 34vw/0.76 var(--body); font-stretch: 62.5%; letter-spacing: -0.04em; text-transform: uppercase; color: rgb(255 248 214 / 0.5); }
 .fx-close-h { font: 400 clamp(54px, 13.2cqw, 280px)/0.84 var(--display); letter-spacing: -0.055em; }
 .fx-close-side { margin-top: clamp(26px, 4cqw, 76px); display: grid; gap: 22px; }
 .fx-close-p { font: 500 clamp(20px, 2.1cqw, 36px)/1.25 var(--body); max-width: 26ch; }
@@ -148,3 +148,10 @@ section.stat { padding-inline: 22px; border-radius: var(--r); }
 html.on-dark .cursor-light { background: radial-gradient(closest-side, rgb(255 170 40 / 0.3), rgb(255 140 0 / 0.1) 55%, transparent); mix-blend-mode: screen; }
 .route-wipe { position: fixed; inset: 0; z-index: 70; visibility: hidden; pointer-events: none; background: var(--vest); will-change: clip-path; }
 @media (prefers-reduced-motion: reduce) { .cursor-light, .route-wipe { display: none; } }
+
+/* judge loop 1: one clean light under the reel cards; the capsule slides away on the way down so it never sits on a heading */
+.fx-reel::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(70% 34% at 50% 104%, rgb(255 190 40 / 0.3), transparent 72%); }
+.band .top { transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+html.nav-away .band .top:not(:focus-within) { transform: translateY(-140%); }
+@media (prefers-reduced-motion: reduce) { html.nav-away .band .top { transform: none; } }

@@ -28,10 +28,13 @@ await page.waitForTimeout(INTRO_MS / 2 - 500);
 
 const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
 const scrollMs = SECONDS * 1000 - INTRO_MS - 600;
-const steps = Math.floor(scrollMs / STEP_MS);
-const perStep = total / steps;
-for (let i = 0; i < steps; i++) {
-  await page.mouse.wheel(0, perStep);
+// time-based: each wheel call takes a different time, so send whatever distance is due by now
+const start = Date.now();
+let sent = 0;
+while (sent < total) {
+  const due = Math.min(total, (total * (Date.now() - start)) / scrollMs);
+  await page.mouse.wheel(0, due - sent);
+  sent = due;
   await page.waitForTimeout(STEP_MS);
 }
 await page.waitForTimeout(600);

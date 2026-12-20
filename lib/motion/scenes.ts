@@ -19,7 +19,7 @@ const T = {
   end: 3.5,
 } as const;
 const PIN_SCREENS = 3.2; // scroll length of the pinned scene, in screen heights
-const STEP_SWAP_SECONDS = 0.55;
+const STEP_SWAP_SECONDS = 0.4;
 
 function splitWordsFill(el: HTMLElement, splits: SplitText[], dim: string): HTMLElement[] {
   const s = SplitText.create(el, { type: "words", wordsClass: "w", aria: "none" });
@@ -72,7 +72,7 @@ export function punchScene(sec: HTMLElement): () => void {
     active = i;
     steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
     const text = texts[i];
-    if (text) gsap.fromTo(text.children, { yPercent: 46, filter: "blur(12px)" },
+    if (text) gsap.fromTo(text.children, { yPercent: 46, filter: "blur(6px)" },
       { yPercent: 0, filter: "blur(0px)", duration: STEP_SWAP_SECONDS, ease: EASE.out, stagger: 0.06, overwrite: true, clearProps: "filter,transform" });
   };
   setActive(0);
@@ -91,19 +91,21 @@ export function punchScene(sec: HTMLElement): () => void {
     .to(clockState, { sweep: 1, duration: 1.1, ease: "power2.inOut" }, T.punch + 0.55);
   // the on-screen time card shrinks toward the clock's slot while the 3D card drops in
   if (cardPanel) {
-    tl.to(cardPanel, { xPercent: -112, yPercent: -34, scale: 0.12, rotate: -10, duration: 0.7, ease: "power2.in" }, T.punch)
+    tl.to(cardPanel, { xPercent: -125, yPercent: -4, scale: 0.12, rotate: -10, duration: 0.7, ease: "power2.in" }, T.punch)
       .set(cardPanel, { visibility: "hidden" }, T.punch + 0.7);
   }
   if (resultPanel) {
     tl.set(resultPanel, { visibility: "visible" }, T.result)
-      .fromTo(resultPanel, { xPercent: -95, scale: 0.3, rotate: -9, clipPath: "inset(40% 40% 40% 40% round 60px)" },
-        { xPercent: 0, scale: 1, rotate: 0, clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 0.8, ease: "power3.out" }, T.result)
+      .fromTo(resultPanel, { xPercent: -110, yPercent: 6, scale: 0.3, rotate: -9, clipPath: "inset(40% 40% 40% 40% round 60px)" },
+        { xPercent: 0, yPercent: 0, scale: 1, rotate: 0, clipPath: "inset(0% 0% 0% 0% round 20px)", duration: 0.8, ease: "power3.out" }, T.result)
       .to(resultPanel, { yPercent: -150, rotate: 4, scale: 0.9, duration: 0.7, ease: "power2.in" }, T.message);
   }
   if (messagePanel) {
     tl.set(messagePanel, { visibility: "visible" }, T.message)
       .fromTo(messagePanel, { yPercent: 150, rotate: 5 }, { yPercent: 0, rotate: 0, duration: 0.75, ease: "power3.out" }, T.message + 0.1);
   }
+  // step 3: the clock turns back to face you while the message comes up
+  tl.to(clockState, { turn: 0.25, duration: 0.8, ease: "power1.inOut" }, T.message);
   tl.to({}, { duration: 0.01 }, T.end);
 
   const bridge = clockBridge(sec);
@@ -173,7 +175,7 @@ export function backgroundWord(): void {
   const gsap = setupGsap();
   document.querySelectorAll<HTMLElement>("[data-bgword]").forEach((el) => {
     const sec = el.closest("section") ?? el;
-    gsap.fromTo(el, { xPercent: 14 }, { xPercent: -22, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.6 } });
+    gsap.fromTo(el, { xPercent: 8 }, { xPercent: -10, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: 0.6 } });
   });
 }
 
@@ -186,6 +188,7 @@ export function sheetTops(): void {
   });
 }
 
+const NAV_AWAY_AFTER = 240; // px scrolled before the capsule may slide away
 const NAV_LINE = 60; // px from the top: where the floating capsule sits
 
 /** While a dark scene is under the floating capsule, <html> gets `on-dark` (the capsule turns light and the edge glow
@@ -195,11 +198,16 @@ export function darkNav(): () => void {
   const root = document.documentElement;
   const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-dark], footer.site")).map((el) =>
     ScrollTrigger.create({
-      trigger: el, start: `top ${NAV_LINE}px`, end: `bottom ${NAV_LINE}px`,
+      // a pinned scene sits inside a pin-spacer: measure that, so the trigger lasts for the whole pin
+      trigger: el.parentElement?.classList.contains("pin-spacer") ? el.parentElement : el, start: `top ${NAV_LINE}px`, end: `bottom ${NAV_LINE}px`,
       onToggle: (self) => {
         if (self.isActive) under.add(el); else under.delete(el);
         root.classList.toggle("on-dark", under.size > 0);
       },
     }));
-  return () => { triggers.forEach((t) => t.kill()); root.classList.remove("on-dark"); };
+  // the capsule slides away while you scroll down and comes back as soon as you scroll up
+  const away = ScrollTrigger.create({ start: NAV_AWAY_AFTER, end: "max",
+    onUpdate: (self) => root.classList.toggle("nav-away", self.direction === 1),
+    onLeaveBack: () => root.classList.remove("nav-away") });
+  return () => { triggers.forEach((t) => t.kill()); away.kill(); root.classList.remove("on-dark", "nav-away"); };
 }
