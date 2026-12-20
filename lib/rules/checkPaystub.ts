@@ -9,7 +9,7 @@ import { engineInput } from "./live/adapt";
 import { evaluate, minWageFor, overtimeRulesFor, type EnginePay, type Hit } from "./live/engine";
 import { ruleFinding, stateNote } from "./live/findings";
 
-export type LineKey = "hours" | "rate" | "overtime" | "gross" | "deduction" | "net";
+export type LineKey = "hours" | "rate" | "effective" | "overtime" | "gross" | "deduction" | "net";
 export interface PaystubLine {
   key: LineKey;
   label: string;
@@ -188,6 +188,28 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     lines.push({ key: "gross", label: "Gross pay", label_es: "Pago bruto", stub: fmtMoney(stub.gross), should: fmtMoney(shouldGross), verdict: gf.verdict, finding: gf });
   }
 
+  // ---- minimum wage from what was actually paid: the listed rate can be fine while gross ÷ hours is below the floor ----
+  const rateLine = lines.find((l) => l.key === "rate");
+  const paidHours = regularHours + 1.5 * otGiven;
+  if (bestMw && rateLine?.verdict === "ok" && paidHours > 0) {
+    const need = bestMw.cents / 100;
+    const effective = Math.floor((stub.gross / paidHours) * 100) / 100;
+    if (effective + 0.005 < need) {
+      const maybeYouth = ages.some((a) => a < 20) && (stub.days_employed === undefined || stub.days_employed <= 90);
+      const f = fromRule(bestMw.rule, maybeYouth ? "cant_tell" : "may_break",
+        maybeYouth
+          ? `Your gross pay works out to ${fmtMoney(effective)} an hour, below the ${fmtMoney(need)} minimum. A lower wage is allowed for under-20s in the first 90 days of a job, so I can't tell.`
+          : `Your gross pay works out to ${fmtMoney(effective)} an hour, below the ${fmtMoney(need)} minimum.`,
+        maybeYouth
+          ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`
+          : `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}.`,
+        ev("effective", effective, need));
+      const at = lines.findIndex((l) => l.key === "rate") + 1;
+      lines.splice(at, 0, { key: "effective", label: "Pay per hour (gross ÷ hours)", label_es: "Pago por hora (bruto ÷ horas)",
+        stub: fmtMoney(effective), should: `${fmtMoney(need)}+`, verdict: f.verdict, finding: f });
+    }
+  }
+
   // ---- deductions ----
   for (const d of stub.deductions) {
     if (TAX.test(d.label)) {
@@ -223,5 +245,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   if (note) notes.push(note);
   if (!shifts) notes.push(mathFinding("paystub.no_log", "cant_tell", "I didn't compare hours with a shift log.", "No comparé las horas con un registro de turnos.",
     "Add your shifts to catch hours missing from the stub.", "Agrega tus turnos para encontrar horas que falten en el talón.", { scope: "paystub", line: "hours" }));
-  return { lines, findings, notes, owed: round2(owed), verdict: worstOf(findings.map((f) => f.verdict)) };
+  // The overall answer honours the "no state picked" / "state not covered" note (not the "no shift log" reminder).
+  const stateVerdicts = notes.filter((n) => n.rule_id.startsWith("state.")).map((n) => n.verdict);
+  return { lines, findings, notes, owed: round2(owed), verdict: worstOf([...findings.map((f) => f.verdict), ...stateVerdicts]) };
 }

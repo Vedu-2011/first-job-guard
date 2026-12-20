@@ -141,6 +141,31 @@ export function rateLimited(ip: string, now = Date.now()): boolean {
   return limited;
 }
 
+/* ---------- daily cap on AI calls (memory only, per server instance; resets each UTC day) ---------- */
+
+export const DEFAULT_DAILY_CAP = 300;
+export function dailyCap(): number {
+  const n = Number.parseInt(process.env.AI_DAILY_CAP ?? "", 10);
+  return Number.isFinite(n) && n >= 0 ? n : DEFAULT_DAILY_CAP;
+}
+let dayKey = "";
+let dayCount = 0;
+/** Counts one AI call. Returns true when today's cap is already used up (the call is not counted). */
+export function overDailyCap(now = Date.now(), cap = dailyCap()): boolean {
+  const key = new Date(now).toISOString().slice(0, 10);
+  if (key !== dayKey) {
+    dayKey = key;
+    dayCount = 0;
+  }
+  if (dayCount >= cap) return true;
+  dayCount += 1;
+  return false;
+}
+export function resetDailyCap(): void {
+  dayKey = "";
+  dayCount = 0;
+}
+
 /** Full request handler shared by both routes. `getClient` is injectable for tests. */
 export async function handleRead(
   kind: ReadKind,
@@ -159,6 +184,7 @@ export async function handleRead(
   if (!checked.ok) return json(checked, checked.error === "too_big" ? 413 : 400);
   const client = getClient();
   if (!client) return json({ ok: true, data: demoRead(kind), demo: true }, 200);
+  if (overDailyCap()) return json({ ok: false, error: "daily_cap" }, 429);
   const image: ImageOk = { ok: true, mediaType: checked.mediaType, bytes: Buffer.from(await checked.file.arrayBuffer()) };
   const result = await readWithClaude(kind, image, client);
   return json(result, result.ok ? 200 : result.error === "rate_limited" ? 429 : result.error === "server" ? 502 : 422);

@@ -9,6 +9,7 @@ import { ShiftForm } from "../ShiftForm";
 import { WeekStrip } from "../WeekStrip";
 import { FindingBlock } from "../FindingBlock";
 import { Camera, Plus } from "../Icons";
+import { VerdictChip } from "../VerdictChip";
 
 /** The shift log: everything is checked on this device, nothing is uploaded. */
 export function ShiftsView({ lang }: { lang: Lang }) {
@@ -35,7 +36,13 @@ export function ShiftsView({ lang }: { lang: Lang }) {
       {isSample && <p><span className="sample">{d.sampleTag}</span></p>}
       <h1 className="h1">{isSample ? d.shifts.mayaTitle : d.shifts.title}</h1>
       {result && result !== "error" && (
-        <p className="h3" aria-live="polite">{d.shifts.summary(result.summary.may_break, result.summary.ok, result.summary.cant_tell)}</p>
+        <p aria-live="polite" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <span className="small muted">{d.shifts.overall}</span> <VerdictChip v={result.verdict} lang={lang} />
+          {result.states.length > 1 && <span className="small muted">{d.shifts.bothStates(result.states.join(" + "))}</span>}
+        </p>
+      )}
+      {result && result !== "error" && (
+        <p className="h3">{d.shifts.summary(result.summary.may_break, result.summary.ok, result.summary.cant_tell)}</p>
       )}
       {result && result !== "error" && <p className="small muted read">{d.disclaimer}</p>}
     </div>

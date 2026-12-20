@@ -17,15 +17,54 @@ export interface ShiftResult {
   /** Counts per shift (worst verdict of each shift); the weekly total is counted separately in `weeks`. */
   summary: Record<Verdict, number>;
   notes: Finding[];
+  /** One answer for the whole check: the worst shift or week, and "can't tell" when no state (or an uncovered one) was picked. */
+  verdict: Verdict;
+  /** The states that were checked (more than one when the person works in two states). */
+  states: string[];
 }
 
 const JOB_START_UNKNOWN = "1900-01-01";
 const UNDER_16 = (age: number) => age < 16;
 
-/** Check a person's shifts against every rule that applies (206 rules; see lib/rules/live/engine.ts). */
+/** Check a person's shifts against every rule that applies (206 rules; see lib/rules/live/engine.ts).
+ * With `also_states` (works in two states), each state is checked and the answers are merged. */
 export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftResult {
   const profile = parseOrThrow(Profile, profileIn);
   const shifts = parseOrThrow(z.array(Shift), shiftsIn).map((s, i) => ({ ...s, id: s.id ?? `s${i + 1}` }));
+  const picked = [...new Set([profile.state, ...(profile.also_states ?? [])].filter((x) => x !== ""))];
+  const states = picked.length ? picked : [""];
+  const runs = states.map((st) => checkOneState({ ...profile, state: st, also_states: undefined }, shifts));
+  return runs.length === 1 ? runs[0] : mergeStates(runs, states);
+}
+
+/** Overall verdict: worst shift / week, plus the "no state" / "state not covered" note. */
+export function overallVerdict(r: Pick<ShiftResult, "shifts" | "weeks" | "notes">): Verdict {
+  const stateNotes = r.notes.filter((n) => n.rule_id.startsWith("state.")).map((n) => n.verdict);
+  return worstOf([...r.shifts.map((s) => s.verdict), ...r.weeks.map((w) => w.verdict), ...stateNotes]);
+}
+
+const findingKey = (f: Finding) =>
+  `${f.rule_id}|${f.verdict}|${f.evidence.date ?? ""}|${f.evidence.week_start ?? ""}|${f.evidence.shift_id ?? ""}|${f.plain_words}`;
+const uniqueFindings = (fs: Finding[]) => [...new Map(fs.map((f) => [findingKey(f), f])).values()];
+
+function mergeStates(runs: ShiftResult[], states: string[]): ShiftResult {
+  const findings = uniqueFindings(runs.flatMap((r) => r.findings));
+  const shifts = runs[0].shifts.map((sv, i) => {
+    const real = uniqueFindings(runs.flatMap((r) => r.shifts[i].findings).filter((f) => f.rule_id !== "shift.ok"));
+    const verdict = worstOf(runs.map((r) => r.shifts[i].verdict));
+    return { ...sv, verdict, findings: real.length ? real : sv.findings };
+  });
+  const weeks = runs[0].weeks.map((w, i) => {
+    const limits = runs.map((r) => r.weeks[i].limit).filter((l): l is number => l !== null);
+    return { ...w, limit: limits.length ? Math.min(...limits) : null, verdict: worstOf(runs.map((r) => r.weeks[i].verdict)) };
+  });
+  const summary: Record<Verdict, number> = { ok: 0, cant_tell: 0, may_break: 0 };
+  for (const v of shifts) summary[v.verdict] += 1;
+  const notes = uniqueFindings(runs.flatMap((r) => r.notes));
+  return { findings, shifts, weeks, summary, notes, states, verdict: overallVerdict({ shifts, weeks, notes }) };
+}
+
+function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   const tz = tzForState(profile.state);
   const ages = agesFor(profile.age_band);
   const weeksIn = groupByWeek(shifts);
@@ -100,5 +139,6 @@ export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftRe
   const summary: Record<Verdict, number> = { ok: 0, cant_tell: 0, may_break: 0 };
   for (const v of shiftVerdicts) summary[v.verdict] += 1;
   const note = profile.age_band === "18+" ? null : stateNote(profile, isStateCode(profile.state), "hours");
-  return { findings, shifts: shiftVerdicts, weeks, summary, notes: note ? [note] : [] };
+  const notes = note ? [note] : [];
+  return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
 }

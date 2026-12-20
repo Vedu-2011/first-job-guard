@@ -13,3 +13,15 @@ export const STATE_NAMES: Record<string, string> = {
 export const PICKABLE_STATES = Object.keys(STATE_NAMES).filter((s) => !["PR", "GU", "VI", "AS", "MP"].includes(s))
   .sort((a, b) => STATE_NAMES[a].localeCompare(STATE_NAMES[b]));
 export const stateName = (code: string) => STATE_NAMES[code] ?? code;
+
+/** "MD/WV", "md, wv", "Maryland and West Virginia" -> ["MD", "WV"]. Unknown parts are left out; no repeats. */
+export function parseStates(text: string): string[] {
+  const byName = new Map(Object.entries(STATE_NAMES).map(([code, name]) => [name.toLowerCase(), code]));
+  const parts = text.split(/\s*(?:\/|,|&|;|\+|\band\b|\by\b)\s*/i).map((x) => x.trim()).filter(Boolean);
+  const out: string[] = [];
+  for (const part of parts) {
+    const code = part.length === 2 ? part.toUpperCase() : byName.get(part.toLowerCase());
+    if (code && STATE_NAMES[code] && !out.includes(code)) out.push(code);
+  }
+  return out;
+}

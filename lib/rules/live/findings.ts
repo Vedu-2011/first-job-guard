@@ -49,6 +49,27 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
     scope, kind: h.kind === "pay" ? undefined : h.kind, ...(date ? { date } : {}), ...(shift?.id ? { shift_id: shift.id } : {}), ...more,
   });
 
+  if (h.kind === "daily_hours" && v === "cant_tell") {
+    // Only the "school week" day limit (MI) on a day without school gets here: the law doesn't say if that day counts.
+    const a = h.actual ?? 0;
+    const l = h.limit ?? 0;
+    return ruleFinding(r, v,
+      `${d} adds up to ${fmtHours(a)} hours. In a school week the limit is ${fmtHours(l)} a day, and the law doesn't say if a day off school counts.`,
+      `El ${dEs} suma ${fmtHours(a)} horas. En una semana de clases el límite es ${fmtHours(l)} al día, y la ley no dice si cuenta un día sin clases.`,
+      { scope: "day", kind: "daily_hours", date, actual: a, limit: l });
+  }
+  if (h.kind === "work_plus_school") {
+    const a = h.actual ?? 0;
+    const l = h.limit ?? 0;
+    return ruleFinding(r, v,
+      v === "cant_tell"
+        ? `On ${d} work plus a 6-hour school day would be ${fmtHours(a)} hours. Work and school together can't pass ${fmtHours(l)}. I guessed your school day, so I can't tell.`
+        : `On ${d} work plus school adds up to ${fmtHours(a)} hours. Together they can't pass ${fmtHours(l)}.`,
+      v === "cant_tell"
+        ? `El ${dEs} el trabajo más un día de clases de 6 horas serían ${fmtHours(a)} horas. Juntos no pueden pasar de ${fmtHours(l)}. Supuse tu día de clases, así que no puedo saber.`
+        : `El ${dEs} el trabajo más la escuela suman ${fmtHours(a)} horas. Juntos no pueden pasar de ${fmtHours(l)}.`,
+      { scope: "day", kind: "work_plus_school", date, actual: a, limit: l });
+  }
   if (h.kind === "daily_hours") {
     const a = h.actual ?? 0;
     const l = h.limit ?? 0;

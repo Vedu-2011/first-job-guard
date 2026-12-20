@@ -27,6 +27,8 @@ export const StateCode = z.union([z.string().regex(/^[A-Z]{2}$/), z.literal("")]
 export const Profile = z.object({
   age_band: AgeBand,
   state: StateCode,
+  /** Other states the person also works in (e.g. "MD/WV"). Each one is checked too. */
+  also_states: z.array(z.string().regex(/^[A-Z]{2}$/)).max(3).optional(),
   city: z.string().max(80).optional(),
   school_in_session: z.boolean(),
 });
@@ -158,7 +160,7 @@ export const VERDICTS = ["ok", "may_break", "cant_tell"] as const;
 export const Verdict = z.enum(VERDICTS);
 export type Verdict = z.infer<typeof Verdict>;
 
-export const EVIDENCE_KINDS = ["daily_hours", "weekly_hours", "days_week", "time_window", "school_hours", "task", "meal", "pay", "overtime"] as const;
+export const EVIDENCE_KINDS = ["daily_hours", "work_plus_school", "weekly_hours", "days_week", "time_window", "school_hours", "task", "meal", "pay", "overtime"] as const;
 export const Evidence = z.object({
   scope: z.enum(["shift", "day", "week", "profile", "paystub"]),
   /** Which kind of fact `actual` / `limit` are (used to word the message drafts). */

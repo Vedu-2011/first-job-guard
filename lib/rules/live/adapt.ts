@@ -69,6 +69,7 @@ function calendarFor(week: string, profile: Profile, shifts: Shift[]): Record<st
       school_start: school ? "08:00" : null,
       school_end: school ? "15:00" : null,
       holiday: false,
+      school_minutes_assumed: school,
     };
   }
   return cal;

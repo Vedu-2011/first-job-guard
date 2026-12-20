@@ -11,5 +11,6 @@ export const REPO_ROOT = root;
 export async function loadEngine() {
   const { checkShifts } = await jiti.import(root + "/lib/rules/checkShifts.ts");
   const { checkPaystub } = await jiti.import(root + "/lib/rules/checkPaystub.ts");
-  return { checkShifts, checkPaystub };
+  const { parseStates } = await jiti.import(root + "/lib/states.ts");
+  return { checkShifts, checkPaystub, parseStates };
 }

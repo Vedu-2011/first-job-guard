@@ -30,7 +30,10 @@ export function runFact(engine, fact, state) {
     const bands = atom.only_bands ? m.age.bands.filter((b) => atom.only_bands.includes(b)) : m.age.bands;
     for (const band of bands) {
       try {
-        const res = engine.checkShifts({ age_band: band, state: state || "", school_in_session: atom.school_in_session }, atom.shifts);
+        // "MD/WV" → main state MD, also check WV (job 040). Older runs passed the raw text and were frozen as-is.
+        const picked = engine.parseStates ? engine.parseStates(state || "") : [];
+        const where = picked.length ? { state: picked[0], also_states: picked.slice(1).length ? picked.slice(1) : undefined } : { state: /^[A-Z]{2}$/.test(state || "") ? state : "" };
+        const res = engine.checkShifts({ age_band: band, ...where, school_in_session: atom.school_in_session }, atom.shifts);
         for (const f of res.findings) {
           if (f.verdict === "may_break") {
             const code = findingCode(f, atom.claim);

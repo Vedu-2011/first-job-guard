@@ -40,6 +40,6 @@ export const PaystubRead = z.object({
 });
 export type PaystubRead = z.infer<typeof PaystubRead>;
 
-export const READ_ERRORS = ["unreadable", "too_big", "bad_type", "rate_limited", "server"] as const;
+export const READ_ERRORS = ["unreadable", "too_big", "bad_type", "rate_limited", "daily_cap", "server"] as const;
 export type ReadError = (typeof READ_ERRORS)[number];
 export type ReadResponse<T> = { ok: true; data: T; demo: boolean } | { ok: false; error: ReadError };

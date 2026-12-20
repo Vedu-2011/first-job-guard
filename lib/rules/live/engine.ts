@@ -24,6 +24,8 @@ export interface CalendarDay {
   school_start: string | null;
   school_end: string | null;
   holiday: boolean;
+  /** true when school_minutes is the app's guess (6 hours), not a length the person gave. */
+  school_minutes_assumed?: boolean;
 }
 export interface EngineShift { date: string; start: string; end: string; unpaid_break_minutes: number; tasks: string[] }
 export interface EngineProfile {
@@ -57,7 +59,7 @@ export interface Hit {
   rule: Rule;
   severity: Severity;
   date: string | null;
-  kind: "daily_hours" | "weekly_hours" | "days_week" | "time_window" | "school_hours" | "task" | "meal" | "pay" | "overtime";
+  kind: "daily_hours" | "work_plus_school" | "weekly_hours" | "days_week" | "time_window" | "school_hours" | "task" | "meal" | "pay" | "overtime";
   actual?: number;
   limit?: number;
 }
@@ -175,10 +177,16 @@ function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string
       for (const [date, m] of dm) {
         if (!whenOk(r, ctx, date, unhandled)) continue;
         if (dayOk(c, ctx, date)) {
-          if (m > c.max_hours * 60) hit(M, date, "daily_hours", m / 60, c.max_hours);
+          // "3 hours a day during a week when school is in session" (MI) with no day type: the law text doesn't say whether a
+          // Saturday in that week counts, so a non-school day is "can't tell", not "may break".
+          const unclearDay = c.week_type === "school_week" && (c.day_type ?? "any") === "any" && !c.weekdays && !ctx.school(date);
+          if (m > c.max_hours * 60) hit(unclearDay ? C : M, date, "daily_hours", m / 60, c.max_hours);
           if (c.max_work_plus_school_hours && ctx.school(date)) {
-            const total = m + ctx.cal[date].school_minutes;
-            if (total > c.max_work_plus_school_hours * 60) hit(M, date, "daily_hours", total / 60, c.max_work_plus_school_hours);
+            // Work + school hours together (IL 8 h). With a guessed school day the sum is only a guess too: "can't tell".
+            const day = ctx.cal[date];
+            const total = m + day.school_minutes;
+            if (total > c.max_work_plus_school_hours * 60)
+              hit(day.school_minutes_assumed ? C : M, date, "work_plus_school", total / 60, c.max_work_plus_school_hours);
           }
         } else if (c.max_hours_non_school_day && !ctx.school(date)) {
           if (m > c.max_hours_non_school_day * 60) hit(M, date, "daily_hours", m / 60, c.max_hours_non_school_day);

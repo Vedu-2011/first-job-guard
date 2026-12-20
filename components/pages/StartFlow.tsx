@@ -36,7 +36,8 @@ export function StartFlow({ lang }: { lang: Lang }) {
   }
 
   const finish = (school: boolean) => {
-    const profile: Profile = { age_band: p.age_band ?? "14-15", state: p.state ?? "", city: p.city || undefined, school_in_session: school };
+    const also = p.state && p.also_states?.[0] && p.also_states[0] !== p.state ? [p.also_states[0]] : undefined;
+    const profile: Profile = { age_band: p.age_band ?? "14-15", state: p.state ?? "", also_states: also, city: p.city || undefined, school_in_session: school };
     saveProfile(profile);
     setDraft({});
     setStep("done");
@@ -68,6 +69,18 @@ export function StartFlow({ lang }: { lang: Lang }) {
               ))}
             </select>
           </div>
+          {p.state && (
+            <div className="field">
+              <label htmlFor="state2">{d.start.state2Label}</label>
+              <select id="state2" className="input" value={p.also_states?.[0] ?? ""} onChange={(e) => set({ also_states: e.target.value ? [e.target.value] : undefined })}>
+                <option value="">{d.start.state2None}</option>
+                {PICKABLE_STATES.filter((s) => s !== p.state).map((s) => (
+                  <option key={s} value={s}>{stateName(s)}</option>
+                ))}
+              </select>
+              <p className="small muted">{d.start.state2Hint}</p>
+            </div>
+          )}
           <div className="field">
             <label htmlFor="city">{d.start.cityLabel}</label>
             <input id="city" className="input" value={p.city ?? ""} maxLength={60} autoComplete="address-level2" onChange={(e) => set({ city: e.target.value })} />
