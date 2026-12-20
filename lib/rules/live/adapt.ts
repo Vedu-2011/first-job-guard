@@ -27,6 +27,16 @@ export function citeFor(r: Rule): string {
   const host = new URL(r.url).hostname.replace(/^www\./, "");
   return `${JURIS_NAME[r.jurisdiction]?.en ?? r.jurisdiction} · ${host} · read ${r.read_on}`;
 }
+/** The "Read the law" chip text in Spanish: "California rule · dir.ca.gov · read 2026-12-19" -> "Regla de California · dir.ca.gov · leído 2026-12-19". */
+export function translateCite(cite: string, lang: "en" | "es"): string {
+  if (lang === "en") return cite;
+  if (cite === "My check") return "Mi revisión";
+  if (cite === "Math check") return "Revisión de cuentas";
+  const parts = cite.split(" · ");
+  if (parts.length !== 3) return cite;
+  const label = Object.values(JURIS_NAME).find((j) => j.en === parts[0])?.es ?? parts[0];
+  return `${label} · ${parts[1]} · ${parts[2].replace(/^read /, "leído ")}`;
+}
 export const jurisdictionLabel = (j: Jurisdiction, lang: "en" | "es"): string => JURIS_NAME[j]?.[lang] ?? j;
 
 /** The app's task tags -> the rule tags jg2 used. A tag can fit more than one rule tag; each rule has its own ages. */

@@ -4,6 +4,7 @@
 import type { Finding, Profile } from "@/lib/schema";
 import type { Lang } from "@/lib/rules/format";
 import { fmtClock, fmtDate, fmtHours, fmtMoney } from "@/lib/rules/format";
+import { translateCite } from "@/lib/rules/live/adapt";
 
 export type DraftKind = "manager" | "office" | "school";
 export type Tone = "friendly" | "facts";
@@ -48,7 +49,7 @@ export const flagged = (findings: Finding[]) => findings.filter((f) => f.verdict
 
 export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: DraftInput): string {
   const items = flagged(input.findings);
-  const bullets = items.map((f) => `• ${factLine(f, lang)}${tone === "facts" ? ` (${f.cite})` : ""}`).join("\n");
+  const bullets = items.map((f) => `• ${factLine(f, lang)}${tone === "facts" ? ` (${translateCite(f.cite, lang)})` : ""}`).join("\n");
   const age = input.profile ? AGE_WORDS[lang][input.profile.age_band] : null;
   const owed = input.owed > 0 ? fmtMoney(input.owed) : null;
   const sources = [...new Set(items.map((f) => f.source_url))].join("\n");
@@ -61,13 +62,13 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
             `A few things may not fit them:`, bullets, owed ? `My pay may be short about ${owed}.` : "", `Could we look at this together? I like working here and want to do it the right way. Thanks!`, `— [your name]`]
             .filter(Boolean).join("\n\n")
         : [`¡Hola! Tengo una pregunta sobre mi horario y mi pago.`, age ? `Tengo ${age} años y busqué las reglas de trabajo para mi edad.` : `Busqué las reglas de trabajo para mi empleo.`,
-            `Algunas cosas puede que no las cumplan:`, bullets, owed ? `Puede que me falten unos ${owed} de pago.` : "", `¿Podemos revisarlo juntos? Me gusta trabajar aquí y quiero hacerlo bien. ¡Gracias!`, `— [tu nombre]`]
+            `Puede que algunas cosas no cumplan las reglas:`, bullets, owed ? `Puede que me falten unos ${owed} de pago.` : "", `¿Podemos revisarlo juntos? Me gusta trabajar aquí y quiero hacerlo bien. ¡Gracias!`, `— [tu nombre]`]
             .filter(Boolean).join("\n\n");
     }
     return en
       ? [`Hello,`, age ? `I am ${age}. I checked my schedule and pay against the rules for my age. These items may not follow them:` : `I checked my schedule and pay against the rules. These items may not follow them:`,
           bullets, owed ? `Amount that may be owed: ${owed}.` : "", `Sources:\n${sources}`, `Please let me know how we can fix this. Thank you.`, `— [your name]`].filter(Boolean).join("\n\n")
-      : [`Hola:`, age ? `Tengo ${age} años. Revisé mi horario y mi pago con las reglas para mi edad. Estas cosas puede que no las cumplan:` : `Revisé mi horario y mi pago con las reglas. Estas cosas puede que no las cumplan:`,
+      : [`Hola:`, age ? `Tengo ${age} años. Revisé mi horario y mi pago con las reglas para mi edad. Puede que estas cosas no cumplan las reglas:` : `Revisé mi horario y mi pago con las reglas. Puede que estas cosas no cumplan las reglas:`,
           bullets, owed ? `Cantidad que puede que me deban: ${owed}.` : "", `Fuentes:\n${sources}`, `Por favor díganme cómo lo podemos arreglar. Gracias.`, `— [tu nombre]`].filter(Boolean).join("\n\n");
   }
 
@@ -84,7 +85,7 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
     ? [`Facts for my complaint (I will send this myself):`, `Age: ${age ?? "[your age]"}`, `State: ${input.profile?.state || "[your state]"}`, `Employer: ${input.employer ?? "[employer name and address]"}`,
         `What may be wrong:\n${items.map((f) => `• ${factLine(f, lang)} (${f.cite})`).join("\n")}`, owed ? `Pay that may be owed: ${owed}` : "", `Sources:\n${sources}`].filter(Boolean).join("\n\n")
     : [`Datos para mi queja (yo la enviaré):`, `Edad: ${age ?? "[tu edad]"}`, `Estado: ${input.profile?.state || "[tu estado]"}`, `Empleador: ${input.employer ?? "[nombre y dirección del empleador]"}`,
-        `Lo que puede estar mal:\n${items.map((f) => `• ${factLine(f, lang)} (${f.cite})`).join("\n")}`, owed ? `Pago que puede que me deban: ${owed}` : "", `Fuentes:\n${sources}`].filter(Boolean).join("\n\n");
+        `Lo que puede estar mal:\n${items.map((f) => `• ${factLine(f, lang)} (${translateCite(f.cite, lang)})`).join("\n")}`, owed ? `Pago que puede que me deban: ${owed}` : "", `Fuentes:\n${sources}`].filter(Boolean).join("\n\n");
 }
 
 export const draftSubject = (kind: DraftKind, lang: Lang) =>

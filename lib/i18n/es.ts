@@ -225,6 +225,8 @@ export const es: typeof en = {
     latest: "Último año",
     zip: "Código postal de California (opcional)",
     zipHelp: "Solo tengo código postal → condado para California. En otros estados, elige el estado.",
+    zipShort: "Un código postal tiene 5 números.",
+    zipDigits: "Un código postal solo tiene números.",
     zipNotFound: "No tengo ese código postal. Elige tu estado abajo.",
     zipIs: (zip: string, county: string) => `El código ${zip} está en ${county}. Es un cálculo con datos del Censo.`,
     yourCounty: (county: string) => `${county}`,

@@ -223,6 +223,8 @@ export const en = {
     zip: "California ZIP code (optional)",
     zipHelp: "I only have ZIP → county for California. For other states, pick the state.",
     zipNotFound: "I don't have that ZIP. Pick your state below.",
+    zipShort: "A ZIP code has 5 numbers.",
+    zipDigits: "A ZIP code is only numbers.",
     zipIs: (zip: string, county: string) => `ZIP ${zip} is in ${county}. This is an estimate from Census ZIP data.`,
     yourCounty: (county: string) => `${county}`,
     countyBig: "minors found working against child labor rules in this county",

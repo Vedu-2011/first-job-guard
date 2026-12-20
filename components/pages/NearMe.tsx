@@ -5,6 +5,7 @@ import { useProfile } from "@/lib/client/store";
 import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { stateName } from "@/lib/states";
+import { cleanZip, zipProblem } from "@/lib/zip";
 
 interface StateRow { state: string; cases: number; minors: number; latest_fy: number }
 interface CountyRow { fips: string; county: string; cases: number; minors: number; latest_fy: number; top_industries: string[] }
@@ -27,6 +28,7 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
   const profile = useProfile();
   const [picked, setPicked] = useState<string | null>(null);
   const [zip, setZip] = useState("");
+  const [zipTyped, setZipTyped] = useState("");
   const [zipMap, setZipMap] = useState<Record<string, string> | null>(null);
   const [quietNames, setQuietNames] = useState<Record<string, string>>({});
   const [counties, setCounties] = useState<{ st: string; rows: CountyRow[] } | null>(null);
@@ -68,19 +70,20 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
         <div className="split">
           <div className="field">
             <label htmlFor="nm-zip">{n.zip}</label>
-            <input id="nm-zip" className="input" inputMode="numeric" autoComplete="postal-code" maxLength={5} placeholder="94601" value={zip}
-              onChange={(e) => setZip(e.target.value.replace(/\D/g, "").slice(0, 5))} aria-describedby="nm-zip-help" />
+            <input id="nm-zip" className="input" inputMode="numeric" autoComplete="postal-code" placeholder="94601" value={zip}
+              onChange={(e) => { setZipTyped(e.target.value); setZip(cleanZip(e.target.value)); }} aria-describedby="nm-zip-help" />
             <p id="nm-zip-help" className="small muted">{n.zipHelp}</p>
           </div>
           <div className="field">
             <label htmlFor="nm-state">{n.pick}</label>
-            <select id="nm-state" className="input" value={st} onChange={(e) => { setPicked(e.target.value); setZip(""); }}>
+            <select id="nm-state" className="input" value={st} onChange={(e) => { setPicked(e.target.value); setZip(""); setZipTyped(""); }}>
               {sorted.map((s) => <option key={s.state} value={s.state}>{stateName(s.state)}</option>)}
             </select>
           </div>
         </div>
         <div aria-live="polite">
           {fips && countyName && <p className="small">{n.zipIs(zip, countyName)}</p>}
+          {zipProblem(zipTyped) && <p className="banner" role="status">{zipProblem(zipTyped) === "digits" ? n.zipDigits : n.zipShort}</p>}
           {zipMissing && <p className="banner" role="status">{n.zipNotFound}</p>}
         </div>
       </div>

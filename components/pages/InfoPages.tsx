@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getRules } from "@/lib/rules";
+import { translateCite } from "@/lib/rules/live/adapt";
 import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { stateName } from "@/lib/states";
@@ -33,11 +34,11 @@ export function MethodPage({ lang }: { lang: Lang }) {
                   <tr key={r.id}>
                     <td style={{ minWidth: 220 }}>
                       <p style={{ fontWeight: 700 }}>{lang === "en" ? r.plain : r.plain_es}</p>
-                      <p className="small muted" lang="en">“{r.quote}”</p>
+                      <p className="small muted" lang="en">{lang === "es" && <span lang="es">Texto oficial en inglés: </span>}“{r.quote}”</p>
                     </td>
                     <td data-label={m.ages}>{ageRange(r.ages)}</td>
                     <td data-label={m.where}>{r.jurisdiction === "US" ? m.federal : stateName(r.jurisdiction)}</td>
-                    <td data-label={m.source}><a className="src-chip" href={r.source_url} target="_blank" rel="noopener noreferrer">{r.cite}</a></td>
+                    <td data-label={m.source}><a className="src-chip" href={r.source_url} target="_blank" rel="noopener noreferrer">{translateCite(r.cite, lang)}</a></td>
                     <td className="tnum" data-label={m.read} style={{ whiteSpace: "nowrap" }}>{r.read_on}</td>
                   </tr>
                 ))}
