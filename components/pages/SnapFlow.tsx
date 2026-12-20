@@ -115,7 +115,7 @@ export function SnapFlow({ lang }: { lang: Lang }) {
         </div>
         {phase.k === "error" && (
           <div className="banner" role="alert" style={{ color: "var(--ink)" }}>
-            <p>{phase.error === "unreadable" ? c.unreadable : phase.error === "daily_cap" ? c.dailyCap : c.error}</p>
+            <p>{phase.error === "unreadable" ? c.unreadable : phase.error === "daily_cap" ? c.dailyCap : phase.error === "offline" ? c.offline : c.error}</p>
             {phase.error === "unreadable" && <p className="small" style={{ fontWeight: 400 }}>{c.unreadableText}</p>}
           </div>
         )}

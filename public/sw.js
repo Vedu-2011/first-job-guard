@@ -1,11 +1,16 @@
 // First Job Guard service worker: the shift log works offline.
 // Pages: network first, fall back to cache. Static assets: cache first. Photo reader API calls are never cached.
-const VERSION = "fjg-v1";
+const VERSION = "fjg-v2";
 const PAGES = ["/", "/start", "/shifts", "/paystub", "/act", "/near-me", "/method", "/more", "/es", "/es/start", "/es/shifts", "/es/paystub", "/es/act", "/es/more"];
+
+// Rules and help data in /data/ (548 KB total), saved at install so a first visit made offline can still use them.
+// tests/pwa/sw-precache.test.ts fails if a file in public/data is missing from this list.
+const STATES = ["AK", "AL", "AR", "AS", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "GU", "HI", "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN", "MO", "MP", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH", "OK", "OR", "PA", "PR", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VI", "VT", "WA", "WI", "WV", "WY"];
+const DATA = ["/data/numbers.json", "/data/industries.json", "/data/near-me/index.json", "/data/near-me/zip-county-CA.json", ...STATES.map((s) => `/data/near-me/by-state/${s}.json`)];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(VERSION).then((cache) => Promise.allSettled(PAGES.map((p) => cache.add(p)))).then(() => self.skipWaiting()),
+    caches.open(VERSION).then((cache) => Promise.allSettled([...PAGES, ...DATA].map((p) => cache.add(p)))).then(() => self.skipWaiting()),
   );
 });
 

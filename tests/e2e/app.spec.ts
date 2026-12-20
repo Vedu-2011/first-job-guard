@@ -116,6 +116,36 @@ test("offline: shift log still works", async ({ page, context }) => {
   await context.setOffline(false);
 });
 
+test("offline: a sample flagged shift still drafts a message (job 060, jg4 fix 1)", async ({ page, context }) => {
+  await page.goto("/shifts");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.getByRole("button", { name: "Try a sample week" }).first().click();
+  await expect(page.getByText(/may break a rule ·/)).toBeVisible();
+  await page.goto("/act");
+  await expect(page.getByLabel("Your message (you can edit it)")).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  const draft = page.getByLabel("Your message (you can edit it)");
+  await expect(draft).toContainText("Tue, Jan 12: shift ends at 11:30 PM (allowed until 7:00 PM)");
+  await page.getByRole("button", { name: /File with the labor office/ }).click();
+  await expect(draft).toContainText("Facts for my complaint");
+  await context.setOffline(false);
+});
+
+test("offline: a photo read says it needs internet, in plain words (job 060, jg4 fix 2)", async ({ page, context }) => {
+  await page.goto("/shifts/check");
+  await expect(page.locator("main h1")).toBeVisible();
+  await context.setOffline(true);
+  await page.locator('input[type="file"]:not([capture])').setInputFiles({
+    name: "made-up-schedule.jpg", mimeType: "image/jpeg", buffer: Buffer.from("made-up image bytes"),
+  });
+  await expect(page.getByText("Photo checks need internet. You can type it in instead.")).toBeVisible();
+  await expect(page.getByText("Something went wrong")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/Error:|at \w+ \(/);
+  await context.setOffline(false);
+});
+
 test("photo read (demo, no AI key): review shows every field, flags the missing end time, passes axe", async ({ page }) => {
   await page.goto("/shifts/check");
   await page.locator('input[type="file"]:not([capture])').setInputFiles({

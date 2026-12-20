@@ -20,6 +20,7 @@ type Phase =
 const toMin = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
 
 async function sendStory(text: string, p: Profile): Promise<ReadResponse<StoryRead>> {
+  if (!navigator.onLine) return { ok: false, error: "offline" };
   try {
     const res = await fetch("/api/read-story", {
       method: "POST",
@@ -28,7 +29,7 @@ async function sendStory(text: string, p: Profile): Promise<ReadResponse<StoryRe
     });
     return (await res.json()) as ReadResponse<StoryRead>;
   } catch {
-    return { ok: false, error: "server" };
+    return { ok: false, error: navigator.onLine ? "server" : "offline" };
   }
 }
 
@@ -185,7 +186,7 @@ export function StoryView({ lang }: { lang: Lang }) {
       </div>
       {phase.k === "error" && (
         <div className="tint stack" role="alert">
-          <p>{phase.error === "unreadable" ? s.unreadable : phase.error === "daily_cap" ? d.camera.dailyCap : d.camera.error}</p>
+          <p>{phase.error === "unreadable" ? s.unreadable : phase.error === "daily_cap" ? d.camera.dailyCap : phase.error === "offline" ? d.camera.offline : d.camera.error}</p>
         </div>
       )}
       <div className="btn-row row-lg">

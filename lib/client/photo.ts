@@ -1,5 +1,5 @@
 "use client";
-import type { ReadError, ReadResponse } from "@/lib/schema/read";
+import type { ReadResponse } from "@/lib/schema/read";
 
 const MAX_SIDE = 1600;
 const JPEG_QUALITY = 0.85;
@@ -22,7 +22,7 @@ async function shrink(file: File): Promise<Blob> {
 
 /** Sends the photo to a reader route. The server reads it and throws it away. */
 export async function readPhoto<T>(endpoint: string, file: File): Promise<ReadResponse<T>> {
-  if (!navigator.onLine) return { ok: false, error: "server" as ReadError };
+  if (!navigator.onLine) return { ok: false, error: "offline" };
   const body = new FormData();
   body.append("image", await shrink(file), "photo.jpg");
   try {
@@ -30,6 +30,6 @@ export async function readPhoto<T>(endpoint: string, file: File): Promise<ReadRe
     const json = (await res.json()) as ReadResponse<T>;
     return json && typeof json === "object" && "ok" in json ? json : { ok: false, error: "server" };
   } catch {
-    return { ok: false, error: "server" };
+    return { ok: false, error: navigator.onLine ? "server" : "offline" };
   }
 }
