@@ -11,8 +11,8 @@ export type Tone = "friendly" | "facts";
 export interface DraftInput { profile: Profile | null; findings: Finding[]; owed: number; employer?: string }
 
 const AGE_WORDS: Record<Lang, Record<Profile["age_band"], string>> = {
-  en: { "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
-  es: { "14-15": "14 o 15", "16-17": "16 o 17", "18+": "18 o más" },
+  en: { "under-14": "13 or younger", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
+  es: { "under-14": "13 o menos", "14-15": "14 o 15", "16-17": "16 o 17", "18+": "18 o más" },
 };
 
 /** Swap "you/your" to "I/my" for findings that have no structured evidence. */

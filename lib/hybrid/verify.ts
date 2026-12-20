@@ -4,6 +4,7 @@
  * for that rule AND every fact the finding rests on was stated in the story (not filled in by code).
  * Everything else becomes an "Ask about this" card with a question. The AI can never create a finding.
  */
+import { mergeTasks } from "@/lib/rules/taskWords";
 import type { Finding, Profile, Shift } from "@/lib/schema";
 import { checkShifts } from "@/lib/rules/checkShifts";
 import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
@@ -266,7 +267,8 @@ export function splitIfInconsistent(s: StoryShift): StoryShift[] {
 
 /** Check one story read for one profile. Pure: no AI, no network. */
 export function verifyStory(profile: Profile, input: StoryRead, story?: string): HybridResult {
-  const read: StoryRead = { ...input, shifts: input.shifts.flatMap(splitIfInconsistent) };
+  // Tasks the read put in other_tasks ("meat slicer", "roofing") are mapped to task tags by code, so they reach their rules.
+  const read: StoryRead = { ...input, shifts: input.shifts.flatMap(splitIfInconsistent), tasks: mergeTasks(input.tasks, input.other_tasks.join("; ")) };
   const school = read.school_in_session ?? profile.school_in_session;
   const needsBoth = school && read.shifts.some((s) => !s.date && !s.weekday && s.school_day === null && (s.start || s.end || s.hours !== null));
   const scenarios = needsBoth ? [true, false] : [school];

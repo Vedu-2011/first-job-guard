@@ -18,7 +18,8 @@ put([("whd20230208-0~jab", 1, "T_TRASH_COMPACTOR"), ("whd20201230", 0, "T_TRASH_
 put([("whd20150731", 0, "AGE_UNDER_14"), ("whd20190924-0", 0, "AGE_UNDER_14"), ("whd20230502-0~bauer", 0, "AGE_UNDER_14"),
      ("whd20250728", 0, "AGE_UNDER_14"), ("whd20180719", 0, "AGE_UNDER_14"), ("whd20220912-1~tuscan", 0, "AGE_UNDER_14"),
      ("whd20220207", 0, "AGE_UNDER_14"), ("mn-tonydowns-2023", 0, "AGE_UNDER_14")], "a", "under14_age")
-put([("whd20150731", 0, "T_FORKLIFT"), ("whd20220207", 1, "T_POWER_MACHINERY")], "a", "under14_hazard")
+put([("whd20150731", 0, "T_FORKLIFT")], "a", "under14_hazard")
+put([("whd20220207", 1, "T_POWER_MACHINERY")], "c", "under14_1415rule")
 put([("whd20230206-2", 2, "T_FRYER"), ("whd20260824", 0, "T_FRYER"), ("whd20240306", 1, "T_FRYER"),
      ("whd20220329~fiveguys", 0, "T_FRYER"), ("whd20220912-1~coughlin", 0, "T_FRYER")], "a", "fryer")
 put([("whd20211208", 0, "T_DOUGH_MIXER"), ("whd20190108", 0, "T_DOUGH_MIXER")], "a", "dough_mixer")
@@ -58,9 +59,9 @@ WHY = {
                       "Word list: drove, drive, motor vehicle, car, van, truck."),
     "oven_plural": ("\"pizza ovens\" (plural) was not recognised as baking.", "Word list covers ovens."),
     "clock_words": ("Times written as \"after midnight\", \"between 10 p.m. and 7 a.m.\", \"at about 10:15 p.m.\", \"beyond 9 p.m.\" or \"as late as 1:00 a.m.\" were not read.",
-                    "Clock reader in lib/rules/factText.ts: bound-only times follow jg2's counting rule (exactly at the limit is OK, one minute past is not; \"after 9 PM\" = 9:01 PM)."),
+                    "Clock reader in scripts/proof/mapping2.mjs: bound-only times follow jg2's counting rule (exactly at the limit is OK, one minute past is not; \"after 9 PM\" = 9:01 PM)."),
     "hours_words": ("Hours written as \"8 hours a day\", \"40 hours per week\", \"46 hours per workweek\", \"3 hours daily and 18 hours weekly\", \"more than the daily and weekly limits\", or a list that says \"more than\" once were not read.",
-                    "Hours reader in lib/rules/factText.ts reads those forms; \"more than N\" = N h + 1 min, \"as many as N\" = N h."),
+                    "Hours reader in scripts/proof/mapping2.mjs reads those forms; \"more than N\" = N h + 1 min, \"as many as N\" = N h."),
     "under14_1415rule": ("A worker under 14 did a 14-15 task or hour (fryer, 2 a.m.). Those rules are written for ages 14 and 15; for a younger child the rule broken is the minimum age itself, which the app now flags.",
                          "No change: the app flags the minimum-age rule for under-14 and does not stretch 14-15 rules to younger children."),
 }

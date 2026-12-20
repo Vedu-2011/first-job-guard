@@ -1,12 +1,13 @@
 import type { Jurisdiction, Rule } from "../data/rules";
 import wordingJson from "../data/wording.json";
+import { EXTRA_WORDING } from "../extra";
 import type { Profile, Shift, Task, Verdict } from "@/lib/schema";
 import { addDays, weekday, weekStart } from "../time";
 import type { CalendarDay, EngineInput, EngineShift, Hit } from "./engine";
 
 /** Plain sentence for each rule (jg2, EN + ES). */
 interface Wording { id: string; en: string; es: string }
-const WORDING = new Map<string, Wording>((wordingJson as Wording[]).map((w) => [w.id, w]));
+const WORDING = new Map<string, Wording>([...EXTRA_WORDING, ...(wordingJson as Wording[])].map((w) => [w.id, w]));
 export const ruleWords = (r: Rule, lang: "en" | "es"): string => WORDING.get(r.id)?.[lang] ?? r.quote;
 
 const JURIS_NAME: Record<string, { en: string; es: string }> = {
@@ -56,11 +57,26 @@ export const TASK_TO_RULE_TAGS: Record<Task, string[]> = {
   baler_compactor: ["baler_compactor_paper_machines"],
   power_mower: ["power_machinery"],
   door_to_door_selling: ["door_to_door_or_street_selling"],
+  // Job 060: machines and building work. Each maps to the 14–15 ban (29 CFR 570.33) and the under-18 hazardous order (Subpart E).
+  fryer_manual: ["fryer_manual_broiler_rotisserie"],
+  dough_mixer: ["bakery_machines", "food_slicer_mixer"],
+  meat_grinder: ["meat_slicer_or_meat_machines", "food_slicer_mixer"],
+  power_saw: ["saws_and_cutting_discs", "power_machinery"],
+  woodworking_machine: ["woodworking_machines", "power_machinery"],
+  metal_machine: ["metal_forming_punching_shearing", "power_machinery"],
+  crane_hoist: ["forklift_crane_hoist", "boiler_engine_rooms_hoisting"],
+  roofing: ["roofing", "transport_warehouse_utilities_construction"],
+  demolition: ["demolition", "transport_warehouse_utilities_construction"],
+  excavation: ["excavation_trenches", "transport_warehouse_utilities_construction"],
+  logging_sawmill: ["forestry_logging_sawmill", "power_machinery"],
+  mining: ["coal_mining", "mining_other_than_coal", "manufacturing_mining_processing"],
+  brick_tile: ["brick_tile_clay_products", "manufacturing_mining_processing"],
   other: [],
 };
 
 /** Ages the app tries for a band. The person only says "14–15", so a rule that fires at either age is shown. */
 export function agesFor(band: Profile["age_band"]): number[] {
+  if (band === "under-14") return [13];
   return band === "14-15" ? [14, 15] : band === "16-17" ? [16, 17] : [18];
 }
 

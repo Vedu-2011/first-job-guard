@@ -2,7 +2,8 @@ import { z } from "zod";
 
 /** Contracts shared by every lane. Change only in jg1 (lead). */
 
-export const AGE_BANDS = ["14-15", "16-17", "18+"] as const;
+/** "under-14" = 13 or younger: most jobs are not allowed yet (29 CFR 570.2), with a few exceptions. */
+export const AGE_BANDS = ["under-14", "14-15", "16-17", "18+"] as const;
 export const AgeBand = z.enum(AGE_BANDS);
 export type AgeBand = z.infer<typeof AgeBand>;
 
@@ -50,6 +51,20 @@ export const TASKS = [
   "baler_compactor",
   "power_mower",
   "door_to_door_selling",
+  // Machines and building work (added in job 060 so typed or photo-read tasks reach the right hazardous-order rule).
+  "fryer_manual",
+  "dough_mixer",
+  "meat_grinder",
+  "power_saw",
+  "woodworking_machine",
+  "metal_machine",
+  "crane_hoist",
+  "roofing",
+  "demolition",
+  "excavation",
+  "logging_sawmill",
+  "mining",
+  "brick_tile",
   "other",
 ] as const;
 export const Task = z.enum(TASKS);

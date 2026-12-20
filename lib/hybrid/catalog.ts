@@ -4,7 +4,7 @@
  */
 import type { Profile } from "@/lib/schema";
 import { agesFor, ruleWords } from "@/lib/rules/live/adapt";
-import { allRulesFor } from "@/lib/rules/live/engine";
+import { allRulesFor, coversAge } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 
 /** Rule types the engine can check from shifts and tasks. Others (definitions, pay, permits) are never proposed. */
@@ -20,7 +20,7 @@ export function candidateRules(profile: Pick<Profile, "age_band" | "state" | "al
   for (const st of states) {
     for (const r of allRulesFor(st)) {
       if (!CHECKABLE_TYPES.has(r.check.type)) continue;
-      if (!r.ages.some((a) => ages.includes(a))) continue;
+      if (!ages.some((a) => coversAge(r, a))) continue;
       if (!seen.has(r.id)) seen.set(r.id, r);
     }
   }

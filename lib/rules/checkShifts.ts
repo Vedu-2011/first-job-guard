@@ -7,7 +7,7 @@ import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type Time
 import { fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
 import { allRulesFor, evaluateShifts, weeklyLimit, type Hit } from "./live/engine";
-import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote } from "./live/findings";
+import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
   shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[];
@@ -42,9 +42,9 @@ export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftRe
   return runs.length === 1 ? runs[0] : mergeStates(runs, states);
 }
 
-/** Overall verdict: worst shift / week, plus the "no state" / "state not covered" note. */
+/** Overall verdict: worst shift / week, plus the profile notes ("no state", "state not covered", "13 or younger"). */
 export function overallVerdict(r: Pick<ShiftResult, "shifts" | "weeks" | "notes">): Verdict {
-  const stateNotes = r.notes.filter((n) => n.rule_id.startsWith("state.")).map((n) => n.verdict);
+  const stateNotes = r.notes.filter((n) => n.evidence.scope === "profile").map((n) => n.verdict);
   return worstOf([...r.shifts.map((s) => s.verdict), ...r.weeks.map((w) => w.verdict), ...stateNotes]);
 }
 
@@ -167,7 +167,9 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   const summary: Record<Verdict, number> = { ok: 0, cant_tell: 0, may_break: 0 };
   for (const v of shiftVerdicts) summary[v.verdict] += 1;
   const note = profile.age_band === "18+" ? null : stateNote(profile, isStateCode(profile.state), "hours");
-  const notes = note ? [note] : [];
+  const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
+  const young = profile.age_band === "under-14" && shifts.length > 0 && minAge ? underFourteenNote(minAge) : null;
+  const notes = [young, note].filter((n): n is Finding => n !== null);
   return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
 }
 

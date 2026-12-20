@@ -41,7 +41,7 @@ export const en = {
     stepOf: (n: number) => `${n} of 3`,
     ageQ: "How old are you?",
     ageHint: "Rules change with age. This stays on your phone.",
-    ages: { "14-15": "14–15", "16-17": "16–17", "18+": "18 or older" },
+    ages: { "under-14": "13 or younger", "14-15": "14–15", "16-17": "16–17", "18+": "18 or older" },
     whereQ: "Where do you work?",
     stateLabel: "State",
     statePick: "Pick your state",
@@ -62,6 +62,7 @@ export const en = {
     change: "Change this anytime.",
     changes: "What this changes",
     changeLines: {
+      "under-14": "13 or younger: most jobs aren't allowed yet. A few are, like delivering newspapers, acting, babysitting, or working for your parents.",
       "14-15": "14–15 on school days: up to 3 hours, stop by 7 PM. 18 hours max in a school week.",
       "16-17": "16–17: no federal hour limits, but some jobs are off limits. Some states set hours.",
       "18+": "18+: no hour limits for your age. The paystub check still helps.",
@@ -96,7 +97,7 @@ export const en = {
     tapLess: "Hide details",
     profileMissing: "Tell me your age first so I check the right rules.",
     setProfile: "Add my age and state",
-    form: { date: "Date", start: "Start", end: "End", endUnknown: "I don't know the end time", badTimes: "Those times don't look right. Check AM and PM. A shift can't start and end at the same time or last more than 16 hours.", checkDate: "Check the date, start and end times.", brk: "Break (minutes, optional)", tasks: "What did you do? (tap all that apply)", save: "Save shift", cancel: "Cancel", school: "Was it a school day?", auto: "Figure it out", yes: "Yes", no: "No" },
+    form: { date: "Date", start: "Start", end: "End", endUnknown: "I don't know the end time", badTimes: "Those times don't look right. Check AM and PM. A shift can't start and end at the same time or last more than 16 hours.", checkDate: "Check the date, start and end times.", brk: "Break (minutes, optional)", tasks: "What did you do? (tap all that apply)", moreTasks: "Machines and building work", save: "Save shift", cancel: "Cancel", school: "Was it a school day?", auto: "Figure it out", yes: "Yes", no: "No" },
     deleteShift: "Delete",
     stateNote: "About your state",
     offline: "You're offline. Your shift log still works. Photo checks need internet.",
@@ -104,7 +105,11 @@ export const en = {
   tasks: {
     cashier: "Cashier", stocking: "Stocking shelves", cleaning: "Cleaning", food_prep_cold: "Cold food prep", cooking_grill_fryer: "Grill or fryer",
     baking: "Baking", food_slicer: "Food slicer", freezer_meat_cooler: "Freezer / meat cooler", driving: "Driving", ladder: "Ladder",
-    forklift: "Forklift", baler_compactor: "Baler / compactor", power_mower: "Power mower", door_to_door_selling: "Door-to-door selling", other: "Other",
+    forklift: "Forklift", baler_compactor: "Baler / compactor", power_mower: "Power mower", door_to_door_selling: "Door-to-door selling",
+    fryer_manual: "Fryer (lowering the basket by hand)", dough_mixer: "Dough mixer or sheeter", meat_grinder: "Meat grinder or meat saw",
+    power_saw: "Power saw or wood chipper", woodworking_machine: "Woodworking machine", metal_machine: "Metal press or shear",
+    crane_hoist: "Crane, hoist or lift", roofing: "Roofing or work on a roof", demolition: "Demolition", excavation: "Digging trenches",
+    logging_sawmill: "Logging or sawmill", mining: "Mining or quarry", brick_tile: "Brick or tile plant", other: "Other",
   },
   camera: {
     promise: "This app never saves your photo.",

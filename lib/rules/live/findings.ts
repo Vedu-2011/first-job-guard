@@ -161,3 +161,19 @@ export function stateNote(profile: Profile, covered: boolean, topic: "hours" | "
     "Federal rules still apply. Your state may add stricter ones.",
     "Las reglas federales siguen aplicando. Tu estado puede tener reglas más estrictas.", { scope: "profile" });
 }
+
+/**
+ * 13 or younger (job 060): federal law sets 14 as the usual minimum age for non-farm jobs (29 CFR 570.2), with a few exceptions.
+ * jg2's table marks this "can't tell"; I show "may break" with the exceptions spelled out, because a typical first job
+ * (store, restaurant) is not one of them. Flagged for Vedhanth/jg2 in the job 060 handoff.
+ */
+export function underFourteenNote(rule: Rule): Finding {
+  return {
+    rule_id: rule.id, verdict: "may_break",
+    plain_words: "At 13 or younger, most jobs aren't allowed yet. This job may break that rule unless it's one of the exceptions.",
+    plain_words_es: "A los 13 años o menos, la mayoría de los trabajos todavía no están permitidos. Este trabajo puede romper esa regla, a menos que sea una de las excepciones.",
+    why: "Federal law usually starts most jobs at 14. Exceptions: delivering newspapers, acting, babysitting, some farm work, and working in your parents' own business.",
+    why_es: "La ley federal casi siempre empieza la mayoría de los trabajos a los 14. Excepciones: repartir periódicos, actuar, cuidar niños, algunos trabajos de campo y trabajar en el negocio de tus padres.",
+    cite: citeFor(rule), source_url: rule.url, evidence: { scope: "profile" },
+  };
+}

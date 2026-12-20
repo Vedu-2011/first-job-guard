@@ -12,6 +12,7 @@
  * Pure: no clock, no network. "Today" never enters; dates come from the shifts and the stub.
  */
 import { loadRuleFile, isStateCode, type Rule } from "../data/rules";
+import { federalRules } from "../federal";
 
 export type Severity = "may_break_rule" | "cant_tell";
 const M: Severity = "may_break_rule";
@@ -160,12 +161,21 @@ function dayOk(c: Chk, ctx: Ctx, date: string): boolean {
 const outsideClock = (c: Chk, s: PreShift, late: string | null | undefined = c.latest): boolean =>
   Boolean((c.earliest && s.a < mins(c.earliest)) || (late && s.b > mins(late)));
 
+/**
+ * Does a rule cover this age? jg1 addition (job 060): a hazardous order that bans a task until 18 also covers a worker under 14
+ * (the tables list ages 14-17 only because younger teens can't hold most jobs at all). The 14-15 hour and task rules are NOT
+ * stretched to under-14; the minimum-age note in checkShifts covers that.
+ */
+export function coversAge(r: Rule, age: number): boolean {
+  return r.ages.includes(age) || (age < 14 && r.check.type === "hazardous_task");
+}
+
 /** Every rule that can be checked from the shifts alone (hours, clock windows, meal breaks, tasks). */
 function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string>): Hit[] {
   const p = input.profile;
   const out: Hit[] = [];
   for (const r of rules) {
-    if (!r.ages.includes(p.age)) continue;
+    if (!coversAge(r, p.age)) continue;
     const c = r.check as Chk;
     const t = c.type as string;
     const ctx = new Ctx(input, !r.id.startsWith("US") && r.id.split(".")[0] === "CA" ? "CA" : "US");
@@ -360,8 +370,8 @@ export function ruleApplies(rule: Rule, input: EngineInput): boolean {
 
 /** The rules for a state: federal + that state's file, with repeats (duplicate_of) left out. */
 export function allRulesFor(state: string): Rule[] {
-  const files = [loadRuleFile("US"), ...(isStateCode(state) ? [loadRuleFile(state)] : [])];
-  return files.flatMap((f) => f.rules).filter((r) => !r.duplicate_of);
+  const stateRules = isStateCode(state) ? loadRuleFile(state).rules : [];
+  return [...federalRules(), ...stateRules].filter((r) => !r.duplicate_of);
 }
 
 /** Evaluate one week of shifts (and an optional pay stub) against every rule that applies. */

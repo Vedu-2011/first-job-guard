@@ -1,0 +1,17 @@
+[
+ {
+  "id": "US.under18.HO3.coal_mining",
+  "en": "You can't work in or around a coal mine until you're 18.",
+  "es": "No puedes trabajar dentro ni alrededor de una mina de carbón hasta los 18 años."
+ },
+ {
+  "id": "US.under18.HO9.mining_other_than_coal",
+  "en": "You can't do mining or quarry work until you're 18 (office and some surface work are allowed).",
+  "es": "No puedes trabajar en minas o canteras hasta los 18 años (se permite trabajo de oficina y algunos trabajos en la superficie)."
+ },
+ {
+  "id": "US.under18.HO13.brick_tile_clay_products",
+  "en": "You can't work in a brick, tile or clay products plant until you're 18 (office, storage and shipping are allowed).",
+  "es": "No puedes trabajar en una fábrica de ladrillos, tejas o productos de arcilla hasta los 18 años (se permite oficina, almacén y envíos)."
+ }
+]

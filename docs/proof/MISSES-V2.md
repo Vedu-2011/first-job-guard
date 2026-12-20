@@ -8,9 +8,9 @@ what to fix, so any later v2 number is not a held-out number. Claims will come f
 
 | Bucket | What it means | Misses |
 |---|---|---|
-| (a) | A rule for it is in the table, but the app's input (or the proof's typing or scoring map) could not express the fact | 56 |
+| (a) | A rule for it is in the table, but the app's input (or the proof's typing or scoring map) could not express the fact | 55 |
 | (b) | No rule for it in the table | 0 |
-| (c) | The label is debatable for what the app checks | 3 |
+| (c) | The label is debatable for what the app checks | 4 |
 
 Bucket (b) is 0 because jg2's table already has the Hazardous Orders these cases needed (2, 4, 5, 7, 8, 10, 11, 12, 14, 16) and the 14-15 task
 rules in 29 CFR 570.33 / 570.34. The app just had no way to enter those tasks. The three orders that WERE missing from the table
@@ -21,17 +21,17 @@ rules in 29 CFR 570.33 / 570.34. The app just had no way to enter those tasks. T
 | Bucket | Reason | Misses | Fix in job 060 |
 |---|---|---|---|
 | (a) | The Hazardous Order is in the table (Order 4 sawmills, 5 woodworking, 7 hoists/manlifts, 8 metal forming, 10 meat grinders, 14 saws/chippers/cutting discs) but the app had no task to pick for it, so the fact could not be entered. | 11 | New tasks for each machine + a word list (circular saw, chain saw, wood chipper, planer, man lift, grinder, metal press...) so typed or photo-read words map to the right order. |
-| (a) | Hours written as "8 hours a day", "40 hours per week", "46 hours per workweek", "3 hours daily and 18 hours weekly", "more than the daily and weekly limits", or a list that says "more than" once were not read. | 11 | Hours reader in lib/rules/factText.ts reads those forms; "more than N" = N h + 1 min, "as many as N" = N h. |
+| (a) | Hours written as "8 hours a day", "40 hours per week", "46 hours per workweek", "3 hours daily and 18 hours weekly", "more than the daily and weekly limits", or a list that says "more than" once were not read. | 11 | Hours reader in scripts/proof/mapping2.mjs reads those forms; "more than N" = N h + 1 min, "as many as N" = N h. |
 | (a) | The app only took ages 14 and up, so a worker under 14 could not be entered at all. The rule is in the table (US.min_age.14, 29 CFR 570.2). | 8 | New age choice "13 or younger": the app says the job may break the federal minimum-age rule (14 for most jobs), with the exceptions in plain words. |
 | (a) | The fryer rule is in the table (29 CFR 570.34(c): 14-15 may only use fryers with baskets that raise and lower by themselves), but the app had one "grill or fryer" task, so it could only say can't tell. | 5 | New task "Fryer where I lower or lift the basket by hand" maps to that rule. Plain "fryer" still says can't tell (it could be automatic). |
-| (a) | Times written as "after midnight", "between 10 p.m. and 7 a.m.", "at about 10:15 p.m.", "beyond 9 p.m." or "as late as 1:00 a.m." were not read. | 5 | Clock reader in lib/rules/factText.ts: bound-only times follow jg2's counting rule (exactly at the limit is OK, one minute past is not; "after 9 PM" = 9:01 PM). |
+| (a) | Times written as "after midnight", "between 10 p.m. and 7 a.m.", "at about 10:15 p.m.", "beyond 9 p.m." or "as late as 1:00 a.m." were not read. | 5 | Clock reader in scripts/proof/mapping2.mjs: bound-only times follow jg2's counting rule (exactly at the limit is OK, one minute past is not; "after 9 PM" = 9:01 PM). |
 | (a) | Age written as words ("under 18", "15+") could not be turned into an age band. | 4 | Age parser takes "under 18", "under 16", "N+" and ranges; each band is checked. |
+| (c) | A worker under 14 did a 14-15 task or hour (fryer, 2 a.m.). Those rules are written for ages 14 and 15; for a younger child the rule broken is the minimum age itself, which the app now flags. | 4 | No change: the app flags the minimum-age rule for under-14 and does not stretch 14-15 rules to younger children. |
 | (a) | The driving rule is in the table (Order 2), but the words "drove" / "operated a motor vehicle" were not recognised. | 3 | Word list: drove, drive, motor vehicle, car, van, truck. |
-| (c) | A worker under 14 did a 14-15 task or hour (fryer, 2 a.m.). Those rules are written for ages 14 and 15; for a younger child the rule broken is the minimum age itself, which the app now flags. | 3 | No change: the app flags the minimum-age rule for under-14 and does not stretch 14-15 rules to younger children. |
 | (a) | The app DID flag the week, but under the state's stricter school-week limit (Florida: 15 h). The scoring map only counted a limit of exactly 18. | 2 | Scoring map: a school-week finding whose hours are over 18 also counts as H_GT18_SCHOOL_WEEK (the federal limit is broken too). Disclosed as a scoring change. |
-| (a) | Hazardous Orders cover every worker under 18, but an under-14 worker could not be entered. | 2 | Under-14 profiles are checked against every Hazardous Order (they apply to all minors). |
 | (a) | Hazardous Order 11 (bakery machines, 29 CFR 570.62) is in the table, but "dough mixer" was mapped to the slicer task, which checks Order 10 instead. | 2 | New task "Dough or batter mixer" maps to Order 11 (and 570.33(e) power-driven machinery for 14-15). |
 | (a) | Hazardous Order 16 (roofing, 29 CFR 570.67) is in the table, but the app had no roofing task. | 2 | New task "Roofing or work on a roof" maps to Order 16. |
+| (a) | Hazardous Orders cover every worker under 18, but an under-14 worker could not be entered. | 1 | Under-14 profiles are checked against every Hazardous Order (they apply to all minors). |
 | (a) | "pizza ovens" (plural) was not recognised as baking. | 1 | Word list covers ovens. |
 
 ## Every miss
@@ -95,7 +95,7 @@ rules in 29 CFR 570.33 / 570.34. The app just had no way to enter those tasks. T
 | 55 | whd20230310#2 | FL | 15 | H_GT18_SCHOOL_WEEK | worked more than three hours on school days and more than 18 hours during school weeks | (a) score_stricter_state |
 | 56 | whd20220912-1~dunkin#1 | VT | 16 | T_DRIVING | a 16-year-old drove a motor vehicle between two locations | (a) driving_words |
 | 57 | whd20220207#0 | FL | 13 | AGE_UNDER_14 | a 13-year-old was engaged as an unpaid volunteer | (a) under14_age |
-| 58 | whd20220207#1 | FL | 13 | T_POWER_MACHINERY | the 13-year-old operated a power-driven bread slicer | (a) under14_hazard |
+| 58 | whd20220207#1 | FL | 13 | T_POWER_MACHINERY | the 13-year-old operated a power-driven bread slicer | (c) under14_1415rule |
 | 59 | whd20220912-1~coughlin#0 | NH | 14-15 | T_FRYER | 18 workers used deep-fat fryers without automatic basket devices | (a) fryer |
 
 Information, not legal advice. Labels are jg3's reading of what the Department of Labor or Minnesota DLI published.

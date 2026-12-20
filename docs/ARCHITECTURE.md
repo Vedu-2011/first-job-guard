@@ -54,7 +54,7 @@ nothing to stream from the server. This also avoids prerender errors from `local
 Shared files (package.json, lockfile, layouts, `lib/schema`, `app/globals.css`, next/tsconfig) = lead (jg1) only.
 
 ## Rules data (live since Dec 19, 2026)
-The checker always uses jg2's 206 checked rules (federal + CA/TX/FL/NY/PA/IL/OH/GA/NC/MI). There is no sample-rules mode any more.
+The checker always uses jg2's 206 checked rules (federal + CA/TX/FL/NY/PA/IL/OH/GA/NC/MI), plus 3 federal Hazardous Orders jg2 does not have yet (HO3 coal mining, HO9 other mining, HO13 brick and tile; lib/rules/extra/, each with an eCFR link, quote and read date). Extras are skipped if jg2 adds the same id. There is no sample-rules mode any more.
 `node scripts/sync-rules.mjs` (`npm run sync:rules`) copies them from `_data/cosmo/rules/ts` into `lib/rules/data/` and the 85 fixtures into `tests/fixtures/rules/`.
 `lib/rules/live/engine.ts` is a TypeScript port of jg2's Python checker (`_data/cosmo/rules/_build/check_fixtures.py`); vitest runs all 85 fixtures.
 `lib/rules/live/adapt.ts` turns the app's inputs (age band, shifts, stub) into the engine's input; `findings.ts` turns hits into the UI's `Finding`s with wording from `wording.json` (en + es).

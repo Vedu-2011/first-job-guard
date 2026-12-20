@@ -1,23 +1,35 @@
 "use client";
 import { useState } from "react";
-import { Shift, TASKS, type ShiftInput } from "@/lib/schema";
+import { Shift, TASKS, type ShiftInput, type Task } from "@/lib/schema";
 import { shiftTimeProblem } from "@/lib/rules/sanity";
 import { t, type Lang } from "@/lib/i18n";
 
 type SchoolChoice = "auto" | "yes" | "no";
 
 /** Type in one shift. Every field is checked before it is saved. */
+/** Less common tasks, tucked under "Machines and building work" so the main list stays short. */
+const MACHINE_TASKS: ReadonlySet<Task> = new Set<Task>([
+  "fryer_manual", "dough_mixer", "meat_grinder", "power_saw", "woodworking_machine", "metal_machine", "crane_hoist",
+  "roofing", "demolition", "excavation", "logging_sawmill", "mining", "brick_tile",
+]);
+
 export function ShiftForm({ lang, initial, onSave, onCancel, submitLabel }: {
   lang: Lang; initial?: Partial<ShiftInput>; onSave: (s: ShiftInput) => void; onCancel?: () => void; submitLabel?: string;
 }) {
   const d = t(lang);
   const f = d.shifts.form;
+  const taskChip = (k: Task) => (
+    <button type="button" className="tag" key={k} aria-pressed={tasks.includes(k)}
+      onClick={() => setTasks((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]))}>
+      {d.tasks[k]}
+    </button>
+  );
   const [date, setDate] = useState(initial?.date ?? "");
   const [start, setStart] = useState(initial?.start ?? "");
   const [end, setEnd] = useState(initial?.end ?? "");
   const [endUnknown, setEndUnknown] = useState(initial?.end === null);
   const [brk, setBrk] = useState(initial?.break_min != null ? String(initial.break_min) : "");
-  const [tasks, setTasks] = useState<string[]>(initial?.tasks ?? []);
+  const [tasks, setTasks] = useState<Task[]>((initial?.tasks ?? []) as Task[]);
   const [school, setSchool] = useState<SchoolChoice>(initial?.school_day === true ? "yes" : initial?.school_day === false ? "no" : "auto");
   const [error, setError] = useState<string | null>(null);
 
@@ -78,13 +90,14 @@ export function ShiftForm({ lang, initial, onSave, onCancel, submitLabel }: {
       <fieldset className="stack" style={{ border: 0, padding: 0, margin: 0 }}>
         <legend className="label">{f.tasks}</legend>
         <div className="tags">
-          {TASKS.map((k) => (
-            <button type="button" className="tag" key={k} aria-pressed={tasks.includes(k)}
-              onClick={() => setTasks((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]))}>
-              {d.tasks[k]}
-            </button>
-          ))}
+          {TASKS.filter((k) => !MACHINE_TASKS.has(k)).map(taskChip)}
         </div>
+        <details open={tasks.some((k) => MACHINE_TASKS.has(k))}>
+          <summary className="label">{f.moreTasks}</summary>
+          <div className="tags" style={{ marginTop: 8 }}>
+            {TASKS.filter((k) => MACHINE_TASKS.has(k)).map(taskChip)}
+          </div>
+        </details>
       </fieldset>
       {error && <p className="banner" role="alert" style={{ background: "var(--flag-tint)", color: "var(--flag)" }}>{error}</p>}
       <div className="btn-row row-lg">

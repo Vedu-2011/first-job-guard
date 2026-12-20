@@ -1,0 +1,121 @@
+{
+ "jurisdiction": "US",
+ "name": "Federal hazardous orders added by jg1 (job 060)",
+ "read_on": "2026-12-20",
+ "disclaimer": "Information, not legal advice.",
+ "schema_note": "Same shape as lib/rules/data/rules.federal.json. These three orders were missing from jg2's table; jg2 should absorb them, then this file can be emptied.",
+ "rule_count": 3,
+ "sources": [
+  {
+   "id": "ecfr_570_53",
+   "url": "https://www.ecfr.gov/current/title-29/section-570.53",
+   "title": "29 CFR 570.53 (eCFR) — Order 3 coal mining",
+   "read_on": "2026-12-20",
+   "page_date": "2026-12-01",
+   "read_via": "eCFR versioner API (title-29 part 570, 2026-12-01)",
+   "quote_checkable_by_script": true
+  },
+  {
+   "id": "ecfr_570_60",
+   "url": "https://www.ecfr.gov/current/title-29/section-570.60",
+   "title": "29 CFR 570.60 (eCFR) — Order 9 mining other than coal",
+   "read_on": "2026-12-20",
+   "page_date": "2026-12-01",
+   "read_via": "eCFR versioner API (title-29 part 570, 2026-12-01)",
+   "quote_checkable_by_script": true
+  },
+  {
+   "id": "ecfr_570_64",
+   "url": "https://www.ecfr.gov/current/title-29/section-570.64",
+   "title": "29 CFR 570.64 (eCFR) — Order 13 brick, tile and clay products",
+   "read_on": "2026-12-20",
+   "page_date": "2026-12-01",
+   "read_via": "eCFR versioner API (title-29 part 570, 2026-12-01)",
+   "quote_checkable_by_script": true
+  }
+ ],
+ "rules": [
+  {
+   "id": "US.under18.HO3.coal_mining",
+   "jurisdiction": "US",
+   "category": "hazardous_order",
+   "ages": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "when": {},
+   "check": {
+    "type": "hazardous_task",
+    "order": 3,
+    "task": "coal_mining",
+    "min_age": 18
+   },
+   "stricter_than_federal": null,
+   "source_id": "ecfr_570_53",
+   "url": "https://www.ecfr.gov/current/title-29/section-570.53",
+   "quote": "All occupations in or about any coal mine",
+   "quote_kind": "fragment",
+   "read_on": "2026-12-20",
+   "note": "Order 3 (570.53). Exceptions: slate picking at a picking table, and office or surface repair-shop work.",
+   "quote_checked_by_script": false,
+   "duplicate_of": null
+  },
+  {
+   "id": "US.under18.HO9.mining_other_than_coal",
+   "jurisdiction": "US",
+   "category": "hazardous_order",
+   "ages": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "when": {},
+   "check": {
+    "type": "hazardous_task",
+    "order": 9,
+    "task": "mining_other_than_coal",
+    "min_age": 18
+   },
+   "stricter_than_federal": null,
+   "source_id": "ecfr_570_60",
+   "url": "https://www.ecfr.gov/current/title-29/section-570.60",
+   "quote": "All occupations in connection with mining, other than coal, are particularly hazardous for the employment of minors between 16 and 18 years of age",
+   "quote_kind": "verbatim",
+   "read_on": "2026-12-20",
+   "note": "Order 9 (570.60): includes quarries and sand and gravel pits. Exceptions: offices, warehouse, labs, surface repair shops and some surface work.",
+   "quote_checked_by_script": false,
+   "duplicate_of": null
+  },
+  {
+   "id": "US.under18.HO13.brick_tile_clay_products",
+   "jurisdiction": "US",
+   "category": "hazardous_order",
+   "ages": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "when": {},
+   "check": {
+    "type": "hazardous_task",
+    "order": 13,
+    "task": "brick_tile_clay_products",
+    "min_age": 18
+   },
+   "stricter_than_federal": null,
+   "source_id": "ecfr_570_64",
+   "url": "https://www.ecfr.gov/current/title-29/section-570.64",
+   "quote": "All work in or about establishments in which clay construction products are manufactured",
+   "quote_kind": "fragment",
+   "read_on": "2026-12-20",
+   "note": "Order 13 (570.64): brick, tile and kindred products. Exceptions: storage and shipping, offices, labs, storerooms, and some finishing work.",
+   "quote_checked_by_script": false,
+   "duplicate_of": null
+  }
+ ],
+ "gaps": []
+}
