@@ -14,7 +14,8 @@ export function WeekStrip({ week, shifts, lang }: { week: WeekTotal; shifts: Shi
   const days = Array.from({ length: 7 }, (_, i) => {
     const date = addDays(week.week_start, i);
     const mine = shifts.filter((s) => s.shift.date === date);
-    const hrs = mine.reduce((a, s) => a + (s.span.workedMin ?? 0) / 60, 0);
+    // Time shared by two overlapping shifts is drawn once (counted_min), not twice.
+    const hrs = mine.reduce((a, s) => a + (s.counted_min ?? s.span.workedMin ?? 0) / 60, 0);
     const unknown = mine.some((s) => s.span.workedMin === null);
     return { date, hrs, unknown, v: mine.length ? worstOf(mine.map((s) => s.verdict)) : "ok" };
   });
@@ -24,7 +25,7 @@ export function WeekStrip({ week, shifts, lang }: { week: WeekTotal; shifts: Shi
     <div className="card stack-12">
       <div style={{ display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
         <p><span className="label muted">{d.shifts.weekHours}</span><br /><strong className="h2 tnum">{label}</strong></p>
-        <VerdictChip v={week.verdict} lang={lang} />
+        <VerdictChip v={worstOf([week.verdict, ...days.map((x) => x.v)])} lang={lang} />
       </div>
       <div className="week" role="img" aria-label={`${d.shifts.weekHours}: ${label}`}>
         {days.map((x, i) => (

@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Shift, TASKS, type ShiftInput } from "@/lib/schema";
+import { shiftTimeProblem } from "@/lib/rules/sanity";
 import { t, type Lang } from "@/lib/i18n";
 
 type SchoolChoice = "auto" | "yes" | "no";
@@ -31,7 +32,11 @@ export function ShiftForm({ lang, initial, onSave, onCancel, submitLabel }: {
     };
     const parsed = Shift.safeParse(candidate);
     if (!parsed.success) {
-      setError(lang === "en" ? "Check the date, start and end times." : "Revisa la fecha y las horas de entrada y salida.");
+      setError(f.checkDate);
+      return;
+    }
+    if (shiftTimeProblem(parsed.data)) {
+      setError(f.badTimes);
       return;
     }
     setError(null);

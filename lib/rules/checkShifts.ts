@@ -2,13 +2,18 @@ import { z } from "zod";
 import { Profile, Shift, type Finding, type ShiftInput, type Verdict } from "@/lib/schema";
 import { isStateCode } from "./data/rules";
 import { FEDERAL_PAGE, parseOrThrow, worstOf } from "./common";
-import { fmtDate } from "./format";
 import { isWeekday, shiftSpan, tzForState, type Span } from "./time";
+import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type TimeProblem } from "./sanity";
+import { fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
 import { allRulesFor, evaluateShifts, weeklyLimit, type Hit } from "./live/engine";
 import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote } from "./live/findings";
 
-export interface ShiftVerdict { shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[] }
+export interface ShiftVerdict {
+  shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[];
+  /** Minutes that were added up for this shift. Less than the shift's own time when it overlaps another one; null when the times can't be used. */
+  counted_min: number | null;
+}
 export interface WeekTotal { week_start: string; hours: number; unknown: boolean; limit: number | null; school_week: boolean; verdict: Verdict }
 export interface ShiftResult {
   findings: Finding[];
@@ -67,7 +72,17 @@ function mergeStates(runs: ShiftResult[], states: string[]): ShiftResult {
 function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   const tz = tzForState(profile.state);
   const ages = agesFor(profile.age_band);
-  const weeksIn = groupByWeek(shifts);
+  // Impossible times (same start and end, or over 16 h) are not counted: they are reported as "can't tell" instead.
+  const odd = new Map<string, TimeProblem>();
+  const cleaned = shifts.map((s) => {
+    const problem = shiftTimeProblem(s);
+    if (!problem) return s;
+    odd.set(s.id as string, problem);
+    return { ...s, end: null };
+  });
+  // Time two shifts share is counted once.
+  const { counted, countedMin, overlaps } = trimOverlaps(cleaned);
+  const weeksIn = groupByWeek(counted);
   const schoolOn = (s: Shift) => s.school_day ?? (profile.school_in_session && isWeekday(s.date));
 
   const findings: Finding[] = [];
@@ -107,6 +122,8 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     }
     // Shifts with no end time: hours can't be added up.
     for (const s of wk.unknownEnd) {
+      const problem = odd.get(s.id as string);
+      if (problem) { fs.push(oddTimesFinding(shifts.find((x) => x.id === s.id) as Shift, problem)); continue; }
       fs.push(noteFinding("shift.end_unknown", "cant_tell",
         `I couldn't tell when your shift on ${fmtDate(s.date)} ends.`,
         `No supe a qué hora termina tu turno del ${fmtDate(s.date, "es")}.`,
@@ -127,18 +144,64 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     });
   }
 
+  for (const o of overlaps) findings.push(overlapFinding(o.earlier, o.later));
+  const youthRulesApply = profile.age_band !== "18+";
   const federalHoursUrl = allRulesFor("").find((r) => (r.check as { type?: string }).type === "max_hours_day")?.url ?? FEDERAL_PAGE;
   const shiftVerdicts: ShiftVerdict[] = shifts.map((s) => {
     const own = findings.filter((f) => f.evidence.shift_id === s.id || (f.evidence.scope === "day" && f.evidence.date === s.date));
-    const list = own.length ? own : [noteFinding("shift.ok", "ok",
-      "Nothing I checked is outside the rules for this shift.", "Nada de lo que revisé está fuera de las reglas para este turno.",
-      "I checked daily and weekly hours, the clock, breaks and tasks.", "Revisé horas por día y por semana, el horario, descansos y tareas.",
-      { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)];
-    return { shift: s, span: shiftSpan(s, tz), school_day: schoolOn(s), findings: own.length ? own : list, verdict: worstOf(own.map((f) => f.verdict)) };
+    const list = own.length ? own : [youthRulesApply
+      ? noteFinding("shift.ok", "ok",
+        "Nothing I checked is outside the rules for this shift.", "Nada de lo que revisé está fuera de las reglas para este turno.",
+        "I checked daily and weekly hours, the clock, breaks and tasks.", "Revisé horas por día y por semana, el horario, descansos y tareas.",
+        { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)
+      : noteFinding("shift.ok", "ok",
+        "No youth-hour rules apply at 18 or older, so there was nothing to check on this shift.", "A los 18 años o más no hay reglas de horas para menores, así que no había nada que revisar en este turno.",
+        "The federal and state child labor hour limits stop at 18. Pay rules (minimum wage, overtime) still apply; check a paystub for those.", "Los límites de horas del trabajo infantil terminan a los 18 años. Las reglas de pago (salario mínimo, horas extra) siguen; revisa un talón de pago para eso.",
+        { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)];
+    const shownSpan = shiftSpan(odd.has(s.id as string) ? { ...s, end: null } : s, tz);
+    return {
+      shift: s, span: shownSpan, school_day: schoolOn(s), findings: own.length ? own : list, verdict: worstOf(own.map((f) => f.verdict)),
+      counted_min: odd.has(s.id as string) || s.end === null ? null : (countedMin.get(s.id as string) ?? shownSpan.workedMin),
+    };
   });
   const summary: Record<Verdict, number> = { ok: 0, cant_tell: 0, may_break: 0 };
   for (const v of shiftVerdicts) summary[v.verdict] += 1;
   const note = profile.age_band === "18+" ? null : stateNote(profile, isStateCode(profile.state), "hours");
   const notes = note ? [note] : [];
   return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
+}
+
+/** Used by the headline: how many weeks (by their total hours) may break a rule or can't be told. */
+export function weekCounts(r: Pick<ShiftResult, "weeks">): { may_break: number; cant_tell: number } {
+  return {
+    may_break: r.weeks.filter((w) => w.verdict === "may_break").length,
+    cant_tell: r.weeks.filter((w) => w.verdict === "cant_tell").length,
+  };
+}
+
+const clockRange = (s: Shift, lang: "en" | "es"): string =>
+  `${fmtClock(toMinOf(s.start), lang)}–${s.end === null ? "?" : fmtClock(toMinOf(s.end), lang)}`;
+const toMinOf = (hhmm: string): number => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+
+function oddTimesFinding(s: Shift, problem: TimeProblem): Finding {
+  const hours = fmtHours((spanMinutes(s) ?? 0) / 60);
+  const en = problem === "same_time"
+    ? `Your shift on ${fmtDate(s.date)} starts and ends at ${fmtClock(toMinOf(s.start), "en")}. I did not count it.`
+    : `Your shift on ${fmtDate(s.date)} (${clockRange(s, "en")}) would be ${hours} hours long. I did not count it.`;
+  const es = problem === "same_time"
+    ? `Tu turno del ${fmtDate(s.date, "es")} empieza y termina a las ${fmtClock(toMinOf(s.start), "es")}. No lo conté.`
+    : `Tu turno del ${fmtDate(s.date, "es")} (${clockRange(s, "es")}) duraría ${hours} horas. No lo conté.`;
+  return noteFinding("shift.odd_times", "cant_tell", en, es,
+    `A shift can't be longer than ${MAX_SHIFT_HOURS} hours here. Check the start and end times, and AM and PM, then fix the shift.`,
+    `Aquí un turno no puede durar más de ${MAX_SHIFT_HOURS} horas. Revisa las horas de entrada y salida, y AM y PM, y corrige el turno.`,
+    { scope: "shift", date: s.date, shift_id: s.id });
+}
+
+function overlapFinding(a: Shift, b: Shift): Finding {
+  return noteFinding("shift.overlap", "cant_tell",
+    `Two of your shifts on ${fmtDate(b.date)} overlap (${clockRange(a, "en")} and ${clockRange(b, "en")}). I counted the shared time once.`,
+    `Dos de tus turnos del ${fmtDate(b.date, "es")} se cruzan (${clockRange(a, "es")} y ${clockRange(b, "es")}). Conté el tiempo compartido una sola vez.`,
+    "You can't work two shifts at once. If you typed the same shift twice, delete one. If both are real, check the times.",
+    "No se pueden trabajar dos turnos a la vez. Si escribiste el mismo turno dos veces, borra uno. Si los dos son reales, revisa las horas.",
+    { scope: "shift", date: b.date, shift_id: b.id });
 }

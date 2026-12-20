@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { checkShifts, type ShiftResult } from "@/lib/rules";
+import { checkShifts, weekCounts, type ShiftResult } from "@/lib/rules";
 import { addShift, clearAll, loadSample, removeShift, saveShifts, useHydrated, useIsSample, useProfile, useShifts } from "@/lib/client/store";
 import { href, t, type Lang } from "@/lib/i18n";
 import { ShiftCard } from "../ShiftCard";
@@ -43,6 +43,9 @@ export function ShiftsView({ lang }: { lang: Lang }) {
       )}
       {result && result !== "error" && (
         <p className="h3">{d.shifts.summary(result.summary.may_break, result.summary.ok, result.summary.cant_tell)}</p>
+      )}
+      {result && result !== "error" && weekCounts(result).may_break > 0 && (
+        <p className="h3">{d.shifts.weekBreak(weekCounts(result).may_break)}</p>
       )}
       {result && result !== "error" && <p className="small muted read">{d.disclaimer}</p>}
     </div>
