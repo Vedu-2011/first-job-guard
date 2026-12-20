@@ -39,11 +39,11 @@ const QUESTIONS: Record<string, [string, string]> = {
   ],
   max_hours_day: [
     "How many hours did you work that day, not counting unpaid breaks, and was it a school day?",
-    "¿Cuántas horas trabajaste ese día, sin contar descansos sin pago, y fue un día de escuela?",
+    "¿Cuántas horas trabajaste ese día, sin contar descansos sin pago, y fue un día de clases?",
   ],
   max_hours_week: [
     "How many hours did you work that whole week, and did the week have any school days?",
-    "¿Cuántas horas trabajaste en toda esa semana, y hubo días de escuela esa semana?",
+    "¿Cuántas horas trabajaste en toda esa semana, y hubo días de clases esa semana?",
   ],
   max_days_week: [
     "How many days did you work that week?",
@@ -51,7 +51,7 @@ const QUESTIONS: Record<string, [string, string]> = {
   ],
   outside_school_hours: [
     "Did any part of your shift happen while your school was in class that day?",
-    "¿Alguna parte de tu turno fue mientras tu escuela tenía clases ese día?",
+    "¿Alguna parte de tu turno fue durante tu horario de clases ese día?",
   ],
 };
 

@@ -67,7 +67,7 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
         : `On ${d} work plus school adds up to ${fmtHours(a)} hours. Together they can't pass ${fmtHours(l)}.`,
       v === "cant_tell"
         ? `El ${dEs} el trabajo más un día de clases de 6 horas serían ${fmtHours(a)} horas. Juntos no pueden pasar de ${fmtHours(l)}. Supuse tu día de clases, así que no puedo saber.`
-        : `El ${dEs} el trabajo más la escuela suman ${fmtHours(a)} horas. Juntos no pueden pasar de ${fmtHours(l)}.`,
+        : `El ${dEs} el trabajo más las clases suman ${fmtHours(a)} horas. Juntos no pueden pasar de ${fmtHours(l)}.`,
       { scope: "day", kind: "work_plus_school", date, actual: a, limit: l });
   }
   if (h.kind === "daily_hours") {
@@ -113,7 +113,7 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
   }
   if (h.kind === "school_hours") {
     return ruleFinding(r, v,
-      `Your shift on ${d} overlaps school hours.`, `Tu turno del ${dEs} se cruza con el horario de escuela.`, ev("shift"));
+      `Your shift on ${d} overlaps school hours.`, `Tu turno del ${dEs} se cruza con tu horario de clases.`, ev("shift"));
   }
   if (h.kind === "meal") {
     const hours = fmtHours(h.actual ?? 0);
@@ -157,7 +157,7 @@ export function stateNote(profile: Profile, covered: boolean, topic: "hours" | "
   if (covered) return null;
   return noteFinding("state.not_covered", "cant_tell",
     `Can't tell for your state: I only know federal ${topic} rules for ${profile.state} so far.`,
-    `No se sabe para tu estado: por ahora solo conozco las reglas federales de ${es} para ${profile.state}.`,
+    `No puedo saberlo para tu estado: por ahora solo conozco las reglas federales de ${es} para ${profile.state}.`,
     "Federal rules still apply. Your state may add stricter ones.",
     "Las reglas federales siguen aplicando. Tu estado puede tener reglas más estrictas.", { scope: "profile" });
 }
