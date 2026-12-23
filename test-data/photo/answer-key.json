@@ -1,0 +1,988 @@
+{
+ "S01": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2026-12-07",
+    "start": "15:30",
+    "end": "19:00",
+    "break_min": 0,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-09",
+    "start": "15:30",
+    "end": "18:30",
+    "break_min": 0,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-12",
+    "start": "09:00",
+    "end": "15:00",
+    "break_min": 30,
+    "tasks": [
+     "stocking"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S02": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2026-12-14",
+    "start": "16:00",
+    "end": "21:30",
+    "break_min": 30,
+    "tasks": [
+     "stocking"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-16",
+    "start": "16:00",
+    "end": "20:15",
+    "break_min": 15,
+    "tasks": [
+     "baler_compactor"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-19",
+    "start": "10:00",
+    "end": "18:00",
+    "break_min": 30,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-20",
+    "start": "12:00",
+    "end": "17:00",
+    "break_min": 0,
+    "tasks": [
+     "stocking"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S03": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-04",
+    "start": "16:15",
+    "end": "20:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-06",
+    "start": "16:15",
+    "end": "20:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-09",
+    "start": "11:00",
+    "end": "19:30",
+    "break_min": null,
+    "tasks": [
+     "cleaning"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S04": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": false,
+  "shifts": [
+   {
+    "date": "2027-01-11",
+    "start": "15:45",
+    "end": "18:45",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-14",
+    "start": "15:45",
+    "end": "19:15",
+    "break_min": null,
+    "tasks": [
+     "baking"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-16",
+    "start": "07:00",
+    "end": "13:30",
+    "break_min": null,
+    "tasks": [
+     "baking"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S05": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": false,
+  "shifts": [
+   {
+    "date": "2027-01-18",
+    "start": "17:00",
+    "end": "22:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-20",
+    "start": "17:00",
+    "end": "21:30",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-23",
+    "start": "08:00",
+    "end": "14:00",
+    "break_min": null,
+    "tasks": [
+     "cleaning"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S06": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2026-12-21",
+    "start": "10:00",
+    "end": "16:00",
+    "break_min": 30,
+    "tasks": [
+     "food_slicer"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-22",
+    "start": "10:00",
+    "end": null,
+    "break_min": 30,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": [
+     "end"
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "start": "12:00",
+    "end": "20:30",
+    "break_min": 45,
+    "tasks": [
+     "food_slicer"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S07": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2026-12-08",
+    "start": "15:00",
+    "end": "19:00",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-10",
+    "start": "16:30",
+    "end": "20:30",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-12",
+    "start": "09:30",
+    "end": "17:30",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-13",
+    "start": "11:00",
+    "end": "16:00",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   }
+  ]
+ },
+ "S08": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-05",
+    "start": "16:00",
+    "end": "20:00",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-07",
+    "start": "16:00",
+    "end": "21:00",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-09",
+    "start": "08:00",
+    "end": "16:30",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   }
+  ]
+ },
+ "S09": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-12",
+    "start": "15:30",
+    "end": "18:30",
+    "break_min": 0,
+    "tasks": [
+     "cleaning"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-13",
+    "start": "15:30",
+    "end": "18:30",
+    "break_min": 0,
+    "tasks": [
+     "cleaning"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-16",
+    "start": "09:00",
+    "end": null,
+    "break_min": null,
+    "tasks": null,
+    "hidden": [
+     "end",
+     "break_min",
+     "tasks"
+    ]
+   }
+  ]
+ },
+ "S10": {
+  "kind": "schedule",
+  "set": "digital",
+  "year_printed": false,
+  "shifts": [
+   {
+    "date": "2026-12-15",
+    "start": null,
+    "end": "21:00",
+    "break_min": null,
+    "tasks": [
+     "dough_mixer"
+    ],
+    "hidden": [
+     "start"
+    ]
+   },
+   {
+    "date": "2026-12-18",
+    "start": "17:00",
+    "end": "23:15",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2026-12-19",
+    "start": "12:00",
+    "end": "20:00",
+    "break_min": null,
+    "tasks": [
+     "dough_mixer"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S11": {
+  "kind": "schedule",
+  "set": "print",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-04",
+    "start": "15:30",
+    "end": "19:30",
+    "break_min": 0,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-07",
+    "start": "15:30",
+    "end": "20:00",
+    "break_min": 15,
+    "tasks": [
+     "stocking"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-10",
+    "start": "10:00",
+    "end": "17:00",
+    "break_min": 30,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S12": {
+  "kind": "schedule",
+  "set": "print",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-05",
+    "start": "16:00",
+    "end": "19:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-08",
+    "start": "16:00",
+    "end": "21:45",
+    "break_min": null,
+    "tasks": [
+     "cleaning"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-09",
+    "start": "08:30",
+    "end": "15:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S13": {
+  "kind": "schedule",
+  "set": "print",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-12",
+    "start": "15:45",
+    "end": "19:45",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-14",
+    "start": "15:45",
+    "end": "19:45",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-16",
+    "start": "10:00",
+    "end": "18:00",
+    "break_min": null,
+    "tasks": [],
+    "hidden": []
+   }
+  ]
+ },
+ "S14": {
+  "kind": "schedule",
+  "set": "print",
+  "year_printed": false,
+  "shifts": [
+   {
+    "date": "2027-01-11",
+    "start": "16:30",
+    "end": "21:00",
+    "break_min": 30,
+    "tasks": [
+     "food_slicer"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-13",
+    "start": "16:30",
+    "end": null,
+    "break_min": 0,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": [
+     "end"
+    ]
+   },
+   {
+    "date": "2027-01-17",
+    "start": "11:00",
+    "end": "19:00",
+    "break_min": 30,
+    "tasks": [
+     "food_slicer"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "S15": {
+  "kind": "schedule",
+  "set": "print",
+  "year_printed": true,
+  "shifts": [
+   {
+    "date": "2027-01-15",
+    "start": "17:15",
+    "end": "23:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-16",
+    "start": "13:00",
+    "end": "21:30",
+    "break_min": null,
+    "tasks": [
+     "cleaning"
+    ],
+    "hidden": []
+   },
+   {
+    "date": "2027-01-18",
+    "start": "12:00",
+    "end": "18:00",
+    "break_min": null,
+    "tasks": [
+     "cashier"
+    ],
+    "hidden": []
+   }
+  ]
+ },
+ "P01": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-11-30",
+   "period_end": "2026-12-13",
+   "rate": 16.5,
+   "hours": 22.5,
+   "ot_hours": 0,
+   "gross": 371.25,
+   "net": 342.85,
+   "employer": "Corner Kettle Cafe"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 23.02
+   },
+   {
+    "label": "Medicare",
+    "amount": 5.38
+   }
+  ]
+ },
+ "P02": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-11-22",
+   "period_end": "2026-12-05",
+   "rate": 15.25,
+   "hours": 31.75,
+   "ot_hours": 0,
+   "gross": 484.19,
+   "net": 434.75,
+   "employer": "Pinefield Grocery"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Federal income tax",
+    "amount": 12.4
+   },
+   {
+    "label": "Social Security",
+    "amount": 30.02
+   },
+   {
+    "label": "Medicare",
+    "amount": 7.02
+   }
+  ]
+ },
+ "P03": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-15",
+   "rate": 14,
+   "hours": 28,
+   "ot_hours": 0,
+   "gross": 392,
+   "net": 327.02,
+   "employer": "Dockside Scoops"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 24.3
+   },
+   {
+    "label": "Medicare",
+    "amount": 5.68
+   },
+   {
+    "label": "Uniform",
+    "amount": 35
+   }
+  ]
+ },
+ "P04": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-12-07",
+   "period_end": "2026-12-20",
+   "rate": 17.13,
+   "hours": 40,
+   "ot_hours": 6.5,
+   "gross": 852.22,
+   "net": 777.92,
+   "employer": "Bluebird Bakery"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 52.84
+   },
+   {
+    "label": "Medicare",
+    "amount": 12.36
+   },
+   {
+    "label": "State tax",
+    "amount": 9.1
+   }
+  ]
+ },
+ "P05": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-11-16",
+   "period_end": "2026-11-29",
+   "rate": 13.5,
+   "hours": 19.25,
+   "ot_hours": 0,
+   "gross": 259.88,
+   "net": 221.5,
+   "employer": "Juniper Street Diner"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 16.11
+   },
+   {
+    "label": "Medicare",
+    "amount": 3.77
+   },
+   {
+    "label": "Cash register shortage",
+    "amount": 18.5
+   }
+  ]
+ },
+ "P06": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-12-06",
+   "period_end": "2026-12-19",
+   "rate": null,
+   "hours": 36.5,
+   "ot_hours": 0,
+   "gross": 547.5,
+   "net": 505.61,
+   "employer": "Maple Yard Deli"
+  },
+  "hidden": [
+   "rate"
+  ],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 33.95
+   },
+   {
+    "label": "Medicare",
+    "amount": 7.94
+   }
+  ]
+ },
+ "P07": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-12-01",
+   "period_end": "2026-12-15",
+   "rate": 16,
+   "hours": 24,
+   "ot_hours": 0,
+   "gross": 368,
+   "net": 338.62,
+   "employer": "Harbor Lane Toys"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 23.81
+   },
+   {
+    "label": "Medicare",
+    "amount": 5.57
+   }
+  ]
+ },
+ "P08": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-11-23",
+   "period_end": "2026-12-06",
+   "rate": 15.75,
+   "hours": 40,
+   "ot_hours": 3.25,
+   "gross": 706.78,
+   "net": 606.11,
+   "employer": "Northgate Hardware"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Federal income tax",
+    "amount": 21.6
+   },
+   {
+    "label": "Social Security",
+    "amount": 43.82
+   },
+   {
+    "label": "Medicare",
+    "amount": 10.25
+   },
+   {
+    "label": "Tool deposit",
+    "amount": 25
+   }
+  ]
+ },
+ "P09": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-12-07",
+   "period_end": "2026-12-20",
+   "rate": 14.35,
+   "hours": 21,
+   "ot_hours": 0,
+   "gross": 301.35,
+   "net": null,
+   "employer": "Sunny Lot Car Wash"
+  },
+  "hidden": [
+   "net"
+  ],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 18.68
+   },
+   {
+    "label": "Medicare",
+    "amount": 4.37
+   }
+  ]
+ },
+ "P10": {
+  "kind": "paystub",
+  "set": "digital",
+  "fields": {
+   "period_start": "2026-12-13",
+   "period_end": "2026-12-26",
+   "rate": 7.25,
+   "hours": null,
+   "ot_hours": 0,
+   "gross": 213.88,
+   "net": 173.52,
+   "employer": "Rocket Pizza Shed"
+  },
+  "hidden": [
+   "hours"
+  ],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 13.26
+   },
+   {
+    "label": "Medicare",
+    "amount": 3.1
+   },
+   {
+    "label": "Meals",
+    "amount": 24
+   }
+  ]
+ },
+ "P11": {
+  "kind": "paystub",
+  "set": "print",
+  "fields": {
+   "period_start": "2026-12-14",
+   "period_end": "2026-12-27",
+   "rate": 16.75,
+   "hours": 26.5,
+   "ot_hours": 0,
+   "gross": 443.88,
+   "net": 409.92,
+   "employer": "Willow Bend Market"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 27.52
+   },
+   {
+    "label": "Medicare",
+    "amount": 6.44
+   }
+  ]
+ },
+ "P12": {
+  "kind": "paystub",
+  "set": "print",
+  "fields": {
+   "period_start": "2026-12-16",
+   "period_end": "2026-12-31",
+   "rate": 15.5,
+   "hours": 33.25,
+   "ot_hours": 0,
+   "gross": 515.38,
+   "net": 463.96,
+   "employer": "Little Fern Cafe"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 31.95
+   },
+   {
+    "label": "Medicare",
+    "amount": 7.47
+   },
+   {
+    "label": "Apron",
+    "amount": 12
+   }
+  ]
+ },
+ "P13": {
+  "kind": "paystub",
+  "set": "print",
+  "fields": {
+   "period_start": "2026-12-07",
+   "period_end": "2026-12-20",
+   "rate": 18.07,
+   "hours": 40,
+   "ot_hours": 2.5,
+   "gross": 790.56,
+   "net": 704.03,
+   "employer": "Stonebridge Books"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Federal income tax",
+    "amount": 26.05
+   },
+   {
+    "label": "Social Security",
+    "amount": 49.02
+   },
+   {
+    "label": "Medicare",
+    "amount": 11.46
+   }
+  ]
+ },
+ "P14": {
+  "kind": "paystub",
+  "set": "print",
+  "fields": {
+   "period_start": "2026-12-20",
+   "period_end": "2027-01-02",
+   "rate": 14.5,
+   "hours": 30,
+   "ot_hours": null,
+   "gross": 435,
+   "net": 386.47,
+   "employer": "Redwood Sandwich Co"
+  },
+  "hidden": [
+   "ot_hours"
+  ],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 26.97
+   },
+   {
+    "label": "Medicare",
+    "amount": 6.31
+   },
+   {
+    "label": "Broken dishes",
+    "amount": 15.25
+   }
+  ]
+ },
+ "P15": {
+  "kind": "paystub",
+  "set": "print",
+  "fields": {
+   "period_start": "2026-12-21",
+   "period_end": "2027-01-03",
+   "rate": 15.9,
+   "hours": 27.75,
+   "ot_hours": 0,
+   "gross": 441.23,
+   "net": 407.47,
+   "employer": "Moonrise Cinema"
+  },
+  "hidden": [],
+  "deductions": [
+   {
+    "label": "Social Security",
+    "amount": 27.36
+   },
+   {
+    "label": "Medicare",
+    "amount": 6.4
+   }
+  ]
+ }
+}
