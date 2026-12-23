@@ -528,8 +528,8 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .verdict-hero.verdict-ok { background: var(--ok); color: #fff; }
 .verdict-hero.verdict-unsure { background: var(--unsure); color: #fff; }
 
-/* the 3D clock: the live scene sits in .clock-fly, which HomeMotion moves into the first scene (so the hero must not
-   clip it or isolate it: the horizontal clip moves to body, and the hero's own layers get explicit z-indexes) */
+/* the 3D clock: the live scene sits in .clock-fly, which HomeMotion moves into the first scene (so the hero must not clip it VERTICALLY
+   or isolate it; overflow-x: clip on .fx-hero is fine. The horizontal clip is also on body, and the hero's own layers get explicit z-indexes) */
 body { overflow-x: clip; }
 .hero { overflow: visible; isolation: auto; }
 .hero::before { z-index: 0; }
