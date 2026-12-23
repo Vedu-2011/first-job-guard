@@ -57,8 +57,8 @@ export function HomePage({ lang }: { lang: Lang }) {
       <HomeMotion />
       <div className="preload" aria-hidden="true"><span className="logo-chip"><Mark /></span><span>{d.app}</span></div>
 
-      {/* 1. Hero: only the claim (edge to edge, a live clip of the real app inside the first line), one button and the clock.
-          Everything else waits one scroll down (DESIGN-GUIDE 4b). */}
+      {/* 1. Hero: the claim (edge to edge, a live clip of the real app inside the first line), one plain sentence (what it does,
+          for whom), the real check next to a sample that needs no typing, and the clock. Everything else waits one scroll down (DESIGN-GUIDE 4b). */}
       <section className="fx-hero" aria-labelledby="claim">
         <div className="fx-bleed fx-hero-in">
           <h1 id="claim" className="fx-claim">
@@ -74,10 +74,12 @@ export function HomePage({ lang }: { lang: Lang }) {
           </h1>
           <div className="fx-row">
             <div className="fx-copy">
+              <p className="fx-lead" data-intro="rise">{d.home.sub}</p>
               <div className="fx-cta" data-intro="rise">
                 <Magnetic>
                   <Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
                 </Magnetic>
+                <LoadSampleButton lang={lang} label={d.home.tryMaya} to="/shifts" variant="btn-white btn-xl" />
               </div>
             </div>
             <div className="clock-slot" data-intro="clock"><ClockStage /></div>

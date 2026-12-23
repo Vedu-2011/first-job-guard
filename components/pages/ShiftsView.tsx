@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { checkShifts, type ShiftResult } from "@/lib/rules";
 import { weekHeadline } from "@/lib/rules/weekHeadline";
-import { addShift, clearAll, loadSample, removeShift, saveShifts, useHydrated, useIsSample, useProfile, useShifts } from "@/lib/client/store";
+import { addShift, clearAll, loadSampleAsking, removeShift, saveShifts, useHydrated, useIsSample, useProfile, useShifts } from "@/lib/client/store";
 import { href, t, type Lang } from "@/lib/i18n";
 import { ShiftCard } from "../ShiftCard";
 import { ShiftForm } from "../ShiftForm";
@@ -58,7 +58,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
       )}
       <Link className="btn btn-white" href={href(lang, "/shifts/check")}><Camera />{d.shifts.snap}</Link>
       <Link className="btn btn-white" href={href(lang, "/story")}>{d.shifts.story}</Link>
-      {!isSample && <button className="btn btn-ghost" onClick={loadSample}>{d.shifts.trySample}</button>}
+      {!isSample && <button className="btn btn-ghost" onClick={() => loadSampleAsking(d.home.sampleReplaces)}>{d.shifts.trySample}</button>}
       {shifts.length > 0 && (
         <button className="btn btn-ghost" onClick={() => (isSample ? clearAll() : saveShifts([]))}>
           {isSample ? d.shifts.clearSample : d.shifts.clear}
@@ -74,7 +74,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
         <div className="tint stack-12">
           <p className="h3">{d.shifts.profileMissing}</p>
           <Link className="btn btn-ink" href={href(lang, "/start")}>{d.shifts.setProfile}</Link>
-          <button className="btn btn-white" onClick={loadSample}>{d.shifts.trySample}</button>
+          <button className="btn btn-white" onClick={() => loadSampleAsking(d.home.sampleReplaces)}>{d.shifts.trySample}</button>
         </div>
       </div>
     );

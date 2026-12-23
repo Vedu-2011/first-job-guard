@@ -13,7 +13,7 @@ export const en = {
     kicker: "For teens with a first job",
     claimA: "Your boss has ",
     claimB: "rules too.",
-    sub: "Snap your schedule or paystub. In 30 seconds, see if your hours and pay follow the law for your age.",
+    sub: "For teens with a first job: type or snap your work schedule and see which shifts may break the rules for your age.",
     ctaPaystub: "Check a paystub",
     ctaShifts: "Check my shifts",
     trust: ["Free", "No sign-up", "Photos never saved"],
@@ -25,6 +25,7 @@ export const en = {
     realWeek: "See it on a real week.",
     realWeekText: "Maya is 15 and works the register at a burger place. Her manager posted next week. Here's one shift:",
     tryMaya: "Try Maya's sample week",
+    sampleReplaces: "Maya's made-up week will replace the shifts, paystub and details you saved on this device. Continue?",
     steps: [
       ["Snap a photo or type it in.", "Your schedule, or your paystub."],
       ["It checks every rule for your age.", "Hours, start and end times, pay. Each rule links to the official page."],

@@ -5,7 +5,7 @@ import type { Profile } from "@/lib/schema";
 import type { PaystubRead, ReadError } from "@/lib/schema/read";
 import { checkPaystub, type PaystubResult } from "@/lib/rules";
 import { fmtMoney } from "@/lib/rules/format";
-import { loadSample, savePaystub, useHydrated, useIsSample, usePaystub, useProfile, useShifts } from "@/lib/client/store";
+import { loadSampleAsking, savePaystub, useHydrated, useIsSample, usePaystub, useProfile, useShifts } from "@/lib/client/store";
 import { readPhoto } from "@/lib/client/photo";
 import { href, t, type Lang } from "@/lib/i18n";
 import { readErrorText } from "@/lib/i18n/readError";
@@ -101,7 +101,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
           </div>
           <div className="side">
             <button className="btn btn-white" onClick={() => setPhase({ k: "edit" })}>{c.type}</button>
-            <button className="btn btn-ghost" onClick={() => { loadSample(); setPhase({ k: "auto" }); }}>{d.paystub.trySample}</button>
+            <button className="btn btn-ghost" onClick={() => { if (loadSampleAsking(d.home.sampleReplaces)) setPhase({ k: "auto" }); }}>{d.paystub.trySample}</button>
             {!profile && <Link className="btn btn-ghost" href={href(lang, "/start")}>{d.shifts.setProfile}</Link>}
           </div>
         </div>

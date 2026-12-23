@@ -11,8 +11,8 @@ const CHAR_STAGGER = 0.022;
 /**
  * The first 2.5 s of the home page, as ONE master timeline:
  * preloader sheet lifts off → headline letters rise and un-blur → the clip tile opens inside the first line and
- * pushes the last word to the edge → the 3D clock drops in with a soft bounce → the one button rises.
- * Everything is still by ~1.9 s. The first screen is only the claim, the button and the clock (DESIGN-GUIDE 4b):
+ * pushes the last word to the edge → the 3D clock drops in with a soft bounce → the sentence and the two buttons rise.
+ * Everything is still by ~2 s. The first screen is the claim, one sentence, two buttons and the clock (DESIGN-GUIDE 4b):
  * the numbers and the result wait one scroll down.
  * Never animates opacity on text (axe reads mid-states): transform, blur, clip-path and flex only.
  */
