@@ -84,10 +84,17 @@ export function removeShift(id: string) {
   saveShifts(read<ShiftInput[]>("shifts", EMPTY).filter((s) => s.id !== id));
 }
 
-/** True when this device holds something the person entered themselves, so a sample must ask before replacing it. */
+/** True when this device holds something the person entered themselves. Shifts or a paystub added on top of Maya's week count too. */
 export function hasOwnData() {
-  if (read("sample", false)) return false;
-  return Boolean(read<unknown>("profile", null) || read<unknown>("paystub", null) || read<ShiftInput[]>("shifts", EMPTY).length);
+  const shifts = read<ShiftInput[]>("shifts", EMPTY), paystub = read<PaystubInput | null>("paystub", null);
+  if (!read("sample", false)) return Boolean(read<unknown>("profile", null) || paystub || shifts.length);
+  return shifts.some((s) => !s.sample) || Boolean(paystub && JSON.stringify(paystub) !== JSON.stringify(MAYA_PAYSTUB));
+}
+/** Every sample button uses this: asks before replacing what the person saved. False when they said no. */
+export function loadSampleAsking(question: string): boolean {
+  if (hasOwnData() && !window.confirm(question)) return false;
+  loadSample();
+  return true;
 }
 
 /** Loads Maya (made-up 15-year-old) so anyone can see the app work. */

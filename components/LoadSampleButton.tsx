@@ -27,8 +27,7 @@ export function LoadSampleButton({ lang, label, to, variant = "btn-vest" }: { la
     try {
       const store = await loadStore();
       if (!mounted.current) return; // they went to another page meanwhile: leave their saved shifts alone
-      if (store.hasOwnData() && !window.confirm(t(lang).home.sampleReplaces)) return;
-      store.loadSample();
+      if (!store.loadSampleAsking(t(lang).home.sampleReplaces)) return;
       router.push(href(lang, to));
     } catch {
       setFailed(true);

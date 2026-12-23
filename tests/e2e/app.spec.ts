@@ -336,7 +336,7 @@ test("home, keyboard: a clip card that gets focus is on screen, and all three st
     expect(await step.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
   }
   const cards = page.locator("[data-reel] .fx-card-a");
-  await page.getByRole("button", { name: "Try Maya's sample week" }).first().focus();
+  await page.locator("[data-punch]").getByRole("button", { name: "Try Maya's sample week" }).focus();
   for (let i = 0; i < 12 && !(await cards.last().evaluate((el) => el === document.activeElement)); i++) {
     await page.keyboard.press("Tab");
     const inReel = await page.evaluate(() => !!document.activeElement?.closest(".fx-card"));
@@ -426,14 +426,18 @@ for (const [path, copy] of [["/", en], ["/es", es]] as const) {
     const hero = page.locator(".fx-hero");
     const sample = hero.getByRole("button", { name: copy.home.tryMaya });
     const parts = [hero.locator(".fx-claim-show"), hero.getByText(copy.home.sub), hero.getByRole("link", { name: copy.home.ctaShifts }), sample, hero.locator(".clock-slot")];
-    await page.waitForFunction(() => !document.documentElement.classList.contains("mw")); // the wide-screen intro is over
-    for (const part of parts) {
-      await expect(part).toBeVisible();
-      // whole thing on screen, above the phone tab bar
-      expect(await part.evaluate((el) => {
-        const r = el.getBoundingClientRect(), tabs = document.querySelector(".tabs")?.getBoundingClientRect();
-        return r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= (tabs?.height ? tabs.top : innerHeight);
-      }), `${part} is fully on the first screen`).toBe(true);
+    // 1366x650 is a small laptop's window once the browser's own bars are taken off
+    const sizes = page.viewportSize()!.width < 768 ? [page.viewportSize()!] : [page.viewportSize()!, { width: 1366, height: 650 }];
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      for (const part of parts) {
+        await expect(part).toBeVisible();
+        // the whole thing is on screen, above the phone tab bar (polled: the wide-screen intro may still be settling)
+        await expect.poll(() => part.evaluate((el) => {
+          const r = el.getBoundingClientRect(), tabs = document.querySelector(".tabs")?.getBoundingClientRect();
+          return r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= (tabs?.height ? tabs.top : innerHeight);
+        }), { message: `${part} is fully on the first screen at ${size.width}x${size.height}` }).toBe(true);
+      }
     }
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     const tapped = Date.now();
@@ -458,6 +462,22 @@ test("the first-screen sample asks before it replaces shifts the person saved", 
   page.once("dialog", (d) => d.accept());
   await sample.click();
   await expect(page.getByRole("heading", { name: en.shifts.mayaTitle })).toBeVisible();
+});
+
+test("a shift of your own on top of Maya's week is not erased by the first-screen sample without asking", async ({ page }) => {
+  await loadMaya(page);
+  await expect(page.getByRole("heading", { name: en.shifts.mayaTitle })).toBeVisible();
+  const mixed = await page.evaluate(() => {
+    const list = [...JSON.parse(localStorage.getItem("fjg.shifts")!), { id: "mine", date: "2027-01-16", start: "10:00", end: "12:00", break_min: 0 }];
+    localStorage.setItem("fjg.shifts", JSON.stringify(list));
+    return localStorage.getItem("fjg.shifts");
+  });
+  await page.goto("/");
+  const asked: string[] = [];
+  page.once("dialog", (d) => { asked.push(d.message()); return d.dismiss(); });
+  await page.locator(".fx-hero").getByRole("button", { name: en.home.tryMaya }).click();
+  await expect.poll(() => asked).toEqual([en.home.sampleReplaces]);
+  expect(await page.evaluate(() => localStorage.getItem("fjg.shifts"))).toBe(mixed);
 });
 
 test("method: the state picker shows one state's rules, and every place again", async ({ page }) => {
