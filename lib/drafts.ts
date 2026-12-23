@@ -17,7 +17,7 @@ const AGE_WORDS: Record<Lang, Record<Profile["age_band"], string>> = {
 
 /** Swap "you/your" to "I/my" for findings that have no structured evidence. */
 function firstPerson(s: string, lang: Lang): string {
-  if (lang === "es") return s.replace(/\btus\b/gi, "mis").replace(/\btu\b/gi, "mi").replace(/\bte\b/gi, "me");
+  if (lang === "es") return s.replace(/\b(t)(us|u|e)\b/gi, (_, t: string, rest: string) => (t === "T" ? "M" : "m") + ({ us: "is", u: "i", e: "e" }[rest.toLowerCase()] ?? rest));
   return s.replace(/\bYou're\b/g, "I'm").replace(/\byou're\b/g, "I'm").replace(/\bYour\b/g, "My").replace(/\byour\b/g, "my").replace(/\bYou\b/g, "I").replace(/\byou\b/g, "me");
 }
 
@@ -76,7 +76,7 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
     return en
       ? [`Hello,`, `I'm a student with a work permit from our school${age ? `, and I'm ${age}` : ""}. My schedule or pay at ${input.employer ?? "[employer name]"} may not follow the rules for my age:`,
           bullets, tone === "facts" ? `Sources:\n${sources}` : "", `Could you help me with the next step? Thank you.`, `— [your name], [grade]`].filter(Boolean).join("\n\n")
-      : [`Hola:`, `Soy estudiante y tengo un permiso de trabajo de la escuela${age ? `, y tengo ${age} años` : ""}. Puede que mi horario o mi pago en ${input.employer ?? "[nombre del empleador]"} no sigan las reglas para mi edad:`,
+      : [`Hola:`, `Soy estudiante y tengo el permiso de trabajo para menores que da la escuela${age ? `, y tengo ${age} años` : ""}. Puede que mi horario o mi pago en ${input.employer ?? "[nombre del empleador]"} no sigan las reglas para mi edad:`,
           bullets, tone === "facts" ? `Fuentes:\n${sources}` : "", `¿Me pueden ayudar con el siguiente paso? Gracias.`, `— [tu nombre], [grado]`].filter(Boolean).join("\n\n");
   }
 
@@ -90,4 +90,4 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
 
 export const draftSubject = (kind: DraftKind, lang: Lang) =>
   lang === "en" ? (kind === "manager" ? "Question about my schedule and pay" : kind === "school" ? "Work permit question" : "Wage and hour facts")
-    : kind === "manager" ? "Pregunta sobre mi horario y pago" : kind === "school" ? "Pregunta sobre mi permiso de trabajo" : "Datos de salario y horas";
+    : kind === "manager" ? "Pregunta sobre mi horario y pago" : kind === "school" ? "Pregunta sobre mi permiso de trabajo para menores" : "Datos de salario y horas";

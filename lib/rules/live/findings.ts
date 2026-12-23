@@ -98,7 +98,7 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
     const w = fmtDate(weekStartDate);
     return ruleFinding(r, v,
       `You're down for ${h.actual} days in the week of ${w}. The limit is ${h.limit}.`,
-      `Tienes ${h.actual} días en la semana del ${fmtDate(weekStartDate, "es")}. El límite es ${h.limit}.`,
+      `Te pusieron ${h.actual} días de trabajo en la semana del ${fmtDate(weekStartDate, "es")}. El límite es ${h.limit}.`,
       { scope: "week", kind: "days_week", week_start: weekStartDate, actual: h.actual, limit: h.limit });
   }
   if (h.kind === "time_window") {

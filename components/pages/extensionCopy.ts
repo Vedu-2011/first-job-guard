@@ -47,7 +47,7 @@ export const EXT_COPY = {
       ["Revisa un anuncio", "Abre un trabajo en Indeed, Snagajob o el sitio de una empresa, haz clic en el ícono amarillo de la palomita y presiona Revisar este anuncio."],
     ] as [string, string][],
     shotsTitle: "Cómo se ve",
-    shotHazard: "Un trabajo de salchichonería para alguien de 16 años en Texas: la rebanadora de carne y la compactadora de cartón pueden romper reglas federales para menores de 18.",
+    shotHazard: "Un trabajo de salchichonería para alguien de 16 años en Texas: la rebanadora de carne y la embaladora de cartón pueden romper reglas federales para menores de 18.",
     shotOk: "Un trabajo de cajero para alguien de 14 años en California: las tareas y las horas parecen bien.",
     howTitle: "Cómo decide",
     how: [
