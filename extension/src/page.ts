@@ -20,7 +20,7 @@ export function readPage(): { title: string; text: string; host: string } {
     const field = /^\W*((first|last|full|legal|preferred|middle|your)?\s*name|(your )?e-?mail( address)?|(mobile |cell )?phone( number)?|r[eé]sum[eé](\s*\/\s*cv)?|cv|nombre|apellidos?|correo( electr[oó]nico)?|tel[eé]fono)\s*(\*|:|\(required\)|\(optional\)|required)*(\s+(attach|upload|dropbox|google drive|enter manually)\b.*)?\s*$/i;
     const heading = /\b((job|position|role) (summary|overview|description|details|functions|purpose)|summary|overview|responsibilit(y|ies)|dut(y|ies)|functions|tasks|(your|the|this) (role|job|position)|what you|what to expect|you.{1,3}ll|you will|qualifications|requirements|schedule|day[- ]to[- ]day)\b/i;
     // A line that names risky work and isn't a question means duties are down there too.
-    const duty = /\b(slicers?|balers?|compactors?|forklifts?|ladders?|roof\w*|scaffold\w*|grills?|fryers?|ovens?|mixers?|saws?|mow\w*|demolition|cranes?|hoists?|chemicals?|deliver(y|ies|ing)?|driving|cook\w*|bak(e|ing)|operat(e|ing)|unload\w*)\b/i;
+    const duty = /\b(slicers?|grinders?|chippers?|trench(es|ing)?|drive (the|a|our|company)|balers?|compactors?|forklifts?|ladders?|roof\w*|scaffold\w*|grills?|fryers?|ovens?|mixers?|saws?|mow\w*|demolition|cranes?|hoists?|chemicals?|deliver(y|ies|ing)?|driving|cook\w*|bak(e|ing)|operat(e|ing)|unload\w*)\b/i;
     const forms = el.querySelectorAll<HTMLElement>("form, #application, [id*='application-form'], [id*='application_form'], [class*='application-form']");
     for (const form of Array.from(forms)) {
       if (!form.getClientRects().length || !form.querySelector("input, textarea, select")) continue;
@@ -28,7 +28,7 @@ export function readPage(): { title: string; text: string; host: string } {
       const first = lines.findIndex((line) => field.test(line));
       if (first < 0 || lines.filter((line) => field.test(line)).length < 2) continue;
       const cut = lines.slice(first);
-      if (cut.some((line) => line.length < 60 && !/\*\s*$/.test(line) && heading.test(line))) continue;
+      if (cut.some((line) => line.length < 60 && !/\*\s*$|\b(did|do|are|have|were|can) you\b.*\?/i.test(line) && heading.test(line))) continue;
       if (cut.some((line) => !/[?*]/.test(line) && duty.test(line))) continue;
       left = left.replace(cut.join("\n"), () => "\n");
     }

@@ -81,7 +81,7 @@ describe("when the ad plainly calls the job full-time", () => {
     "We are not hiring full-time", "You will not work full-time", "You won't be working full-time", "This is not considered a full-time position",
     "Our full-time chef will train you", "You report to a full-time manager", "Work alongside our full-time crew", "Is this a full-time job? No.",
     "We have a full-time manager on site.", "You will assist the full-time baker each morning.", "Full-time not required.", "Cashier, Full-time/pt",
-    "Full-time or flexible hours", "Cashier\nJobs you might like\nLine cook - Full-time", "Cashier\nPeople also viewed\nLine cook - Full-time",
+    "Seeking full-time or weekend help", "Hiring full-time and weekend cashiers", "Job Types: Full-time, Internship", "Full-time or flexible hours", "Cashier\nJobs you might like\nLine cook - Full-time", "Cashier\nPeople also viewed\nLine cook - Full-time",
     "Benefits: Health insurance, full-time only", "Weekend cashier\nSimilar jobs\nLine cook - Full-time",
   ])("no: %s", (t) => expect(readFullTime(t)).toBe(false));
 });

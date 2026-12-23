@@ -98,7 +98,7 @@ const MADE_AFTER = /^ (?:from scratch|production|prep|preparation|maker|assembly
 function blankMenuFood(s: string): string {
   return s.replace(/\bbaked goods\b/gi, (m, at: number) => {
     const before = s.slice(0, at).split(/[.;!?](?=\s)/).pop() ?? "";
-    return MENU.test(before) && !MAKING.test(before) && !MADE_AFTER.test(s.slice(at + m.length)) ? " " : m;
+    return MENU.test(before.slice(-120)) && !MAKING.test(before) && !MADE_AFTER.test(s.slice(at + m.length)) ? " " : m;
   });
 }
 
@@ -348,6 +348,7 @@ export function readFullTime(text: string): boolean {
     const before = line.slice(0, m.index);
     const after = line.slice(m.index + m[0].length);
     if (!FT_BEFORE.test(before) || FT_NOT_BEFORE.test(before) || FT_MAYBE.test(line)) return false;
+    if (/^\s*(?:or|and|&|\/)\s*(?:weekends?|evenings?|flexible|temporary|temp|internships?|contract|casual|on-call)\b|^,\s*(?:internships?|temporary|temp|contract|casual)\b/i.test(after)) return false;
     if (HIRING.test(before)) return true;
     if (/^\s*(?:job|position|role)s?\b/i.test(after)) return true;
     return !FT_OTHER.test(after) && (FT_JOB.test(after) || (!/\b(?:a|an|the|our)\s*$/i.test(before) && !/^\s*or\b/i.test(after) && !FT_PERSON.test(after)));

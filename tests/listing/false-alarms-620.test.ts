@@ -67,3 +67,10 @@ describe("real duties close to those phrases still count", () => {
     expect(tasks(text)).toContain(task);
   });
 });
+
+test("a very long odd ad doesn't freeze the popup", () => {
+  const long = "coffee, ".repeat(1250) + "baked goods ".repeat(830);
+  const from = performance.now();
+  readListing(long);
+  expect(performance.now() - from).toBeLessThan(3000);
+});
