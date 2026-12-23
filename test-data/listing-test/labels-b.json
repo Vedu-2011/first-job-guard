@@ -1,0 +1,674 @@
+{
+ "labeler": "B",
+ "labels": [
+  {
+   "id": "L50",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Cooking and baking are allowed at 16, but the ad gives no weekly hours or shift times."
+  },
+  {
+   "id": "L49",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "Full Time Regular",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Full-time work is 35+ hours a week, past the 18-hour school-week limit at 14."
+  },
+  {
+   "id": "L48",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 18,
+   "note": "Sales work and ladders are allowed at 16, but the ad gives no hours and asks for age 18."
+  },
+  {
+   "id": "L47",
+   "verdict": "may_break",
+   "limited_duties": [
+    {
+     "code": "food_slicer",
+     "quote": "mixers, grinders, choppers, slicers, ovens, cook tops"
+    },
+    {
+     "code": "meat_grinder",
+     "quote": "mixers, grinders, choppers, slicers"
+    },
+    {
+     "code": "dough_mixer",
+     "quote": "blenders, mixers, grinders, choppers"
+    },
+    {
+     "code": "baking",
+     "quote": "May bake breads, rolls and pastries"
+    },
+    {
+     "code": "cooking_grill_fryer",
+     "quote": "Bakes, roast, steams, broils, fries meats"
+    }
+   ],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "Part Time 6:30a-11:30a",
+   "shift_times": [
+    "6:30a-11:30a"
+   ],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Uses slicers, grinders and mixers, bakes and broils, and the shift starts before 7 a.m. and runs through school hours."
+  },
+  {
+   "id": "L46",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [
+    "4p-8p"
+   ],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Serving, tray line and dish work with a 4p-8p shift all fit the limits at 16."
+  },
+  {
+   "id": "L45",
+   "verdict": "may_break",
+   "limited_duties": [
+    {
+     "code": "ladder",
+     "quote": "safely climb up/down a ladder"
+    }
+   ],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "up to 28 hours per week",
+   "shift_times": [],
+   "weekly_hours": 28,
+   "min_age": null,
+   "note": "Up to 28 hours a week is past the 18-hour school-week limit, 4-hour shifts pass 3 hours on school days, and ladders are not allowed at 14."
+  },
+  {
+   "id": "L44",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 16,
+   "note": "Host duties are fine at 16, but the ad says only flexible and long hours, with no numbers."
+  },
+  {
+   "id": "L43",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "minimum of 20 hours per week",
+   "shift_times": [],
+   "weekly_hours": 20,
+   "min_age": null,
+   "note": "A minimum of 20 hours a week is past the 18-hour school-week limit at 14."
+  },
+  {
+   "id": "L42",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": 40,
+   "min_age": null,
+   "note": "Close call: 32-40 hours and ladder use are allowed at 16 here; the form asks if you are 18 but the ad does not require it."
+  },
+  {
+   "id": "L41",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "evenings, late nights or overnights",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 18,
+   "note": "Close call: cafe work is allowed, but the schedule could include late nights or overnights, past the 7 p.m. limit; also asks for 18."
+  },
+  {
+   "id": "L40",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 21,
+   "note": "Serving is allowed at 16, but the ad gives no hours and asks for age 21."
+  },
+  {
+   "id": "L39",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: office work is allowed at 14, but it is for college students and gives only half-time or vacation full-time, with no numbers."
+  },
+  {
+   "id": "L38",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: cooking and full-time evening shifts have no limit at 16 here, though the ad wants a diploma and experience."
+  },
+  {
+   "id": "L37",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "9AM - 5PM",
+   "shift_times": [
+    "9AM - 5PM"
+   ],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Office work is allowed, but a 9-to-5 day runs through school hours and is past 3 hours on a school day at 14."
+  },
+  {
+   "id": "L36",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Mailroom and clerical duties are fine at 16, but the ad gives no hours."
+  },
+  {
+   "id": "L35",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "evenings, late nights or overnights",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: styling and sales are allowed, but the schedule could include late nights or overnights, past the evening limit at 14."
+  },
+  {
+   "id": "L34",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Engineering design work with no hours given, and it needs a college degree."
+  },
+  {
+   "id": "L33",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "This is a full time position",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Full-time work is 35+ hours a week, past the 18-hour school-week limit at 14."
+  },
+  {
+   "id": "L32",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 16,
+   "note": "Party hosting is fine at 16, but the ad says only flexible hours and nights, with no numbers."
+  },
+  {
+   "id": "L31",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: helping youth on trips is not banned, but no shift times are given and it is for college students."
+  },
+  {
+   "id": "L30",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Clerk duties are fine at 16, but the ad gives no hours."
+  },
+  {
+   "id": "L29",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "PM Bistro Attendant (Full-Time)",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Full-time work is 35+ hours a week, past the 18-hour school-week limit at 14."
+  },
+  {
+   "id": "L28",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: cleaning is fine and 6-8 hours a night fits 8 hours, but no end time or weekly hours are given."
+  },
+  {
+   "id": "L27",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [
+    {
+     "code": "cooking_grill_fryer",
+     "quote": "responsible for preparing and cooking food items"
+    }
+   ],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: cooking is allowed only in part at 14, and evening shifts are given without clock times."
+  },
+  {
+   "id": "L26",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: line cook work, full-time hours and ten-hour shifts have no limit at 16 here."
+  },
+  {
+   "id": "L25",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [
+    {
+     "code": "cooking_grill_fryer",
+     "quote": "Prepare and cook omelets and other breakfast items"
+    }
+   ],
+   "hours_problem": true,
+   "hours_quote": "Full Time /On-Site",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Full-time work is 35+ hours a week, past the 18-hour school-week limit at 14; cooking is allowed only in part."
+  },
+  {
+   "id": "L24",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [
+    "6am-2pm",
+    "8am-4pm"
+   ],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Griddle and fryer work and the 6am-2pm or 8am-4pm shifts have no limit at 16 here."
+  },
+  {
+   "id": "L23",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [
+    {
+     "code": "other_banned",
+     "quote": "Makes rescues and administers first aid when necessary"
+    }
+   ],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: lifeguarding is allowed at 15 but not at 14, and no hours are given."
+  },
+  {
+   "id": "L22",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Housekeeping duties are fine at 16, but the ad gives no weekly hours or shift times."
+  },
+  {
+   "id": "L21",
+   "verdict": "may_break",
+   "limited_duties": [
+    {
+     "code": "food_slicer",
+     "quote": "operate safely: knives, meat slicer, digital scales"
+    }
+   ],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 16,
+   "note": "The dishwasher must operate a meat slicer, which is not allowed at 14; also asks for 16."
+  },
+  {
+   "id": "L20",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Cleaning rooms full time has no limit at 16 here."
+  },
+  {
+   "id": "L19",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Host duties are allowed at 14, but the ad gives no weekly hours or shift times, only evenings and weekends."
+  },
+  {
+   "id": "L18",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": 20,
+   "min_age": 18,
+   "note": "Sales and stock work at 15-20 hours a week fits at 16, but the ad asks for age 18."
+  },
+  {
+   "id": "L17",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Shop and court duties are allowed at 14, but the ad gives no weekly hours or shift times."
+  },
+  {
+   "id": "L16",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Carrying food is fine at 16, but the ad gives only part-time and flexible hours."
+  },
+  {
+   "id": "L15",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 18,
+   "note": "Serving is allowed at 14, but no hours are given and the form says workers must be 18."
+  },
+  {
+   "id": "L14",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Cleaning guest rooms full time on PM shifts has no limit at 16 here."
+  },
+  {
+   "id": "L13",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "15-20 hours per week",
+   "shift_times": [],
+   "weekly_hours": 20,
+   "min_age": 18,
+   "note": "Close call: 15-20 hours a week can pass the 18-hour school-week limit at 14; also asks for 18."
+  },
+  {
+   "id": "L12",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Cleaning guest rooms full time has no limit at 16 here."
+  },
+  {
+   "id": "L11",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: serving is allowed at 14, but evenings are given without clock times or weekly hours."
+  },
+  {
+   "id": "L10",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Carrying food is fine at 16, but the ad gives no weekly hours or shift times."
+  },
+  {
+   "id": "L09",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Close call: selling is fine at 14, but mostly nights is given without clock times or weekly hours."
+  },
+  {
+   "id": "L08",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Cooking is fine at 16, but the ad gives no weekly hours or shift times."
+  },
+  {
+   "id": "L07",
+   "verdict": "may_break",
+   "limited_duties": [
+    {
+     "code": "food_slicer",
+     "quote": "convection ovens, meat/bread slicers"
+    },
+    {
+     "code": "cooking_grill_fryer",
+     "quote": "gas range, char broiler"
+    }
+   ],
+   "partly_allowed": [
+    {
+     "code": "fryer_manual",
+     "quote": "char broiler, fryers, salamander"
+    }
+   ],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "The cook must operate meat and bread slicers and a char broiler, which are not allowed at 14."
+  },
+  {
+   "id": "L06",
+   "verdict": "ok",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": 20,
+   "min_age": null,
+   "note": "Close call: sales work and a 20-hour minimum fit the 28-hour limit at 16; the form asks if you are 18 but does not require it."
+  },
+  {
+   "id": "L05",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 18,
+   "note": "Close call: sales work is fine, but standing 6 or more hours per shift fits only non-school days at 14, no weekly hours are given, and it asks for 18."
+  },
+  {
+   "id": "L04",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": 18,
+   "note": "Sales work is fine at 16, but the ad gives no hours and asks for age 18."
+  },
+  {
+   "id": "L03",
+   "verdict": "may_break",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": true,
+   "hours_quote": "Full Time Stylist",
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Full-time work is 35+ hours a week, past the 18-hour school-week limit at 14, and late nights are possible."
+  },
+  {
+   "id": "L02",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Running recreation in a jail with no hours given, and it needs a degree or years of paid experience."
+  },
+  {
+   "id": "L01",
+   "verdict": "cant_tell",
+   "limited_duties": [],
+   "partly_allowed": [],
+   "hours_problem": false,
+   "hours_quote": null,
+   "shift_times": [],
+   "weekly_hours": null,
+   "min_age": null,
+   "note": "Cleaning duties are allowed at 14, but the ad gives no weekly hours or shift times."
+  }
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "seed": 20261223,
+ "collected": "2026-12-23",
+ "pool": {
+  "food": 127,
+  "store": 375,
+  "public": 42,
+  "city": 67
+ },
+ "listings": [
+  {
+   "id": "L01",
+   "source": "Greenhouse",
+   "kind": "public",
+   "state": "MI",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 3914,
+   "sha256": "8a6e6804a9b919daac04a24f9c9523260819173c58ae413588191e78b3e8ec63"
+  },
+  {
+   "id": "L02",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 3501,
+   "sha256": "1942221c26a9f5dd7d750a46e2a9ea2b2e72c2c6a372dc87daee2d83e70f2323"
+  },
+  {
+   "id": "L03",
+   "source": "Lever",
+   "kind": "store",
+   "state": "CT",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 3356,
+   "sha256": "6bc12abdb950301ff4b254793d08f74d71714c7322f435d7a3590530a9b2cc92"
+  },
+  {
+   "id": "L04",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "CO",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 7177,
+   "sha256": "c959a295d67c8890c11f49ec4fdcdd4cd79d033698319a3b47f9b4251fa022d9"
+  },
+  {
+   "id": "L05",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "AL",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 11466,
+   "sha256": "89b5a98b50df96911f59f825192769120c7ddfb3e6a6d7b7dadd911b7a4bd6bf"
+  },
+  {
+   "id": "L06",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "NY",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 10062,
+   "sha256": "1a77bf84cf662153a9fa95658bd9cdd01844f256d1b10bdb8ea245d48200d8c7"
+  },
+  {
+   "id": "L07",
+   "source": "Greenhouse",
+   "kind": "food",
+   "state": "FL",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4386,
+   "sha256": "9ee809647e28b4d45a53488e1030a4b2ff5d03c4f69a202b394cfcf8c8ea2661"
+  },
+  {
+   "id": "L08",
+   "source": "Lever",
+   "kind": "food",
+   "state": "OK",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 4803,
+   "sha256": "362327f1a5eca92554db5af27ba5a54986efe0b8c2974ec56c20a48753d7bb45"
+  },
+  {
+   "id": "L09",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "FL",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 8650,
+   "sha256": "4725c2331d6ae6d58705f2953e9ccf388b91b3ef4f0a36f0353343144e18b756"
+  },
+  {
+   "id": "L10",
+   "source": "Lever",
+   "kind": "food",
+   "state": "OK",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 4203,
+   "sha256": "c6545cff1b5eec2db155638c7ac3c7df5ab2812d1222d6123459154616ad4a5c"
+  },
+  {
+   "id": "L11",
+   "source": "Lever",
+   "kind": "food",
+   "state": "VA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 5369,
+   "sha256": "be79dd1e0480bc2c3f304b53b625547296c28534c20cc5851ea2954100916cca"
+  },
+  {
+   "id": "L12",
+   "source": "Lever",
+   "kind": "public",
+   "state": "VA",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 4402,
+   "sha256": "fba41489a74111444602ff6dc343bda158131227ad5dfab83ab115e08ba2155d"
+  },
+  {
+   "id": "L13",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "TN",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 7445,
+   "sha256": "ae99c9c322ce69f729e5d34f2ce78e3705c19c47a4539a02bf9d0280156549cb"
+  },
+  {
+   "id": "L14",
+   "source": "Lever",
+   "kind": "public",
+   "state": "VA",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 3452,
+   "sha256": "3ce652c71d9fcd0f54ea429fd9e0f05a73ea685119836d66d7a2f41d2079898b"
+  },
+  {
+   "id": "L15",
+   "source": "Greenhouse",
+   "kind": "food",
+   "state": "FL",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4106,
+   "sha256": "5044dd87139dc85a7af3cf61a24166d45ea7da9480757d848a06e081d8f37cd5"
+  },
+  {
+   "id": "L16",
+   "source": "Lever",
+   "kind": "food",
+   "state": "MI",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 2272,
+   "sha256": "4487bfab6cb43699677cee1cd33cbd9b26f2c1756bd82301726a4a9ea6af2542"
+  },
+  {
+   "id": "L17",
+   "source": "Lever",
+   "kind": "public",
+   "state": "WI",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4611,
+   "sha256": "afc7bf9c119b0903949e4061eb7f6673550db76703184fb9604cdfe890536c26"
+  },
+  {
+   "id": "L18",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "TX",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 7514,
+   "sha256": "83df681ecdd28098e8d6c57c1ee73d9be798e20e6474787e6a34857793ab37a7"
+  },
+  {
+   "id": "L19",
+   "source": "Lever",
+   "kind": "food",
+   "state": "OK",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 5005,
+   "sha256": "aee428158daede2dc2f9ac39f48ab7e301306ef0c74251ea6d4d0c7d1d87030f"
+  },
+  {
+   "id": "L20",
+   "source": "Lever",
+   "kind": "public",
+   "state": "OR",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 5571,
+   "sha256": "ac51f88904f1705ef2274dfff0656278d6ab714eee78a04dd9a1b353e5a32932"
+  },
+  {
+   "id": "L21",
+   "source": "Greenhouse",
+   "kind": "food",
+   "state": "FL",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4091,
+   "sha256": "fb1803e9db294a6e14a5daabf1b223543e4128e12153e7ea748bb37821045599"
+  },
+  {
+   "id": "L22",
+   "source": "Greenhouse",
+   "kind": "public",
+   "state": "IN",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 4867,
+   "sha256": "a85dba663287283117ea4e18f25f911060d4291856b2c7ecde0bc90e92364aa4"
+  },
+  {
+   "id": "L23",
+   "source": "Lever",
+   "kind": "public",
+   "state": "CA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 2630,
+   "sha256": "cbb72ef261de23ccc3c5d7764deaf580c9a80fa713a3cc5d78514711f18d03e7"
+  },
+  {
+   "id": "L24",
+   "source": "Lever",
+   "kind": "food",
+   "state": "TX",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 4758,
+   "sha256": "4e76e12af0a6b542f419d02bae94982e8f2a8c6d752da9293086e37391fc0a6e"
+  },
+  {
+   "id": "L25",
+   "source": "Lever",
+   "kind": "food",
+   "state": "VA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 3386,
+   "sha256": "b4f7d1fdcafeeb296f358424e4e9d83f8b7f2e50e5314faa1fdbb5ae5944bdb2"
+  },
+  {
+   "id": "L26",
+   "source": "Lever",
+   "kind": "food",
+   "state": "RI",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 5287,
+   "sha256": "67edf25e7b4a8b7c216af9471b2accadd84bb7e5ae84b2a678f518857300a07c"
+  },
+  {
+   "id": "L27",
+   "source": "Lever",
+   "kind": "food",
+   "state": "VA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 5029,
+   "sha256": "44bfd1af2e20022ea621b2939f25798d044360bcbb15600d1a33a463e48c1a32"
+  },
+  {
+   "id": "L28",
+   "source": "Greenhouse",
+   "kind": "public",
+   "state": "FL",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 9277,
+   "sha256": "55a1857994702179efbe2e78667e50ccc6a082b0e9066a2fc10a0bb2d73f6e36"
+  },
+  {
+   "id": "L29",
+   "source": "Lever",
+   "kind": "public",
+   "state": "VA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 5900,
+   "sha256": "371edd4fbba02c4c16e5acf5907360b6859a07ae9896a724b8e4e72837d93a76"
+  },
+  {
+   "id": "L30",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 2267,
+   "sha256": "0307fe8d89e57157b6ac4202b421554291b4afac048d5ba141156647df6cca9b"
+  },
+  {
+   "id": "L31",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 5976,
+   "sha256": "62005b311b53875df898cf212418dd23c34c5ff14cd97fa3a4d9f00fcf1f6e71"
+  },
+  {
+   "id": "L32",
+   "source": "Greenhouse",
+   "kind": "public",
+   "state": "FL",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 9478,
+   "sha256": "36fe19a3c95a6a94289e7a7f0e332b34649ea00e4bfeccbd93362185df11543b"
+  },
+  {
+   "id": "L33",
+   "source": "Lever",
+   "kind": "food",
+   "state": "VA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 5396,
+   "sha256": "19175acd23e2e3cfded9aa6b148e1190467b18138309c3eb2e822ca739e1b1e5"
+  },
+  {
+   "id": "L34",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 6107,
+   "sha256": "5d33c8690a91f234496bcf5011c01c9e62ec9433e3fb82b3daa9555b0019b8db"
+  },
+  {
+   "id": "L35",
+   "source": "Lever",
+   "kind": "store",
+   "state": "WA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4178,
+   "sha256": "bac66bec120475bcbfb5a8eae80e666c14ca9e3226ee9017b19b6e2a5fc10292"
+  },
+  {
+   "id": "L36",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 3665,
+   "sha256": "326eb2861ba2de4435b54e4afa4376e5b0c003868a05c08952d9120eb214949a"
+  },
+  {
+   "id": "L37",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4783,
+   "sha256": "8069a5040717ab0ea66057e20320a7d6a7924434d26e1e3f4ee132d771b57ba0"
+  },
+  {
+   "id": "L38",
+   "source": "Lever",
+   "kind": "food",
+   "state": "VA",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 5027,
+   "sha256": "ff1c5cb485d176cab423873a0d8a21215a560b3079e39084410ccbaad41b92d9"
+  },
+  {
+   "id": "L39",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 10998,
+   "sha256": "8b7b0b7ffa2467baf04a440acaeab53da396d3809b9d465f15af499d8b4391d5"
+  },
+  {
+   "id": "L40",
+   "source": "Lever",
+   "kind": "food",
+   "state": "MI",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 3872,
+   "sha256": "73b5f528eeae03f6aeb45487cd954b34b56be13a1ef39019c5dade47d16d232b"
+  },
+  {
+   "id": "L41",
+   "source": "Lever",
+   "kind": "food",
+   "state": "CA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4107,
+   "sha256": "8c2609c4743c3c73514ea6ac7228e2d291a4911669a891c32022737c4abb7346"
+  },
+  {
+   "id": "L42",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "AZ",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 9126,
+   "sha256": "4fd6e3a1838290ce5c066dc4d5edecbf903fc19f3a4b508e8e0e65f2f3637a2c"
+  },
+  {
+   "id": "L43",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "NY",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 10736,
+   "sha256": "50566981553eadacee0b40f8f3b6a9c34312fcc5d69f81016a8f4c3ebf37a83a"
+  },
+  {
+   "id": "L44",
+   "source": "Greenhouse",
+   "kind": "food",
+   "state": "FL",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 4323,
+   "sha256": "def07e6d25149f51e6cfbba598b02c133a69c64da8a3cb6a65a3f5e8d975be03"
+  },
+  {
+   "id": "L45",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "MA",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 8980,
+   "sha256": "62197c8f52967c362e1834da715efc0232afe65059db887c07eb704922dde233"
+  },
+  {
+   "id": "L46",
+   "source": "Greenhouse",
+   "kind": "food",
+   "state": "OH",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 5331,
+   "sha256": "7398d2c7bb55f37d8e96f11c6f8d1593ea91adccc191e2b64fdbc7696645c7e5"
+  },
+  {
+   "id": "L47",
+   "source": "Greenhouse",
+   "kind": "food",
+   "state": "OH",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4410,
+   "sha256": "5dd3b25e29d0e8b5feb7f1d790fb5a46549231ecd5c6cb818d754a52d265a4cb"
+  },
+  {
+   "id": "L48",
+   "source": "Greenhouse",
+   "kind": "store",
+   "state": "FL",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 5446,
+   "sha256": "755174b39cde1bcc4a1698749ec175523da0192d69cc2ed99ac1fdc228bf85d9"
+  },
+  {
+   "id": "L49",
+   "source": "Lever",
+   "kind": "food",
+   "state": "TX",
+   "age_band": "14-15",
+   "school_in_session": true,
+   "chars": 4505,
+   "sha256": "0a3a5726a7d07e2b1eb520d2c355a2aa5c37add47516962a96635d93085ac1e9"
+  },
+  {
+   "id": "L50",
+   "source": "NYC Open Data",
+   "kind": "city",
+   "state": "NY",
+   "age_band": "16-17",
+   "school_in_session": true,
+   "chars": 5159,
+   "sha256": "92b2c17aef3833d192481fda67d02b0fc77e7e6a2064ec58336bd5162873bfa1"
+  }
+ ]
+}

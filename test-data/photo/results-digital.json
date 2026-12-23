@@ -1,0 +1,176 @@
+{
+ "pictures": 20,
+ "spent": 0.3801,
+ "model": "claude-opus-5-5",
+ "table": [
+  {
+   "name": "printed values, all",
+   "n": 209,
+   "right": 200,
+   "wrong": 0,
+   "cant_tell": 9,
+   "flagged_guess": 0,
+   "range": {
+    "right": "95.7% (200/209; 95% 92.0%–97.7%)",
+    "wrong": "0.0% (0/209; 95% 0.0%–1.8%)",
+    "cant_tell": "4.3% (9/209; 95% 2.3%–8.0%)"
+   }
+  },
+  {
+   "name": "printed values, schedules",
+   "n": 105,
+   "right": 96,
+   "wrong": 0,
+   "cant_tell": 9,
+   "flagged_guess": 0,
+   "range": {
+    "right": "91.4% (96/105; 95% 84.5%–95.4%)",
+    "wrong": "0.0% (0/105; 95% 0.0%–3.5%)",
+    "cant_tell": "8.6% (9/105; 95% 4.6%–15.5%)"
+   }
+  },
+  {
+   "name": "printed values, paystubs",
+   "n": 104,
+   "right": 104,
+   "wrong": 0,
+   "cant_tell": 0,
+   "flagged_guess": 0,
+   "range": {
+    "right": "100.0% (104/104; 95% 96.4%–100.0%)",
+    "wrong": "0.0% (0/104; 95% 0.0%–3.6%)",
+    "cant_tell": "0.0% (0/104; 95% 0.0%–3.6%)"
+   }
+  },
+  {
+   "name": "duties",
+   "n": 24,
+   "right": 22,
+   "wrong": 2,
+   "cant_tell": 0,
+   "flagged_guess": 0,
+   "range": {
+    "right": "91.7% (22/24; 95% 74.2%–97.7%)",
+    "wrong": "8.3% (2/24; 95% 2.3%–25.8%)",
+    "cant_tell": "0.0% (0/24; 95% 0.0%–13.8%)"
+   }
+  },
+  {
+   "name": "covered values",
+   "n": 8,
+   "right": 8,
+   "wrong": 0,
+   "cant_tell": 0,
+   "flagged_guess": 0,
+   "range": {
+    "right": "100.0% (8/8; 95% 67.6%–100.0%)",
+    "wrong": "0.0% (0/8; 95% 0.0%–32.4%)",
+    "cant_tell": "0.0% (0/8; 95% 0.0%–32.4%)"
+   }
+  },
+  {
+   "name": "things not on the page",
+   "n": 0,
+   "right": 0,
+   "wrong": 0,
+   "cant_tell": 0,
+   "flagged_guess": 0,
+   "range": {
+    "right": "n/a (0)",
+    "wrong": "n/a (0)",
+    "cant_tell": "n/a (0)"
+   }
+  }
+ ],
+ "pictures_all_right": "80.0% (16/20; 95% 58.4%–91.9%)",
+ "misses": [
+  {
+   "id": "S04",
+   "group": "printed",
+   "field": "shift 1 date (no year)",
+   "result": "cant_tell",
+   "want": "2027-01-11",
+   "got": null
+  },
+  {
+   "id": "S04",
+   "group": "printed",
+   "field": "shift 2 date (no year)",
+   "result": "cant_tell",
+   "want": "2027-01-14",
+   "got": null
+  },
+  {
+   "id": "S04",
+   "group": "printed",
+   "field": "shift 3 date (no year)",
+   "result": "cant_tell",
+   "want": "2027-01-16",
+   "got": null
+  },
+  {
+   "id": "S05",
+   "group": "printed",
+   "field": "shift 1 date (no year)",
+   "result": "cant_tell",
+   "want": "2027-01-18",
+   "got": null
+  },
+  {
+   "id": "S05",
+   "group": "printed",
+   "field": "shift 2 date (no year)",
+   "result": "cant_tell",
+   "want": "2027-01-20",
+   "got": null
+  },
+  {
+   "id": "S05",
+   "group": "printed",
+   "field": "shift 3 date (no year)",
+   "result": "cant_tell",
+   "want": "2027-01-23",
+   "got": null
+  },
+  {
+   "id": "S09",
+   "group": "duty",
+   "field": "shift 1 duty",
+   "result": "wrong",
+   "want": "cleaning",
+   "got": "other"
+  },
+  {
+   "id": "S09",
+   "group": "duty",
+   "field": "shift 2 duty",
+   "result": "wrong",
+   "want": "cleaning",
+   "got": "other"
+  },
+  {
+   "id": "S10",
+   "group": "printed",
+   "field": "shift 1 date (no year)",
+   "result": "cant_tell",
+   "want": "2026-12-15",
+   "got": null
+  },
+  {
+   "id": "S10",
+   "group": "printed",
+   "field": "shift 2 date (no year)",
+   "result": "cant_tell",
+   "want": "2026-12-18",
+   "got": null
+  },
+  {
+   "id": "S10",
+   "group": "printed",
+   "field": "shift 3 date (no year)",
+   "result": "cant_tell",
+   "want": "2026-12-19",
+   "got": null
+  }
+ ]
+}

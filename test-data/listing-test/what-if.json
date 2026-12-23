@@ -1,0 +1,1797 @@
+{
+ "note": "Made after the real run. Not the score.",
+ "results": [
+  {
+   "id": "L01",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L02",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L03",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time",
+     "full-time",
+     "late nights"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L04",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.vague",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    },
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 18,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L05",
+   "verdict": "may_break",
+   "reasons": [
+    "driving"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.banned.motor_vehicle_driving",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "driving"
+     ]
+    },
+    {
+     "rule_id": "US.under18.HO2.driving",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "driving"
+     ]
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "driving"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 18,
+    "late_words": [
+     "close the store",
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L06",
+   "verdict": "ok",
+   "reasons": [],
+   "items": [],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": 20,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L07",
+   "verdict": "may_break",
+   "reasons": [
+    "baking",
+    "food_slicer",
+    "fryer_manual"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "baking"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.banned.food_slicer_mixer",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "food_slicer"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "fryer_manual"
+     ]
+    },
+    {
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "food_slicer"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "verdict": "cant_tell",
+     "topic": "task",
+     "tasks": [
+      "cooking_grill_fryer"
+     ]
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "fryer_manual",
+     "cooking_grill_fryer",
+     "baking",
+     "food_slicer",
+     "cleaning",
+     "food_prep_cold"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "night shift"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L08",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L09",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.vague",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L10",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L11",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "stocking",
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L12",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L13",
+   "verdict": "may_break",
+   "reasons": [
+    "hours"
+   ],
+   "items": [
+    {
+     "rule_id": "TN.14-15.hours.week.school_week",
+     "verdict": "may_break",
+     "topic": "week",
+     "fact": {
+      "kind": "weekly_hours",
+      "day": "week",
+      "actual": 20,
+      "limit": 18
+     }
+    },
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": 20,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 18,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L14",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L15",
+   "verdict": "may_break",
+   "reasons": [
+    "baking"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "baking"
+     ]
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "baking",
+     "cleaning",
+     "food_prep_cold"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "night shift"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L16",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L17",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L18",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": 20,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 18,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L19",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "closing"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L20",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L21",
+   "verdict": "may_break",
+   "reasons": [
+    "baking",
+    "food_slicer"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "baking"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.banned.food_slicer_mixer",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "food_slicer"
+     ]
+    },
+    {
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "food_slicer"
+     ]
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "baking",
+     "food_slicer",
+     "cleaning",
+     "food_prep_cold"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 16,
+    "late_words": [
+     "night shift"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L22",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L23",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.vague",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L24",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cooking_grill_fryer",
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [
+     {
+      "start": 360,
+      "end": 840,
+      "text": "6am-2pm",
+      "days": "any"
+     },
+     {
+      "start": 480,
+      "end": 960,
+      "text": "8am-4pm",
+      "days": "any"
+     }
+    ],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time",
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L25",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L26",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "state.not_covered",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time",
+     "night shift"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L27",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L28",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L29",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "stocking",
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time",
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L30",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.vague",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L31",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L32",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 16,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L33",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "stocking",
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L34",
+   "verdict": "may_break",
+   "reasons": [
+    "crane_hoist",
+    "demolition"
+   ],
+   "items": [
+    {
+     "rule_id": "US.under18.HO15.demolition",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "demolition"
+     ]
+    },
+    {
+     "rule_id": "US.under18.HO7.forklift_crane_hoist",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "crane_hoist"
+     ]
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "crane_hoist",
+     "demolition"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L35",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "late nights"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L36",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.vague",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L37",
+   "verdict": "may_break",
+   "reasons": [
+    "hours"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "9AM - 5PM",
+     "fact": {
+      "kind": "school_hours",
+      "day": "weekday",
+      "actual": null,
+      "limit": null
+     }
+    },
+    {
+     "rule_id": "NY.14-15.hours.day.school_day",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "9AM - 5PM",
+     "fact": {
+      "kind": "daily_hours",
+      "day": "weekday",
+      "actual": 8,
+      "limit": 3
+     }
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [
+     {
+      "start": 540,
+      "end": 1020,
+      "text": "9AM - 5PM",
+      "days": "any"
+     }
+    ],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L38",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L39",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L40",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    },
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 21,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L41",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "late nights"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L42",
+   "verdict": "may_break",
+   "reasons": [
+    "driving"
+   ],
+   "items": [
+    {
+     "rule_id": "US.under18.HO2.driving",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "driving"
+     ]
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "driving",
+     "ladder",
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time",
+     "32 - 40 hours"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L43",
+   "verdict": "may_break",
+   "reasons": [
+    "hours"
+   ],
+   "items": [
+    {
+     "rule_id": "NY.14-15.hours.week.school_week",
+     "verdict": "may_break",
+     "topic": "week",
+     "fact": {
+      "kind": "weekly_hours",
+      "day": "week",
+      "actual": 40,
+      "limit": 18
+     }
+    },
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": 40,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full-time"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L44",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "baking",
+     "cleaning",
+     "food_prep_cold"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 16,
+    "late_words": [
+     "night shift"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L45",
+   "verdict": "may_break",
+   "reasons": [
+    "driving",
+    "hours",
+    "ladder"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.banned.ladders_scaffolds",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "ladder"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.banned.motor_vehicle_driving",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "driving"
+     ]
+    },
+    {
+     "rule_id": "US.under18.HO2.driving",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "driving"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.hours.week.school_week",
+     "verdict": "may_break",
+     "topic": "week",
+     "fact": {
+      "kind": "weekly_hours",
+      "day": "week",
+      "actual": 28,
+      "limit": 18
+     }
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "driving",
+     "ladder",
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": 28,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L46",
+   "verdict": "ok",
+   "reasons": [],
+   "items": [],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [
+     {
+      "start": 960,
+      "end": 1200,
+      "text": "4p-8p",
+      "days": "any"
+     }
+    ],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L47",
+   "verdict": "may_break",
+   "reasons": [
+    "baking",
+    "food_slicer",
+    "hours"
+   ],
+   "items": [
+    {
+     "rule_id": "US.14-15.banned.baking_and_most_cooking",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "baking"
+     ]
+    },
+    {
+     "rule_id": "US.14-15.banned.food_slicer_mixer",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "food_slicer"
+     ]
+    },
+    {
+     "rule_id": "US.under18.HO10.meat_slicer_or_meat_machines",
+     "verdict": "may_break",
+     "topic": "task",
+     "tasks": [
+      "food_slicer"
+     ]
+    },
+    {
+     "rule_id": "OH.under16.outside_school",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "6:30a-11:30a",
+     "fact": {
+      "kind": "school_hours",
+      "day": "weekday",
+      "actual": null,
+      "limit": null
+     }
+    },
+    {
+     "rule_id": "US.14-15.hours.outside_school",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "6:30a-11:30a",
+     "fact": {
+      "kind": "school_hours",
+      "day": "weekday",
+      "actual": null,
+      "limit": null
+     }
+    },
+    {
+     "rule_id": "OH.under16.hours.day.school_day",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "6:30a-11:30a",
+     "fact": {
+      "kind": "daily_hours",
+      "day": "weekday",
+      "actual": 5,
+      "limit": 3
+     }
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "6:30a-11:30a",
+     "fact": {
+      "kind": "time_window",
+      "day": "weekday",
+      "actual": 390,
+      "limit": 420
+     }
+    },
+    {
+     "rule_id": "US.14-15.time.default",
+     "verdict": "may_break",
+     "topic": "time",
+     "range": "6:30a-11:30a",
+     "fact": {
+      "kind": "time_window",
+      "day": "saturday",
+      "actual": 390,
+      "limit": 420
+     }
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "baking",
+     "food_slicer"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [
+     {
+      "start": 390,
+      "end": 690,
+      "text": "6:30a-11:30a",
+      "days": "any"
+     }
+    ],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L48",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    },
+    {
+     "rule_id": "listing.asks_older",
+     "verdict": "cant_tell",
+     "topic": "profile"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "ladder"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": 18,
+    "late_words": [
+     "closing"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L49",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.late_words",
+     "verdict": "cant_tell",
+     "topic": "late"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "cleaning"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [
+     "full time",
+     "closing"
+    ],
+    "unclear_times": []
+   }
+  },
+  {
+   "id": "L50",
+   "verdict": "cant_tell",
+   "reasons": [],
+   "items": [
+    {
+     "rule_id": "listing.no_hours",
+     "verdict": "cant_tell",
+     "topic": "vague"
+    }
+   ],
+   "facts": {
+    "tasks": [
+     "baking"
+    ],
+    "adult_tasks": [],
+    "ruled_out_tasks": [],
+    "spanish": false,
+    "ranges": [],
+    "weekly_hours": null,
+    "weekly_summer": null,
+    "weekly_school": null,
+    "min_age": null,
+    "late_words": [],
+    "unclear_times": []
+   }
+  }
+ ]
+}
