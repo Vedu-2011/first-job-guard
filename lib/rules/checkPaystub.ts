@@ -19,10 +19,20 @@ export interface PaystubLine {
   verdict: Verdict;
   finding: Finding | null;
 }
-export interface PaystubResult { lines: PaystubLine[]; findings: Finding[]; notes: Finding[]; owed: number; verdict: Verdict }
+export interface PaystubResult {
+  lines: PaystubLine[]; findings: Finding[]; notes: Finding[]; owed: number; verdict: Verdict;
+  /** Rate, gross, net and logged hours are all fine; only things the stub can't answer are open (state not picked, overtime by the day). */
+  adds_up: boolean;
+}
 
 const TAX = /(federal|fed\b|fica|social security|soc\.? ?sec|oasdi|medicare|state tax|income tax|withholding|\bfit\b|\bsit\b|\bsdi\b|\btax)/i;
 const round2 = (n: number) => Math.round(n * 100) / 100;
+/** Money is compared in whole cents: 174 / 10 in floating point is 17.399…, which used to read as $17.39. */
+const cents = (n: number) => Math.round(n * 100);
+/** Payroll rounds each line, so a stub may be one cent off and still be right. */
+const PENNY = 1;
+/** More paid hours per calendar day than this means the dates or the hours are wrong. */
+const MAX_HOURS_PER_DAY = 16;
 const addDays = (iso: string, n: number) => new Date(Date.parse(iso) + n * 86400000).toISOString().slice(0, 10);
 
 const mathFinding = (id: string, verdict: Verdict, en: string, es: string, why: string, why_es: string, ev: Finding["evidence"]): Finding => ({
@@ -146,14 +156,17 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   // ---- overtime ----
   const otRule = [...otRuleHit.values()][0] ?? otRules[0];
   let otExpected = otGiven;
+  let onlyDailyOpen = false;
   if (otRule) {
     const weeklyOver = (otRules.find((r) => (r.check as { type: string }).type === "overtime_weekly")?.check as { after_hours?: number } | undefined)?.after_hours ?? 40;
     const multiplier = 1.5;
     let expected: number | null;
     if (inPeriod.length && !loggedUnknown) expected = otExpectedLogged;
     else if (stubDays <= 7) expected = Math.max(0, hoursTotal - weeklyOver);
-    else expected = hoursTotal <= weeklyOver ? 0 : null;
-    const lowRate = otGiven > 0 && otRateCents !== null && otRateCents < 1.5 * stub.rate * 100 - 1;
+    else if (hoursTotal <= weeklyOver) expected = 0;
+    // Even if every hour fell in one week, no more than (total − 40) could be weekly overtime: the stub already pays that.
+    else expected = otGiven > 0 && otGiven >= hoursTotal - weeklyOver ? otGiven : null;
+    const lowRate = otGiven > 0 && otRateCents !== null && cents(stub.gross) + PENNY < cents(stub.rate * regularHours + 1.5 * stub.rate * otGiven);
     let f: Finding;
     if (expected === null) {
       f = fromRule(otRule, "cant_tell", `This stub covers ${stubDays} days and ${fmtHours(hoursTotal)} hours.`,
@@ -166,6 +179,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de una vez y media.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
         ev("overtime", otGiven, round2(expected), owed));
     } else if (expected === 0 && otGiven === 0 && otRules.some((r) => (r.check as { type: string }).type === "overtime_daily") && !(inPeriod.length && !loggedUnknown)) {
+      onlyDailyOpen = true;
       f = fromRule(otRule, "cant_tell", `This state also counts overtime by the day, and I can't check that without a full shift log.`,
         `Este estado también cuenta las horas extra por día, y no puedo revisarlo sin un registro completo de turnos.`, ev("overtime", otGiven, "per day"));
     } else {
@@ -178,7 +192,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
 
     // ---- gross pay: what the stub's own rate + hours should add up to ----
     const shouldGross = round2(payRate * (hoursTotal - otExpected) + payRate * multiplier * otExpected);
-    const gf = stub.gross + 0.01 < shouldGross
+    const gf = cents(stub.gross) + PENNY < cents(shouldGross)
       ? mathFinding("paystub.gross", "may_break", `Gross pay is ${fmtMoney(stub.gross)}, but your hours and rate add up to ${fmtMoney(shouldGross)}.`,
         `El pago bruto es ${fmtMoney(stub.gross)}, pero tus horas y tarifa suman ${fmtMoney(shouldGross)}.`,
         "Gross pay = regular hours × rate + overtime hours × 1.5 × rate.", "Pago bruto = horas normales × tarifa + horas extra × 1.5 × tarifa.",
@@ -194,8 +208,8 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const paidHours = regularHours + 1.5 * otGiven;
   if (bestMw && rateLine?.verdict === "ok" && paidHours > 0) {
     const need = bestMw.cents / 100;
-    const effective = Math.floor((stub.gross / paidHours) * 100) / 100;
-    if (effective + 0.005 < need) {
+    if (cents(stub.gross) + PENNY < Math.round(bestMw.cents * paidHours)) {
+      const effective = Math.floor(cents(stub.gross) / paidHours) / 100;
       const maybeYouth = ages.some((a) => a < 20) && (stub.days_employed === undefined || stub.days_employed <= 90);
       const f = fromRule(bestMw.rule, maybeYouth ? "cant_tell" : "may_break",
         maybeYouth
@@ -228,7 +242,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   // ---- net pay ----
   if (stub.net !== undefined) {
     const should = round2(stub.gross - stub.deductions.reduce((a, d) => a + d.amount, 0));
-    const off = Math.abs(should - stub.net) > 0.01;
+    const off = Math.abs(cents(should) - cents(stub.net)) > PENNY;
     const f = mathFinding("paystub.net", off ? "cant_tell" : "ok",
       off ? `Gross minus deductions is ${fmtMoney(should)}, but the stub says ${fmtMoney(stub.net)}.` : `Net pay ${fmtMoney(stub.net)} adds up.`,
       off ? `El bruto menos las deducciones es ${fmtMoney(should)}, pero el talón dice ${fmtMoney(stub.net)}.` : `El pago neto de ${fmtMoney(stub.net)} cuadra.`,
@@ -246,7 +260,17 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   if (note) notes.push(note);
   if (!shifts) notes.push(mathFinding("paystub.no_log", "cant_tell", "I didn't compare hours with a shift log.", "No comparé las horas con un registro de turnos.",
     "Add your shifts to catch hours missing from the stub.", "Agrega tus turnos para encontrar horas que falten en el talón.", { scope: "paystub", line: "hours" }));
-  // The overall answer honours the "no state picked" / "state not covered" note (not the "no shift log" reminder).
-  const stateVerdicts = notes.filter((n) => n.rule_id.startsWith("state.")).map((n) => n.verdict);
-  return { lines, findings, notes, owed: round2(owed), verdict: worstOf([...findings.map((f) => f.verdict), ...stateVerdicts]) };
+  const tooManyHours = stub.hours > stubDays * MAX_HOURS_PER_DAY;
+  if (tooManyHours) {
+    notes.unshift(mathFinding("paystub.hours_vs_days", "cant_tell",
+      `This stub shows ${fmtHours(stub.hours)} hours in ${stubDays} ${stubDays === 1 ? "day" : "days"}. That's too many to be right.`,
+      `Este talón muestra ${fmtHours(stub.hours)} horas en ${stubDays} ${stubDays === 1 ? "día" : "días"}. Son demasiadas para estar bien.`,
+      "Check the pay period dates and the hours, then check the stub again.", "Revisa las fechas del periodo y las horas, y vuelve a revisar el talón.",
+      ev("hours", stub.hours, stubDays * MAX_HOURS_PER_DAY)));
+  }
+  // The overall answer honours the "no state picked", "state not covered" and "too many hours" notes (not the "no shift log" reminder).
+  const counted = notes.filter((n) => n.rule_id !== "paystub.no_log").map((n) => n.verdict);
+  const adds_up = !tooManyHours && !!grossLine
+    && lines.every((l) => l.verdict === "ok" || (l.key === "overtime" && onlyDailyOpen));
+  return { lines, findings, notes, owed: round2(owed), verdict: worstOf([...findings.map((f) => f.verdict), ...counted]), adds_up };
 }

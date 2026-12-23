@@ -178,6 +178,7 @@ export const en = {
     trySample: "Try Maya's sample paystub",
     owed: (m: string) => `You may be owed ${m}`,
     adds: "Your pay adds up",
+    addsNote: "The rate and the totals are right. A few things I couldn't check are listed below.",
     unsure: "Some lines need a closer look",
     period: "Pay period",
     fields: { period_start: "Pay period start", period_end: "Pay period end", rate: "Pay rate ($ per hour)", hours: "Hours paid", ot_hours: "Overtime hours (if any)", gross: "Gross pay ($)", net: "Net pay ($, optional)", employer: "Employer (as written)", days: "Days at this job (optional)", deductions: "Deductions", dLabel: "Name", dAmount: "Amount ($)", addD: "Add a deduction", remove: "Remove" },

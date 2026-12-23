@@ -181,6 +181,7 @@ export const es: typeof en = {
     trySample: "Probar el talón de ejemplo de Maya",
     owed: (m: string) => `Puede que te deban ${m}`,
     adds: "Tu pago cuadra",
+    addsNote: "La tarifa y los totales están bien. Abajo digo lo que no pude revisar.",
     unsure: "Algunas líneas necesitan revisión",
     period: "Periodo de pago",
     fields: { period_start: "Inicio del periodo", period_end: "Fin del periodo", rate: "Pago por hora ($)", hours: "Horas pagadas", ot_hours: "Horas extra (si hay)", gross: "Pago bruto ($)", net: "Pago neto ($, opcional)", employer: "Empleador (como aparece)", days: "Días en este trabajo (opcional)", deductions: "Descuentos", dLabel: "Nombre", dAmount: "Cantidad ($)", addD: "Agregar un descuento", remove: "Quitar" },

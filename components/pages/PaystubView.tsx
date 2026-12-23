@@ -111,14 +111,14 @@ export function PaystubView({ lang }: { lang: Lang }) {
 
 function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; onEdit: () => void; onNew: () => void }) {
   const d = t(lang);
-  const headline = r.owed > 0 ? d.paystub.owed(fmtMoney(r.owed)) : r.verdict === "ok" ? d.paystub.adds : d.paystub.unsure;
+  const headline = r.owed > 0 ? d.paystub.owed(fmtMoney(r.owed)) : r.adds_up ? d.paystub.adds : d.paystub.unsure;
   const flagged = r.findings.filter((f) => f.verdict !== "ok");
   return (
     <div className="two-col">
       <div className="stack-20">
         <div className={r.owed > 0 ? "stat" : "tint"} style={r.owed > 0 ? { marginTop: 0 } : undefined}>
           <p className={r.owed > 0 ? "num tnum" : "h1"} style={r.owed > 0 ? { fontSize: "clamp(36px, 9vw, 64px)" } : undefined} aria-live="polite">{headline}</p>
-          <VerdictChip v={r.verdict} lang={lang} />
+          {r.adds_up && r.verdict !== "ok" ? <p>{d.paystub.addsNote}</p> : <VerdictChip v={r.verdict} lang={lang} />}
         </div>
         <p className="small muted read">{d.disclaimer}</p>
         <div className="tbl-wrap"><table className="tbl tbl-pay">
