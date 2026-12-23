@@ -1,0 +1,534 @@
+{
+  "jurisdiction": "ND",
+  "name": "North Dakota",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 18,
+  "sources": [
+    {
+      "id": "nd_ac",
+      "url": "https://ndlegis.gov/information/acdata/pdf/46-02-07.pdf",
+      "title": "North Dakota Administrative Code Chapter 46-02-07, Minimum Wage and Work Conditions Order (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_ac.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nd_ch3406",
+      "url": "https://ndlegis.gov/cencode/t34c06.pdf",
+      "title": "North Dakota Legislative Branch — Century Code Chapter 34-06, Minimum Wages and Hours (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_ch3406.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "title": "North Dakota Legislative Branch — Century Code Chapter 34-07, Child Labor (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_ch3407.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nd_poster",
+      "url": "https://www.nd.gov/labor/sites/www/files/documents/Min%20Wage%20Poster%20-%20Be%20Legenday%20Logo.pdf",
+      "title": "North Dakota Department of Labor and Human Rights — ND Minimum Wage & Work Conditions poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_poster.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nd_wclaim",
+      "url": "https://www.nd.gov/labor/wage-and-hour-topics/wage-claim",
+      "title": "North Dakota Department of Labor and Human Rights — Wage Claim",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_wclaim.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nd_ye",
+      "url": "https://www.nd.gov/labor/wage-and-hour-topics/youth-employment",
+      "title": "North Dakota Department of Labor and Human Rights — Youth Employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_ye.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nd_yefaq",
+      "url": "https://www.nd.gov/labor/youth-employment-faq",
+      "title": "North Dakota Department of Labor and Human Rights — Youth Employment FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nd_yefaq.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "ND.min_age.14",
+      "jurisdiction": "ND",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "No minor under fourteen years of age may be employed or permitted to work",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "N.D.C.C. 34-07-01. Farm work, work in a private home, and work for a parent, guardian or grandparent are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.hours.day.school_day",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "nor more than three hours on schooldays",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.hours.day.non_school_day",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "nor more than eight hours on nonschooldays",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.hours.week.school_week",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "max_hours": 18,
+        "week_type": "school_week",
+        "min_school_days": 4
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "nor more than eighteen hours during schoolweeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Shown, not tested: the state counts a school week only when school meets on 4 or more days, Sunday through Saturday; the app's 'school week' is any week with one school day. The federal 18-hour rule is tested on every school week. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.hours.week.non_school_week",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "nor more than forty hours during nonschoolweeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Tested on weeks with no school day. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.outside_school",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_yefaq",
+      "url": "https://www.nd.gov/labor/youth-employment-faq",
+      "quote": "may be employed from 7:00 a.m. to 7:00 p.m. during non-school hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.time.school_year",
+      "jurisdiction": "ND",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "before the hour of seven a.m. nor after the hour of seven p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.time.summer",
+      "jurisdiction": "ND",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "these hours are seven a.m. to nine p.m. from June first through labor day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. N.D.C.C. 34-07-15. Farm work, work in a private home, sports helpers at pro games, and teens excused from school are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.16-17.no_limit",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nd_yefaq",
+      "url": "https://www.nd.gov/labor/youth-employment-faq",
+      "quote": "There are no hour limitations for youth employees ages 16-17.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.all.retail_day_off",
+      "jurisdiction": "ND",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nd_ch3406",
+      "url": "https://ndlegis.gov/cencode/t34c06.pdf",
+      "quote": "An employer may not require an employee to work seven consecutive days in a business that sells merchandise at retail.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "N.D.C.C. 34-06-05.1. Shown, not tested: only stores, and you can agree in writing to work the seventh day. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.meal.30_after_5h",
+      "jurisdiction": "ND",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 5.01
+      },
+      "stricter_than_federal": true,
+      "source_id": "nd_ac",
+      "url": "https://ndlegis.gov/information/acdata/pdf/46-02-07.pdf",
+      "quote": "A minimum thirty-minute meal period must be provided in each shift exceeding five hours when there are two or more employees on duty.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "N.D. Admin. Code 46-02-07-02(5). You can agree with your boss to skip it, and it counts only with 2 or more workers on duty. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.permit.certificate",
+      "jurisdiction": "ND",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "nd_ch3407",
+      "url": "https://ndlegis.gov/cencode/t34c07.pdf",
+      "quote": "unless the minor has an employment certificate signed by the minor's parent or guardian",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "N.D.C.C. 34-07-02, 34-07-05 and 34-07-12. A new form for each job; a copy goes to the state labor department and the school within 10 days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.14-15.hazardous",
+      "jurisdiction": "ND",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "ladders_scaffolds",
+          "baking_and_most_cooking",
+          "door_to_door_or_street_selling",
+          "motor_vehicle_driving",
+          "explosives",
+          "forestry_logging_sawmill",
+          "boiler_engine_rooms_hoisting",
+          "transport_warehouse_utilities_construction"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "nd_ye",
+      "url": "https://www.nd.gov/labor/wage-and-hour-topics/youth-employment",
+      "quote": "employment involving the use of power driven machinery, construction work, work involving the use of chemicals, door-to-door sales, driving, and cooking",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "N.D.C.C. 34-07-16. The state bans all cooking, baking, grilling and frying at 14-15; the federal rule lets them do a little. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.16-17.hazardous",
+      "jurisdiction": "ND",
+      "category": "hazardous",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_yefaq",
+      "url": "https://www.nd.gov/labor/youth-employment-faq",
+      "quote": "May not perform duties of a hazardous occupation unless the youth employee is a student learner",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "N.D.C.C. 34-07-17.2. The state has no list of its own at 16-17 and points to the federal one.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.wage.min",
+      "jurisdiction": "ND",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour",
+        "effective": "2009-07-24"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nd_ch3406",
+      "url": "https://ndlegis.gov/cencode/t34c06.pdf",
+      "quote": "Effective July 24, 2009, a wage of at least seven dollars and twenty-five cents per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "N.D.C.C. 34-06-22. No later step in the code. Youth nonprofit camps, golf caddies, casual babysitting and a few others are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.wage.no_training_wage",
+      "jurisdiction": "ND",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nd_poster",
+      "url": "https://www.nd.gov/labor/sites/www/files/documents/Min%20Wage%20Poster%20-%20Be%20Legenday%20Logo.pdf",
+      "quote": "North Dakota does not have a Training Wage.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Only a student in a career program with a special state license can be paid less, and not under 85% of the minimum (N.D. Admin. Code 46-02-07-02(2)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.wage.tipped",
+      "jurisdiction": "ND",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 486,
+        "tip_credit_cents": 239,
+        "effective": "2009-07-24"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nd_poster",
+      "url": "https://www.nd.gov/labor/sites/www/files/documents/Min%20Wage%20Poster%20-%20Be%20Legenday%20Logo.pdf",
+      "quote": "the minimum direct wage payable to a tipped employee is $4.86 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "33% tip credit, N.D. Admin. Code 46-02-07-03(1). For workers who get more than $30 a month in tips. Tips plus cash pay must reach $7.25.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ND.complaint.labor",
+      "jurisdiction": "ND",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "North Dakota Department of Labor and Human Rights",
+        "phone": "1-800-582-8032",
+        "url": "https://www.nd.gov/labor/wage-and-hour-topics/wage-claim"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nd_wclaim",
+      "url": "https://www.nd.gov/labor/wage-and-hour-topics/wage-claim",
+      "quote": "The Department may be able to assist if you believe you are entitled to wages that were not paid to you.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Local number 701-328-2660. Both numbers are at the foot of the page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": []
+}

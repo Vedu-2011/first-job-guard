@@ -1,0 +1,731 @@
+{
+  "jurisdiction": "RI",
+  "name": "Rhode Island",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 25,
+  "sources": [
+    {
+      "id": "ri_guide",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2024-12/LS%20Wage%20and%20Workplace%20Laws%20Guide_Rev_Dec2024.pdf",
+      "title": "Rhode Island DLT — Wage and Workplace Laws Guidebook (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "December 2024",
+      "read_via": "saved copy in src/text/r3_ri_guide.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_meal",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-14.htm",
+      "title": "R.I. Gen. Laws 28-3-14 — Mealtime",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ri_meal.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_mw26",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2026-01/Min%20Wage%20Poster%20-%20Eng%20-%202026.pdf",
+      "title": "Rhode Island DLT — Minimum wage poster 2026 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Rev. 1/26",
+      "read_via": "saved copy in src/text/r3_ri_mw26.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_mwstat",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-12/28-12-3.htm",
+      "title": "R.I. Gen. Laws 28-12-3 — Minimum wages",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ri_mwstat.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "title": "Rhode Island DLT — Child Labor Laws poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Rev. 5/12/20",
+      "read_via": "saved copy in src/text/r3_ri_poster.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_s11",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-11.htm",
+      "title": "R.I. Gen. Laws 28-3-11 — Hours of work for children",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ri_s11.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_s9",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-9.htm",
+      "title": "R.I. Gen. Laws 28-3-9 — Minors in hazardous places or occupations",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ri_s9.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ri_tip",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-12/28-12-5.htm",
+      "title": "R.I. Gen. Laws 28-12-5 — Employees receiving gratuities",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ri_tip.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "RI.min_age.14",
+      "jurisdiction": "RI",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "You must be 14 years old to work legally in Rhode Island.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.14-15.hours.day",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Up to but not exceeding 40 hours per week/8 hours per day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter on a school day (3 hours).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.14-15.hours.week",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_s11",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-11.htm",
+      "quote": "under sixteen (16) years of age shall be employed or permitted or suffered to work more than forty (40) hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter in a school week (18 hours).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.14-15.time.school",
+      "jurisdiction": "RI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Not before 6:00 AM or after 7:00 PM. The curfew is 9:00 PM during school vacations.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal starts later (7 AM).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.14-15.time.vacation",
+      "jurisdiction": "RI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Not before 6:00 AM or after 7:00 PM. The curfew is 9:00 PM during school vacations.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Checked on every day with no school. On a normal weekend the state's 7 PM still counts; the federal 7 PM rule catches that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.14-15.outside_school",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_guide",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2024-12/LS%20Wage%20and%20Workplace%20Laws%20Guide_Rev_Dec2024.pdf",
+      "quote": "shall not take place during the hours when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.hours.day",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 9,
+        "day_type": "any",
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_s11",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-11.htm",
+      "quote": "exceed nine (9) hours in any calendar day, except when forty-eight (48) hours are worked in five (5) days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "In a five-day, 48-hour week 9 3/5 hours a day is allowed. During school vacations the state sets no limit (28-3-11(c)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.hours.week",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Up to but not exeeding 48 hours per week/9 hours per day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "'exeeding' is the poster's own spelling. During school vacations the state sets no limit (28-3-11(c)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.vacation.no_limit",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ri_s11",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-11.htm",
+      "quote": "may be employed during school vacations without limitation as to the total hours to be worked in a given week or calendar day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.time.before_school_day",
+      "jurisdiction": "RI",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "23:30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_s11",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-11.htm",
+      "quote": "before 6:00 a.m. or after 11:30 p.m. of any one day preceding a regularly scheduled school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for minors who go to school. The app assumes a 16-17-year-old is a student.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.time.no_school_next_day",
+      "jurisdiction": "RI",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "25:30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Not before 6:00 AM or after 11:30 PM on school days, or after 1:30 AM if no school the next day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The poster adds: 'There is no curfew for non-students.' No early limit here: neither the law nor the poster clearly bans a start before 6 AM on a day with no school before another free day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.time.earliest_last_school_day",
+      "jurisdiction": "RI",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session",
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Not before 6:00 AM or after 11:30 PM on school days, or after 1:30 AM if no school the next day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "A school day with no school the next day, like most Fridays. Other school days are covered by RI.16-17.time.before_school_day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.under18.eight_hours_between_shifts",
+      "jurisdiction": "RI",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "hours_between_shifts": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "Must have an 8-hour rest between the end of one shift and the start of the next shift.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Shown as a reminder, not tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.meal.20_in_6h",
+      "jurisdiction": "RI",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 20,
+        "only_if_shift_hours_at_least": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_meal",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-14.htm",
+      "quote": "All employees are entitled to a twenty-minute (20) mealtime within a six-hour (6) work shift",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Does not apply to licensed health care places or to an employer with fewer than 3 people on a shift. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.meal.30_in_8h",
+      "jurisdiction": "RI",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_meal",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-14.htm",
+      "quote": "a thirty-minute (30) mealtime with an eight-hour (8) work shift",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same exceptions as the 20-minute rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.14-15.permit",
+      "jurisdiction": "RI",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "You must have Special Limited Permit to Work form to be employed if you’re 14 or 15.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. Since 2022 a short state training comes first (28-3-3).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.16-17.permit.age_certificate",
+      "jurisdiction": "RI",
+      "category": "permit",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ri_poster",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/documents/requiredposters/ChildLaborPoster.pdf",
+      "quote": "You may need a Certificate of Age form to be employed if you’re 16 or 17.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.under16.hazardous",
+      "jurisdiction": "RI",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "bakery_machines",
+          "cars_wash_gas",
+          "transport_warehouse_utilities_construction"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ri_s9",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-3/28-3-9.htm",
+      "quote": "work, occupation, place, or process declared by the department of labor and training to be injurious, dangerous, or hazardous for minors under sixteen",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "28-3-9 also lists saws, dough brakes, laundry machines, warehouses, car washes, dispensing gasoline and parking lots. Pumping gas and washing cars are allowed by federal law at 14-15 but not here.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.under18.hazardous",
+      "jurisdiction": "RI",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "adopts_federal_orders": true
+      },
+      "stricter_than_federal": false,
+      "source_id": "ri_mw26",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2026-01/Min%20Wage%20Poster%20-%20Eng%20-%202026.pdf",
+      "quote": "18 to work in nonfarm jobs declared hazardous by the U.S. Secretary of Labor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The federal job-danger list; the app tests those with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.wage.min.2026",
+      "jurisdiction": "RI",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1600,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_mwstat",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-12/28-12-3.htm",
+      "quote": "Commencing January 1, 2026, the minimum wage is sixteen dollars ($16.00) per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Full-time students under 19 at some nonprofits can get 90%. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.wage.min.2027",
+      "jurisdiction": "RI",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1700,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_mwstat",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-12/28-12-3.htm",
+      "quote": "Commencing January 1, 2027, the minimum wage is seventeen dollars ($17.00) per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Full-time students under 19 at some nonprofits can get 90%. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.wage.14-15",
+      "jurisdiction": "RI",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "percent_of_general": 75,
+        "under_age": 16,
+        "max_hours_week_for_rate": 24,
+        "amount_2026_cents": 1200,
+        "amount_2027_cents": 1275
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_guide",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2024-12/LS%20Wage%20and%20Workplace%20Laws%20Guide_Rev_Dec2024.pdf",
+      "quote": "Exemptions include minors, 14-15 years of age working 24 hours or less. They may be paid 75% of the minimum wage",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "$12.00 is on the 2026 state poster. $12.75 for 2027 is 75% of $17.00, my math. Over 24 hours in a week the full minimum counts; the app checks only the 75%.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.wage.tipped.2026",
+      "jurisdiction": "RI",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 389,
+        "tip_credit_cents": 1211,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_tip",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-12/28-12-5.htm",
+      "quote": "the cash wage shall increase by fifty cents ($.50) to an amount not less than three dollars and eighty-nine cents ($3.89) per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $12.11 = $16.00 - $3.89, my math.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.wage.tipped.2027",
+      "jurisdiction": "RI",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 389,
+        "tip_credit_cents": 1311,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ri_tip",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE28/28-12/28-12-5.htm",
+      "quote": "the cash wage shall increase by fifty cents ($.50) to an amount not less than three dollars and eighty-nine cents ($3.89) per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $13.11 = $17.00 - $3.89, my math.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "RI.complaint.labor_standards",
+      "jurisdiction": "RI",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Rhode Island Department of Labor and Training, Labor Standards Unit",
+        "phone": "401-462-8550",
+        "url": "https://dlt.ri.gov/regulation-and-safety/labor-standards"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ri_guide",
+      "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2024-12/LS%20Wage%20and%20Workplace%20Laws%20Guide_Rev_Dec2024.pdf",
+      "quote": "Non-Payment of Wages Complaint Form is available on the website.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Phone from the same guide.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "RI",
+      "topic": "tipped pay at 14-15",
+      "status": "cant_tell",
+      "why": "Rhode Island pays 14-15s who work 24 hours or less 75% of the minimum. No page says how that mixes with the tipped rate, so the app does not check it.",
+      "pointer_url": "https://dlt.ri.gov/regulation-and-safety/labor-standards"
+    }
+  ]
+}

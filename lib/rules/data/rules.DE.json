@@ -1,0 +1,665 @@
+{
+  "jurisdiction": "DE",
+  "name": "Delaware",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 23,
+  "sources": [
+    {
+      "id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "title": "Delaware Code, Title 19, Chapter 5: Child Labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_de_code.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "de_code9",
+      "url": "https://delcode.delaware.gov/title19/c009/index.html",
+      "title": "Delaware Code, Title 19, Chapter 9: Minimum Wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_de_code9.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "de_hb88",
+      "url": "https://legis.delaware.gov/BillDetail/48343",
+      "title": "Delaware General Assembly — House Bill 88 (2021), minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "2021",
+      "read_via": "saved copy in src/text/r3_de_hb88.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "de_teen",
+      "url": "https://industrialaffairs.delaware.gov/hubfs/Teen_Emplyment_Guide_Brochure_v3-1.pdf",
+      "title": "Delaware Department of Labor — Teen Employment guide (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_de_teen.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "de_wh",
+      "url": "https://industrialaffairs.delaware.gov/wage-hour",
+      "title": "Delaware Department of Labor — Office of Wage and Hour Enforcement",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_de_wh.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "DE.min_age.14",
+      "jurisdiction": "DE",
+      "category": "min_age",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "A minor under the age of 14 years shall not be employed or permitted to work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 505.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.hours.school_day",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 4,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Four hours on any day when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 506(d)(1). Federal is 3 hours. School work-study programs run by the school district are different; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.hours.non_school_day",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Eight hours on any day when school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 19 Del. C. 506(d)(2).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.hours.school_week",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "max_hours": 18,
+        "week_type": "week_with_5_school_days"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Eighteen hours in any week when school is in session for 5 days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 506(d)(3). The state's 18 hours counts only when the week has 5 school days. The app's school week can have fewer, so this one reminds only. The federal 18-hour rule covers any school week and is tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.hours.non_school_week",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Forty hours in any week when school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 19 Del. C. 506(d)(4).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.days.max_6",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Six days in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 506(d)(5), under 16. The state's teen guide says 'minors' in general can't work more than 6 days; the statute stops at 16, so the app tests 14-15 only.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.time.school_year",
+      "jurisdiction": "DE",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "before 7:00 a.m. or after 7:00 p.m.; except that a minor under 16 years of age may be employed or permitted to work until 9:00",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 19 Del. C. 506(e).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.time.summer",
+      "jurisdiction": "DE",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "until 9:00 p.m. during the period each year from June 1 through Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 19 Del. C. 506(e).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.school_hours",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Any employment during the prescribed school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 19 Del. C. 506(a)(1). Not for a student the public school has excused (506(b)). School work-study programs run by the school district are different; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.under18.school_plus_work_12h",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 12,
+        "day_type": "any",
+        "max_work_plus_school_hours": 12
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "shall not spend more than 12 hours in a combination of school hours and work hours per day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 507(c). Tested like Maryland's same rule: school hours plus work hours on a school day, and 12 hours of work on a day with no school (the law's words fit both).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.under18.eight_hours_off",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "consecutive_hours_off": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "at least 8 consecutive hours of nonwork, nonschool time each 24-hour day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 507(d). Not checked from shifts; the app only reminds.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.16-17.no_night_limit",
+      "jurisdiction": "DE",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_wh",
+      "url": "https://industrialaffairs.delaware.gov/wage-hour",
+      "quote": "Ages 16-17: Max of 12 combined hours of work and school per day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Chapter 5 gives 16-17 the 12-hour rule, the 8 hours off and the meal break, and no weekly limit or closing time. Delivery or messenger work in big towns has its own night limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.meal.30_after_5h",
+      "jurisdiction": "DE",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "more than 5 hours continuously without a nonworking period of at least one half hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 507(e), under 18. At 18 the adult rule is 30 minutes when you work 7.5 hours or more (19 Del. C. 707).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.permit.under18",
+      "jurisdiction": "DE",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "A minor shall not engage in employment unless the employer has in the employer’s possession a verified and validated employment certificate for the minor.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. 19 Del. C. 504(a). Each new employer needs a new permit; a parent signs too at 14-15 (state permit form).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.under16.hazardous",
+      "jurisdiction": "DE",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "meat_slicer_or_meat_machines",
+          "food_slicer_mixer",
+          "fryer_manual_broiler_rotisserie",
+          "boiler_engine_rooms_hoisting",
+          "demolition",
+          "excavation_trenches",
+          "manufacturing_mining_processing",
+          "transport_warehouse_utilities_construction"
+        ]
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "The operation, cleaning or adjusting of any power-driven machinery, appliances or tools, other than office machinery",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 506(a)(2)-(13): everything the US bans at 14-15, plus power machines, meat slicers, deep fat fryers, steamers and pressure cookers for food, boilers, building or demolition work, tunnels and mines. Read word for word it can reach small power tools; the app does not test that. School work-study programs run by the school district are different; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.14-15.banned.fryer",
+      "jurisdiction": "DE",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "fryer_auto_basket_only"
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Deep fat fryers",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 506(a)(5) names deep fat fryers with no exception for baskets that move by themselves, which the US rule allows. The state booklet reprints the US rule in its federal part; the statute wins. School work-study programs run by the school district are different; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.under18.hazardous",
+      "jurisdiction": "DE",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "driving",
+          "explosives",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "Any occupation prohibited by the United States Secretary of Labor pursuant to the provisions of the Fair Labor Standards Act",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 507(a): the US list, plus blast furnaces, docks (not pleasure boat marinas), railroads, electrical wires, liquor plants, toxic chemicals and ship crews. The app tests the US list. School work-study programs run by the school district are different; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.under18.driving",
+      "jurisdiction": "DE",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "de_teen",
+      "url": "https://industrialaffairs.delaware.gov/hubfs/Teen_Emplyment_Guide_Brochure_v3-1.pdf",
+      "quote": "Transportation of persons or property",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The state's teen guide lists this under 18 with no exception. The statute (507(a)(1)) uses the US list, which lets 17-year-olds drive a little in daylight, so the app does not accuse at 17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.under18.messenger_night",
+      "jurisdiction": "DE",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code",
+      "url": "https://delcode.delaware.gov/title19/c005/index.html",
+      "quote": "before 6:00 a.m. or after 10:00 p.m. of any day in any town or city having a population of over 20,000 persons",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 507(a)(10): messengers for a telegraph, telephone or messenger company. The app cannot see the town or the company type.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.wage.min",
+      "jurisdiction": "DE",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "effective": "2025-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_code9",
+      "url": "https://delcode.delaware.gov/title19/c009/index.html",
+      "quote": "Not less than $15.00 per hour effective January 1, 2025.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 902(a)(5), the last step in the law; no 2026 or 2027 change is in the code, the state's list of 2025-2026 laws, or the labor page on 2026-12-23. Left out (901(3)): farm and home workers, under-18 junior counselors at nonprofit summer camps and a few others.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.wage.no_youth_rate",
+      "jurisdiction": "DE",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_hb88",
+      "url": "https://legis.delaware.gov/BillDetail/48343",
+      "quote": "This bill removes the training minimum wage and youth minimum wage, which takes effect 90 days after enactment.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "HB 88 (2021) ended the old training and youth rates; 19 Del. C. 902(e) now reads '[Repealed.]'. The teen guide says teens must get at least the Delaware minimum. 906 lets the state set a learner rate by regulation; none was found.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.wage.tipped",
+      "jurisdiction": "DE",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 223,
+        "tip_credit_cents": 1277,
+        "effective": "2025-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "de_wh",
+      "url": "https://industrialaffairs.delaware.gov/wage-hour",
+      "quote": "Minimum cash wage of $2.23/hour, with rules ensuring total earnings meet minimum wage.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "19 Del. C. 902(b). Tip credit is my math: $15.00 minus $2.23 = $12.77. Only for jobs that regularly get more than $30 a month in tips. A fast-food counter job must pay the full minimum (state 2026 youth conference slides).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DE.complaint.wage_hour",
+      "jurisdiction": "DE",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Delaware Department of Labor, Office of Wage and Hour Enforcement",
+        "phone": "302-761-8200",
+        "url": "https://industrialaffairs.delaware.gov/wage-hour-file-a-complaint"
+      },
+      "stricter_than_federal": null,
+      "source_id": "de_wh",
+      "url": "https://industrialaffairs.delaware.gov/wage-hour",
+      "quote": "302-761-8200, Option #3",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Press option 3. Takes wage claims and child labor questions. Email wages@delaware.gov.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "DE",
+      "topic": "lower learner pay",
+      "status": "cant_tell",
+      "why": "Delaware lets its labor department set a lower learner or apprentice wage by regulation (19 Del. C. 906). I found none in use, but the state's regulation page would not load, so I couldn't check the full list.",
+      "pointer_url": "https://delcode.delaware.gov/title19/c009/index.html"
+    }
+  ]
+}

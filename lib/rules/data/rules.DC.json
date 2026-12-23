@@ -1,0 +1,542 @@
+{
+  "jurisdiction": "DC",
+  "name": "Washington, D.C.",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 17,
+  "sources": [
+    {
+      "id": "dc_mwposter",
+      "url": "https://does.dc.gov/sites/default/files/dc/sites/does/publication/attachments/2026%20Minimum%20Wage%20Poster.pdf",
+      "title": "D.C. DOES — Minimum wage poster 2026 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026",
+      "read_via": "saved copy in src/text/r3_dc_mwposter.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dc_oag",
+      "url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws",
+      "title": "D.C. Attorney General — Wage and hour laws",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_dc_oag.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dc_s201",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-201",
+      "title": "D.C. Code 32-201 — Employment of minors under 14",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_dc_s201.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "title": "D.C. Code 32-202 — Minors under 18: hours of employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_dc_s202.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dc_s204",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-204",
+      "title": "D.C. Code 32-204 — Occupations banned under 16",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_dc_s204.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dc_s205",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-205",
+      "title": "D.C. Code 32-205 — Occupations banned under 18",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_dc_s205.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dc_s207",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-207",
+      "title": "D.C. Code 32-207 — Work or vacation permit",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_dc_s207.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "DC.min_age.14",
+      "jurisdiction": "DC",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_s201",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-201",
+      "quote": "no minor under 14 years of age shall be employed, permitted, or suffered to work in the District of Columbia",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.14-15.hours.day",
+      "jurisdiction": "DC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "or more than 48 hours in any 1 week, or more than 8 hours in any 1 day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The rule covers everyone under 18. Federal is stricter on a school day (3 hours).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.14-15.hours.week",
+      "jurisdiction": "DC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "or more than 48 hours in any 1 week, or more than 8 hours in any 1 day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The rule covers everyone under 18. Federal is stricter at 14-15 (18 hours in a school week, 40 in other weeks).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.16-17.hours.day",
+      "jurisdiction": "DC",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "or more than 48 hours in any 1 week, or more than 8 hours in any 1 day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The rule covers everyone under 18. Federal has no limit at 16-17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.16-17.hours.week",
+      "jurisdiction": "DC",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "or more than 48 hours in any 1 week, or more than 8 hours in any 1 day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The rule covers everyone under 18. Federal has no limit at 16-17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.under18.days.max_6",
+      "jurisdiction": "DC",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "more than 6 consecutive days in any 1 week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.14-15.time.school_year",
+      "jurisdiction": "DC",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "any minor under 16 years of age be employed, permitted, or suffered to work before 7:00 a.m. or after 7:00 p.m. of any day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.14-15.time.summer",
+      "jurisdiction": "DC",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "except during the summer (June 1 through Labor Day) when the evening hour shall be 9:00",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The 7 AM start is in the same sentence.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.16-17.time",
+      "jurisdiction": "DC",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dc_s202",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202",
+      "quote": "any minor 16 or 17 years of age be employed, permitted, or suffered to work before 6:00 a.m. or after 10:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Every day of the year. Acting and sports with a theatrical permit have other hours (32-206).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.under18.permit",
+      "jurisdiction": "DC",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "dc_s207",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-207",
+      "quote": "inspector or other person authorized to enforce this subchapter a work or vacation permit",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. The sentence starts: 'No minor under 18 years of age shall be employed ... unless the employer procures and keeps on file'. Odd jobs around a home are left out. The code says the Board of Education gives out the permit (32-208).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.under16.hazardous",
+      "jurisdiction": "DC",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_s204",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-204",
+      "quote": "In the operation of any machinery operated by power other than hand or foot power",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Also: no oiling, wiping or cleaning machinery. School-approved job training is left out. The federal power-machine ban covers the shift check.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.under18.hazardous",
+      "jurisdiction": "DC",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "forklift_crane_hoist",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "dc_s205",
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-205",
+      "quote": "work at operating any freight or nonautomatic elevator, or in any quarry, tunnel, or excavation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "32-203 also bans any job 'dangerous or prejudicial to the life, health, safety, or welfare' of a minor. The app tests freight elevators and digging with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.wage.min.2026_27",
+      "jurisdiction": "DC",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1840,
+        "per": "hour",
+        "effective": "2026-07-01",
+        "until": "2027-06-30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dc_oag",
+      "url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws",
+      "quote": "at least the minimum wage, as indicated in the table below, which is $18.40 per hour beginning on July 1, 2026",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "It changes every July 1 (D.C. Code 32-1003(a)(6)). Only for 18 and up here, because under-18s may be paid the federal minimum (see DC.wage.under18). Students employed by a college may also be paid the federal minimum (7 DCMR 902.4(f)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.wage.under18",
+      "jurisdiction": "DC",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dc_oag",
+      "url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws",
+      "quote": "Individuals under the age of 18 years old may be paid the minimum wage established by the United States Government",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The page cites 7 DCMR 902.4(g). The DOES 2026 notice says the raise is 'for all workers', but it does not take back this exception, so the app does not flag under-18 pay between $7.25 and $18.40.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.wage.tipped.2026_27",
+      "jurisdiction": "DC",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1030,
+        "tip_credit_cents": 810,
+        "effective": "2026-07-01",
+        "until": "2027-06-30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dc_mwposter",
+      "url": "https://does.dc.gov/sites/default/files/dc/sites/does/publication/attachments/2026%20Minimum%20Wage%20Poster.pdf",
+      "quote": "$10.30 per hour beginning July 1, 2026",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $8.10 = $18.40 - $10.30, my math. Tips are averaged over the week.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.complaint.does",
+      "jurisdiction": "DC",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "D.C. Department of Employment Services, Office of Wage-Hour",
+        "phone": "202-671-1880",
+        "url": "https://does.dc.gov"
+      },
+      "stricter_than_federal": null,
+      "source_id": "dc_mwposter",
+      "url": "https://does.dc.gov/sites/default/files/dc/sites/does/publication/attachments/2026%20Minimum%20Wage%20Poster.pdf",
+      "quote": "FOR A COMPLETE TEXT OF EACH LAW OR TO FILE A COMPLAINT CONTACT: DEPARTMENT OF EMPLOYMENT SERVICES OFFICE OF WAGE-HOUR",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Phone and site from the same poster.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "DC.complaint.oag",
+      "jurisdiction": "DC",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "D.C. Office of the Attorney General",
+        "phone": "202-724-7730",
+        "url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws"
+      },
+      "stricter_than_federal": null,
+      "source_id": "dc_oag",
+      "url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws",
+      "quote": "Workers can report suspected violations to OAG at (202) 724-7730",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "DC",
+      "topic": "breaks",
+      "status": "cant_tell",
+      "why": "The D.C. minor-work sections and wage pages read here set no meal or rest break for teens, and no page says it plainly. The app says it can't tell.",
+      "pointer_url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202"
+    },
+    {
+      "jurisdiction": "DC",
+      "topic": "school hours 14-15",
+      "status": "cant_tell",
+      "why": "The D.C. section on hours has no sentence about working during school. The federal rule (only outside school hours) still counts at 14-15.",
+      "pointer_url": "https://code.dccouncil.gov/us/dc/council/code/sections/32-202"
+    },
+    {
+      "jurisdiction": "DC",
+      "topic": "new D.C. child labor bill",
+      "status": "cant_tell",
+      "why": "Bill B26-0428, the Youth Work Permit and Employment Protection Act, was on the Council's November 10, 2026 agenda. No official page read here shows it is law yet. If it passes in 2027, these D.C. rules may change.",
+      "pointer_url": "https://lims.dccouncil.gov/Legislation/B26-0428"
+    },
+    {
+      "jurisdiction": "DC",
+      "topic": "minimum wage from July 1, 2027",
+      "status": "cant_tell",
+      "why": "D.C. sets a new number every July 1. The July 2027 number is not out yet, so June 30, 2027 is the last day the app checks.",
+      "pointer_url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws"
+    },
+    {
+      "jurisdiction": "DC",
+      "topic": "tipped pay under 18",
+      "status": "cant_tell",
+      "why": "Under-18s may be paid the federal minimum in D.C. No page says how that mixes with the D.C. tipped rate, so only the federal tipped rule is checked under 18.",
+      "pointer_url": "https://oag.dc.gov/worker-rights/wage-and-hour-laws"
+    }
+  ]
+}

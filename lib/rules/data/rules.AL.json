@@ -1,0 +1,570 @@
+{
+  "jurisdiction": "AL",
+  "name": "Alabama",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 20,
+  "sources": [
+    {
+      "id": "al_pam",
+      "url": "https://workforce.alabama.gov/documents/child-labor-law-pamphlet/",
+      "title": "Alabama Department of Workforce — The Alabama Child Labor Law pamphlet (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Published 2026",
+      "read_via": "saved copy in src/text/r3_al_pam.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "title": "Alabama Department of Workforce — Child Labor Laws poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Published 2026",
+      "read_via": "saved copy in src/text/r3_al_poster.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "al_sb53",
+      "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2024RS/SB53-enr.pdf",
+      "title": "Alabama Legislature — SB53 (2024), enrolled act (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2024 Regular Session",
+      "read_via": "saved copy in src/text/r3_al_sb53.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "al_stat",
+      "url": "https://workforce.alabama.gov/documents/child-labor-statutes/",
+      "title": "Alabama Department of Workforce — Child Labor Statutes, Code of Alabama 25-8-32.1 to 25-8-61 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "posted 12/14/2026",
+      "read_via": "saved copy in src/text/r3_al_stat.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "al_wh",
+      "url": "https://labor.alabama.gov/Wage_and_Hour_Info.pdf",
+      "title": "Alabama Department of Labor — Wage and Hour Info (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_al_wh.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "AL.min_age.14",
+      "jurisdiction": "AL",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "Persons under 14 years of age SHALL NOT BE EMPLOYED",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.hours.day.school_day",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "No more than 3 hours on any school day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.hours.day.non_school_day",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "No more than 8 hours on a non-school day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.hours.week.school_week",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_stat",
+      "url": "https://workforce.alabama.gov/documents/child-labor-statutes/",
+      "quote": "for more than 18 hours in any school week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Code 25-8-36(a).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.hours.week.non_school_week",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "No more than 40 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.days.week",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "al_stat",
+      "url": "https://workforce.alabama.gov/documents/child-labor-statutes/",
+      "quote": "for more than six days in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit. Code 25-8-36(a); counts all year.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.time.school",
+      "jurisdiction": "AL",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "Not before 7am or after 7pm on Any Day of the Week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "'During the months when public schools are in session', so it also counts in August once school starts, when federal allows 9 PM. Tested on school days only; on a weekend the federal rule is the one that is checked.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.time.summer",
+      "jurisdiction": "AL",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "Not before 7am or after 9pm each day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The law says 'during school summer vacation'. Tested on every day with no school (the looser reading); on a normal weekend the state limit is 7 PM and the federal 7 PM rule catches it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.outside_school",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "Not during school hours (8am-3pm)",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.16-17.time.night",
+      "jurisdiction": "AL",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "al_stat",
+      "url": "https://workforce.alabama.gov/documents/child-labor-statutes/",
+      "quote": "shall work between 10:00 p.m. and 5:00 a.m. on any night preceding a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no closing time at 16-17. Only if enrolled in school; also covers 18-year-olds in school (not tested). A superintendent can give an exemption, which the app cannot see. Code 25-8-36(b).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.16-17.time.morning",
+      "jurisdiction": "AL",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "al_stat",
+      "url": "https://workforce.alabama.gov/documents/child-labor-statutes/",
+      "quote": "shall work between 10:00 p.m. and 5:00 a.m. on any night preceding a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The other half of the same rule: hours before 5 AM on a school day belong to the night before it. Only if enrolled in school; also covers 18-year-olds in school (not tested). A superintendent can give an exemption, which the app cannot see. Code 25-8-36(b).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.16-17.summer.no_limit",
+      "jurisdiction": "AL",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "Minors 16 and older do not have an hour restriction during this time.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "'During this time' = months when public schools are not in session. In the school year the only limit is the 10 PM one.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.14-15.meal.30_after_5h",
+      "jurisdiction": "AL",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "al_pam",
+      "url": "https://workforce.alabama.gov/documents/child-labor-law-pamphlet/",
+      "quote": "A 30 minute break is required for any 14 or 15 year old person employed for more than 5 hours continuously.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no break rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.16plus.break.none",
+      "jurisdiction": "AL",
+      "category": "breaks",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "al_pam",
+      "url": "https://workforce.alabama.gov/documents/child-labor-law-pamphlet/",
+      "quote": "No breaks are required for employees age 16 and older.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.permit.none",
+      "jurisdiction": "AL",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "al_sb53",
+      "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2024RS/SB53-enr.pdf",
+      "quote": "to amend Sections 25-8-32.1 and 25-8-45, Code of Alabama 1975, to eliminate the eligibility to work form",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Teens at 14-15 needed a school form until this 2024 act. The state's statute PDF (posted Dec 2026) still prints the old text; the 2026 pamphlet and poster no longer ask for the form. The employer needs a Class I (14-15) or Class II (16-17) certificate, which the app cannot see.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.under18.hazardous",
+      "jurisdiction": "AL",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "al_stat",
+      "url": "https://workforce.alabama.gov/documents/child-labor-statutes/",
+      "quote": "No person under 18 years of age shall be employed or permitted, or suffered to work at any of the following occupations, positions, or places",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 25-8-43, much like the federal list. Some school work programs are left out. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.under16.hazardous",
+      "jurisdiction": "AL",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "driving",
+          "ladders_scaffolds",
+          "transport_warehouse_utilities_construction",
+          "manufacturing_mining_processing"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "al_pam",
+      "url": "https://workforce.alabama.gov/documents/child-labor-law-pamphlet/",
+      "quote": "Minors under 16 are prohibited from being employed in the following occupations or places",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 25-8-33 and 25-8-35: factories, warehouses, building trades, driving, ladders over six feet, lumberyards and more.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.under16.alcohol_places",
+      "jurisdiction": "AL",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "al_poster",
+      "url": "https://workforce.alabama.gov/documents/alabama-child-labor-law-poster-english/",
+      "quote": "14 and 15 year old minors SHALL NOT work in any establishment that serves alcohol for consumption on premises.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exception: close family of the owner who do not handle alcohol. The app cannot see what the workplace serves.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.wage.adopts_federal",
+      "jurisdiction": "AL",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "al_wh",
+      "url": "https://labor.alabama.gov/Wage_and_Hour_Info.pdf",
+      "quote": "Alabama does not have any state laws governing wage and hour issues.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Next sentence on the page: 'Therefore, employers must follow federal guidelines set forth by the U.S. Wage and Hour Division'.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AL.complaint.child_labor",
+      "jurisdiction": "AL",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Alabama Department of Workforce, Child Labor Enforcement",
+        "phone": "334-956-7390",
+        "url": "https://workforce.alabama.gov/divisions/child-labor/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "al_pam",
+      "url": "https://workforce.alabama.gov/documents/child-labor-law-pamphlet/",
+      "quote": "Child Labor Enforcement 50 N. Ripley Street Montgomery, AL 36130 Ph: (334) 956-7390",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Child labor only. For pay, the state sends people to the U.S. Wage and Hour Division, 866-487-9243.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "AL",
+      "topic": "tipped pay",
+      "status": "cant_tell",
+      "why": "Alabama has no wage law of its own, so no state page gives a tipped rate. The federal tipped rule is the one that is checked.",
+      "pointer_url": "https://labor.alabama.gov/Wage_and_Hour_Info.pdf"
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "jurisdiction": "CO",
+  "name": "Colorado",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 26,
+  "sources": [
+    {
+      "id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — Colorado Youth Employment Opportunity Act, C.R.S. 8-12-101 and on (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2025",
+      "read_via": "saved copy in src/text/r3_co_act.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_c41",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/comps_order_%2341_7_ccr_1103-1.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — COMPS Order #41, 7 CCR 1103-1, from January 1, 2027 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-11-11",
+      "read_via": "saved copy in src/text/r3_co_c41.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_i22a",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/info_%2322a_employment_of_minors%2C_minimum_wages%2C_hours%2C_fines%2C_and_procedures_6.3.2026.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — INFO #22A: Employment of Minors (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-06-03",
+      "read_via": "saved copy in src/text/r3_co_i22a.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_i22b",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/info_%2322b_prohibited_and_permitted_duties_for_minors_6.3.2026.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — INFO #22B: Prohibited and Permitted Duties for Minors (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-06-03",
+      "read_via": "saved copy in src/text/r3_co_i22b.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_pay26p",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2026_pay_calc_order_7_ccr_1103-14_12.8.25.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — 2026 PAY CALC Order, 7 CCR 1103-14 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2025-12-08",
+      "read_via": "saved copy in src/text/r3_co_pay26p.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_pay27",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2027_pay_calc_order_7_ccr_1103-14_11.5.2026.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — 2027 PAY CALC Order, 7 CCR 1103-14 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-11-05",
+      "read_via": "saved copy in src/text/r3_co_pay27.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_yl",
+      "url": "https://cdle.colorado.gov/dlss/labor-laws-by-topic/youth-law",
+      "title": "Colorado Division of Labor Standards and Statistics — Youth Law",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_co_yl.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "co_yrules",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_colorado_youth_employment_standards_rules_1103-20_12.8.25.pdf",
+      "title": "Colorado Division of Labor Standards and Statistics — Colorado Youth Employment Standards Rules, 7 CCR 1103-20 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2025-12-08",
+      "read_via": "saved copy in src/text/r3_co_yrules.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "CO.min_age.14",
+      "jurisdiction": "CO",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "No minor under the age of fourteen shall be permitted employment in this state except as authorized by",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. C.R.S. 8-12-105(1). Small jobs like babysitting and yard work can start earlier under state law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.school_hours",
+      "jurisdiction": "CO",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "On school days, during school hours, no minor under the age of sixteen shall be permitted employment",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. C.R.S. 8-12-105(2). A school release permit can allow it under state law; the app cannot see one. The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.hours.school_day",
+      "jurisdiction": "CO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 6,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "be permitted to work in excess of six hours unless the next day is not a school day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.R.S. 8-12-105(2). Federal is 3 hours on a school day. The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.hours.day",
+      "jurisdiction": "CO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "minor more than forty hours in a week or more than eight hours in any twenty-four-hour period.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. C.R.S. 8-12-105(4). Tested per calendar day; the state counts any 24 hours, which the app does not. Paid-by-the-piece harvest work and state-approved emergencies have other limits. The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.hours.week",
+      "jurisdiction": "CO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "minor more than forty hours in a week or more than eight hours in any twenty-four-hour period.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.R.S. 8-12-105(4). Federal is 18 hours in a school week, 40 in other weeks. The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.16-17.hours.day",
+      "jurisdiction": "CO",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "minor more than forty hours in a week or more than eight hours in any twenty-four-hour period.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no cap at 16-17. C.R.S. 8-12-105(4). Tested per calendar day; the state counts any 24 hours, which the app does not. Paid-by-the-piece harvest work and state-approved emergencies have other limits. The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.16-17.hours.week",
+      "jurisdiction": "CO",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "minor more than forty hours in a week or more than eight hours in any twenty-four-hour period.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no cap at 16-17. C.R.S. 8-12-105(4). The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.time.school_night",
+      "jurisdiction": "CO",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "21:30"
+      },
+      "stricter_than_federal": false,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "nine-thirty p.m. and five a.m., except as authorized by section 8-12-104 (2), unless the next day is not a school day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.R.S. 8-12-105(3). Federal stops at 7 PM (9 PM in summer) and starts at 7 AM. Babysitters are left out. The state law does not cover under-18s with a high school diploma or GED (C.R.S. 8-12-103(5)), and the state can grant one teen an exemption; the app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.16-17.time.none",
+      "jurisdiction": "CO",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "Except for babysitters, no minor under the age of sixteen shall be permitted to work between the hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The state night rule covers only under 16. The 8-hour and 40-hour limits still apply at 16-17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.break.meal_30_after_5h",
+      "jurisdiction": "CO",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_c41",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/comps_order_%2341_7_ccr_1103-1.pdf",
+      "quote": "of at least a 30-minute duration when the shift exceeds 5 consecutive hours.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "COMPS Order Rule 5.1; the same words are in the 2026 order (#40). If a real break is not practical, you may eat while working and must be paid for that time; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.break.rest_10_per_4h",
+      "jurisdiction": "CO",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "per_hours": 4
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_c41",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/comps_order_%2341_7_ccr_1103-1.pdf",
+      "quote": "Every employer shall authorize and permit a compensated 10-minute rest period for each 4 hours of work, or major fractions thereof",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "COMPS Order Rule 5.2: over 2 hours = 1 break, over 6 = 2, over 10 = 3. Same in the 2026 order.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.permit.none",
+      "jurisdiction": "CO",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "co_i22a",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/info_%2322a_employment_of_minors%2C_minimum_wages%2C_hours%2C_fines%2C_and_procedures_6.3.2026.pdf",
+      "quote": "No work permit is required",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The next words are about school hours: at 14-15, work in school hours needs a school release permit (C.R.S. 8-12-113). A boss may ask for an age certificate (8-12-111).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.under18.hazardous",
+      "jurisdiction": "CO",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "boiler_engine_rooms_hoisting",
+          "explosives",
+          "manufacturing_mining_processing",
+          "forestry_logging_sawmill",
+          "radiation",
+          "woodworking_machines",
+          "metal_forming_punching_shearing",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "meat_slicer_or_meat_machines",
+          "demolition",
+          "roofing",
+          "excavation_trenches",
+          "forklift_crane_hoist",
+          "driving"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "co_act",
+      "url": "https://cdle.colorado.gov/sites/cdle/files/colorado_youth_employment_opportunity_act_crs_8-12-101_et_seq_2025.pdf",
+      "quote": "No minor shall be permitted employment in any occupation declared to be hazardous",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.R.S. 8-12-110 and 7 CCR 1103-20 Rules 8 and 9. Close to the federal list, which is what the app tests. State extras: falls from 10 feet or higher, commercial laundry and dry-cleaning machines, conveyors, welding machines, confined spaces. School and apprentice programs can be an exception.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.16-17.food_machines",
+      "jurisdiction": "CO",
+      "category": "hazardous",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "food_slicer_mixer"
+        ],
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_yrules",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_colorado_youth_employment_standards_rules_1103-20_12.8.25.pdf",
+      "quote": "An employer may not permit a minor to perform any duties related to operating power-driven food processing equipment.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Rule 8.6.8 (Feb 2026) bans food slicers, grinders, choppers and mixers for everyone under 18. The state's newer guide INFO #22B (June 2026) says that in one place and in another place says 16+ may use food slicers, grinders and mixers. The pages clash, so the app explains and does not accuse.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.under18.age_limited_places",
+      "jurisdiction": "CO",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_i22b",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/info_%2322b_prohibited_and_permitted_duties_for_minors_6.3.2026.pdf",
+      "quote": "selling, dispensing, or serving alcoholic beverages, except minors may bus tables or handle empty alcoholic beverage containers",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "7 CCR 1103-20 Rule 9.2.2 also names liquor stores, marijuana shops, tobacco shops and casinos.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.banned.grill",
+      "jurisdiction": "CO",
+      "category": "banned_task",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "grill_no_open_flame"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_yrules",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_colorado_youth_employment_standards_rules_1103-20_12.8.25.pdf",
+      "quote": "Cook or bake, including using an open-flame, electric or conductive cooktop, grill, pressure cooker, rotisserie cooker, or fryer",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "7 CCR 1103-20 Rule 9.3.2(A), under 16, in restaurants and food stores, since Feb 1, 2026. Federal allows electric and gas grills with no open flame.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.14-15.kitchen",
+      "jurisdiction": "CO",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_yrules",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_colorado_youth_employment_standards_rules_1103-20_12.8.25.pdf",
+      "quote": "Use knives or other sharp blades unless the minor uses cut-proof gloves rated at least ANSI A7 or higher.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "7 CCR 1103-20 Rule 9.3.2(B)-(E), under 16: no liquids or oils over 100°F, no heating food over 140°F, no power kitchen machines, no knives without cut-proof gloves. Rule 9.3.3: no power lawn machines, with small exceptions.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.min.2026",
+      "jurisdiction": "CO",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1516,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay26p",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2026_pay_calc_order_7_ccr_1103-14_12.8.25.pdf",
+      "quote": "$15.16 per hour (A) Full Colorado minimum wage (R. 3.1)",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "The order's own date is February 1, 2026; the number is the state minimum for 2026. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.min.2027",
+      "jurisdiction": "CO",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1571,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay27",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2027_pay_calc_order_7_ccr_1103-14_11.5.2026.pdf",
+      "quote": "(A) Full Colorado minimum wage (R. 3.1) $15.71 per hour",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Adopted November 5, 2026, in force January 1, 2027. The number changes every January 1. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.minor.2026",
+      "jurisdiction": "CO",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1289,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay26p",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2026_pay_calc_order_7_ccr_1103-14_12.8.25.pdf",
+      "quote": "(C) Minimum wage for non- emancipated minors (R. 3.3) $12.89 per hour",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "15% below $15.16. The 85% rate is for under-18s who are not on their own (emancipated) and whose job follows the youth rules; if a boss pays less than the 85% number, the full minimum is owed (INFO #22A). Places with their own minimum mostly do not allow the 85% rate. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.minor.2027",
+      "jurisdiction": "CO",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1336,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay27",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2027_pay_calc_order_7_ccr_1103-14_11.5.2026.pdf",
+      "quote": "(C) Minimum wage for non- emancipated minors (R. 3.3) $13.36 per hour",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "15% below $15.71. The 85% rate is for under-18s who are not on their own (emancipated) and whose job follows the youth rules; if a boss pays less than the 85% number, the full minimum is owed (INFO #22A). Places with their own minimum mostly do not allow the 85% rate. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.tipped.2026",
+      "jurisdiction": "CO",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1214,
+        "tip_credit_cents": 302,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay26p",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2026_pay_calc_order_7_ccr_1103-14_12.8.25.pdf",
+      "quote": "$12.14 per hour to the extent that adding tips raises total pay to full minimum wage",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Tip credit is $3.02. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.tipped.2027",
+      "jurisdiction": "CO",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1269,
+        "tip_credit_cents": 302,
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay27",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2027_pay_calc_order_7_ccr_1103-14_11.5.2026.pdf",
+      "quote": "$12.69 per hour to the extent that adding tips raises total pay to full minimum wage",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Tip credit is $3.02. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.tipped_minor.2026",
+      "jurisdiction": "CO",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 987,
+        "tip_credit_cents": 302,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_i22a",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/info_%2322a_employment_of_minors%2C_minimum_wages%2C_hours%2C_fines%2C_and_procedures_6.3.2026.pdf",
+      "quote": "making the 2026 Colorado minimum for a tipped minor $9.87",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "$12.89 minus the $3.02 tip credit. The 85% rate is for under-18s who are not on their own (emancipated) and whose job follows the youth rules; if a boss pays less than the 85% number, the full minimum is owed (INFO #22A). Places with their own minimum mostly do not allow the 85% rate. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.wage.tipped_minor.2027",
+      "jurisdiction": "CO",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1034,
+        "tip_credit_cents": 302,
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "co_pay27",
+      "url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/adopted_2027_pay_calc_order_7_ccr_1103-14_11.5.2026.pdf",
+      "quote": "(C) Minimum wage for non- emancipated minors (R. 3.3) $13.36 per hour",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "$10.34 is my math: $13.36 minus the $3.02 tip credit, the way INFO #22A does it for 2026 ($12.89 - $3.02 = $9.87). The 85% rate is for under-18s who are not on their own (emancipated) and whose job follows the youth rules; if a boss pays less than the 85% number, the full minimum is owed (INFO #22A). Places with their own minimum mostly do not allow the 85% rate. Some places, like Denver and Boulder, have a higher minimum; the app does not know the city (see the gap).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CO.complaint.dlss",
+      "jurisdiction": "CO",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Colorado Division of Labor Standards and Statistics",
+        "phone": "303-318-8441",
+        "url": "https://cdle.colorado.gov/dlss/labor-laws-by-topic/youth-law"
+      },
+      "stricter_than_federal": null,
+      "source_id": "co_yl",
+      "url": "https://cdle.colorado.gov/dlss/labor-laws-by-topic/youth-law",
+      "quote": "Colorado Division of Labor Standards and Statistics | 303-318-8441 | Contact Us",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Takes wage and break complaints and, on its own form, youth-law complaints.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "CO",
+      "topic": "minimum wage by city",
+      "status": "cant_tell",
+      "why": "Some Colorado cities and counties, like Denver, Edgewater and Boulder, have a higher minimum. The app doesn't know the city, so it checks only the state number.",
+      "pointer_url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/info_%2319_local_min_wages_12.18.25.pdf"
+    },
+    {
+      "jurisdiction": "CO",
+      "topic": "daily overtime",
+      "status": "cant_tell",
+      "why": "Colorado pays 1.5 times for hours over 12 in a day or 12 in a row. The app doesn't check daily overtime.",
+      "pointer_url": "https://cdle.colorado.gov/sites/g/files/lrnvjt4661/files/comps_order_%2341_7_ccr_1103-1.pdf"
+    }
+  ]
+}

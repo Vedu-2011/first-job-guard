@@ -1,0 +1,559 @@
+{
+  "jurisdiction": "NM",
+  "name": "New Mexico",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 19,
+  "sources": [
+    {
+      "id": "nm_dws",
+      "url": "https://www.dws.nm.gov/Child-Labor",
+      "title": "New Mexico Department of Workforce Solutions — Child Labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nm_dws.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nm_faqy",
+      "url": "https://www.dws.nm.gov/en-us/Businesses/Rules-and-Regulations/Labor-Relations-FAQs/category/youth",
+      "title": "New Mexico Department of Workforce Solutions — Labor Relations FAQs, Youth",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nm_faqy.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nm_mw",
+      "url": "https://www.dws.nm.gov/Minimum-Wage-Information",
+      "title": "New Mexico Department of Workforce Solutions — Minimum Wage Information",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nm_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nm_mwsum",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/MWA_Summary_ENGL_2023.pdf",
+      "title": "New Mexico Department of Workforce Solutions — Minimum Wage Act summary poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2023",
+      "read_via": "saved copy in src/text/r3_nm_mwsum.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "title": "New Mexico Legislature — SB 175 (2007), final act: Child Labor Act, sections 50-6-1 to 50-6-14 NMSA",
+      "read_on": "2026-12-23",
+      "page_date": "2007 Regular Session",
+      "read_via": "saved copy in src/text/r3_nm_sb175.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nm_teen",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/Working_as_a_Teen_2023.pdf",
+      "title": "New Mexico Department of Workforce Solutions — Working as a Teen and Work Permits (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Revised 10/2023",
+      "read_via": "saved copy in src/text/r3_nm_teen.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nm_whfaq",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/Wage_&_Hour_FAQs_06222023.pdf",
+      "title": "New Mexico Department of Workforce Solutions — Frequently Asked Questions about Wage and Hour Rights (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Revised 06/2023",
+      "read_via": "saved copy in src/text/r3_nm_whfaq.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NM.min_age.14",
+      "jurisdiction": "NM",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_dws",
+      "url": "https://www.dws.nm.gov/Child-Labor",
+      "quote": "State and federal laws have set 14 as the minimum age for employment.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.hours.day.school_day",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "more than three hours per day during school days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 50-6-3 NMSA. The state's 'Working as a Teen' brochure (10/2023) and its Child Labor page give the same number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.hours.day.non_school_day",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "more than eight hours in any one day when school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 50-6-3 NMSA. The state's 'Working as a Teen' brochure (10/2023) and its Child Labor page give the same number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.hours.week.school_week",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "more than eighteen hours per week during school weeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 50-6-3 NMSA. The state's 'Working as a Teen' brochure (10/2023) and its Child Labor page give the same number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.hours.week.non_school_week",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "for more than forty hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 50-6-3 NMSA. The state's 'Working as a Teen' brochure (10/2023) and its Child Labor page give the same number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.outside_school",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "during school hours, except as provided for in work experience and career exploration programs",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 50-6-3 NMSA. The state's 'Working as a Teen' brochure (10/2023) and its Child Labor page give the same number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.time.school",
+      "jurisdiction": "NM",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "before 7:00 a.m. or after 7:00 p.m. during the calendar school year",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "50-6-3 NMSA. Tested on school days only; on a weekend the federal 7 PM rule is the one that is checked. In late August, once school starts, the state stops at 7 PM while federal allows 9 PM.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.time.summer",
+      "jurisdiction": "NM",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "before 7:00 a.m. or after 9:00 p.m. outside of the calendar school year",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "50-6-3 NMSA. The law says 'outside of the calendar school year'; the state's brochure says June 1 through Labor Day. Tested on every day with no school (the looser reading); the federal rule catches a normal weekend past 7 PM.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.16-17.no_limit",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nm_teen",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/Working_as_a_Teen_2023.pdf",
+      "quote": "There are no hour or time restrictions for minors 16 years of age and older.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.all.restaurant_hotel_10h",
+      "jurisdiction": "NM",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "max_hours_day": 10
+      },
+      "stricter_than_federal": true,
+      "source_id": "nm_whfaq",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/Wage_&_Hour_FAQs_06222023.pdf",
+      "quote": "Employees who work in restaurants and hotels cannot work more than ten hours per day, except in emergency situations.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Shown, not tested: the app cannot see the kind of workplace. Applies at any age.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.break.none",
+      "jurisdiction": "NM",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nm_whfaq",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/Wage_&_Hour_FAQs_06222023.pdf",
+      "quote": "no law that requires an employer to provide such breaks; however, deductions cannot be made from wages if less than 30 minutes is allowed",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The question covers lunch breaks, coffee breaks and rest periods.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.14-15.permit",
+      "jurisdiction": "NM",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "nm_faqy",
+      "url": "https://www.dws.nm.gov/en-us/Businesses/Rules-and-Regulations/Labor-Relations-FAQs/category/youth",
+      "quote": "Work permit certificates are required for students under 16 years of age at all times.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "50-6-2 NMSA. Good for one year. Newspaper work, performing, and a parent's own business are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.under16.hazardous",
+      "jurisdiction": "NM",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "woodworking_machines",
+          "forklift_crane_hoist",
+          "explosives",
+          "door_to_door_or_street_selling"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "nm_sb175",
+      "url": "https://www.nmlegis.gov/sessions/07%20Regular/final/SB0175.html",
+      "quote": "on or around power-driven woodworking machines used for cutting, shaping, forming, surfacing",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "50-6-4 NMSA lists belted machines, wood machines, hoists, explosives, electrical hazards, places that make alcohol, firefighting and door-to-door selling (unless for a nonprofit or approved by a parent). The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.under18.mines_explosives",
+      "jurisdiction": "NM",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "manufacturing_mining_processing"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "nm_dws",
+      "url": "https://www.dws.nm.gov/Child-Labor",
+      "quote": "under the age of 18 may NOT be employed in any quarry or mine underground or at or about any place where explosives are used",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app tests explosives with the US rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.wage.min",
+      "jurisdiction": "NM",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1200,
+        "per": "hour",
+        "effective": "2023-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nm_mw",
+      "url": "https://www.dws.nm.gov/Minimum-Wage-Information",
+      "quote": "$12.00 per hour effective January 1, 2023",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "50-4-22 NMSA has no later step. The 2025 bill to raise it (HB 246) was postponed for good, and the 2026 bill list shows no new state minimum. Learners, commission sales and small farms are left out. Santa Fe, Las Cruces and others are higher.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.wage.no_youth_rate",
+      "jurisdiction": "NM",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nm_faqy",
+      "url": "https://www.dws.nm.gov/en-us/Businesses/Rules-and-Regulations/Labor-Relations-FAQs/category/youth",
+      "quote": "There is no separate wage for students or minors. The minimum wage applies to all employees regardless of their age or student status.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "A 2021 act (SB 35, chapter 10) ended the old student rate of $8.50. Two older state PDFs (the 2020 Minimum Wage Act copy and one line in the 06/2023 FAQ) still say 18 and under are left out; the 2021 act and the newer pages win.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.wage.local_higher",
+      "jurisdiction": "NM",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "nm_mwsum",
+      "url": "https://www.dws.nm.gov/Portals/0/DM/LaborRelations/MWA_Summary_ENGL_2023.pdf",
+      "quote": "Santa Fe, Santa Fe County, and Las Cruces have higher minimum wages.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "2023 poster. City rates are not in this table.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.wage.tipped",
+      "jurisdiction": "NM",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 300,
+        "tip_credit_cents": 900,
+        "effective": "2023-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nm_mw",
+      "url": "https://www.dws.nm.gov/Minimum-Wage-Information",
+      "quote": "$3.00 per hour for tipped employees effective January 1, 2023",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "For workers who get more than $30 a month in tips. Tips plus cash pay must reach $12.00 (50-4-22 NMSA). Some cities have a higher tipped rate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NM.complaint.child_labor",
+      "jurisdiction": "NM",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "New Mexico Department of Workforce Solutions, Child Labor Section",
+        "phone": "505-841-4400",
+        "url": "https://www.dws.nm.gov/Child-Labor"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nm_dws",
+      "url": "https://www.dws.nm.gov/Child-Labor",
+      "quote": "complete the form below or contact the Child Labor Section at 505-841-4400",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "You can stay anonymous. The same number takes wage claims; under 18, a parent or guardian must also sign a wage claim.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": []
+}

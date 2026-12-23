@@ -1,0 +1,564 @@
+{
+  "jurisdiction": "OR",
+  "name": "Oregon",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 20,
+  "sources": [
+    {
+      "id": "or_meals",
+      "url": "https://www.oregon.gov/boli/workers/pages/meals-and-breaks.aspx",
+      "title": "Oregon BOLI — Meals and breaks",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_or_meals.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "or_mw",
+      "url": "https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx",
+      "title": "Oregon BOLI — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_or_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "title": "Oregon BOLI — Minor workers",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_or_page.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "OR.min_age.14",
+      "jurisdiction": "OR",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "In general, a minor must be at least 14 years old to work in Oregon.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.hours.day.school_day",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Maximum work 3 hours per day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.hours.day.non_school_day",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Maximum 8 hours on non-school days",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.hours.week.school_week",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "18 hours per week maximum",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.hours.week.non_school_week",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "8 hours per day, 40 hours per week maximum",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.time.school_year",
+      "jurisdiction": "OR",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Hours limited to only between 7:00 am and 7:00 pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.time.summer",
+      "jurisdiction": "OR",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "From June 1 through Labor Day: 7:00 am to 9:00 pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.14-15.outside_school",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Working is not allowed during school hours",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.16-17.hours.week",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 44,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Sixteen- and 17-year-olds may work up to 44 hours per week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no weekly limit at 16-17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.16-17.no_daily_limit",
+      "jurisdiction": "OR",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit",
+        "scope": "per_day"
+      },
+      "stricter_than_federal": null,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "There are no limits on the number of hours 16- and 17-year-olds may work in a day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.under18.meal.30_in_6h",
+      "jurisdiction": "OR",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Minor workers must get 30+ minute meal breaks if they work six or more hours in one work period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.18_up.meal.30_in_6h",
+      "jurisdiction": "OR",
+      "category": "breaks",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_meals",
+      "url": "https://www.oregon.gov/boli/workers/pages/meals-and-breaks.aspx",
+      "quote": "Meal periods of at least 30 minutes must be provided to non-exempt employees who work 6 or more hours in one work period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exceptions the app cannot see: a short paid meal that is the custom of the trade, undue hardship, a union contract. The same exceptions can apply at 16-17, never at 14-15.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.under18.rest.15_per_4h",
+      "jurisdiction": "OR",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 15,
+        "per_hours": 4
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Minor workers also must get 15+ minute paid rest breaks during each four hours (or major portion) of work time.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Shown, not tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.permit.none",
+      "jurisdiction": "OR",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Minors age 14-17 are not issued individual work permits in Oregon.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The employer needs a yearly certificate instead. The app cannot see it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.under18.hazardous",
+      "jurisdiction": "OR",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "driving",
+          "forklift_crane_hoist",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Several hazardous types of work are completely off-limits for minors.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Oregon's list follows the federal one. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.16-17.banned.driving",
+      "jurisdiction": "OR",
+      "category": "banned_task",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "driving"
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_page",
+      "url": "https://www.oregon.gov/boli/employers/pages/minor-workers.aspx",
+      "quote": "Although minors with valid driver´s licenses may drive to and from work, they may not drive on public roads while on the job.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Stricter than federal, which lets some 17-year-olds drive a little. Farm jobs have limited exceptions.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.wage.min.2026_27",
+      "jurisdiction": "OR",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "by_region": {
+          "portland_metro_cents": 1680,
+          "standard_cents": 1555,
+          "non_urban_cents": 1455
+        },
+        "effective": "2026-07-01",
+        "until": "2027-06-30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_mw",
+      "url": "https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx",
+      "quote": "$16.80 per hour - Portland metro",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same page, same list: $15.55 standard counties, $14.55 non-urban counties, July 1, 2026 through June 30, 2027. The app does not know the county, so only pay under $14.55 is flagged for sure.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.wage.no_youth_rate",
+      "jurisdiction": "OR",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_mw",
+      "url": "https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx",
+      "quote": "No. The minimum wage is the same for adults and for minors.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.wage.tipped.full_min",
+      "jurisdiction": "OR",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "or_mw",
+      "url": "https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx",
+      "quote": "No. Oregon law does not allow for tip credits.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OR.complaint.boli",
+      "jurisdiction": "OR",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Oregon Bureau of Labor and Industries (BOLI)",
+        "phone": "971-245-3844",
+        "url": "https://complaints.boli.oregon.gov"
+      },
+      "stricter_than_federal": null,
+      "source_id": "or_meals",
+      "url": "https://www.oregon.gov/boli/workers/pages/meals-and-breaks.aspx",
+      "quote": "If you think your employer is violating this law, you can make a complaint or contact us to get help.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "OR",
+      "topic": "minimum wage by county",
+      "status": "cant_tell",
+      "why": "Oregon has three minimum wages by county. The app does not know the county, so between $14.55 and $16.80 it can't tell.",
+      "pointer_url": "https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx"
+    },
+    {
+      "jurisdiction": "OR",
+      "topic": "minimum wage from July 1, 2027",
+      "status": "cant_tell",
+      "why": "Oregon sets a new number every July 1. The number for July 2027 is not out yet, so June 30, 2027 is the last day the app checks.",
+      "pointer_url": "https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx"
+    }
+  ]
+}

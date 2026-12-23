@@ -1,0 +1,558 @@
+{
+  "jurisdiction": "AR",
+  "name": "Arkansas",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 20,
+  "sources": [
+    {
+      "id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "title": "Arkansas Department of Labor and Licensing — Child Labor rules, 11 CAR part 12 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "08/26/2025",
+      "read_via": "saved copy in src/text/r3_ar_car.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "title": "Arkansas Department of Labor and Licensing — Child Labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ar_cl.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ar_faq",
+      "url": "https://labor.arkansas.gov/resources/faqs/",
+      "title": "Arkansas Department of Labor and Licensing — FAQs",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ar_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ar_mw",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/minimum-wage-and-overtime/",
+      "title": "Arkansas Department of Labor and Licensing — Minimum Wage and Overtime",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ar_mw.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "AR.min_age.14",
+      "jurisdiction": "AR",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "quote": "In most cases, a child must be at least fourteen (14) to be employed in the workforce.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.14-15.hours.day",
+      "jurisdiction": "AR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "More than eight (8) hours in any day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-501(3). Federal is 3 hours on a school day. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.14-15.hours.week",
+      "jurisdiction": "AR",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "More than forty-eight (48) hours in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-501(2). Looser than federal (18 or 40). Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.under17.days.week",
+      "jurisdiction": "AR",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "More than six (6) days in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit. 11 CAR 12-501(1) for 14-15 and 12-502(a)(1) for 16. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.14-15.time.school_night",
+      "jurisdiction": "AR",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "Before 6:00 a.m. or after 7:00 p.m., except that on nights preceding",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-501(4). In late August, when school has started, federal still allows 9 PM, so there the state is stricter. Federal starts at 7 AM. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.14-15.time.free_night",
+      "jurisdiction": "AR",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "nonschool days, children under sixteen (16) years may be employed until 9:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-501(4). Federal stops at 7 PM most of the year. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.16.hours.day",
+      "jurisdiction": "AR",
+      "category": "hours",
+      "ages": [
+        16
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 10,
+        "day_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "More than ten (10) hours in a twenty-four-hour period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-502(a)(4), (c). Tested per calendar day; if there are fewer than 10 hours off between shifts the state counts any 24 hours, which the app does not. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.16.hours.week",
+      "jurisdiction": "AR",
+      "category": "hours",
+      "ages": [
+        16
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 54,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "More than fifty-four (54) hours in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-502(a)(2). Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.16.time.night",
+      "jurisdiction": "AR",
+      "category": "time_window",
+      "ages": [
+        16
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "Before 6:00 a.m. or after 11:00 p.m., except that children sixteen (16)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-502(a)(5), tested on nights before a school day. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.16.time.morning",
+      "jurisdiction": "AR",
+      "category": "time_window",
+      "ages": [
+        16
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "Before 6:00 a.m. or after 11:00 p.m., except that children sixteen (16)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-502(a)(5). Tested on school days only: before a day with no school, some jobs may use the hours from midnight to 6 AM. Not for teens who finished high school, are married or are parents (11 CAR 12-102(a)); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.16.time.after_midnight",
+      "jurisdiction": "AR",
+      "category": "time_window",
+      "ages": [
+        16
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "years of age may be employed until 12:00 midnight on nights preceding nonschool",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-502(b): midnight to 6 AM before a day with no school is allowed, except in small stores, most restaurants, places serving alcohol, truck stops and service stations, delivery, security, or with no adult of 21 there. The app cannot see these.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.17.no_hours_limit",
+      "jurisdiction": "AR",
+      "category": "hours",
+      "ages": [
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "quote": "State law limits the hours that may be worked by minors under the age of seventeen (17).",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "So the state hour limits stop at 17. The state rules define 'child' as under 17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.break.none",
+      "jurisdiction": "AR",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ar_faq",
+      "url": "https://labor.arkansas.gov/resources/faqs/",
+      "quote": "Neither state nor federal wage and hour laws require an employer to provide a break or a meal period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Only exception on the page: entertainment jobs under 16.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.permit.none",
+      "jurisdiction": "AR",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "quote": "Under Act 195 of 2023, child labor work permits (other than entertainment work permits) are no longer REQUIRED.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Since August 1, 2023. Entertainment jobs at 16 and under still need one.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.under16.hazardous",
+      "jurisdiction": "AR",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "driving",
+          "public_messenger",
+          "transport_warehouse_utilities_construction",
+          "explosives",
+          "forestry_logging_sawmill",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "food_slicer_mixer",
+          "freezer_meat_prep",
+          "loading_unloading_vehicles",
+          "baking_and_most_cooking"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "quote": "Types of work a child under sixteen (16) cannot perform include the following occupations.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-301 and 12-302, much like the federal list. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.under16.bars",
+      "jurisdiction": "AR",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_car",
+      "url": "https://labor.arkansas.gov/wp-content/uploads/11CARpt.12.Child-Labor.pdf",
+      "quote": "In any saloon, resort, or bar where intoxicating liquor of any kind is sold or",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 CAR 12-301(a)(7), under 16. The app cannot see what the workplace sells.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.16-17.hazardous",
+      "jurisdiction": "AR",
+      "category": "hazardous",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "quote": "There are federal laws that limit the types of work sixteen (16) and seventeen (17) year olds can perform.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The state's own dangerous-work list stops at 16; the US rules are the ones that are checked.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.wage.min",
+      "jurisdiction": "AR",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1100,
+        "per": "hour",
+        "effective": "2021-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_mw",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/minimum-wage-and-overtime/",
+      "quote": "Effective January 1, 2021, the minimum wage in Arkansas is $11.00 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Covers employers with 4 or more employees. No later number is on the state's page on 2026-12-23, and no change for 2027 was found. An employer with a state certificate can pay full-time students 85% (11 CAR 11-301, up to 20 hours a week in school time); the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.wage.tipped",
+      "jurisdiction": "AR",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 263,
+        "tip_credit_cents": 837,
+        "effective": "2021-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ar_mw",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/minimum-wage-and-overtime/",
+      "quote": "Tipped employees must be paid at least $2.63 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Tip credit is my math: $11.00 minus $2.63 = $8.37. The state rule (11 CAR 11-705) shows the same math with an old $10.00 example. Cash plus tips must reach the minimum wage.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AR.complaint.labor_standards",
+      "jurisdiction": "AR",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Arkansas Department of Labor and Licensing, Labor Standards",
+        "phone": "501-682-4599",
+        "url": "https://labor.arkansas.gov/labor/labor-standards/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ar_cl",
+      "url": "https://labor.arkansas.gov/labor/labor-standards/child-labor/",
+      "quote": "Contact the Labor Standards Division at 501-682-4599.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Takes child labor reports, minimum wage complaints and wage claims.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "AR",
+      "topic": "lower student wage",
+      "status": "cant_tell",
+      "why": "Employers with a state certificate can pay full-time students 85% of the minimum wage. The app can't see a certificate, so it checks the full $11.00.",
+      "pointer_url": "https://labor.arkansas.gov/wp-content/uploads/Min-Wage-11CARpt.11.pdf"
+    }
+  ]
+}

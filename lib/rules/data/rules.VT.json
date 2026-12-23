@@ -1,0 +1,536 @@
+{
+  "jurisdiction": "VT",
+  "name": "Vermont",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 18,
+  "sources": [
+    {
+      "id": "vt_ch5",
+      "url": "https://legislature.vermont.gov/statutes/fullchapter/21/005",
+      "title": "21 V.S.A. chapter 5 — Employment practices (full chapter)",
+      "read_on": "2026-12-23",
+      "page_date": "Current code, 2025-2026 session",
+      "read_via": "saved copy in src/text/r3_vt_ch5.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_poster",
+      "url": "https://labor.vermont.gov/sites/labor/files/doc_library/Child%20Labor%20Information%20Poster.pdf",
+      "title": "Vermont Department of Labor — Child labor law poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_vt_poster.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_pr27",
+      "url": "https://labor.vermont.gov/press-release/vermont-department-labor-announces-minimum-wage-increase-starting-january-2027",
+      "title": "Vermont Department of Labor — Minimum wage increase starting January 2027",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_vt_pr27.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_rw",
+      "url": "https://labor.vermont.gov/rights-and-wages",
+      "title": "Vermont Department of Labor — Worker rights and wages",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_vt_rw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "title": "21 V.S.A. § 434 — Employment of children under 16",
+      "read_on": "2026-12-23",
+      "page_date": "Amended eff. July 1, 2024",
+      "read_via": "saved copy in src/text/r3_vt_s434.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_s436",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00436",
+      "title": "21 V.S.A. § 436 — Employment of children under 14",
+      "read_on": "2026-12-23",
+      "page_date": "Amended eff. July 1, 2024",
+      "read_via": "saved copy in src/text/r3_vt_s436.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_wh13",
+      "url": "https://labor.vermont.gov/sites/labor/files/doc_library/WH-13-Wage-and-Hour-Laws-2019%20.pdf",
+      "title": "Vermont Department of Labor — Summary of wage and hour laws, WH-13 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2019",
+      "read_via": "saved copy in src/text/r3_vt_wh13.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "vt_wh30",
+      "url": "https://labor.vermont.gov/sites/labor/files/doc_library/WH-30-Information-for-Employer-Child-Labor-Law.pdf",
+      "title": "Vermont Department of Labor — Information for employers of minors, WH-30 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "11/10",
+      "read_via": "saved copy in src/text/r3_vt_wh30.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "VT.min_age.14",
+      "jurisdiction": "VT",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_s436",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00436",
+      "quote": "A child under 14 years of age shall not be employed or permitted to work in any gainful occupation unless the occupation has been approved",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Left out: working for your own parent, newspaper routes and acting. Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.hours.day.school_day",
+      "jurisdiction": "VT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "quote": "shall not be employed more than three hours on any day that school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.hours.day.any",
+      "jurisdiction": "VT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "quote": "more than eight hours in any day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.hours.week.school_week",
+      "jurisdiction": "VT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "quote": "not more than a total of 18 hours during any week that school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.hours.week.any",
+      "jurisdiction": "VT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_ch5",
+      "url": "https://legislature.vermont.gov/statutes/fullchapter/21/005",
+      "quote": "shall not be employed more than eight hours in any one day or more than 40 hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "21 V.S.A. § 437(b). Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.days.week",
+      "jurisdiction": "VT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "quote": "more than six days in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal law has no day limit. Farm work, newspaper routes and work in private homes are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.time.school_year",
+      "jurisdiction": "VT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "quote": "earlier than seven o’clock in the morning; or (4) after seven o’clock at night",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.time.summer",
+      "jurisdiction": "VT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_s434",
+      "url": "https://legislature.vermont.gov/statutes/section/21/005/00434",
+      "quote": "except from June 1 through Labor Day, when a child may be permitted to work until nine o’clock at night",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.14-15.school_hours",
+      "jurisdiction": "VT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_poster",
+      "url": "https://labor.vermont.gov/sites/labor/files/doc_library/Child%20Labor%20Information%20Poster.pdf",
+      "quote": "Children ages 14 and 15 MAY work outside of school hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Work during school hours needs a state certificate (§ 431), or an approved school program. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.breaks.chance_to_eat",
+      "jurisdiction": "VT",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "vt_ch5",
+      "url": "https://legislature.vermont.gov/statutes/fullchapter/21/005",
+      "quote": "An employer shall provide an employee with reasonable opportunities during work periods to eat and to use toilet facilities",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "21 V.S.A. § 304. No number of minutes, so the app cannot test it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.permit.none_outside_school",
+      "jurisdiction": "VT",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "vt_wh30",
+      "url": "https://labor.vermont.gov/sites/labor/files/doc_library/WH-30-Information-for-Employer-Child-Labor-Law.pdf",
+      "quote": "are not required for the employment of minors in the state of Vermont unless the minor is:",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The booklet goes on: under 16 AND employed during school hours. Today's law (21 V.S.A. § 431) says the same: no certificate for work in vacations or before or after school.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.hazardous.federal_list",
+      "jurisdiction": "VT",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "adopts_federal_orders": true
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_ch5",
+      "url": "https://legislature.vermont.gov/statutes/fullchapter/21/005",
+      "quote": "machines determined to be hazardous, by rule, by the U.S. Secretary of Labor or the Commissioner",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "21 V.S.A. § 437(a). Approved career technical education programs can differ (§ 438). The app tests tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.wage.min.2026",
+      "jurisdiction": "VT",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1442,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "vt_rw",
+      "url": "https://labor.vermont.gov/rights-and-wages",
+      "quote": "Effective 01/01/2026: $14.42 per hour worked/ $7.21 for tipped employees",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for 18 here, because Vermont's wage law leaves out students (see VT.wage.under18_students). The law leaves out 'students working during all or any part of the school year or regular vacation periods' (21 V.S.A. 383(2)(I)); a state booklet says full-time high school students. An 18-year-old student may be left out too, and the app cannot see that. Also left out: bosses with only one worker, some nonprofits, farm work.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.wage.min.2027",
+      "jurisdiction": "VT",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1491,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "vt_pr27",
+      "url": "https://labor.vermont.gov/press-release/vermont-department-labor-announces-minimum-wage-increase-starting-january-2027",
+      "quote": "Beginning January 1, 2027, the State’s minimum wage will increase from $14.42 to $14.91 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for 18 here, because Vermont's wage law leaves out students (see VT.wage.under18_students). The law leaves out 'students working during all or any part of the school year or regular vacation periods' (21 V.S.A. 383(2)(I)); a state booklet says full-time high school students. An 18-year-old student may be left out too, and the app cannot see that. Also left out: bosses with only one worker, some nonprofits, farm work.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.wage.under18_students",
+      "jurisdiction": "VT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "vt_wh13",
+      "url": "https://labor.vermont.gov/sites/labor/files/doc_library/WH-13-Wage-and-Hour-Laws-2019%20.pdf",
+      "quote": "Although full-time high school students are exempt from Vermont’s minimum wage requirement, federal law provides for a minimum compensation for these students.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "21 V.S.A. § 383(2)(I) leaves out 'students working during all or any part of the school year or regular vacation periods'. If you are not a student, the state minimum ($14.42 in 2026, $14.91 in 2027) counts at any age.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.wage.tipped.2026",
+      "jurisdiction": "VT",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 721,
+        "tip_credit_cents": 721,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "vt_rw",
+      "url": "https://labor.vermont.gov/rights-and-wages",
+      "quote": "Effective 01/01/2026: $14.42 per hour worked/ $7.21 for tipped employees",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Hotels, motels, tourist places and restaurants only, and only with more than $120 a month in tips (21 V.S.A. § 384(a)(2)). Only for 18 here: high school students are left out of the state wage law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.wage.tipped.2027",
+      "jurisdiction": "VT",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 746,
+        "tip_credit_cents": 745,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "vt_pr27",
+      "url": "https://labor.vermont.gov/press-release/vermont-department-labor-announces-minimum-wage-increase-starting-january-2027",
+      "quote": "On January 1, 2027, the tipped minimum wage will increase from $7.21 to $7.46 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Hotels, motels, tourist places and restaurants only, and only with more than $120 a month in tips (21 V.S.A. § 384(a)(2)). Only for 18 here: high school students are left out of the state wage law. The 2027 poster gives the $7.45 credit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VT.complaint.wage_hour",
+      "jurisdiction": "VT",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Vermont Department of Labor, Wage and Hour Program",
+        "phone": "802-951-4083",
+        "url": "https://labor.vermont.gov/rights-and-wages"
+      },
+      "stricter_than_federal": null,
+      "source_id": "vt_rw",
+      "url": "https://labor.vermont.gov/rights-and-wages",
+      "quote": "Wage and Hour Program 63 Pearl Street Burlington, VT 05401-4331 Telephone: 802-951-4083",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The linked page has a 'Submit Wage Claim/Complaint' button.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "VT",
+      "topic": "16-17 hours",
+      "status": "cant_tell",
+      "why": "Vermont's hour limits (21 V.S.A. 434 and 437) are only for under 16, but no state page says '16-17 have no limit'. A 2010 state booklet still lists 9 hours a day and 50 a week in factories; that is not in today's law.",
+      "pointer_url": "https://legislature.vermont.gov/statutes/fullchapter/21/005"
+    }
+  ]
+}

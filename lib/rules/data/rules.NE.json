@@ -1,0 +1,579 @@
+{
+  "jurisdiction": "NE",
+  "name": "Nebraska",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 19,
+  "sources": [
+    {
+      "id": "ne_ago",
+      "url": "https://ago.nebraska.gov/sites/default/files/doc/2026.08.18%20-%20Complaint.pdf",
+      "title": "Nebraska Attorney General — State v. Omaha, complaint about the city wage law (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-08-18",
+      "read_via": "saved copy in src/text/r3_ne_ago.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_faq",
+      "url": "https://dol.nebraska.gov/webdocs/getfile/dbeb2e74-72a2-4eed-9d2f-3081055fdf55",
+      "title": "Nebraska Department of Labor — Labor Standards FAQ (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Version 12/21/2026",
+      "read_via": "saved copy in src/text/r3_ne_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_minors",
+      "url": "https://dol.nebraska.gov/LaborStandards/WorkerRights/EmploymentOfMinors",
+      "title": "Nebraska Department of Labor — Employment of Minors",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ne_minors.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_s1203",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203",
+      "title": "Nebraska Revised Statute 48-1203 — Minimum wage; youth minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "as changed by Laws 2026, LB258; effective July 18, 2026",
+      "read_via": "saved copy in src/text/r3_ne_s1203.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_s1203_01",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203.01",
+      "title": "Nebraska Revised Statute 48-1203.01 — Training wage",
+      "read_on": "2026-12-23",
+      "page_date": "as changed by Laws 2026, LB258; effective July 18, 2026",
+      "read_via": "saved copy in src/text/r3_ne_s1203_01.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_s212",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-212",
+      "title": "Nebraska Revised Statute 48-212 — Lunch period",
+      "read_on": "2026-12-23",
+      "page_date": "current code; last amended 2004",
+      "read_via": "saved copy in src/text/r3_ne_s212.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_s310",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-310",
+      "title": "Nebraska Revised Statute 48-310 — Working hours under sixteen",
+      "read_on": "2026-12-23",
+      "page_date": "current code; last amended 2005",
+      "read_via": "saved copy in src/text/r3_ne_s310.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ne_s313",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-313",
+      "title": "Nebraska Revised Statute 48-313 — Dangerous work under sixteen",
+      "read_on": "2026-12-23",
+      "page_date": "current code; last amended 1987",
+      "read_via": "saved copy in src/text/r3_ne_s313.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NE.min_age.14",
+      "jurisdiction": "NE",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ne_faq",
+      "url": "https://dol.nebraska.gov/webdocs/getfile/dbeb2e74-72a2-4eed-9d2f-3081055fdf55",
+      "quote": "Minors must be at least 14 years of age to be employed in the state of Nebraska.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Left out: a parent's own business, farm work and performing arts. The hours law (48-310) also has a line for children under 14.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.14-15.hours.day",
+      "jurisdiction": "NE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ne_s310",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-310",
+      "quote": "nor more than eight hours in any one day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter on school days (3 hours). Neb. Rev. Stat. 48-310(1). The person who issues your work paper can change the hours in one case by writing it on the paper; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.14-15.hours.week",
+      "jurisdiction": "NE",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ne_s310",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-310",
+      "quote": "more than forty-eight hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (18 or 40 hours). Neb. Rev. Stat. 48-310(1). The person who issues your work paper can change the hours in one case by writing it on the paper; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.14-15.time.school_night",
+      "jurisdiction": "NE",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ne_minors",
+      "url": "https://dol.nebraska.gov/LaborStandards/WorkerRights/EmploymentOfMinors",
+      "quote": "Not before 6 a.m. nor after 10 p.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (7 AM to 7 PM, or 9 PM June 1 to Labor Day). Law: Neb. Rev. Stat. 48-310(1). A later night is never allowed before a school day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.14-15.time.free_night",
+      "jurisdiction": "NE",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ne_minors",
+      "url": "https://dol.nebraska.gov/LaborStandards/WorkerRights/EmploymentOfMinors",
+      "quote": "Not before 6 a.m. nor after 10 p.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The boss can get a special state permit for later work when there is no school the next day, but not if the business falls under federal law. The app cannot see a permit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.16-17.no_limit",
+      "jurisdiction": "NE",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ne_faq",
+      "url": "https://dol.nebraska.gov/webdocs/getfile/dbeb2e74-72a2-4eed-9d2f-3081055fdf55",
+      "quote": "Once a minor turns 16 years of age, there is no longer any restriction on working hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.breaks.lunch_workshops",
+      "jurisdiction": "NE",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "minutes": 30,
+        "per_shift_hours": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_s212",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-212",
+      "quote": "not less than thirty consecutive minutes for lunch in each eight-hour shift",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for assembling plants, workshops and mechanical establishments (Neb. Rev. Stat. 48-212), and not under some written agreements. Shown, not tested: the app cannot see the kind of business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.under16.permit",
+      "jurisdiction": "NE",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": true,
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_faq",
+      "url": "https://dol.nebraska.gov/webdocs/getfile/dbeb2e74-72a2-4eed-9d2f-3081055fdf55",
+      "quote": "Minors aged 14 and 15 must obtain an Employment Certificate from the school district in which they reside.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Neb. Rev. Stat. 48-302. Golf caddies and a parent's own business are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.under16.hazardous",
+      "jurisdiction": "NE",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ne_s313",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-313",
+      "quote": "dangerous to life or limb or in which his or her health may be injured",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The law gives no list of jobs. The app tests tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.under16.door_to_door",
+      "jurisdiction": "NE",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ne_s310",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-310",
+      "quote": "no person under sixteen years of age shall be employed or permitted to work as a door-to-door solicitor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Neb. Rev. Stat. 48-310(2) to (4). Newspaper delivery to existing customers and your own small business are fine.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.14-15.wage.youth",
+      "jurisdiction": "NE",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1350,
+        "per": "hour",
+        "effective": "2026-07-18"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_s1203",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203",
+      "quote": "An employer may pay a youth minimum wage of thirteen dollars and fifty cents per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Neb. Rev. Stat. 48-1203(5), new on July 18, 2026 (LB258). For ages 14-15, not emancipated. Same number until January 1, 2030. Bosses with fewer than 4 workers are left out, and so are babysitters, farm work and a parent's business (48-1202). Student-learners in a real job-training program can get 75%. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.wage.min.2026",
+      "jurisdiction": "NE",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_s1203",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203",
+      "quote": "Fifteen dollars per hour on and after January 1, 2026, through December 31, 2026.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Bosses with fewer than 4 workers are left out, and so are babysitters, farm work and a parent's business (48-1202). Student-learners in a real job-training program can get 75%. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.wage.min.2027",
+      "jurisdiction": "NE",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1526,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_faq",
+      "url": "https://dol.nebraska.gov/webdocs/getfile/dbeb2e74-72a2-4eed-9d2f-3081055fdf55",
+      "quote": "Effective January 1, 2027 Nebraska’s minimum wage is $15.26 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Bosses with fewer than 4 workers are left out, and so are babysitters, farm work and a parent's business (48-1202). Student-learners in a real job-training program can get 75%. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.wage.training_90_days",
+      "jurisdiction": "NE",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "amount_2026_cents": 1350,
+        "amount_2027_cents": 1370,
+        "max_age_exclusive": 20
+      },
+      "stricter_than_federal": null,
+      "source_id": "ne_s1203_01",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203.01",
+      "quote": "a training wage rate as described in subsection (2) of this section for ninety days from the date the new employee was hired",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Neb. Rev. Stat. 48-1203.01: $13.50 through 2026; the state poster gives $13.70 for 2027. A second 90 days needs approved job training. Not for seasonal or migrant workers.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.14-15.wage.tipped",
+      "jurisdiction": "NE",
+      "category": "tipped",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 1137,
+        "effective": "2026-07-18"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_s1203",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203",
+      "quote": "the employer shall pay wages at the minimum rate of two dollars and thirteen cents per hour, plus all gratuities given to them",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Cash plus tips must reach the minimum that counts for you: $13.50 at 14-15. Credit $11.37 = $13.50 - $2.13, my math. Bosses with fewer than 4 workers are left out, and so are babysitters, farm work and a parent's business (48-1202). Student-learners in a real job-training program can get 75%. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.wage.tipped.2026",
+      "jurisdiction": "NE",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 1287,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_s1203",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203",
+      "quote": "the employer shall pay wages at the minimum rate of two dollars and thirteen cents per hour, plus all gratuities given to them",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $12.87 = $15.00 - $2.13, my math. Bosses with fewer than 4 workers are left out, and so are babysitters, farm work and a parent's business (48-1202). Student-learners in a real job-training program can get 75%. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.wage.tipped.2027",
+      "jurisdiction": "NE",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 1313,
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ne_s1203",
+      "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-1203",
+      "quote": "the employer shall pay wages at the minimum rate of two dollars and thirteen cents per hour, plus all gratuities given to them",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $13.13 = $15.26 - $2.13, my math. Bosses with fewer than 4 workers are left out, and so are babysitters, farm work and a parent's business (48-1202). Student-learners in a real job-training program can get 75%. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.wage.local.omaha_lincoln",
+      "jurisdiction": "NE",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ne_ago",
+      "url": "https://ago.nebraska.gov/sites/default/files/doc/2026.08.18%20-%20Complaint.pdf",
+      "quote": "passed an ordinance (“Lincoln Wage Ordinance”) that has the same effect as Omaha’s Wage Ordinance",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Omaha (July 2026) and Lincoln (May 2026) passed city wage rules: no lower rate at 14-15, and a different yearly raise. The state sued Omaha on August 18, 2026. I found no official page with the result.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NE.complaint.ndol",
+      "jurisdiction": "NE",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Nebraska Department of Labor, Labor Standards",
+        "phone": "402-471-2239",
+        "url": "https://dol.nebraska.gov/LaborStandards/WorkerRights/EmploymentOfMinors"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ne_minors",
+      "url": "https://dol.nebraska.gov/LaborStandards/WorkerRights/EmploymentOfMinors",
+      "quote": "If you believe an employer is operating in violation of the Nebraska Child Labor Law, please file a complaint.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The page has the Child Labor Complaint form. The same office takes wage complaints. Phone from the state's FAQ.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "NE",
+      "topic": "school hours 14-15",
+      "status": "cant_tell",
+      "why": "The Nebraska hours law has no sentence about working during school. The federal rule (only outside school hours) still counts at 14-15.",
+      "pointer_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=48-310"
+    },
+    {
+      "jurisdiction": "NE",
+      "topic": "city pay in Omaha and Lincoln",
+      "status": "cant_tell",
+      "why": "Both cities passed their own pay rules in 2026 and the state is fighting Omaha's in court. The app checks the state numbers only.",
+      "pointer_url": "https://ago.nebraska.gov/sites/default/files/doc/2026.08.18%20-%20Complaint.pdf"
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "jurisdiction": "WY",
+  "name": "Wyoming",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 11,
+  "sources": [
+    {
+      "id": "wy_arr19",
+      "url": "https://wyoleg.gov/AgencyRules/ARR19-046.pdf",
+      "title": "Wyoming Labor Standards — Rules on unpaid wage claims (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2019",
+      "read_via": "saved copy in src/text/r3_wy_arr19.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "title": "Wyoming Statutes Title 27 — Labor and employment (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "PDF made May 8, 2026",
+      "read_via": "saved copy in src/text/r3_wy_t27.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "WY.min_age.14",
+      "jurisdiction": "WY",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "any child under the age of fourteen (14) years to work at any gainful occupation except farm, domestic or lawn and yard service",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-6-107. Your parents' or grandparents' business is also left out (27-6-113). Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.14-15.hours.day",
+      "jurisdiction": "WY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "for more than eight (8) hours in any twelve (12) hour period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-6-110. The law counts 8 hours in any 12-hour stretch; the app counts 8 in a day, which federal law also allows at most. Federal is stricter on school days (3 hours).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.14-15.time.before_school_day",
+      "jurisdiction": "WY",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "before the hour of five (5:00) o'clock a.m. or after the hour of ten (10:00) o'clock p.m. on nights followed by a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (7 AM to 7 PM, or 9 PM June 1 to Labor Day). If you are 14 or 15 and not enrolled in school, state law says midnight. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.14-15.time.before_free_day",
+      "jurisdiction": "WY",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "24:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "after the hour of twelve (12:00) midnight on days which are not followed by a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (7 AM to 7 PM, or 9 PM June 1 to Labor Day).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.14-15.school_hours",
+      "jurisdiction": "WY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "during the time that the classes of said school in which the said child is enrolled are in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-6-111. Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.permit.proof_of_age",
+      "jurisdiction": "WY",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "proof_of_age": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "employing a child under sixteen (16) years of age shall procure and have on file where the child is employed, a form of proof",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-6-107 and 27-6-108: a birth certificate, an I-9 form showing your age, or another paper the state accepts. I found no work permit in the code; the old section 27-6-109 was repealed in 1997.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.under16.hazardous",
+      "jurisdiction": "WY",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "Employment requiring contact with or exposure to explosives or dangerous chemicals",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-6-112. Also heavy construction equipment, and jobs the state labor department calls dangerous under 16 (I could not open such a list). The app tests tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.wage.min",
+      "jurisdiction": "WY",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 515,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "wages at a rate of not less than five dollars and fifteen cents ($5.15) per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-4-202(a). Lower than the federal $7.25, which most bosses must pay. No change for 2027 found. Left out: farm work, work in a private home, government jobs and a few more (27-4-201).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.wage.first_90_days",
+      "jurisdiction": "WY",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "amount_cents": 425,
+        "max_age_exclusive": 20
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "not less than four dollars and twenty-five cents ($4.25) per hour during the first ninety (90) consecutive days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-4-202(c). Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.wage.tipped",
+      "jurisdiction": "WY",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 302
+      },
+      "stricter_than_federal": false,
+      "source_id": "wy_t27",
+      "url": "https://wyoleg.gov/statutes/compress/title27.pdf",
+      "quote": "shall not pay less than two dollars and thirteen cents ($2.13) per hour to his tipped employees",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W.S. 27-4-202(b): $2.13 plus tips must reach the state $5.15, so the credit is $3.02. Federal asks for $7.25 in total. Tipped means more than $30 a month in tips.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WY.complaint.labor_standards",
+      "jurisdiction": "WY",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Wyoming Department of Workforce Services, Labor Standards",
+        "phone": "307-777-7261",
+        "url": "https://dws.wyo.gov/dws-division/labor-standards/contact-information/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "wy_arr19",
+      "url": "https://wyoleg.gov/AgencyRules/ARR19-046.pdf",
+      "quote": "directed to the agency by phone at 307-777-7261",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Number read in a 2019 state rules paper; a search of the state's contact page shows the same number, but that page doesn't open for my reader.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "WY",
+      "topic": "hours 14-15 per week",
+      "status": "cant_tell",
+      "why": "Wyoming's child labor law (W.S. 27-6-110) sets no weekly number, and no page I could open says so in words. The federal 18 and 40 hours still count.",
+      "pointer_url": "https://wyoleg.gov/statutes/compress/title27.pdf"
+    },
+    {
+      "jurisdiction": "WY",
+      "topic": "hours 16-17",
+      "status": "cant_tell",
+      "why": "Wyoming's hours law only covers children under 16. The state labor site doesn't open for my reader, so I have no state sentence for 16 and 17.",
+      "pointer_url": "https://dws.wyo.gov/dws-division/labor-standards/youth-and-parents/faq/"
+    },
+    {
+      "jurisdiction": "WY",
+      "topic": "breaks",
+      "status": "cant_tell",
+      "why": "The code has no meal or rest break law for teens that I could find, and the state labor site doesn't open for my reader.",
+      "pointer_url": "https://dws.wyo.gov/dws-division/labor-standards/employers/faq/"
+    }
+  ]
+}

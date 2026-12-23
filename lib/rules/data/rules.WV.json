@@ -1,0 +1,566 @@
+{
+  "jurisdiction": "WV",
+  "name": "West Virginia",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 20,
+  "sources": [
+    {
+      "id": "wv_c310",
+      "url": "https://code.wvlegislature.gov/pdf/21-3-10A/",
+      "title": "West Virginia Code 21-3-10a — Meal breaks (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Printed from the current code Dec. 23, 2026",
+      "read_via": "saved copy in src/text/r3_wv_c310.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wv_c5c",
+      "url": "https://code.wvlegislature.gov/pdf/21-5C/",
+      "title": "West Virginia Code Chapter 21, Article 5C — Minimum wage (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Printed from the current code Dec. 23, 2026",
+      "read_via": "saved copy in src/text/r3_wv_c5c.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "title": "West Virginia Code Chapter 21, Article 6 — Child labor (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Printed from the current code Dec. 23, 2026",
+      "read_via": "saved copy in src/text/r3_wv_c6.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wv_faq",
+      "url": "https://labor.wv.gov/wage-hour/child-labor/child-labor-faq",
+      "title": "West Virginia Division of Labor — Child labor FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "2026",
+      "read_via": "saved copy in src/text/r3_wv_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wv_mw",
+      "url": "https://labor.wv.gov/wage-hour/jobs-act/minimum-wage/minimum-wage-faq",
+      "title": "West Virginia Division of Labor — Minimum wage FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "2026",
+      "read_via": "saved copy in src/text/r3_wv_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wv_req",
+      "url": "https://labor.wv.gov/media/94/download?inline=",
+      "title": "West Virginia Division of Labor — Child labor fact sheet 1 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "July 11, 2025",
+      "read_via": "saved copy in src/text/r3_wv_req.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wv_wc",
+      "url": "https://labor.wv.gov/wage-hour/wage-hour-contact-info",
+      "title": "West Virginia Division of Labor — Wage and Hour contact info",
+      "read_on": "2026-12-23",
+      "page_date": "2026",
+      "read_via": "saved copy in src/text/r3_wv_wc.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "WV.min_age.14",
+      "jurisdiction": "WV",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_req",
+      "url": "https://labor.wv.gov/media/94/download?inline=",
+      "quote": "a minor must be at least 14 years of age to enter the workforce",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W. Va. Code 21-6-1. Left out: farm work, work in a private home, your parents' own business, acting, newspapers. Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.hours.day.school_day",
+      "jurisdiction": "WV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "More than three hours per day, on days in which public schools are in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.hours.day.non_school_day",
+      "jurisdiction": "WV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "More than eight hours, on days in which public schools are not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.hours.week.school_week",
+      "jurisdiction": "WV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "More than eighteen hours per week, in weeks in which public schools are in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that. An approved school work program can allow up to 23 hours (42 CSR 9-6.4.2).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.hours.week.non_school_week",
+      "jurisdiction": "WV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "More than forty hours per week, in weeks in which public schools are not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.time.school_year",
+      "jurisdiction": "WV",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "Before seven o'clock antemeridian or after seven o'clock postmeridian",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.time.summer",
+      "jurisdiction": "WV",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "a child under the age of sixteen may work until nine o'clock postmeridian from June 1 through Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that. The FAQ says 'Memorial Day thru Labor Day'; the law says June 1, and the law wins.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.school_hours",
+      "jurisdiction": "WV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "During school hours, except as provided in work experience and career exploration programs",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Not for 14-15s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.16-17.no_limit",
+      "jurisdiction": "WV",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_faq",
+      "url": "https://labor.wv.gov/wage-hour/child-labor/child-labor-faq",
+      "quote": "Sixteen and seventeen year olds are permitted to work the same hours as an adult. There are no restrictions.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.14-15.breaks.meal_30",
+      "jurisdiction": "WV",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "More than five hours continuously without an interval of at least thirty minutes for a lunch period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W. Va. Code 21-6-7(a)(7). The state's rule 42 CSR 9-6.5.3 says 'five hours or more'; the law says more than five. The app uses the law, so a shift of exactly 5 hours is not flagged.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.breaks.meal_20",
+      "jurisdiction": "WV",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 20,
+        "only_if_shift_hours_at_least": 6,
+        "waivable_if_total_hours_le": 24
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_c310",
+      "url": "https://code.wvlegislature.gov/pdf/21-3-10A/",
+      "quote": "workday of six or more hours, all employers shall make available for each of their employees, at least twenty minutes for meal breaks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "For every worker. It can be split into smaller breaks. A break of 20 minutes or less must be paid (42 CSR 8-11.3), and the app only knows unpaid breaks, so this one is always 'can't tell' (that is what waivable_if_total_hours_le=24 does here). It doesn't count when the boss lets you eat while working and gives you other breaks. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.permit.under_16",
+      "jurisdiction": "WV",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_req",
+      "url": "https://labor.wv.gov/media/94/download?inline=",
+      "quote": "minors 14 & 15 years of age to obtain an age certificate from the West Virginia Division of Labor before accepting gainful employment",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W. Va. Code 21-6-5. The old work permit sections (21-6-4, 21-6-8a) are repealed. Since July 11, 2025 only the Division of Labor issues the age certificate. A parent must also agree in writing (21-6-3).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.permit.16-17.none",
+      "jurisdiction": "WV",
+      "category": "permit",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "wv_req",
+      "url": "https://labor.wv.gov/media/94/download?inline=",
+      "quote": "Although not required by law, employers may require a 16 or 17-year-old to obtain an age certificate",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.hazardous.federal_list",
+      "jurisdiction": "WV",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "adopts_federal_orders": true
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_req",
+      "url": "https://labor.wv.gov/media/94/download?inline=",
+      "quote": "Any occupation this is considered hazardous under federal law is also considered hazardous under state.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "W. Va. Code 21-6-2. The law has exceptions for some student learners and youth apprentices. The app tests tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.under18.bars",
+      "jurisdiction": "WV",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_c6",
+      "url": "https://code.wvlegislature.gov/pdf/21-6/",
+      "quote": "A child under 18 years of age may not be employed or permitted to work in a bar",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Also no selling or serving alcohol where people drink it. Some store sales are allowed from 16 with a person 21 or older watching (21-6-2(c)). Not a task the app can test.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.wage.min",
+      "jurisdiction": "WV",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 875,
+        "per": "hour",
+        "effective": "2016-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_c5c",
+      "url": "https://code.wvlegislature.gov/pdf/21-5C/",
+      "quote": "After December 31, 2015, every employer shall pay to each of his or her employees wages at a rate not less than $8.75 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Only for 18 here, because the wage law leaves out part-time workers who are students (see WV.wage.under18_students). An 18-year-old student is left out too, and so are places with fewer than 6 workers. The app cannot see that. No change for 2027 is in the code or on the state's page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.wage.under18_students",
+      "jurisdiction": "WV",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wv_c5c",
+      "url": "https://code.wvlegislature.gov/pdf/21-5C/",
+      "quote": "any individual employed on a part-time basis who is a student in any recognized school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W. Va. Code 21-5C-1(f)(14): these workers are not 'employees' in the state wage law, so only the federal $7.25 counts. If you are not a student, $8.75 can count at any age.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.wage.first_90_days",
+      "jurisdiction": "WV",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "amount_cents": 640,
+        "max_age_exclusive": 20
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_c5c",
+      "url": "https://code.wvlegislature.gov/pdf/21-5C/",
+      "quote": "an employer may pay an employee first hired after December 31, 2014, a subminimum training wage not less than $6.40 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "W. Va. Code 21-5C-2(b): under 20, up to 90 days. The state's FAQ sends training-wage questions to the U.S. Department of Labor, whose number is $4.25. Shown, not tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.wage.tipped",
+      "jurisdiction": "WV",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 262,
+        "tip_credit_cents": 613,
+        "effective": "2016-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wv_mw",
+      "url": "https://labor.wv.gov/wage-hour/jobs-act/minimum-wage/minimum-wage-faq",
+      "quote": "tipped employees a cash wage of $2.62 per hour, as long as the employee’s hourly cash rate, plus reported tips, equal $8.75 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "70% credit (21-5C-4). Same exceptions as the $8.75 minimum: part-time students and places with fewer than 6 workers.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WV.complaint.wage_hour",
+      "jurisdiction": "WV",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "West Virginia Division of Labor, Wage and Hour Section",
+        "phone": "304-558-7890",
+        "url": "https://labor.wv.gov/request-assistance"
+      },
+      "stricter_than_federal": null,
+      "source_id": "wv_wc",
+      "url": "https://labor.wv.gov/wage-hour/wage-hour-contact-info",
+      "quote": "Phone: (304) 558-7890",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The linked page has the 'Request for Assistance' form.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": []
+}

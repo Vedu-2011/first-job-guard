@@ -1,0 +1,487 @@
+{
+  "jurisdiction": "SD",
+  "name": "South Dakota",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 15,
+  "sources": [
+    {
+      "id": "sd_breaks",
+      "url": "https://dlr.sd.gov/employment_laws/work_breaks.aspx",
+      "title": "South Dakota DLR — Work breaks",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sd_breaks.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_faq",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage_faq.aspx",
+      "title": "South Dakota DLR — Minimum wage FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sd_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_fedfaq",
+      "url": "https://dlr.sd.gov/employment_laws/publications/federal_youth_labor_laws.pdf",
+      "title": "South Dakota DLR — Federal youth labor laws FAQ (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Rev. 7/2025",
+      "read_via": "saved copy in src/text/r3_sd_fedfaq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_mw",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "title": "South Dakota DLR — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sd_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_p27",
+      "url": "https://dlr.sd.gov/employment_laws/publications/min-wage-poster-2027-english.pdf",
+      "title": "South Dakota DLR — 2027 minimum wage poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2027",
+      "read_via": "saved copy in src/text/r3_sd_p27.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_s1",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-1.html",
+      "title": "S.D. Codified Laws 60-12-1 — Maximum hours for children under sixteen",
+      "read_on": "2026-12-23",
+      "page_date": "current code; last amended SL 1994",
+      "read_via": "saved copy in src/text/r3_sd_s1.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_s2",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-2.html",
+      "title": "S.D. Codified Laws 60-12-2 — Employment of child under fourteen",
+      "read_on": "2026-12-23",
+      "page_date": "current code; last amended SL 2014",
+      "read_via": "saved copy in src/text/r3_sd_s2.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_s3",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-3.html",
+      "title": "S.D. Codified Laws 60-12-3 — Prohibited employment of minors",
+      "read_on": "2026-12-23",
+      "page_date": "current code; last amended SL 1999",
+      "read_via": "saved copy in src/text/r3_sd_s3.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sd_youth",
+      "url": "https://dlr.sd.gov/employment_laws/youth_employment.aspx",
+      "title": "South Dakota DLR — Youth employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sd_youth.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "SD.min_age.14_factory_store",
+      "jurisdiction": "SD",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "factories_workshops_mines"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_s2",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-2.html",
+      "quote": "No child under fourteen years of age may be employed at any time in any factory or workshop or about any mine",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Under 14, South Dakota still allows store work outside school hours until 7 PM. Federal law asks for 14 in most jobs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.14-15.hours.day.school_day",
+      "jurisdiction": "SD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 4,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_s1",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-1.html",
+      "quote": "four hours in any school day, twenty hours in any school week, eight hours in any nonschool day, forty hours in any nonschool week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (3 hours).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.14-15.hours.day.non_school_day",
+      "jurisdiction": "SD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_s1",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-1.html",
+      "quote": "four hours in any school day, twenty hours in any school week, eight hours in any nonschool day, forty hours in any nonschool week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.14-15.hours.week.school_week",
+      "jurisdiction": "SD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 20,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_s1",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-1.html",
+      "quote": "four hours in any school day, twenty hours in any school week, eight hours in any nonschool day, forty hours in any nonschool week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (18 hours).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.14-15.hours.week.non_school_week",
+      "jurisdiction": "SD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_s1",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-1.html",
+      "quote": "four hours in any school day, twenty hours in any school week, eight hours in any nonschool day, forty hours in any nonschool week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.14-15.time.before_school_day",
+      "jurisdiction": "SD",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "22:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_s1",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-1.html",
+      "quote": "or after 10 p.m. in any day that precedes a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (7 PM, or 9 PM June 1 to Labor Day). The state law sets no earliest time. It covers 'unemancipated' children.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.16-17.no_limit",
+      "jurisdiction": "SD",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_fedfaq",
+      "url": "https://dlr.sd.gov/employment_laws/publications/federal_youth_labor_laws.pdf",
+      "quote": "Any occupation and unlimited hours, so long as the occupation has not been deemed “hazardous”.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The state's own FAQ on the federal rules for 16-17. The state hours law (60-12-1) only covers children under 16.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.breaks.none",
+      "jurisdiction": "SD",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sd_breaks",
+      "url": "https://dlr.sd.gov/employment_laws/work_breaks.aspx",
+      "quote": "South Dakota does not have a law requiring an employer to provide rest breaks and meal periods.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.under16.hazardous",
+      "jurisdiction": "SD",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sd_s3",
+      "url": "https://sdlegislature.gov/api/Statutes/60-12-3.html",
+      "quote": "No child under sixteen years of age may be employed at any time in any occupation dangerous to life, health, or morals",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The law gives no list of jobs. It says dispensing gasoline is allowed over 14, as in federal law. The app tests tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.wage.min.2026",
+      "jurisdiction": "SD",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1185,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "sd_mw",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "quote": "The minimum wage for non-tipped employees in South Dakota is $11.85/hour. (Effective Jan. 1, 2026.)",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Not covered: seasonal amusement or recreation places, some camps, babysitters, outside salespersons, and the 90-day opportunity wage under age 20 (60-11-3, 60-11-4.1). The app cannot see the kind of business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.wage.min.2027",
+      "jurisdiction": "SD",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1230,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "sd_mw",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "quote": "Effective Jan. 1, 2027, the minimum wage for non-tipped employees in South Dakota will be $12.30/hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Not covered: seasonal amusement or recreation places, some camps, babysitters, outside salespersons, and the 90-day opportunity wage under age 20 (60-11-3, 60-11-4.1). The app cannot see the kind of business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.wage.first_90_days",
+      "jurisdiction": "SD",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "amount_cents": 425,
+        "max_age_exclusive": 20
+      },
+      "stricter_than_federal": false,
+      "source_id": "sd_faq",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage_faq.aspx",
+      "quote": "newly hired employees under the age of 20 years old no less than $4.25 an hour during the first 90 consecutive calendar days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "South Dakota calls it the 'opportunity wage' and follows the federal youth wage (60-11-4.1).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.wage.tipped.2026",
+      "jurisdiction": "SD",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 592,
+        "tip_credit_cents": 593,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "sd_mw",
+      "url": "https://dlr.sd.gov/employment_laws/minimum_wage.aspx",
+      "quote": "The minimum wage for tipped employees in South Dakota is $5.925/hour. (Effective Jan. 1, 2026.)",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The exact cash wage is $5.925. The app works in whole cents, so it only flags cash pay under $5.92. Credit = $11.85 minus the cash wage, my math.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.wage.tipped.2027",
+      "jurisdiction": "SD",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 615,
+        "tip_credit_cents": 615,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "sd_p27",
+      "url": "https://dlr.sd.gov/employment_laws/publications/min-wage-poster-2027-english.pdf",
+      "quote": "pay a cash wage of no less than $6.15 per hour, which is no less than 50% of the state minimum wage",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $6.15 = $12.30 - $6.15, my math. Tipped = more than $35 a month in tips (60-11-3.1).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SD.complaint.dlr",
+      "jurisdiction": "SD",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "South Dakota DLR Division of Labor and Management, Wage and Hour Office",
+        "phone": "605-773-3681",
+        "url": "https://dlr.sd.gov/employment_laws/wage_hour_issues.aspx"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sd_youth",
+      "url": "https://dlr.sd.gov/employment_laws/youth_employment.aspx",
+      "quote": "For questions regarding youth laws or to file a complaint regarding youth laws, you can call 605.773.3681.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same phone on the 2027 wage poster. The linked page has the Claim of Unpaid Wages form.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "SD",
+      "topic": "permit (work permit or age certificate)",
+      "status": "cant_tell",
+      "why": "The South Dakota youth pages and chapter 60-12 don't ask 14-17s for a work permit in normal jobs, but no page says so outright.",
+      "pointer_url": "https://dlr.sd.gov/employment_laws/youth_employment.aspx"
+    }
+  ]
+}

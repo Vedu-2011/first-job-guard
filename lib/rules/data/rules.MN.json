@@ -1,0 +1,633 @@
+{
+  "jurisdiction": "MN",
+  "name": "Minnesota",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 20,
+  "sources": [
+    {
+      "id": "mn_contact",
+      "url": "https://www.dli.mn.gov/business/employment-practices/contact-labor-standards",
+      "title": "Minnesota Department of Labor and Industry — Contact Labor Standards",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mn_contact.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_mw",
+      "url": "https://dli.mn.gov/minwage",
+      "title": "Minnesota Department of Labor and Industry — Minimum wage in Minnesota",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mn_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_r0920",
+      "url": "https://www.revisor.mn.gov/rules/5200.0920/",
+      "title": "Minnesota Rules 5200.0920 — Prohibited employments of minors under 16 years old",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mn_r0920.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_r5200",
+      "url": "https://www.revisor.mn.gov/rules/5200.0910/",
+      "title": "Minnesota Rules 5200.0910 — Prohibited employments of minors under 18 years old",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mn_r5200.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "title": "Minnesota Statutes 181A.04 — Minimum age and maximum hours",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Minnesota Statutes",
+      "read_via": "saved copy in src/text/r3_mn_s04.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_s05",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.05",
+      "title": "Minnesota Statutes 181A.05 — Employment certificates",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Minnesota Statutes",
+      "read_via": "saved copy in src/text/r3_mn_s05.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_s06",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.06",
+      "title": "Minnesota Statutes 181A.06 — Age certificates",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Minnesota Statutes",
+      "read_via": "saved copy in src/text/r3_mn_s06.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_s115",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.115",
+      "title": "Minnesota Statutes 181A.115 — Prohibited employment relating to presence of liquor",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Minnesota Statutes",
+      "read_via": "saved copy in src/text/r3_mn_s115.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_s253",
+      "url": "https://www.revisor.mn.gov/statutes/cite/177.253",
+      "title": "Minnesota Statutes 177.253 — Mandatory work breaks",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Minnesota Statutes",
+      "read_via": "saved copy in src/text/r3_mn_s253.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mn_s254",
+      "url": "https://www.revisor.mn.gov/statutes/cite/177.254",
+      "title": "Minnesota Statutes 177.254 — Mandatory meal break",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Minnesota Statutes",
+      "read_via": "saved copy in src/text/r3_mn_s254.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MN.min_age.14",
+      "jurisdiction": "MN",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "No minors under the age of 14 shall be permitted employment in this state except as authorized by section 181A.07.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Left out: farm work, news carriers, actors and models, youth sports referees, babysitting, home chores and work for a parent (181A.07).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.14-15.hours.day",
+      "jurisdiction": "MN",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "a minor under the age of 16 more than 40 hours a week or more than eight hours in any 24-hour period.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Looser than the federal school-year limits; the state says to follow the stricter one. The law counts any 24-hour period; the check counts each day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.14-15.hours.week",
+      "jurisdiction": "MN",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "a minor under the age of 16 more than 40 hours a week or more than eight hours in any 24-hour period.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Looser than the federal school-year limits; the state says to follow the stricter one.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.14-15.time",
+      "jurisdiction": "MN",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "No minor under the age of 16 shall be permitted to work any day before 7:00 a.m. or after 9:00 p.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same all year. Federal says 7 PM outside June 1 - Labor Day, which is stricter.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.14-15.outside_school",
+      "jurisdiction": "MN",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "On school days, during school hours, no minor under the age of 16 years shall be permitted employment except as provided in section 181A.05.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exception: a school-issued employment certificate for one job (181A.05). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.16-17.time.before_school_day",
+      "jurisdiction": "MN",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "must not be permitted to work after 11:00 p.m. on an evening before a school day or before 5:00 a.m. on a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "High school students only. Not for a 17-year-old who graduated, or a teen in an approved alternative program or area learning center. With a parent's signed note: 11:30 PM and 4:30 AM. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.16-17.time.school_morning",
+      "jurisdiction": "MN",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_s04",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.04",
+      "quote": "must not be permitted to work after 11:00 p.m. on an evening before a school day or before 5:00 a.m. on a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "High school students only. Not for a 17-year-old who graduated, or a teen in an approved alternative program or area learning center. With a parent's signed note: 11:30 PM and 4:30 AM. The app cannot see any of that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.break.meal_30_in_6h",
+      "jurisdiction": "MN",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_s254",
+      "url": "https://www.revisor.mn.gov/statutes/cite/177.254",
+      "quote": "An employer must allow each employee who is working for six or more consecutive hours a meal break of at least 30 minutes.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "In force since January 1, 2026 (1Sp2025 c 6 art 5). A union contract can set different breaks. The boss must 'allow' the break; the state says a worker may choose to skip it. The app cannot see that. Some seasonal camp staff are not covered.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.break.rest_15_per_4h",
+      "jurisdiction": "MN",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 15,
+        "per_hours": 4
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_s253",
+      "url": "https://www.revisor.mn.gov/statutes/cite/177.253",
+      "quote": "a rest break of at least 15 minutes or enough time to utilize the nearest convenient restroom, whichever is longer, within each four consecutive hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Within each four consecutive hours of work, since January 1, 2026. Breaks under 20 minutes are paid. Shown, not tested. A union contract can set different breaks. The boss must 'allow' the break; the state says a worker may choose to skip it. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.permit.proof_of_age",
+      "jurisdiction": "MN",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false,
+        "proof_of_age_required": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_s06",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.06",
+      "quote": "Every employer shall require proof of the age of any minor employee or prospective employee",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Proof can be an age certificate from school, a birth record, a driver's license or an I-9. No work permit is asked for work outside school hours.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.14-15.permit.school_hours",
+      "jurisdiction": "MN",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required_for": "work during school hours"
+      },
+      "stricter_than_federal": null,
+      "source_id": "mn_s05",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.05",
+      "quote": "Any minor 14 or 15 years of age who wishes to work on school days during school hours shall first secure an employment certificate.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Issued by the school district, with a parent's consent, for one job. Federal law still bars most work in school hours at 14-15.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.under16.hazardous",
+      "jurisdiction": "MN",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "motor_vehicle_driving",
+          "power_machinery",
+          "freezer_meat_prep",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "mn_r0920",
+      "url": "https://www.revisor.mn.gov/rules/5200.0920/",
+      "quote": "in walk-in meat freezers or meat coolers, except that occasional entrance to such areas which is incidental to the occupation is not prohibited",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "One line of the state's under-16 list. It also names welding, lifting patients, power mowers and snow blowers, laundry machines, tire mounting, car wash conveyors and warehouse stocking. Federal rules already test the tasks the app knows.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.under18.hazardous",
+      "jurisdiction": "MN",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "forestry_logging_sawmill",
+          "forklift_crane_hoist",
+          "meat_slicer_or_meat_machines",
+          "metal_forming_punching_shearing",
+          "woodworking_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_r5200",
+      "url": "https://www.revisor.mn.gov/rules/5200.0910/",
+      "quote": "To operate or to assist in the operation of power-driven machinery, including but not limited to: industrial trucks (forklifts); meat saws and meat grinders;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Wider than federal: all construction sites, most power machines and most amusement rides. Exceptions at 16-17: lawn care for a golf course, resort, city or rental owner with training (181A.116), and some fixed-park rides (181A.04 subd. 7). The rule does not say how big a machine must be, so the app does not test it. Driving at 16-17 is allowed by the state; the federal driving rule is stricter.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.under18.alcohol",
+      "jurisdiction": "MN",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "topic": "alcohol"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_s115",
+      "url": "https://www.revisor.mn.gov/statutes/cite/181A.115",
+      "quote": "No minor under the age of 18 shall be employed in any rooms constituting the place in which intoxicating liquors",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "No one under 18 may serve or handle alcohol drunk on the spot. In rooms where only 3.2 beer is served with food, 16-17s may also wait tables. No task tag for this, so shown only.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.wage.min.2026",
+      "jurisdiction": "MN",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1141,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_mw",
+      "url": "https://dli.mn.gov/minwage",
+      "quote": "State minimum wage $11.41 an hour $11.87 an hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Table row: first number is 2026, second is 2027. Minneapolis and St. Paul can be higher; the app checks only the state number. Not covered by the wage law: some camp staff, and under-18s who work under 20 hours a week for a city recreation program (177.23).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.wage.min.2027",
+      "jurisdiction": "MN",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1187,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_mw",
+      "url": "https://dli.mn.gov/minwage",
+      "quote": "Effective Jan. 1, 2027, Minnesota’s minimum-wage rate will be adjusted for inflation to $11.87 an hour for all employers in the state.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Minneapolis and St. Paul can be higher; the app checks only the state number. Not covered by the wage law: some camp staff, and under-18s who work under 20 hours a week for a city recreation program (177.23).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.wage.training_90_days",
+      "jurisdiction": "MN",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "under_age": 20,
+        "amount_2026_cents": 931,
+        "amount_2027_cents": 968
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_mw",
+      "url": "https://dli.mn.gov/minwage",
+      "quote": "90-day training wage (under 20 years of age) $9.31 an hour $9.68 an hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "First number is 2026, second is 2027. For the first 90 days in a row on the job (177.24 subd. 1(b)). The app says 'can't tell' for pay under the full minimum in those days; it does not yet test the $9.68 floor.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.wage.min.local_higher",
+      "jurisdiction": "MN",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_mw",
+      "url": "https://dli.mn.gov/minwage",
+      "quote": "St. Paul and Minneapolis both have minimum wage ordinances that may require a higher rate of pay.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.wage.tipped",
+      "jurisdiction": "MN",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "mn_mw",
+      "url": "https://dli.mn.gov/minwage",
+      "quote": "No employer may take a tip credit against minimum wages in Minnesota.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Also in 177.24 subd. 2.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MN.complaint.labor_standards",
+      "jurisdiction": "MN",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Minnesota Department of Labor and Industry, Labor Standards",
+        "phone": "651-284-5075",
+        "url": "https://www.dli.mn.gov/business/employment-practices/contact-labor-standards"
+      },
+      "stricter_than_federal": null,
+      "source_id": "mn_contact",
+      "url": "https://www.dli.mn.gov/business/employment-practices/contact-labor-standards",
+      "quote": "The Labor Standards Division protects workers by enforcing state laws about labor/employment relations, minimum wage and overtime, child labor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Toll-free: 800-342-5354. Spanish: 651-284-5075, option 2.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": []
+}

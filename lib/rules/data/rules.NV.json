@@ -1,0 +1,492 @@
+{
+  "jurisdiction": "NV",
+  "name": "Nevada",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 16,
+  "sources": [
+    {
+      "id": "nv_ch609",
+      "url": "https://www.labor.nv.gov/siteassets/employer/NRS_Chapter_609_-_Employment_of_Minors.pdf",
+      "title": "Nevada Labor Commissioner — Chapter 609, Employment of Minors, abstract (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nv_ch609.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nv_complaints",
+      "url": "https://www.labor.nv.gov/employer/complaints/",
+      "title": "Nevada Labor Commissioner — General complaints",
+      "read_on": "2026-12-23",
+      "page_date": "Last updated 12/15/2026",
+      "read_via": "saved copy in src/text/r3_nv_complaints.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nv_const",
+      "url": "https://www.leg.state.nv.us/Const/NVConst.html",
+      "title": "Nevada Constitution, Article 15, Section 16 — Minimum compensation",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nv_const.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nv_mw",
+      "url": "https://www.labor.nv.gov/siteassets/employer/26.06.29_-_2026_Minimum_Wage_Bulletin.pdf",
+      "title": "Nevada Labor Commissioner — Minimum Wage 2026 Annual Bulletin (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Posted June 29, 2026",
+      "read_via": "saved copy in src/text/r3_nv_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nv_nrs608",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-608.html",
+      "title": "Nevada Legislature — NRS Chapter 608, Compensation, Wages and Hours",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nv_nrs608.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "title": "Nevada Legislature — NRS Chapter 609, Employment of Minors",
+      "read_on": "2026-12-23",
+      "page_date": "Rev. 9/9/2026",
+      "read_via": "saved copy in src/text/r3_nv_nrs609.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NV.min_age.14",
+      "jurisdiction": "NV",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nv_ch609",
+      "url": "https://www.labor.nv.gov/siteassets/employer/NRS_Chapter_609_-_Employment_of_Minors.pdf",
+      "quote": "Employment of a child under the age of 14 requires written permission for the employment signed by a judge",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.14-15.hours.day",
+      "jurisdiction": "NV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "more than 40 hours in any 1 week, or more than 8 hours in any 1 day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter on a school day (3 hours). Farm work and movie acting are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.14-15.hours.week",
+      "jurisdiction": "NV",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "more than 40 hours in any 1 week, or more than 8 hours in any 1 day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Was 48 hours until a 2025 law (AB 215). Federal is stricter in a school week (18 hours). Farm work and movie acting are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.14-15.times.federal",
+      "jurisdiction": "NV",
+      "category": "principle",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "federal_hours_apply"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "conditions of employment permitted for a child under 16 years of age shall be deemed to be a violation of this chapter",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "NRS 609.654 (added 2025) makes the federal under-16 hours part of Nevada law. The app tests them with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.16-17.time.latest_before_school_day",
+      "jurisdiction": "NV",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "between 11 p.m. and 6 a.m. on any night immediately preceding a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for high school students 16 to 18 who are not emancipated. Lifeguards, arcade workers, performers and farm work are left out, and a school or court can give an exemption. The app cannot see that. At 18 it is said, not tested: the app cannot see who is still in high school. Added in 2025 (AB 215).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.16-17.time.earliest_school_day",
+      "jurisdiction": "NV",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "between 11 p.m. and 6 a.m. on any night immediately preceding a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for high school students 16 to 18 who are not emancipated. Lifeguards, arcade workers, performers and farm work are left out, and a school or court can give an exemption. The app cannot see that. At 18 it is said, not tested: the app cannot see who is still in high school. The early-morning end of the same night: checked on the school day itself.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.meal.30_in_8h",
+      "jurisdiction": "NV",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_nrs608",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-608.html",
+      "quote": "employee for a continuous period of 8 hours without permitting the employee to have a meal period of at least one-half hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Left out: places where only one person works, workers under a union contract, and employers the Labor Commissioner exempted. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.rest.10_per_4h",
+      "jurisdiction": "NV",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "per_hours": 4
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_nrs608",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-608.html",
+      "quote": "10 minutes for each 4 hours or major fraction thereof",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Shown, not tested. Paid. Not needed when the day is under 3.5 hours. Same exceptions as the meal break.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.under16.hazardous",
+      "jurisdiction": "NV",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "manufacturing_mining_processing",
+          "forklift_crane_hoist",
+          "explosives"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "the running or management of elevators, lifts or hoisting machines, or oiling hazardous or dangerous machinery in motion",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "NRS 609.190 also lists mines, laundries, tobacco, places that make alcohol, poisonous acids, paint, matches and railroad work. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.under18.casino",
+      "jurisdiction": "NV",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "In any area of a casino where there is gaming or where the sale of alcoholic beverages is the primary commercial activity",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "NRS 609.210. Under 18. The exception is a minor there to entertain under a contract. Not a task the app can test.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.under18.messenger_night",
+      "jurisdiction": "NV",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_nrs609",
+      "url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html",
+      "quote": "delivery of goods or messages before 5 a.m. or after 10 p.m. of any day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "NRS 609.230: under 18, working for a messenger company in a city or town. The app cannot see the kind of company.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.wage.min",
+      "jurisdiction": "NV",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1200,
+        "per": "hour",
+        "effective": "2024-07-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_const",
+      "url": "https://www.leg.state.nv.us/Const/NVConst.html",
+      "quote": "beginning July 1, 2024, each employer shall pay a wage to each employee of not less than twelve dollars ($12) per hour worked",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The Labor Commissioner's 2026 bulletin repeats $12.00 from July 1, 2026. No later change is on the pages; lawmakers could raise it. Some teens at nonprofits are left out (see the next rule).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.wage.bulletin_2026",
+      "jurisdiction": "NV",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "amount_cents": 1200,
+        "effective": "2026-07-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_mw",
+      "url": "https://www.labor.nv.gov/siteassets/employer/26.06.29_-_2026_Minimum_Wage_Bulletin.pdf",
+      "quote": "July 1, 2026 $12.00",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "The newest state bulletin, same number as the constitution.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.wage.nonprofit_teens",
+      "jurisdiction": "NV",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nv_const",
+      "url": "https://www.leg.state.nv.us/Const/NVConst.html",
+      "quote": "under eighteen (18) years of age, employed by a nonprofit organization for after school or summer employment or as a trainee",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "These teens are not 'employees' under the state wage rule. The federal minimum can still count. The app cannot see the kind of employer.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.wage.tipped.full_min",
+      "jurisdiction": "NV",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "nv_const",
+      "url": "https://www.leg.state.nv.us/Const/NVConst.html",
+      "quote": "Tips or gratuities received by employees shall not be credited as being any part of or offset against the wage rates required by this section.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NV.complaint.labor_commissioner",
+      "jurisdiction": "NV",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Nevada Office of the Labor Commissioner",
+        "phone": "702-486-2650",
+        "url": "https://www.labor.nv.gov/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nv_complaints",
+      "url": "https://www.labor.nv.gov/employer/complaints/",
+      "quote": "An employee may file a complaint with the Office of the Labor Commissioner if they believe that a Nevada Revised Statute",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Las Vegas office; Carson City is 775-684-1890. Both phones are on the same page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "NV",
+      "topic": "work permit",
+      "status": "cant_tell",
+      "why": "Nevada's teen work law asks for a judge's permission under 14, but no state page says whether 14-17s need a permit or not. Employers can be asked to prove a worker's age.",
+      "pointer_url": "https://www.leg.state.nv.us/Division/Legal/LawLibrary/NRS/NRS-609.html"
+    },
+    {
+      "jurisdiction": "NV",
+      "topic": "daily overtime",
+      "status": "cant_tell",
+      "why": "Nevada pays 1.5 times for hours over 8 in a day when your pay is under 1.5 times the minimum ($18.00), unless you agreed to four 10-hour days. The app does not check daily overtime yet.",
+      "pointer_url": "https://www.labor.nv.gov/siteassets/employer/26.06.29_Annual_Bulletin_-_Daily_Overtime.pdf"
+    }
+  ]
+}

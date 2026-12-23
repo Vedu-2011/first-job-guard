@@ -1,0 +1,534 @@
+{
+  "jurisdiction": "IA",
+  "name": "Iowa",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 18,
+  "sources": [
+    {
+      "id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "title": "Iowa Code 2027, chapter 92 — Child labor (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-11-23",
+      "read_via": "saved copy in src/text/r3_ia_ch92.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ia_s91d",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/91D.1.pdf",
+      "title": "Iowa Code 2027, section 91D.1 — Minimum wage (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-11-23",
+      "read_via": "saved copy in src/text/r3_ia_s91d.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ia_wage",
+      "url": "https://dial.iowa.gov/hearings/wage-and-child-labor",
+      "title": "Iowa DIAL — Wage and Child Labor Unit",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ia_wage.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ia_wages",
+      "url": "https://dial.iowa.gov/hearings/wage-and-child-labor/wages",
+      "title": "Iowa DIAL — Wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ia_wages.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ia_wfaq",
+      "url": "https://dial.iowa.gov/i-need/claims/how-do-i-wage-claim/wage-claims-faq",
+      "title": "Iowa DIAL — Wage claims FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ia_wfaq.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "IA.min_age.14",
+      "jurisdiction": "IA",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "No person under fourteen years of age shall be employed or permitted to work with or without compensation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.hours.school_day",
+      "jurisdiction": "IA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 6,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "outside school hours shall not exceed six in one day or twenty-eight in one week while school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Since 2023. The state agency page reads this as 6 hours on school days and 8 on weekends. Federal is stricter (3 hours on a school day).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.hours.day",
+      "jurisdiction": "IA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "not be employed for more than eight hours in one day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Breaks don't count toward the 8. Same as the federal limit on days with no school.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.hours.school_week",
+      "jurisdiction": "IA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 28,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "outside school hours shall not exceed six in one day or twenty-eight in one week while school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Since 2023. Federal is stricter (18 hours in a school week).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.hours.week",
+      "jurisdiction": "IA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "be employed for more than forty hours in one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same as the federal limit in weeks with no school.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.school_hours",
+      "jurisdiction": "IA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "in any work activity during regular school hours, except the following work activities",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Left out: those legally out of school with written proof, supervised school-work programs, and part-time students who must work as part of school training. I can't see those.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.time.school_year",
+      "jurisdiction": "IA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "before the hour of 7:00 a.m. or after 9:00 p.m., except during the period from June 1 through Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Since 2023. Federal is stricter: 7 PM outside June 1-Labor Day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.time.summer",
+      "jurisdiction": "IA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "23:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "from June 1 through Labor Day when the hours may be extended to 11:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Since 2023. Federal is stricter: 9 PM in the summer.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.16-17.no_hours_limit",
+      "jurisdiction": "IA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "sixteen or seventeen years of age may work the same hours as a person who is eighteen years of age",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Since 2023 (section 92.7A).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.meal.30_at_5h",
+      "jurisdiction": "IA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 5
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "an intermission of not less than thirty minutes shall be given",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Counts when you are employed five hours or more in the day. The state agency page says it may be paid or unpaid.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.16_up.breaks.none",
+      "jurisdiction": "IA",
+      "category": "breaks",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_wages",
+      "url": "https://dial.iowa.gov/hearings/wage-and-child-labor/wages",
+      "quote": "Minors younger than 16 must be given a 30-minute break if they are employed five hours or more in a day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "From a list that starts 'Only the following breaks are required'. The other items: toilet breaks for all, union contracts, and jobs like airline pilots.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.under18.permit.none",
+      "jurisdiction": "IA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "Issuance of work permits. Repealed by 2023 Acts, ch 92, §22.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Iowa ended work permits in 2023. The sections on having a permit on file and issuing one are both repealed.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.under18.hazardous",
+      "jurisdiction": "IA",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "No person under eighteen years of age shall be employed or permitted to work with or without compensation at any of the following work activities",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "List in 92.8. It names slaughter and meat packing plants, not meat slicers in a shop. Not on the federal list: foundries, dry cleaning machines, lead fumes, and deliveries from 10 PM to 5 AM. At 16-17 the state can approve exceptions for work-based learning.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.14-15.hazardous",
+      "jurisdiction": "IA",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "public_messenger",
+          "power_machinery",
+          "transport_warehouse_utilities_construction",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "baking_and_most_cooking",
+          "food_slicer_mixer",
+          "loading_unloading_vehicles"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_ch92",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/92.pdf",
+      "quote": "Persons fourteen and fifteen years of age shall not be employed in",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "List in 92.6. At 15 Iowa allows lifting up to 30 pounds of groceries into vehicles (92.6A). The federal rule doesn't, and it still counts for most jobs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.wage.min",
+      "jurisdiction": "IA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ia_s91d",
+      "url": "https://www.legis.iowa.gov/docs/code/2027/91D.1.pdf",
+      "quote": "$7.25 as of January 1, 2008",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same as federal, or the federal minimum if that is higher. First 90 calendar days with a boss: $6.35 is allowed by the state at any age. Most small businesses under $300,000 a year in sales are left out of the state law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.wage.first_90_days",
+      "jurisdiction": "IA",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_wfaq",
+      "url": "https://dial.iowa.gov/i-need/claims/how-do-i-wage-claim/wage-claims-faq",
+      "quote": "allowed to pay an “initial employment wage” of $6.35 per hour for the first 90 days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same in Iowa Code 91D.1(1)(d). Not based on age. Federal law has its own $4.25 rate for the first 90 days under 20; it is a different rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.wage.tipped",
+      "jurisdiction": "IA",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 435,
+        "tip_credit_cents": 290
+      },
+      "stricter_than_federal": true,
+      "source_id": "ia_wages",
+      "url": "https://dial.iowa.gov/hearings/wage-and-child-labor/wages",
+      "quote": "If you make $30 per month or more in tips, the employer may pay as little as $4.35 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Credit $2.90 = 40% of $7.25 (Iowa Code 91D.1(1)(c)), my math. Your boss makes up the difference if tips fall short. The law names only restaurants, hotels, motels, inns and cabins; the state's page does not say so. The app does not know the kind of job.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IA.complaint.wclu",
+      "jurisdiction": "IA",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Iowa Wage and Child Labor Unit",
+        "phone": "515-350-7821",
+        "url": "https://dial.iowa.gov/hearings/wage-and-child-labor"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ia_wage",
+      "url": "https://dial.iowa.gov/hearings/wage-and-child-labor",
+      "quote": "The WCLU also enforces Iowa wage law.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Handles pay and child labor. Pay claims must be under $6,500 and less than one year old. Phone from the same page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "IA",
+      "topic": "daily overtime",
+      "status": "cant_tell",
+      "why": "The Iowa pages read here have no state overtime rule. The state agency sends overtime questions to the U.S. Department of Labor.",
+      "pointer_url": "https://dial.iowa.gov/hearings/wage-and-child-labor/wages"
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "jurisdiction": "NH",
+  "name": "New Hampshire",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 18,
+  "sources": [
+    {
+      "id": "nh_lab800",
+      "url": "https://gc.nh.gov/rules/state_agencies/lab800.html",
+      "title": "New Hampshire General Court — Administrative Rules, Chapter Lab 800, Payment of Wages",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nh_lab800.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nh_meal",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/275/275-30-a.htm",
+      "title": "New Hampshire General Court — RSA 275:30-a, Lunch or Eating Period",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nh_meal.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nh_mwstat",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/279/279-21.htm",
+      "title": "New Hampshire General Court — RSA 279:21, Minimum Hourly Rate",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nh_mwstat.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "title": "New Hampshire General Court — RSA Chapter 276-A, Youth Employment Law",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_nh_rsa276a.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NH.min_age.12",
+      "jurisdiction": "NH",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 12,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "No youth under 12 years of age may be employed or permitted to work",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, V. State number is 12; the federal rule sets 14 for most jobs. Family work, casual work and newspaper routes are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.14-15.hours.day.school_day",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "more than 3 hours per day on school days and 23 hours per week during school weeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. RSA 276-A:4, IV. Work for a parent or on a farm can be treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.14-15.hours.day.non_school_day",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "on nonschool days he may be employed 8 hours per day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. RSA 276-A:4, IV. Work for a parent or on a farm can be treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.14-15.hours.week.school_week",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 23,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "more than 3 hours per day on school days and 23 hours per week during school weeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (18 hours). RSA 276-A:4, IV. Work for a parent or on a farm can be treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.14-15.hours.week.vacation",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "during vacations, 48 hours per week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter (40 hours). Rule Lab 1002.03(a): a week with one or more school days is not vacation. RSA 276-A:4, IV. Work for a parent or on a farm can be treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.14-15.time",
+      "jurisdiction": "NH",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "earlier than 7 o'clock a.m. or later than 9 o'clock p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same all year. Federal is stricter outside June 1-Labor Day (7 PM). RSA 276-A:4, IV. Work for a parent or on a farm can be treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.16-17.hours.week.school_week",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "max_hours": 35,
+        "week_type": "school_week",
+        "min_school_days": 5
+      },
+      "stricter_than_federal": true,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "no youth 16 or 17 years of age who is duly enrolled in school shall work more than 35 hours during that work week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, VI. Shown, not tested: it counts only when all 5 days of the week are school days, and the app's 'school week' is any week with one school day. The week is the employer's own work week.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.16-17.hours.week.vacation",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "non_school_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "more than 6 consecutive days or 48 hours in any one week during school vacations, including summer vacation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, VII. Only if enrolled in school. Teens who live and work at a summer camp are left out. The app cannot see that. Tested on weeks with no school day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.under18.manual_labor",
+      "jurisdiction": "NH",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "more than 10-1/4 hours in any one day, or more than 54 hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:11. Manual or mechanical labor only; 10 hours a day and 48 a week in factories. Hotels, dining service there, housework, nursing, farms and others are left out. The app cannot sort jobs this way.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.meal.30_after_5h",
+      "jurisdiction": "NH",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "nh_meal",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/275/275-30-a.htm",
+      "quote": "An employer may not require an employee to work more than 5 consecutive hours without granting him a 1/2 hour lunch or eating period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 275:30-a. Exception: your boss lets you eat while you work and the job makes that possible. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.14-15.permit.certificate",
+      "jurisdiction": "NH",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "No youth under 16 years of age shall be employed or permitted to work without a certificate",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, II and 276-A:5. From the school principal or a parent; the employer must have it within 3 business days of the first day. Not for parents' or grandparents' business, casual or farm work.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.16-17.permit.parent_ok",
+      "jurisdiction": "NH",
+      "category": "permit",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "unless the employer obtains and maintains on file a signed written document from the youth's parent or legal guardian permitting the youth's employment",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, VIII. Not needed after high school graduation or a GED.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.under18.hazardous",
+      "jurisdiction": "NH",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "No youth shall be employed or permitted to work in any hazardous occupation, except in an apprenticeship, vocational rehabilitation, or training program",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, I and rule Lab 1003.01: the state uses the federal list of dangerous jobs. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.under16.hazardous",
+      "jurisdiction": "NH",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "transport_warehouse_utilities_construction",
+          "forestry_logging_sawmill"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_rsa276a",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/276-A/276-A-mrg.htm",
+      "quote": "in a dangerous area in manufacturing, construction, and mining and quarrying occupations, or in woods and logging",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 276-A:4, III. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.wage.adopts_federal",
+      "jurisdiction": "NH",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_mwstat",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/279/279-21.htm",
+      "quote": "at an hourly rate lower than that set forth in the federal minimum wage law, as amended",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 279:21. Moves by itself if the federal number changes.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.wage.under18.age16_or_less",
+      "jurisdiction": "NH",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "percent_of_minimum": 75,
+        "under_age": 17
+      },
+      "stricter_than_federal": false,
+      "source_id": "nh_mwstat",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/279/279-21.htm",
+      "quote": "such person shall not be paid less than 75 percent of applicable statutory minimum wage rate",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "RSA 279:21, V: age 16 or under. The federal $7.25 still counts for most jobs, so the lower state number is shown, not tested. Paragraph IV has the same 75 percent for under 6 months' experience, if the employer applied to the state.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.wage.tipped",
+      "jurisdiction": "NH",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 327,
+        "tip_credit_cents": 398
+      },
+      "stricter_than_federal": true,
+      "source_id": "nh_mwstat",
+      "url": "https://gc.nh.gov/rsa/html/XXIII/279/279-21.htm",
+      "quote": "will receive a base rate from the employer of not less than 45 percent of the applicable minimum wage",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "45% of $7.25 = $3.2625, so $3.27 is the first full cent that is enough. For restaurants, hotels, motels, inns, cabins and ballrooms, with more than $30 a month in tips. If the federal minimum rises, the base becomes the federal tipped rate, but at least $3.27.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NH.complaint.dol",
+      "jurisdiction": "NH",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "New Hampshire Department of Labor",
+        "phone": "603-271-3176",
+        "url": "https://www.dol.nh.gov/online-forms/report-wage-complaint"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nh_lab800",
+      "url": "https://gc.nh.gov/rules/state_agencies/lab800.html",
+      "quote": "by calling: (603) 271-3176",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Phone is from the state's own rule book. The complaint page came up in a search of nh.gov but refused my reader (403), so nothing is quoted from it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "NH",
+      "topic": "8-hour shifts in weeks with late nights",
+      "status": "cant_tell",
+      "why": "Rule Lab 1002.03(c) caps shifts at 8 hours in a week with more than 2 nights past 8 PM. The law it rests on, RSA 276-A:13, was repealed on June 17, 2022, so I can't tell if it still counts. The app does not check it.",
+      "pointer_url": "https://gc.nh.gov/rules/state_agencies/lab1000.html"
+    }
+  ]
+}

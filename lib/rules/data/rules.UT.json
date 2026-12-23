@@ -1,0 +1,475 @@
+{
+  "jurisdiction": "UT",
+  "name": "Utah",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 17,
+  "sources": [
+    {
+      "id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "title": "Utah Code 34-23-202 — Permitted hours for a minor under 16",
+      "read_on": "2026-12-23",
+      "page_date": "Effective 5/1/2024",
+      "read_via": "saved copy in src/text/r3_ut_s202.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ut_s23_103",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S103_2024050120240501.html",
+      "title": "Utah Code 34-23-103 — Definitions",
+      "read_on": "2026-12-23",
+      "page_date": "Effective 5/1/2024",
+      "read_via": "saved copy in src/text/r3_ut_s23_103.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ut_s23_204",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S204_2024050120240501.html",
+      "title": "Utah Code 34-23-204 — Employment at age 14 or older",
+      "read_on": "2026-12-23",
+      "page_date": "Effective 5/1/2024",
+      "read_via": "saved copy in src/text/r3_ut_s23_204.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "title": "Utah Labor Commission — Wage claims and employment of minors",
+      "read_on": "2026-12-23",
+      "page_date": "2026",
+      "read_via": "saved copy in src/text/r3_ut_wc.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "UT.min_age.14",
+      "jurisdiction": "UT",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s23_204",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S204_2024050120240501.html",
+      "quote": "Minors 14 years old or older may work in a wide variety of nonhazardous occupations",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Younger kids can do a few jobs (babysitting at 12, caddying at 10). Federal law also asks for 14.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.hours.day.school_day",
+      "jurisdiction": "UT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "more than three hours in one school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The Labor Commission's web page still shows older hours (4 hours on a school day, 5 AM to 9:30 PM). The law, changed May 1, 2024, wins. With a parent's OK, casual (now-and-then) work and work the state approved in writing are left out (34-23-207).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.hours.day.any",
+      "jurisdiction": "UT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "more than eight hours in one calendar day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The Labor Commission's web page still shows older hours (4 hours on a school day, 5 AM to 9:30 PM). The law, changed May 1, 2024, wins. With a parent's OK, casual (now-and-then) work and work the state approved in writing are left out (34-23-207).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.hours.week.school_week",
+      "jurisdiction": "UT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "more than 18 hours in one school week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The Labor Commission's web page still shows older hours (4 hours on a school day, 5 AM to 9:30 PM). The law, changed May 1, 2024, wins. With a parent's OK, casual (now-and-then) work and work the state approved in writing are left out (34-23-207).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.hours.week.any",
+      "jurisdiction": "UT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "more than 40 hours in one calendar week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The Labor Commission's web page still shows older hours (4 hours on a school day, 5 AM to 9:30 PM). The law, changed May 1, 2024, wins. With a parent's OK, casual (now-and-then) work and work the state approved in writing are left out (34-23-207).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.time.school_year",
+      "jurisdiction": "UT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "before 7:00 a.m. or after 7:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The Labor Commission's web page still shows older hours (4 hours on a school day, 5 AM to 9:30 PM). The law, changed May 1, 2024, wins. With a parent's OK, casual (now-and-then) work and work the state approved in writing are left out (34-23-207).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.time.summer",
+      "jurisdiction": "UT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "beginning on June 1 and ending on Labor Day, a minor under 16 years old may work until, but not after, 9:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The Labor Commission's web page still shows older hours (4 hours on a school day, 5 AM to 9:30 PM). The law, changed May 1, 2024, wins. With a parent's OK, casual (now-and-then) work and work the state approved in writing are left out (34-23-207).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.14-15.school_hours",
+      "jurisdiction": "UT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s202",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S202_2024050120240501.html",
+      "quote": "A minor under 16 years old may not be employed or permitted to work during school hours except as authorized by the proper school authorities",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "A school can allow it. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.16-17.no_limit",
+      "jurisdiction": "UT",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "There is no limit on the number of hours 16 year olds and 17 year olds can be required to work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The hours law (34-23-202) only covers minors under 16.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.breaks.meal_30",
+      "jurisdiction": "UT",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "Employers must provide at least a 30-minute lunch within the first five hours of a minor employee’s workday.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The act leaves out 16-17s who finished school, have a school release certificate, are married, or head a household (34-23-208). The app cannot see that. The rule itself is R610-2; its page would not load, so the quote is from the Labor Commission.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.breaks.rest_10",
+      "jurisdiction": "UT",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "per_hours": 4
+      },
+      "stricter_than_federal": true,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "give minors a 10-minute break for each four hours worked, and minors cannot work more than three consecutive hours without a 10-minute break",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Shown, not tested. The act leaves out 16-17s who finished school, have a school release certificate, are married, or head a household (34-23-208). The app cannot see that. The rule itself is R610-2; its page would not load, so the quote is from the Labor Commission.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.permit.none",
+      "jurisdiction": "UT",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "Minors are not required to have a work permit for employment purposes.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "A boss can ask the school for an age certificate (34-23-209).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.hazardous.federal_list",
+      "jurisdiction": "UT",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "adopts_federal_orders": true
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_s23_103",
+      "url": "https://le.utah.gov/xcode/Title34/Chapter23/C34-23-S103_2024050120240501.html",
+      "quote": "any occupation defined as hazardous by the United States Department of Labor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "34-23-201 bans these jobs for minors unless the state allows one in writing. The app tests tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.wage.min",
+      "jurisdiction": "UT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "The minimum wage in Utah is $7.25 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same as federal. No other number for 2027 is on the state's page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.wage.first_90_days",
+      "jurisdiction": "UT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "amount_cents": 425
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "Minor employees (under 18 years of age) may be paid $4.25 per hour, as a training wage, for the first 90 days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The state page says under 18; the federal youth wage goes to under 20.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.wage.tipped",
+      "jurisdiction": "UT",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "Employees receiving tips of at least $30.00 per month may be paid a cash wage of $2.13 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same cash wage as federal. Credit $5.12 = $7.25 - $2.13, my math.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "UT.complaint.uald",
+      "jurisdiction": "UT",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Utah Labor Commission, Wage Claim Unit",
+        "phone": "801-530-6800",
+        "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ut_wc",
+      "url": "https://laborcommission.utah.gov/divisions/utah-antidiscrimination-and-labor-uald/wage-claim/",
+      "quote": "If you have a dispute over wages with your employer, you may file a wage claim with the Wage Claim Unit.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": []
+}
