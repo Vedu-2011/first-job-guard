@@ -17,7 +17,7 @@ export const en = {
     ctaPaystub: "Check a paystub",
     ctaShifts: "Check my shifts",
     trust: ["Free", "No sign-up", "Photos never saved"],
-    statText: "minors were found working for employers who broke child labor law in one year (FY2025), up from 1,393 in FY2013",
+    statText: "minors were found in jobs where the employer broke child labor law in one year (FY2025), up from 1,393 in FY2013",
     statSrc: "Source: U.S. Department of Labor, Wage and Hour Division yearly child labor chart (5,272 minors in FY2025, 1,393 in FY2013). Only cases the Department investigated",
     statLink: "See the chart",
     statCases: "cases",

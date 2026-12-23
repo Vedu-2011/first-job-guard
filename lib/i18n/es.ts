@@ -20,7 +20,7 @@ export const es: typeof en = {
     ctaPaystub: "Revisar un talón de pago",
     ctaShifts: "Revisar mis turnos",
     trust: ["Gratis", "Sin registro", "Esta app nunca guarda tu foto"],
-    statText: "menores fueron encontrados trabajando para empleadores que violaban las leyes de trabajo de menores en un año (año fiscal 2025). En 2013 eran 1,393",
+    statText: "menores fueron encontrados en empleos donde el empleador violaba las leyes de trabajo de menores en un año (año fiscal 2025). En 2013 eran 1,393",
     statSrc: "Fuente: gráfica anual de trabajo infantil del Departamento de Trabajo de EE. UU., División de Salarios y Horas (5,272 menores en el año fiscal 2025, 1,393 en 2013). Solo casos que el Departamento investigó",
     statLink: "Ver la gráfica",
     statCases: "casos",

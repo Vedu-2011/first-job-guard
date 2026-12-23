@@ -1910,7 +1910,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In New York, workers 14 to 17 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Nueva York, los trabajadores de 14 a 17 años pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Nueva York, los trabajadores de 14 a 17 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "NY.wage.min.2027",
@@ -2031,7 +2031,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Pennsylvania, workers under 18 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Pensilvania, los trabajadores menores de 18 años pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Pensilvania, los trabajadores menores de 18 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "PA.wage.min",
@@ -2195,7 +2195,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Illinois, workers under 16 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Illinois, los trabajadores menores de 16 años pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Illinois, los trabajadores menores de 16 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "IL.wage.min",
@@ -2396,7 +2396,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Ohio, workers of school age may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Ohio, los trabajadores en edad escolar pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Ohio, los trabajadores en edad escolar pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "OH.wage.min.2026",
@@ -2523,7 +2523,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Georgia, workers under 16 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Georgia, los trabajadores menores de 16 años pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Georgia, los trabajadores menores de 16 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "GA.wage.min",
@@ -2642,7 +2642,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In North Carolina, workers under 18 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Carolina del Norte, los trabajadores menores de 18 años pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Carolina del Norte, los trabajadores menores de 18 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "NC.break.none_16_plus",
@@ -2871,7 +2871,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Michigan, workers in some jobs may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Míchigan, los trabajadores en algunos trabajos pueden necesitar un permiso de trabajo para menores que da la escuela (no es un permiso de inmigración). No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Míchigan, los trabajadores en algunos trabajos pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "MI.wage.min.2026",
