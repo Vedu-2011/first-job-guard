@@ -14,10 +14,12 @@ describe("phrases that are not job duties", () => {
     ["Help drive store profitability.", "driving"],
     ["We are known for soups, salads and baked goods.", "baking"],
     ["Our cafe sells coffee and fresh baked goods.", "baking"],
+    ["Serve ice cream and baked goods.", "baking"],
     ["Engineers review crane and demolition plans.", "crane_hoist"],
     ["Engineers review crane and demolition plans.", "demolition"],
     ["Reviewing plans for cranes, hoists and demolition.", "crane_hoist"],
     ["Reviewing plans for cranes, hoists and demolition.", "demolition"],
+    ["Help with preparation of contract drawings & specifications, design calculations and estimates for process mechanical, HVAC, and plumbing systems equipment such as large valves, pumps, engines, hoists, fans, etc.", "crane_hoist"],
     ["Prepare design calculations for pumps, fans and hoists.", "crane_hoist"],
     ["Take part in the inspection of the system for construction, demolition, or alteration to comply with the code.", "demolition"],
     ["Reviews maps, plans, drawings and specifications for the construction, demolition or alteration of structures.", "demolition"],
@@ -53,6 +55,14 @@ describe("real duties close to those phrases still count", () => {
     ["Make bread, rolls, muffins, cookies, cakes, pies, pastries, bagels and other baked goods.", "baking"],
     ["You will make fresh:\nBread\nBaked goods", "baking"],
     ["Cook food including baked goods.", "baking"],
+    ["Follow design calculations for cranes and hoists.", "crane_hoist"],
+    ["Check design drawings, erect cranes and hoists.", "crane_hoist"],
+    ["Follow design drawings for construction and demolition of walls.", "demolition"],
+    ["Use design drawings for installation of hoists.", "crane_hoist"],
+    ["Work from design drawings for excavation and demolition.", "demolition"],
+    ["Review plans for the site, demolition, excavation and trenching.", "demolition"],
+    ["Duties\nServe customers\nLoad and unload baked goods from hot racks", "baking"],
+    ["Serve customers, weigh, portion and tray baked goods.", "baking"],
   ])("%j means %s", (text, task) => {
     expect(tasks(text)).toContain(task);
   });

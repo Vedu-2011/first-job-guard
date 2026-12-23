@@ -67,7 +67,7 @@ describe("when the ad plainly calls the job full-time", () => {
   test.each([
     "Cashier - Full Time - Elm Street", "Full Time Cashier", "Cashier (Full-Time)", "Food and Beverage /Full Time /On-Site", "Job type: Full-time",
     "This is a full time position that needs weekend shifts.", "We are hiring full-time team members.", "Cashier. Full-time.", "You will work full-time.",
-    "Join us in a full-time role.", "No experience needed. Full-time.", "Full-time position with health benefits", "Cashier - Full-time\nSimilar jobs\nLine cook",
+    "Join us in a full-time role.", "Seeking a full-time cashier.", "No experience needed. Full-time.", "Full-time position with health benefits", "Cashier - Full-time\nSimilar jobs\nLine cook",
   ])("yes: %s", (t) => expect(readFullTime(t)).toBe(true));
 
   test.each([
@@ -80,6 +80,8 @@ describe("when the ad plainly calls the job full-time", () => {
     "Cashier (Part/Full Time)", "Cashier (Part / Full-Time)", "Cashier, part or full-time", "Cashier, Full Time/PT", "Full-time, PT",
     "We are not hiring full-time", "You will not work full-time", "You won't be working full-time", "This is not considered a full-time position",
     "Our full-time chef will train you", "You report to a full-time manager", "Work alongside our full-time crew", "Is this a full-time job? No.",
+    "We have a full-time manager on site.", "You will assist the full-time baker each morning.", "Full-time not required.", "Cashier, Full-time/pt",
+    "Full-time or flexible hours", "Cashier\nJobs you might like\nLine cook - Full-time", "Cashier\nPeople also viewed\nLine cook - Full-time",
     "Benefits: Health insurance, full-time only", "Weekend cashier\nSimilar jobs\nLine cook - Full-time",
   ])("no: %s", (t) => expect(readFullTime(t)).toBe(false));
 });
