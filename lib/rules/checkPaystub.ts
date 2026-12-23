@@ -6,7 +6,7 @@ import { fmtHours, fmtMoney } from "./format";
 import { shiftSpan, tzForState } from "./time";
 import { agesFor, groupByWeek, toEngineShift } from "./live/adapt";
 import { engineInput } from "./live/adapt";
-import { evaluate, minWageFor, overtimeRulesFor, type EnginePay, type Hit } from "./live/engine";
+import { evaluate, minWageFor, overtimeRulesFor, wageMaybeFor, type EnginePay, type Hit } from "./live/engine";
 import { ruleFinding, stateNote } from "./live/findings";
 
 export type LineKey = "hours" | "rate" | "effective" | "overtime" | "gross" | "deduction" | "net";
@@ -41,6 +41,8 @@ const mathFinding = (id: string, verdict: Verdict, en: string, es: string, why: 
 
 const fromRule = (r: Rule, verdict: Verdict, en: string, es: string, ev: Finding["evidence"]): Finding => ruleFinding(r, verdict, en, es, ev);
 const BIG_OT_RATE = 10_000_000;
+/** Not a legal number: Arizona's new yearly rate isn't in the table, so pay within 10% above the old one is "can't tell". */
+const AZ_RAISE_MARGIN = 1.1;
 
 export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn: ShiftInput[] | undefined): PaystubResult {
   const profile = parseOrThrow(Profile, profileIn);
@@ -97,6 +99,9 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const worstWage = wageHits.filter((h) => h.severity === "may_break_rule").sort((x, y) => (y.limit ?? 0) - (x.limit ?? 0))[0]
     ?? wageHits.filter((h) => h.severity === "cant_tell").sort((x, y) => (y.limit ?? 0) - (x.limit ?? 0))[0];
   const bestMw = ages.map((a) => minWageFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
+  // A higher state minimum that may or may not cover this age (NJ, VA, MD), or a yearly raise I don't have the number for (AZ).
+  const maybeMw = ages.map((a) => wageMaybeFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
+  const raised = bestMw?.rule.id === "AZ.wage.min" && stub.period_end >= "2027-01-01";
   let payRate = stub.rate;
   if (worstWage) {
     const need = (worstWage.limit ?? 0) / 100;
@@ -113,6 +118,20 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     const f = fromRule(bestMw.rule, "cant_tell",
       `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}. A lower wage is allowed for under-20s in the first 90 days of a job, so I can't tell.`,
       `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`,
+      ev("rate", stub.rate, need));
+    lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
+  } else if (maybeMw && stub.rate < maybeMw.cents / 100) {
+    const need = maybeMw.cents / 100;
+    const f = fromRule(maybeMw.rule, "cant_tell",
+      `${fmtMoney(stub.rate)} an hour is below the state's ${fmtMoney(need)} minimum. That one may not cover everyone your age, so I can't tell.`,
+      `${fmtMoney(stub.rate)} la hora está por debajo del mínimo estatal de ${fmtMoney(need)}. Puede que ese no cubra a todos los de tu edad, así que no puedo saber.`,
+      ev("rate", stub.rate, need));
+    lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: null, verdict: "cant_tell", finding: f });
+  } else if (bestMw && raised && stub.rate * 100 < bestMw.cents * AZ_RAISE_MARGIN) {
+    const need = bestMw.cents / 100;
+    const f = fromRule(bestMw.rule, "cant_tell",
+      `${fmtMoney(stub.rate)} an hour is at or above the 2026 minimum of ${fmtMoney(need)}, but the minimum goes up every January. I can't tell the new number.`,
+      `${fmtMoney(stub.rate)} la hora está igual o arriba del mínimo de 2026 de ${fmtMoney(need)}, pero el mínimo sube cada enero. No puedo saber el número nuevo.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
   } else if (bestMw) {
@@ -227,7 +246,8 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   // ---- minimum wage from what was actually paid: the listed rate can be fine while gross ÷ hours is below the floor ----
   const rateLine = lines.find((l) => l.key === "rate");
   const paidHours = regularHours + 1.5 * otGiven;
-  if (bestMw && rateLine?.verdict === "ok" && paidHours > 0) {
+  const rateFine = rateLine?.verdict === "ok" || (!worstWage && !!bestMw && stub.rate >= bestMw.cents / 100);
+  if (bestMw && rateFine && paidHours > 0) {
     const need = bestMw.cents / 100;
     if (cents(stub.gross) + PENNY < Math.round(bestMw.cents * paidHours)) {
       const effective = Math.floor(cents(stub.gross) / paidHours) / 100;

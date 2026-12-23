@@ -1,6 +1,6 @@
 /**
  * Hybrid mode, part 2: the rule list Claude may pick from, and the exact question to ask when a
- * proposed rule can't be proven from the facts. Both come from the live rule table (jg2's 206 rules + jg1's 3 extra hazardous orders).
+ * proposed rule can't be proven from the facts. Both come from the live rule table (jg2's 371 rules + jg1's 3 extra hazardous orders).
  */
 import type { Profile } from "@/lib/schema";
 import { agesFor, ruleWords } from "@/lib/rules/live/adapt";

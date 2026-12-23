@@ -281,7 +281,7 @@ export const en = {
     federal: "Federal",
     notYet: "What I don't check yet",
     notYetList: [
-      "States other than CA, TX, FL, NY, PA, IL, OH, GA, NC and MI. There I check federal rules only and say so.",
+      "States other than CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO and WI. There I check federal rules only and say so.",
       "City and county minimum wages. I use the state rate, and a higher local rate may apply.",
       "Tip pooling, piece-rate pay, farm work and family businesses. These show as \"can't tell\".",
       "Work permits. I can only remind you that one may be needed.",
@@ -295,7 +295,7 @@ export const en = {
     limitsTitle: "Honest limits",
     limits: [
       "Federal numbers count only cases the Department of Labor investigated. The real number is higher.",
-      "The checker knows federal rules and the rules of 10 states. Every rule links to the official page I read.",
+      "The checker knows federal rules and the rules of 20 states. Every rule links to the official page I read.",
       "It never decides for you. It shows the rule and the law link, and you decide.",
     ],
     feedbackTitle: "What experts told me, and what I changed",

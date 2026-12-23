@@ -37,7 +37,7 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 ## How it works
 
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
-- **206 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI). Each one has an official source link, a short quote and the date it was read.
+- **371 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
   They come from the rules lane's files: `npm run sync:rules` copies them in.
 - **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.

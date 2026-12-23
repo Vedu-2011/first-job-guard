@@ -22,6 +22,16 @@ const JURIS_NAME: Record<string, { en: string; es: string }> = {
   GA: { en: "Georgia rule", es: "Regla de Georgia" },
   NC: { en: "North Carolina rule", es: "Regla de Carolina del Norte" },
   MI: { en: "Michigan rule", es: "Regla de Míchigan" },
+  NJ: { en: "New Jersey rule", es: "Regla de Nueva Jersey" },
+  VA: { en: "Virginia rule", es: "Regla de Virginia" },
+  WA: { en: "Washington rule", es: "Regla de Washington" },
+  AZ: { en: "Arizona rule", es: "Regla de Arizona" },
+  TN: { en: "Tennessee rule", es: "Regla de Tennessee" },
+  MA: { en: "Massachusetts rule", es: "Regla de Massachusetts" },
+  IN: { en: "Indiana rule", es: "Regla de Indiana" },
+  MD: { en: "Maryland rule", es: "Regla de Maryland" },
+  MO: { en: "Missouri rule", es: "Regla de Misuri" },
+  WI: { en: "Wisconsin rule", es: "Regla de Wisconsin" },
 };
 /** Short label for the "Read the law" chip: the official site + the date I read it. */
 export function citeFor(r: Rule): string {

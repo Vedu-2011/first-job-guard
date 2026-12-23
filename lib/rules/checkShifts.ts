@@ -6,7 +6,7 @@ import { isWeekday, shiftSpan, tzForState, type Span } from "./time";
 import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type TimeProblem } from "./sanity";
 import { fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
-import { allRulesFor, evaluateShifts, weeklyLimit, type Hit } from "./live/engine";
+import { allRulesFor, evaluateShifts, unsureLateHits, weeklyLimit, type Hit } from "./live/engine";
 import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
@@ -31,7 +31,7 @@ export interface ShiftResult {
 const JOB_START_UNKNOWN = "1900-01-01";
 const UNDER_16 = (age: number) => age < 16;
 
-/** Check a person's shifts against every rule that applies (jg2's 206 rules + jg1's 3 extra hazardous orders; see lib/rules/live/engine.ts).
+/** Check a person's shifts against every rule that applies (jg2's 371 rules + jg1's 3 extra hazardous orders; see lib/rules/live/engine.ts).
  * With `also_states` (works in two states), each state is checked and the answers are merged. */
 export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftResult {
   const profile = parseOrThrow(Profile, profileIn);
@@ -94,7 +94,7 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     let limit: number | null = null;
     for (const age of ages) {
       const input = engineInput(wk, profile, age, JOB_START_UNKNOWN);
-      hits.push(...evaluateShifts(input).hits);
+      hits.push(...evaluateShifts(input).hits, ...unsureLateHits(input));
       const l = weeklyLimit(input);
       if (l !== null) limit = limit === null ? l : Math.min(limit, l);
     }

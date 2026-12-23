@@ -403,6 +403,25 @@ export function evaluate(input: EngineInput): EngineResult {
 /** Shift-only evaluation (no stub). */
 export const evaluateShifts = (input: EngineInput): EngineResult => evaluate({ ...input, paystub: null });
 
+/**
+ * jg1 addition (job 100): late nights the table can't settle, so silence would read as "Looks OK". Kept out of evaluate(), whose hits
+ * must match jg2's fixtures. Two cases, both listed in docs/RULES-LIMITS.md:
+ *  - a rule with `most_jobs_latest` (MA and NJ at 16-17): most jobs stop earlier than restaurants, and the kind of job is unknown;
+ *  - Massachusetts under 16 in June: the state's 9 PM only starts July 1, but the shared "summer" starts June 1.
+ */
+export function unsureLateHits(input: EngineInput): Hit[] {
+  const ignore = new Set<string>();
+  return allRulesFor(input.profile.state).flatMap((r) => {
+    const c = r.check as Chk;
+    const june = r.id === "MA.under16.time.summer";
+    const soft: string | undefined = june ? "19:00" : c.most_jobs_latest;
+    if (!soft) return [];
+    return evalShiftRules(input, [{ ...r, check: { ...r.check, latest: soft } }], ignore)
+      .filter((h) => h.kind === "time_window" && (h.actual ?? 0) > mins(soft) && (h.actual ?? 0) <= mins(c.latest) && (!june || h.date?.slice(5, 7) === "06"))
+      .map((h) => ({ ...h, rule: r, severity: C }));
+  });
+}
+
 /** The smallest weekly-hours limit that applies to this week's shifts, or null if no weekly limit applies. */
 export function weeklyLimit(input: EngineInput): number | null {
   const p = input.profile;
@@ -429,11 +448,28 @@ export function minWageFor(state: string, age: number, date: string): { rule: Ru
   let best: { rule: Rule; cents: number } | null = null;
   for (const r of allRulesFor(state)) {
     const c = r.check as Chk;
-    if (c.type !== "min_wage" || !r.ages.includes(age) || c.by_region) continue;
+    if (!r.ages.includes(age) || c.by_region) continue;
+    // A youth rate set as a share of the state minimum (MI, MD, WA) has one amount per year.
+    const cents: number | undefined = c.type === "min_wage" ? c.amount_cents
+      : c.type === "youth_min_wage" && "percent_of_general" in c ? c[`amount_${date.slice(0, 4)}_cents`] : undefined;
+    if (cents === undefined) continue;
     if ((c.effective && date < c.effective) || (c.until && date > c.until)) continue;
-    if (!best || c.amount_cents > best.cents) best = { rule: r, cents: c.amount_cents };
+    if (!best || cents > best.cents) best = { rule: r, cents };
   }
   return best;
+}
+
+/**
+ * jg1 addition (job 100): the state's minimum for older workers when no state wage rule covers this age (NJ and VA under 18, MD under 16).
+ * The state rate may or may not cover the person, so pay between the federal and the state number is "can't tell", never "OK".
+ */
+export function wageMaybeFor(state: string, age: number, date: string): { rule: Rule; cents: number } | null {
+  if (!isStateCode(state)) return null;
+  const covered = loadRuleFile(state).rules.some((r) => ["min_wage", "youth_min_wage"].includes((r.check as Chk).type) && r.ages.includes(age));
+  const older = covered ? null : minWageFor(state, 18, date);
+  if (!older || older.rule.id.startsWith("US.")) return null;
+  const why = loadRuleFile(state).rules.find((r) => r.id.includes(".wage.under18") && (r.check as Chk).type === "info" && r.ages.includes(age));
+  return { rule: why ?? older.rule, cents: older.cents };
 }
 
 /** Overtime rules (weekly, and daily at 1.5x) that apply to this age. */

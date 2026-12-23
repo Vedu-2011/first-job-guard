@@ -7,7 +7,7 @@ import { citeFor, ruleWords, sevToVerdict } from "./adapt";
 import type { Hit } from "./engine";
 
 
-/** A finding about a pseudo-rule (not one of jg2's 206 or the 3 extra hazardous orders): the app's own note, with a real link. */
+/** A finding about a pseudo-rule (not one of jg2's 371 or the 3 extra hazardous orders): the app's own note, with a real link. */
 export function noteFinding(id: string, verdict: Verdict, en: string, es: string, why: string, whyEs: string, evidence: Finding["evidence"], url = FEDERAL_PAGE): Finding {
   return { rule_id: id, verdict, plain_words: en, plain_words_es: es, why, why_es: whyEs, cite: "My check", source_url: url, evidence };
 }
@@ -99,6 +99,13 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
     if (late) {
       const a = h.actual as number;
       const l = h.limit as number;
+      if (v === "cant_tell") {
+        // Only unsureLateHits gets here: the earlier limit may be the one that counts.
+        return ruleFinding(r, v,
+          `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
+          `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
+          ev("shift", { actual: a, limit: l }));
+      }
       return ruleFinding(r, v,
         `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
         `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,

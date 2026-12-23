@@ -283,7 +283,7 @@ export const es: typeof en = {
     federal: "Federal",
     notYet: "Lo que todavía no reviso",
     notYetList: [
-      "Estados que no sean CA, TX, FL, NY, PA, IL, OH, GA, NC y MI. Ahí reviso solo las reglas federales y lo digo.",
+      "Estados que no sean CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO y WI. Ahí reviso solo las reglas federales y lo digo.",
       "Salarios mínimos de ciudad o condado. Uso el del estado; puede que aplique uno local más alto.",
       "Reparto de propinas, pago por pieza, trabajo de campo y negocios familiares. Salen como \"no puedo saber\".",
       "Permisos de trabajo. Solo puedo recordarte que puede hacer falta uno.",
@@ -297,7 +297,7 @@ export const es: typeof en = {
     limitsTitle: "Límites honestos",
     limits: [
       "Los números federales solo cuentan casos que investigó el Departamento de Trabajo. El número real es mayor.",
-      "El revisor conoce las reglas federales y las de 10 estados. Cada regla enlaza a la página oficial que leí.",
+      "El revisor conoce las reglas federales y las de 20 estados. Cada regla enlaza a la página oficial que leí.",
       "Nunca decide por ti. Muestra la regla y el enlace a la ley, y tú decides.",
     ],
     feedbackTitle: "Lo que me dijeron los expertos y lo que cambié",
