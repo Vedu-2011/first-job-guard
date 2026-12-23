@@ -35,7 +35,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
           <Link href={href(lang, "/shifts")} aria-current={cur("/shifts")}>{d.nav.shifts}</Link>
           <Link href={href(lang, "/paystub")} aria-current={cur("/paystub")}>{d.nav.paystub}</Link>
           <Link href={href(lang, "/near-me")} aria-current={cur("/near-me")}>{d.nav.near}</Link>
-          <Link href={href(lang, "/method")} aria-current={cur("/method")}>{d.nav.how}</Link>
+          <Link href={href(lang, "/story")} aria-current={cur("/story")}>{d.nav.storyShort}</Link>
         </nav>
           <a className="pill" href={otherLangPath(lang, href(lang, path))} hrefLang={lang === "en" ? "es" : "en"} lang={lang === "en" ? "es" : "en"}>
             {d.langPill}
@@ -50,6 +50,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
         <div className="wrap-wide">
           <p>{d.disclaimer} {d.footer}</p>
           <nav aria-label="Footer">
+            <Link href={href(lang, "/story")}>{d.nav.story}</Link>
             <Link href={href(lang, "/method")}>{d.nav.how}</Link>
             <Link href={href(lang, "/research")}>{d.nav.research}</Link>
             <Link href={href(lang, "/about")}>{d.nav.about}</Link>
@@ -63,7 +64,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
         {tabs.map(([k, p, label, icon]) => (
           <Link key={k} href={href(lang, p)} aria-current={tab === k ? "page" : undefined}>
             {icon}
-            {label}
+            <span>{label}{k === "more" && <span className="sr-only"> {d.nav.morePages}</span>}</span>
           </Link>
         ))}
       </nav>

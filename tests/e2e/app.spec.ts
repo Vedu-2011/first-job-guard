@@ -263,7 +263,7 @@ for (const [path, why] of [["/about", en.about.why], ["/es/about", es.about.why]
 test("home flagship: app clips link to the real pages, nothing overflows sideways, and the page passes axe after scrolling", async ({ page }) => {
   await page.goto("/");
   const reel = page.locator("[data-reel]");
-  await expect(reel.getByRole("link")).toHaveCount(5);
+  await expect(reel.getByRole("link")).toHaveCount(6);
   await expect(reel.getByRole("link", { name: /Paystub/ })).toHaveAttribute("href", "/paystub");
   await expect(page.locator(".fx-tile video")).toHaveAttribute("poster", "/clips/check.jpg");
   const height = await page.evaluate(() => document.documentElement.scrollHeight);

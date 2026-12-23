@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const BASE = process.argv[2] ?? "http://localhost:3116";
+const BASE = process.argv[2] ?? "http://localhost:3070";
 const OUT = "public/clips";
 const FPS = 24;
 const CRF = "29";
@@ -19,6 +19,7 @@ const CLIPS = [
   { name: "check", path: "/shifts", view: [390, 260], out: 600, stops: [["top"], [".shift", 1], [".shift .finding", 1], [".shift", 3]] },
   { name: "shifts", path: "/shifts", view: [400, 500], out: 480, stops: [["top"], [".shift", 1], [".shift", 3]] },
   { name: "paystub", path: "/paystub", view: [400, 500], out: 480, stops: [["top"], [".tbl-pay", 0], [".finding", 0]] },
+  { name: "story", path: "/story", view: [400, 500], out: 480, click: "See a sample story", stops: [["top"], ["#story-results", 0], [".finding", 1]] },
   { name: "act", path: "/act", view: [400, 500], out: 480, stops: [["top"], [".draft", 0], [".you-send", 0]] },
   { name: "near", path: "/near-me", view: [400, 500], out: 480, zip: "94601", stops: [["top"], [".stat", 0], [".bars", 0]] },
   { name: "es", path: "/es/shifts", view: [400, 500], out: 480, stops: [["top"], [".shift", 1], [".shift", 3]] },
@@ -39,8 +40,11 @@ async function loadSample(page) {
   await page.getByRole("button", { name: /Try Maya's sample paystub/ }).first().click({ timeout: 3000 }).catch(() => {});
 }
 
+// Optional: only some clips, e.g. `node scripts/record-clips.mjs http://localhost:3070 story,paystub`
+const only = process.argv[3]?.split(",");
+
 const browser = await chromium.launch();
-for (const clip of CLIPS) {
+for (const clip of CLIPS.filter((c) => !only || only.includes(c.name))) {
   const [width, height] = clip.view;
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, serviceWorkers: "block", reducedMotion: "reduce" });
   const page = await ctx.newPage();
@@ -51,6 +55,7 @@ for (const clip of CLIPS) {
     await page.getByLabel(/California ZIP code/).fill(clip.zip);
     await page.getByText(new RegExp(`ZIP ${clip.zip} is in`)).waitFor();
   }
+  if (clip.click) await page.getByRole("button", { name: clip.click }).click();
   await page.addStyleTag({ content: CLEAN_CSS });
   await page.evaluate(() => document.fonts.ready);
   const ys = await page.evaluate(({ stops, gap }) => {

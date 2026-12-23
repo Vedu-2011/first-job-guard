@@ -23,6 +23,7 @@ function reelTiles(lang: Lang): [string, string][] {
   return [
     ["shifts", href(lang, "/shifts")],
     ["paystub", href(lang, "/paystub")],
+    ["story", href(lang, "/story")],
     ["act", href(lang, "/act")],
     ["near", href(lang, "/near-me")],
     [lang === "en" ? "es" : "check", otherLangPath(lang, href(lang, "/"))],
@@ -157,6 +158,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             </p>
           </div>
           <div className="fx-close-notes">
+            <p><b>{d.home.noSchedule}</b> <Link className="text-link" href={href(lang, "/story")}>{d.nav.story}</Link></p>
             <p><b>{d.home.parents}</b> {d.home.parentsText} <Link className="text-link" href={href(lang, "/method")}>{d.nav.how}</Link></p>
             <p>{d.home.adults}</p>
           </div>

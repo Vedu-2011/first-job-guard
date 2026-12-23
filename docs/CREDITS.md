@@ -34,7 +34,7 @@ built in code from simple shapes in `components/three/ClockScene.tsx`; its still
 Its studio lighting uses drei's `Environment`, `Lightformer` and `ContactShadows`. CustomEase (GSAP) makes the three house eases.
 
 ## Videos on the home page
-The short clips in `public/clips/` are my own screen recordings of this app checking Maya's made-up sample week. They are
+The short clips in `public/clips/` are my own screen recordings of this app showing Maya's made-up week and story, plus the public labor data page. They are
 recorded frame by frame with Playwright (`scripts/record-clips.mjs`) and encoded with ffmpeg (LGPL/GPL tool, not shipped).
 No outside footage, images or music. The reference site I studied for motion ideas (juanmora.co) was inspiration only:
 none of its code, images, videos, fonts or text is used.
