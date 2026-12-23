@@ -129,7 +129,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               const crossLang = i === tiles.length - 1;
               const inner = (
                 <>
-                  <span className="fx-card-media tilt" data-tilt><ClipTile name={clip} /></span>
+                  <span className="fx-card-media tilt" data-tilt><ClipTile name={clip} later /></span>
                   <span className="fx-card-t" lang={crossLang ? otherLang : undefined}>{name}</span>
                   <span className="fx-card-s">{text}</span>
                 </>
