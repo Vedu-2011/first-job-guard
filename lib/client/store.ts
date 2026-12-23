@@ -84,6 +84,12 @@ export function removeShift(id: string) {
   saveShifts(read<ShiftInput[]>("shifts", EMPTY).filter((s) => s.id !== id));
 }
 
+/** True when this device holds something the person entered themselves, so a sample must ask before replacing it. */
+export function hasOwnData() {
+  if (read("sample", false)) return false;
+  return Boolean(read<unknown>("profile", null) || read<unknown>("paystub", null) || read<ShiftInput[]>("shifts", EMPTY).length);
+}
+
 /** Loads Maya (made-up 15-year-old) so anyone can see the app work. */
 export function loadSample() {
   write("profile", MAYA_PROFILE);

@@ -420,6 +420,46 @@ test("home, first screen: the small clock picture is preloaded, and the animatio
   await expect(page.getByText(/may break/i).first()).toBeVisible();
 });
 
+for (const [path, copy] of [["/", en], ["/es", es]] as const) {
+  test(`${path} first screen: headline, one sentence, both buttons and the clock show without scrolling, and the sample gives a result in 10 s`, async ({ page }) => {
+    await page.goto(path);
+    const hero = page.locator(".fx-hero");
+    const sample = hero.getByRole("button", { name: copy.home.tryMaya });
+    const parts = [hero.locator(".fx-claim-show"), hero.getByText(copy.home.sub), hero.getByRole("link", { name: copy.home.ctaShifts }), sample, hero.locator(".clock-slot")];
+    await page.waitForFunction(() => !document.documentElement.classList.contains("mw")); // the wide-screen intro is over
+    for (const part of parts) {
+      await expect(part).toBeVisible();
+      // whole thing on screen, above the phone tab bar
+      expect(await part.evaluate((el) => {
+        const r = el.getBoundingClientRect(), tabs = document.querySelector(".tabs")?.getBoundingClientRect();
+        return r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= (tabs?.height ? tabs.top : innerHeight);
+      }), `${part} is fully on the first screen`).toBe(true);
+    }
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const tapped = Date.now();
+    await sample.click();
+    await expect(page.getByRole("heading", { name: copy.shifts.mayaTitle })).toBeVisible();
+    await expect(page.getByText(copy.verdict.may_break).first()).toBeVisible();
+    expect(Date.now() - tapped).toBeLessThan(10_000);
+  });
+}
+
+test("the first-screen sample asks before it replaces shifts the person saved", async ({ page }) => {
+  await page.goto("/");
+  const mine = JSON.stringify([{ id: "mine", date: "2027-01-12", start: "16:00", end: "18:00", break_min: 0 }]);
+  await page.evaluate((s) => localStorage.setItem("fjg.shifts", s), mine);
+  const sample = page.locator(".fx-hero").getByRole("button", { name: en.home.tryMaya });
+  const asked: string[] = [];
+  page.once("dialog", (d) => { asked.push(d.message()); return d.dismiss(); });
+  await sample.click();
+  await expect.poll(() => asked).toEqual([en.home.sampleReplaces]);
+  expect(await page.evaluate(() => localStorage.getItem("fjg.shifts"))).toBe(mine);
+  await expect(page).toHaveURL(/\/$/);
+  page.once("dialog", (d) => d.accept());
+  await sample.click();
+  await expect(page.getByRole("heading", { name: en.shifts.mayaTitle })).toBeVisible();
+});
+
 test("method: the state picker shows one state's rules, and every place again", async ({ page }) => {
   await page.goto("/method");
   const rows = page.locator(".tbl-rules tbody tr:visible");

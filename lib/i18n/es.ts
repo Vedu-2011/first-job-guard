@@ -16,7 +16,7 @@ export const es: typeof en = {
     kicker: "Para jóvenes con su primer trabajo",
     claimA: "Tu jefe también ",
     claimB: "tiene reglas.",
-    sub: "Toma una foto de tu horario o talón de pago. En 30 segundos verás si tus horas y tu pago siguen las reglas para tu edad.",
+    sub: "Para adolescentes en su primer trabajo: escribe tu horario o tómale una foto y mira qué turnos pueden romper las reglas para tu edad.",
     ctaPaystub: "Revisar un talón de pago",
     ctaShifts: "Revisar mis turnos",
     trust: ["Gratis", "Sin registro", "Esta app nunca guarda tu foto"],
@@ -28,6 +28,7 @@ export const es: typeof en = {
     realWeek: "Míralo en una semana real.",
     realWeekText: "Maya tiene 15 años y trabaja en la caja de una hamburguesería. Su gerente publicó la próxima semana. Este es un turno:",
     tryMaya: "Ver la semana de ejemplo de Maya",
+    sampleReplaces: "La semana inventada de Maya reemplazará los turnos, el talón y los datos que guardaste en este dispositivo. ¿Continuar?",
     steps: [
       ["Toma una foto o escríbelo.", "Tu horario o tu talón de pago."],
       ["Revisa cada regla para tu edad.", "Horas, hora de entrada y salida, pago. Cada regla enlaza a la página oficial."],
