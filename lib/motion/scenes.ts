@@ -4,11 +4,11 @@ import { SplitText } from "gsap/SplitText";
 import { resetClockState, clockState } from "./clockState";
 import { CLOCK_READY_EVENT, EASE, setupGsap } from "./gsap";
 
-/** Word fills only change -webkit-text-fill-color. `color` stays full contrast, so axe and screen readers always
- *  see the real color. */
+/** Word fills only change -webkit-text-fill-color. axe reads the fill color, so even the "not yet filled" color
+ *  keeps 3:1 (large text) on its background. */
 const FILL = {
-  dark: { dim: "rgb(251 250 244 / 0.3)", lit: "rgb(251 250 244 / 1)" }, // light words on a dark scene
-  light: { dim: "rgb(21 19 15 / 0.16)", lit: "rgb(21 19 15 / 1)" }, // ink words on a light scene
+  dark: { dim: "rgb(251 250 244 / 0.42)", lit: "rgb(251 250 244 / 1)" }, // light words on a dark scene
+  light: { dim: "rgb(21 19 15 / 0.5)", lit: "rgb(21 19 15 / 1)" }, // ink words on a light scene (0.5 keeps 3:1 on --page: axe reads the fill color)
 } as const;
 
 /** The pinned scene's script, in timeline seconds (the scroll scrubs through it). */
