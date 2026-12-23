@@ -18,7 +18,7 @@ Everything the app uses that I didn't write. Not endorsed by the U.S. Department
 | Child Labor chart data (FY2013–FY2025) | U.S. DOL Wage and Hour Division | https://www.dol.gov/agencies/whd/data/charts/child-labor | headline stats |
 | ZCTA → county relationship file and county codes (2020) | U.S. Census Bureau | https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/ | county names |
 
-| State child-labor and wage rules (368 rules with source links, read Dec 19, 20 and 23, 2026) | Official state labor departments and U.S. DOL, collected by my rules lane | each rule's own link in the app | every verdict |
+| State child-labor and wage rules (943 rules with source links, read Dec 19, 20 and 23, 2026) | Official state labor departments and U.S. DOL, collected by my rules lane | each rule's own link in the app | every verdict |
 
 Full data notes: `~/Hackathons/_data/cosmo/data/CREDITS.md` and `DATA.md` (lane jg3).
 

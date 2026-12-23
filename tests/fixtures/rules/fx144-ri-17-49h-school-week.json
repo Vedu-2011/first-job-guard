@@ -1,0 +1,133 @@
+{
+ "id": "fx144-ri-17-49h-school-week",
+ "title": "RI 17 y/o works 9 h on five days and 4 h on Sunday in a school week",
+ "rationale": "45 + 4 = 49 hours, over 48. Each day is at 9 or less.",
+ "profile": {
+  "age": 17,
+  "state": "RI",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-01-04": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-05": {
+   "weekday": "Tue",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-06": {
+   "weekday": "Wed",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-07": {
+   "weekday": "Thu",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-08": {
+   "weekday": "Fri",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-09": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-10": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-11": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-01-04",
+   "start": "14:00",
+   "end": "23:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-05",
+   "start": "14:00",
+   "end": "23:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-06",
+   "start": "14:00",
+   "end": "23:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-07",
+   "start": "14:00",
+   "end": "23:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-08",
+   "start": "14:00",
+   "end": "23:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-10",
+   "start": "12:00",
+   "end": "16:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  }
+ ],
+ "paystub": null,
+ "expected": [
+  {
+   "rule_id": "RI.16-17.hours.week",
+   "severity": "may_break_rule",
+   "date": null
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

@@ -1,0 +1,103 @@
+{
+ "id": "fx299-sc-15-9h-summer",
+ "title": "SC 15 y/o works 9 h on a summer Wednesday",
+ "rationale": "South Carolina and federal: 8 hours on a day with no school.",
+ "profile": {
+  "age": 15,
+  "state": "SC",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-06-14": {
+   "weekday": "Mon",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-15": {
+   "weekday": "Tue",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-16": {
+   "weekday": "Wed",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-17": {
+   "weekday": "Thu",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-18": {
+   "weekday": "Fri",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-19": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-20": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-06-21": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-06-16",
+   "start": "10:00",
+   "end": "19:00",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  }
+ ],
+ "paystub": null,
+ "expected": [
+  {
+   "rule_id": "SC.14-15.hours.day.non_school_day",
+   "severity": "may_break_rule",
+   "date": "2027-06-16"
+  },
+  {
+   "rule_id": "US.14-15.hours.day.non_school_day",
+   "severity": "may_break_rule",
+   "date": "2027-06-16"
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

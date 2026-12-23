@@ -1,0 +1,552 @@
+{
+  "jurisdiction": "AK",
+  "name": "Alaska",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 19,
+  "sources": [
+    {
+      "id": "ak_p100",
+      "url": "https://labor.alaska.gov/lss/forms/Pam100.pdf",
+      "title": "Alaska Department of Labor — Employment Practices and Working Conditions, Pamphlet 100 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "October 2025",
+      "read_via": "saved copy in src/text/r3_ak_p100.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "title": "Alaska Department of Labor — Employment of Children, Statutes and Regulations, Pamphlet 200 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "October 2026",
+      "read_via": "saved copy in src/text/r3_ak_p200.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ak_rest",
+      "url": "https://labor.alaska.gov/lss/forms/Restaurant-Industry.pdf?q=020526",
+      "title": "Alaska Department of Labor — letter to restaurant employers (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "February 5, 2026",
+      "read_via": "saved copy in src/text/r3_ak_rest.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ak_sum",
+      "url": "https://labor.alaska.gov/lss/forms/child-labor-law-summary.pdf",
+      "title": "Alaska Department of Labor — Child Labor Law summary (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Rev 3/2026",
+      "read_via": "saved copy in src/text/r3_ak_sum.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ak_wh",
+      "url": "https://labor.alaska.gov/lss/whfaq.htm",
+      "title": "Alaska Department of Labor — Wage and Hour FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "November 2, 2026",
+      "read_via": "saved copy in src/text/r3_ak_wh.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "AK.min_age.14",
+      "jurisdiction": "AK",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "A minor under 14 years of age may not be employed or allowed to work in an occupation outside school hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. AS 23.10.335; the sentence goes on with exceptions: babysitting and home work, newspapers, some cannery work.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.14-15.hours.school_plus_work",
+      "jurisdiction": "AK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 9,
+        "day_type": "school_day",
+        "max_work_plus_school_hours": 9
+      },
+      "stricter_than_federal": null,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "for more than a combined total of nine hours school attendance and employment in one day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.340. With a 6-hour school day that leaves 3 hours, the same as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.14-15.hours.week.school_week",
+      "jurisdiction": "AK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 23,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "Employment outside school hours may not exceed 23 hours in one week, domestic work and babysitting excepted.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.340. Looser than federal (18). The statute does not say 'school week'; the state's 2026 summary uses 23 when school is in session and 40 in vacations, so that is how it is tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.14-15.hours.week.non_school_week",
+      "jurisdiction": "AK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ak_sum",
+      "url": "https://labor.alaska.gov/lss/forms/child-labor-law-summary.pdf",
+      "quote": "Work hours will be limited to 40 hours per week between the hours of 5 a.m. and 9 p.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Under the heading 'During school vacations'.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.14-15.time",
+      "jurisdiction": "AK",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "the minor's work may be performed only between 5 a.m. and 9 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Looser than federal most of the year (7 AM to 7 PM). AS 23.10.340.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.under18.days.week",
+      "jurisdiction": "AK",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_sum",
+      "url": "https://labor.alaska.gov/lss/forms/child-labor-law-summary.pdf",
+      "quote": "NO MINOR UNDER 18 MAY WORK MORE THAN 6 DAYS IN ANY WORK WEEK",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit. AS 23.10.350(a)(1). The commissioner can give a written exemption at 16-17, which the app cannot see.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.16-17.no_hours_limit",
+      "jurisdiction": "AK",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ak_rest",
+      "url": "https://labor.alaska.gov/lss/forms/Restaurant-Industry.pdf?q=020526",
+      "quote": "There are no hourly restrictions for minors ages 16-17.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The 6-day limit and the meal break still count at 16-17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.under18.meal.30_after_5h",
+      "jurisdiction": "AK",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "works for five consecutive hours without a break is entitled to a break of at least 30 minutes before continuing to work",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.350(c). A shift scheduled for 6 hours or more in a row also needs it, after the first hour and a half and before the last hour. Boss and worker can change it 'on occasion by mutual agreement', and a union contract can change it: the app cannot see that. Not for family businesses or fishing.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.18.break.none",
+      "jurisdiction": "AK",
+      "category": "breaks",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ak_wh",
+      "url": "https://labor.alaska.gov/lss/whfaq.htm",
+      "quote": "Employers are not required to give breaks for employees 18 and over.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.permit.under17",
+      "jurisdiction": "AK",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "14_to_17",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_sum",
+      "url": "https://labor.alaska.gov/lss/forms/child-labor-law-summary.pdf",
+      "quote": "All minors 16 and under must have a work permit on file with the Department.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.332. At 17 a permit is needed only if the employer is licensed to sell alcohol. The boss may instead have the job approved in advance and file a parent's consent.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.under18.hazardous",
+      "jurisdiction": "AK",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "driving",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches",
+          "door_to_door_or_street_selling"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "in an occupation dangerous to life or limb or injurious to the health of the minor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.350(a)(3); the list is in 8 AAC 05.050-05.265. Close to the federal list, plus door-to-door selling, blood exposure and electrical work over 220 volts. Driving: a narrow daylight exception at 17 (8 AAC 05.060(b)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.16-17.banned.door_to_door",
+      "jurisdiction": "AK",
+      "category": "banned_task",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "door_to_door_or_street_selling"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "from house to house are dangerous and prohibited to minors",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "8 AAC 05.265: canvassing, peddling, door-to-door contributions or outside sales 'from house to house'. Federal allows it at 16-17. Selling on the street, not house to house, may not be covered.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.under16.hazardous",
+      "jurisdiction": "AK",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "driving",
+          "public_messenger",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "food_slicer_mixer",
+          "freezer_meat_prep",
+          "loading_unloading_vehicles",
+          "transport_warehouse_utilities_construction"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "Employment of minors 14 and 15 years of age is prohibited in the following occupations",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "8 AAC 05.010, much like the federal list. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.under16.alcohol_places",
+      "jurisdiction": "AK",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_sum",
+      "url": "https://labor.alaska.gov/lss/forms/child-labor-law-summary.pdf",
+      "quote": "Minors under 16 years of age are prohibited from working at licensed establishments.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Licensed to sell alcohol. The app cannot see the license.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.wage.min.2026_27",
+      "jurisdiction": "AK",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1400,
+        "per": "hour",
+        "effective": "2026-07-01",
+        "until": "2027-06-30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_p100",
+      "url": "https://labor.alaska.gov/lss/forms/Pam100.pdf",
+      "quote": "July 1, 2026, the minimum wage shall be $14.00 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.065(a)(2). Rule for 18 only: under 18 it depends on weekly hours (see the under-18 rule). The state FAQ page (Nov 2026) still shows the old $13.00.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.wage.min.2027_07",
+      "jurisdiction": "AK",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "effective": "2027-07-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_p100",
+      "url": "https://labor.alaska.gov/lss/forms/Pam100.pdf",
+      "quote": "July 1, 2027, the minimum wage shall be $15.00 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.065(a)(3). From January 1, 2028 the number moves with prices.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.wage.under18",
+      "jurisdiction": "AK",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ak_p100",
+      "url": "https://labor.alaska.gov/lss/forms/Pam100.pdf",
+      "quote": "an individual under 18 years of age employed on a part-time basis not more than 30 hours in a week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.055(a)(11): left out of the state minimum wage. 8 AAC 05.040(g): then the federal minimum is the floor. Under 18 with more than 30 hours a week, the state minimum counts, but the app only checks the federal one.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.wage.tipped.full_min",
+      "jurisdiction": "AK",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "ak_p100",
+      "url": "https://labor.alaska.gov/lss/forms/Pam100.pdf",
+      "quote": "An employer may not apply tips or gratuities bestowed upon employees as a credit toward payment of the minimum hourly wage required by this section.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "AS 23.10.065(a). For 18; under 18 it depends on weekly hours, like the state minimum.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AK.complaint.wage_hour",
+      "jurisdiction": "AK",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Alaska Department of Labor, Wage and Hour",
+        "phone": "907-269-4900",
+        "url": "https://labor.alaska.gov/lss/whhome.htm"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ak_p200",
+      "url": "https://labor.alaska.gov/lss/forms/pam200.pdf?q=111726",
+      "quote": "Phone: (907) 269-4900",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Takes wage claims and child labor questions. Offices in Anchorage, Juneau and Fairbanks.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "AK",
+      "topic": "daily overtime",
+      "status": "cant_tell",
+      "why": "Alaska overtime also starts after 8 hours in one day for many workers, with exceptions (small employers, under 18 at 30 hours a week or less). The app checks weekly overtime only.",
+      "pointer_url": "https://labor.alaska.gov/lss/whfaq.htm"
+    }
+  ]
+}

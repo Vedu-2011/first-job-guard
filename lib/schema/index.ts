@@ -175,7 +175,7 @@ export const VERDICTS = ["ok", "may_break", "cant_tell"] as const;
 export const Verdict = z.enum(VERDICTS);
 export type Verdict = z.infer<typeof Verdict>;
 
-export const EVIDENCE_KINDS = ["daily_hours", "work_plus_school", "weekly_hours", "days_week", "time_window", "school_hours", "task", "meal", "pay", "overtime"] as const;
+export const EVIDENCE_KINDS = ["daily_hours", "work_plus_school", "weekly_hours", "days_week", "time_window", "school_hours", "task", "meal", "rest", "pay", "overtime"] as const;
 export const Evidence = z.object({
   scope: z.enum(["shift", "day", "week", "profile", "paystub"]),
   /** Which kind of fact `actual` / `limit` are (used to word the message drafts). */

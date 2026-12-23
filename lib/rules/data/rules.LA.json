@@ -1,0 +1,652 @@
+{
+  "jurisdiction": "LA",
+  "name": "Louisiana",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 21,
+  "sources": [
+    {
+      "id": "la_fn",
+      "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1458764",
+      "title": "Louisiana Legislative Fiscal Office — Fiscal note on HB 733, state minimum wage (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "April 2, 2026",
+      "read_via": "saved copy in src/text/r3_la_fn.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_poster",
+      "url": "https://www.laworks.net/Downloads/Posters/PRPosters/Minor_Labor_Law.pdf",
+      "title": "Louisiana Works — Minor Labor Law placard (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Rev. 9/16/26",
+      "read_via": "saved copy in src/text/r3_la_poster.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s161",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83619",
+      "title": "La. R.S. 23:161 — Minors; prohibited employments",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_s161.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s162",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83629",
+      "title": "La. R.S. 23:162 — Minors under fourteen",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_s162.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s163",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83640",
+      "title": "La. R.S. 23:163 — Minors under sixteen; prohibited employments",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_s163.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s166",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83659",
+      "title": "La. R.S. 23:166 — Minors fourteen and fifteen; employments permitted",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_s166.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s211",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83832",
+      "title": "La. R.S. 23:211 — Minors; maximum hours in general",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_x32.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s213",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83835",
+      "title": "La. R.S. 23:213 — Minors under sixteen; recreation or meal period",
+      "read_on": "2026-12-23",
+      "page_date": "Amended by Acts 2024, No. 603",
+      "read_via": "saved copy in src/text/r3_la_s213.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s214",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83836",
+      "title": "La. R.S. 23:214 — Minors under sixteen; maximum hours when school in session",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_s214.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "title": "La. R.S. 23:215 — Minors; prohibited hours; maximum work week",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_la_s215.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "la_viol",
+      "url": "https://www.laworks.net/ViolationMenu.asp",
+      "title": "Louisiana Works — Report Louisiana labor law violations",
+      "read_on": "2026-12-23",
+      "page_date": "May 6, 2026",
+      "read_via": "saved copy in src/text/r3_la_viol.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "LA.min_age.14",
+      "jurisdiction": "LA",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s162",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83629",
+      "quote": "no minor under the age of fourteen years shall be employed, permitted, or suffered to work in any gainful occupation at any time",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Ages 12-13 only in a parent's own business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.hours.day.school_day",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s214",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83836",
+      "quote": "work more than three hours each day on any day when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.hours.day.any",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s211",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83832",
+      "quote": "suffered to work in any gainful occupation more than eight hours in any one day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same as federal on a day with no school.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.hours.week.school_week",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s214",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83836",
+      "quote": "nor more than eighteen hours in any week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.hours.week.any",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "more than forty hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.days.6",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_s211",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83832",
+      "quote": "nor more than six consecutive days in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.time.school_year",
+      "jurisdiction": "LA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "7:00 p.m. and 7:00 a.m.; except from June first through Labor Day at which time the permissible hours are extended to 9:00",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.time.summer",
+      "jurisdiction": "LA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "7:00 p.m. and 7:00 a.m.; except from June first through Labor Day at which time the permissible hours are extended to 9:00",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.outside_school",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_s166",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83659",
+      "quote": "only after school hours and during nonschool days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.16-17.no_hours_cap",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_poster",
+      "url": "https://www.laworks.net/Downloads/Posters/PRPosters/Minor_Labor_Law.pdf",
+      "quote": "There are no time standards for minors 16 and 17 years of age regarding the numbers of hours worked per day or per week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.16.time.night",
+      "jurisdiction": "LA",
+      "category": "time_window",
+      "ages": [
+        16
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "between the hours of 11:00 p.m. and 5:00 a.m. prior to the start of any school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.16.time.morning",
+      "jurisdiction": "LA",
+      "category": "time_window",
+      "ages": [
+        16
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "between the hours of 11:00 p.m. and 5:00 a.m. prior to the start of any school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.17.time.night",
+      "jurisdiction": "LA",
+      "category": "time_window",
+      "ages": [
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "between the hours of 12:00 a.m. and 5:00 a.m. prior to the start of any school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.17.time.morning",
+      "jurisdiction": "LA",
+      "category": "time_window",
+      "ages": [
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_s215",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83837",
+      "quote": "between the hours of 12:00 a.m. and 5:00 a.m. prior to the start of any school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Does not apply to a teen who already graduated or passed the GED. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.16-17.eight_hours_rest",
+      "jurisdiction": "LA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "hours_between_shifts": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_poster",
+      "url": "https://www.laworks.net/Downloads/Posters/PRPosters/Minor_Labor_Law.pdf",
+      "quote": "minors shall receive an eight hour rest break at the end of each work day, before the commencement of the next day of work",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Shown as a reminder, not tested. It is on the state's Sept 2026 placard; I did not find it in the statute sections I opened.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.14-15.meal.30_in_5h",
+      "jurisdiction": "LA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5.17,
+        "minutes": 20
+      },
+      "stricter_than_federal": true,
+      "source_id": "la_s213",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83835",
+      "quote": "work for any five-hour period without one interval of at least thirty minutes within such period for meals",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The law asks for 30 minutes in each 5 hours, but says up to 10 minutes late (5 h 10 min) or a break of at least 20 minutes is not a violation. The check uses those looser numbers (5.17 h, 20 min) so it never flags a break the law forgives.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.under18.permit",
+      "jurisdiction": "LA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "la_poster",
+      "url": "https://www.laworks.net/Downloads/Posters/PRPosters/Minor_Labor_Law.pdf",
+      "quote": "under the age of 18 years shall be employed until the employer has procured and has on file an employment certificate for such minor.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. Since May 11, 2026 (Act 61) schools no longer issue it: the form is signed by a parent and goes to the employer.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.under16.hazardous",
+      "jurisdiction": "LA",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "manufacturing_mining_processing",
+          "public_messenger"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "la_s163",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83640",
+      "quote": "In, or about, or in connection with power-driven machinery.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same section also lists pool rooms, manufacturing, message and package delivery, and working close to a bar. Federal rules already ban the tasks the app can test.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.under18.hazardous",
+      "jurisdiction": "LA",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "driving",
+          "explosives",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "metal_forming_punching_shearing",
+          "forklift_crane_hoist",
+          "manufacturing_mining_processing"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "la_s161",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=83619",
+      "quote": "In the operation of power-driven woodworking machines, or off-bearing from circular saws;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "One line of the state's own list for everyone under 18. It also names mines, logging, sawmills, elevators and hoists, spray painting, lead, and places that mainly sell alcohol. Driving at 17 is limited like the federal rule (one-third of a day, 20% of a week).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.wage.adopts_federal",
+      "jurisdiction": "LA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "la_fn",
+      "url": "https://www.legis.la.gov/Legis/ViewDocument.aspx?d=1458764",
+      "quote": "Presently, the State is under the federal minimum wage enforced by the U.S. Department of Labor (US DOL)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "April 2026 note on a bill (HB 733) to create a state minimum. The state's list of wage laws read Dec 23, 2026 still has no state minimum wage section.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "LA.complaint.louisiana_works",
+      "jurisdiction": "LA",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Louisiana Works (child labor complaints)",
+        "phone": "225-342-3111",
+        "url": "https://www.laworks.net/ViolationMenu.asp"
+      },
+      "stricter_than_federal": null,
+      "source_id": "la_viol",
+      "url": "https://www.laworks.net/ViolationMenu.asp",
+      "quote": "Use our easy online system below to place a complaint or call 1-225-342-3111 and a representative will assist you.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The page offers a Minor Labor Law complaint form. For minimum wage and overtime the state's own page sends people to the U.S. Department of Labor, 1-866-487-9243.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "LA",
+      "topic": "tipped pay",
+      "status": "cant_tell",
+      "why": "Louisiana has no minimum wage law of its own, and I found no state page with a cash wage for tipped workers. The federal rule is used.",
+      "pointer_url": "https://www.laworks.net/LaborLawInfo.asp"
+    },
+    {
+      "jurisdiction": "LA",
+      "topic": "breaks at 16-17",
+      "status": "cant_tell",
+      "why": "The state's meal break law covers only workers under 16. No state page says there is no break for older teens.",
+      "pointer_url": "https://legis.la.gov/legis/Law.aspx?d=83835"
+    }
+  ]
+}

@@ -1,0 +1,713 @@
+{
+  "jurisdiction": "KY",
+  "name": "Kentucky",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 24,
+  "sources": [
+    {
+      "id": "ky_k220",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32183",
+      "title": "Kentucky Revised Statutes 339.220 — Minor under fourteen not to be employed (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_k220.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_k230",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=39815",
+      "title": "Kentucky Revised Statutes 339.230 — Restrictions on employment of minors (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_k230.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_k270",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49846",
+      "title": "Kentucky Revised Statutes 339.270 — Lunch and rest periods (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_k270.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "title": "Kentucky Administrative Regulations, 803 KAR 1:100 — Child labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_karlaw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_w010",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56806",
+      "title": "Kentucky Revised Statutes 337.010 — Definitions (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_w010.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_w275",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32064",
+      "title": "Kentucky Revised Statutes 337.275 — Minimum wage (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_w275.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_w355",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32077",
+      "title": "Kentucky Revised Statutes 337.355 — Lunch period requirements (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_w355.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_w365",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49845",
+      "title": "Kentucky Revised Statutes 337.365 — Rest periods for employees (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_w365.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ky_wh",
+      "url": "https://elc.ky.gov/workplace-standards/Pages/Wages-and-Hours.aspx",
+      "title": "Kentucky Education and Labor Cabinet — Wages and Hours",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ky_wh.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "KY.min_age.14",
+      "jurisdiction": "KY",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_k220",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32183",
+      "quote": "No minor under fourteen (14) years of age shall be employed",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception for approved school work programs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.hours.school_day",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Not more than three (3) hours in any one (1) school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.hours.non_school_day",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "nor more than eight (8) hours in any one (1) nonschool day when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The line before it sets the same 8 hours for days when school is not in session. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.hours.school_week",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Not more than eighteen (18) hours in any one (1) work week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.hours.non_school_week",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Not more than forty (40) hours in any one (1) work week when school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.school_hours",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_wh",
+      "url": "https://elc.ky.gov/workplace-standards/Pages/Wages-and-Hours.aspx",
+      "quote": "Minors under sixteen (16) years of age may not be employed during regular school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exceptions: official school work programs, a school that set other class hours for you, and high school graduates (KRS 339.230(1), 803 KAR 1:100 section 2(3)).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.time.school_year",
+      "jurisdiction": "KY",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Between 7 a.m. and 7 p.m. in any one (1) day, except during the summer (June 1 through Labor Day)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.time.summer",
+      "jurisdiction": "KY",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "during the summer (June 1 through Labor Day) when the evening hour will be 9 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.16-17.hours.school_day",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 6,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Not more than six (6) hours in any one (1) school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "6.5 hours with a parent's written permission. The app cannot see a note. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.16-17.hours.free_day_in_school_week",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day",
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "nor more than eight (8) hours in any one (1) non-school day when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only in weeks with school. The state agency page says no hours limits apply in weeks when school is not in session. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.16-17.hours.school_week",
+      "jurisdiction": "KY",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 30,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Not more than thirty (30) hours in any one (1) work week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "32.5 hours with a parent's written permission. 40 with that plus a school paper showing at least a 2.0 grade average. The app cannot see those papers. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.16-17.time.school_night",
+      "jurisdiction": "KY",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Between 6 a.m. and 10:30 p.m. on days preceding a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11 PM with a parent's written permission. The app cannot see a note. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.16-17.time.free_night",
+      "jurisdiction": "KY",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session",
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "25:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Between 6 a.m. and 1 a.m. on days preceding a non-school day when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Tested on school days before a free day, like Fridays. Saturdays in a school week have the same 1 AM limit, but the app does not test them, so it can't wrongly flag a vacation Saturday. Teens who finished high school are left out. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.under18.meal.30_after_5h",
+      "jurisdiction": "KY",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_k270",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49846",
+      "quote": "more than five (5) hours continuously without an interval of at least thirty (30) minutes for a lunch period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Counts for more than 5 hours in a row. A shorter break doesn't count as a stop.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.breaks.rest_10_per_4h",
+      "jurisdiction": "KY",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "per_hours": 4
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_w365",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=49845",
+      "quote": "without a rest period of at least ten (10) minutes during each four (4) hours worked",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Paid, and on top of the lunch break. KRS 339.270(2) says the same for under 18. A union contract can set different breaks. Shown, not tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.18.breaks.lunch",
+      "jurisdiction": "KY",
+      "category": "breaks",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_w355",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32077",
+      "quote": "shall grant their employees a reasonable period for lunch",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The law gives no number of minutes. Not sooner than 3 hours or later than 5 hours after your shift starts, unless you and your boss agreed on something else.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.under18.permit.proof_of_age",
+      "jurisdiction": "KY",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false,
+        "proof_of_age_required": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_wh",
+      "url": "https://elc.ky.gov/workplace-standards/Pages/Wages-and-Hours.aspx",
+      "quote": "Employers are required to maintain proof of age on file for each minor under eighteen (18) years of age.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "A birth certificate, driver's license or school ID is fine. The state pages read here ask for proof of age and name no work permit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.under18.hazardous",
+      "jurisdiction": "KY",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "adopts_federal": true
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Occupations particularly hazardous as declared by the U. S. Secretary of Labor and established in 29 C.F.R. 570.50 through 570.68.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Kentucky uses the federal list. This line is for 16-17; section 2(1)(f) says the same for 14-15.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.under18.hazardous.alcohol_pool",
+      "jurisdiction": "KY",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ky_k230",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=39815",
+      "quote": "or dispensed unless permitted by the rules and regulations of the Alcoholic Beverage Control Board",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "KRS 339.230(2)(d): no work where alcohol is made or served, unless the state alcohol board's rules allow it, and no work in a pool or billiard room. Stores where packaged alcohol is a small side of the business are fine. Not tested: no task tag for it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.14-15.hazardous",
+      "jurisdiction": "KY",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "motor_vehicle_driving",
+          "public_messenger",
+          "transport_warehouse_utilities_construction",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "baking_and_most_cooking",
+          "food_slicer_mixer",
+          "freezer_meat_prep",
+          "loading_unloading_vehicles"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_karlaw",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/803/001/100/",
+      "quote": "Minors between fourteen (14) and sixteen (16) years of age shall not be employed in any of the following:",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "List in 803 KAR 1:100 section 2(1) and 2(5). Close to the federal list.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.wage.min",
+      "jurisdiction": "KY",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_w275",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32064",
+      "quote": "seven dollars and twenty-five cents ($7.25) an hour beginning July 1, 2009",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same as federal, for 2026 and 2027: no later raise is written in the law, and it goes up by itself if the federal minimum does. The state law has no lower rate just for being young. Left out: some very small shops and restaurants (under $95,000 a year in sales), a boss's close family, babysitters, and workers with a state learner or student certificate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.wage.under18.student_certificate",
+      "jurisdiction": "KY",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ky_w010",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=56806",
+      "quote": "This certificate shall authorize employment at the wages, less than the established fixed minimum fair wage rates",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "KRS 337.010(2)(a)5: the state can give a certificate for a learner, apprentice or student. It is not automatic. The app cannot see one.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.wage.tipped",
+      "jurisdiction": "KY",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "ky_w275",
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=32064",
+      "quote": "not less than the hourly wage rate required to be paid a tipped employee under the federal minimum hourly wage law",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Kentucky law points to the federal tipped rate and names no number. $2.13 cash and $5.12 credit are the federal numbers (see the federal tipped rule). For jobs that usually get more than $30 a month in tips.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KY.complaint.elc",
+      "jurisdiction": "KY",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Kentucky Education and Labor Cabinet, Division of Wages and Hours",
+        "phone": "502-564-3534",
+        "url": "https://elc.ky.gov/workplace-standards/Pages/Wages-and-Hours.aspx"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ky_wh",
+      "url": "https://elc.ky.gov/workplace-standards/Pages/Wages-and-Hours.aspx",
+      "quote": "You can file a Wage and Hour complaint online.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Handles pay, breaks and child labor. The phone number and forms in English and Spanish are on the same page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "KY",
+      "topic": "daily overtime",
+      "status": "cant_tell",
+      "why": "Kentucky has no overtime by the day. Overtime starts after 40 hours in a week, and state law leaves out some store, restaurant and hotel workers (KRS 337.285). If you work all 7 days and more than 40 hours in a week, day 7 can be paid at time and a half (KRS 337.050). The app does not test this.",
+      "pointer_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=54508"
+    }
+  ]
+}

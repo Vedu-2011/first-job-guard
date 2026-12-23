@@ -1,0 +1,103 @@
+{
+ "id": "fx298-sc-15-until-1930-school-day",
+ "title": "SC 15 y/o works 4:30 PM to 7:30 PM on a Wednesday",
+ "rationale": "3 hours is fine, but South Carolina and federal both stop at 7 PM.",
+ "profile": {
+  "age": 15,
+  "state": "SC",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-01-04": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-05": {
+   "weekday": "Tue",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-06": {
+   "weekday": "Wed",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-07": {
+   "weekday": "Thu",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-08": {
+   "weekday": "Fri",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-09": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-10": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-11": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-01-06",
+   "start": "16:30",
+   "end": "19:30",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  }
+ ],
+ "paystub": null,
+ "expected": [
+  {
+   "rule_id": "SC.14-15.time.school",
+   "severity": "may_break_rule",
+   "date": "2027-01-06"
+  },
+  {
+   "rule_id": "US.14-15.time.default",
+   "severity": "may_break_rule",
+   "date": "2027-01-06"
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

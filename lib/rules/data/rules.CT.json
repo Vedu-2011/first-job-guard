@@ -1,0 +1,730 @@
+{
+  "jurisdiction": "CT",
+  "name": "Connecticut",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 25,
+  "sources": [
+    {
+      "id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "title": "Connecticut General Statutes, Chapter 557: Employment Regulation (revised to 2025)",
+      "read_on": "2026-12-23",
+      "page_date": "2025",
+      "read_via": "saved copy in src/text/r3_ct_ch557.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ct_ch558",
+      "url": "https://cga.ct.gov/2025/pub/chap_558.htm",
+      "title": "Connecticut General Statutes, Chapter 558: Wages (revised to 2025)",
+      "read_on": "2026-12-23",
+      "page_date": "2025",
+      "read_via": "saved copy in src/text/r3_ct_ch558.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ct_complaint",
+      "url": "https://portal.ct.gov/dol/divisions/wage-and-workplace-standards/wage-complaint",
+      "title": "Connecticut Department of Labor — Wage & Workplace Standards Complaint Forms",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ct_complaint.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ct_hours",
+      "url": "https://portal.ct.gov/dol/knowledge-base/articles/wage-and-workplace-standards/time-hour-restrictions-for-16-17-year-old-minors",
+      "title": "Connecticut Department of Labor — Time & Hour Restrictions for 16 & 17 Year-Old Minors",
+      "read_on": "2026-12-23",
+      "page_date": "2023-08-21",
+      "read_via": "saved copy in src/text/r3_ct_hours.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ct_page",
+      "url": "https://portal.ct.gov/dol/divisions/wage-and-workplace-standards",
+      "title": "Connecticut Department of Labor — Wage and Workplace Standards",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ct_page.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ct_rest",
+      "url": "https://portal.ct.gov/dol/-/media/dol/2022-new-design-system/divisions/wage-and-workplace-standards/dol-79_revised_restaurant_final2026.pdf",
+      "title": "Connecticut Department of Labor — Restaurant wage order poster, DOL-79 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2026-01",
+      "read_via": "saved copy in src/text/r3_ct_rest.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ct_wp",
+      "url": "https://portal.ct.gov/-/media/SDE/CTE/WBL/WP.pdf",
+      "title": "Connecticut State Department of Education — Working Papers Manual, 2024 edition (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "2024",
+      "read_via": "saved copy in src/text/r3_ct_wp.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "CT.min_age.16",
+      "jurisdiction": "CT",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 16,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "No minor under sixteen years of age shall be employed or permitted to work in any manufacturing, mechanical, mercantile or theatrical industry, restaurant",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-23(a). Exceptions: at 14 golf caddie or pro shop; at 15 store bagger, cashier or stock clerk, youth camp staff or lifeguard (31-23(b)); some school and town programs. The state also lists jobs outside this ban, like babysitting, yard work, banks, offices and libraries.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.14-15.vacation_only",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "limited to periods of school vacation during which school is not in session for five consecutive days or more",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-23(b)(1)(A). Covers golf, store, youth camp and lifeguard jobs at 14-15; the state's Working Papers Manual says 14 and 15 year-olds may only work in school vacations, except food stores on Saturdays. Jobs like babysitting are different. The app cannot see the job type, so it reminds and does not accuse.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.14-15.hours.day",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "for not more than eight hours in any day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-23(b)(1)(C). Written for school vacations and, at 15, food stores on Saturdays. Federal is 3 hours on a school day and 8 on other days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.14-15.hours.week",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "for not more than forty hours in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-23(b)(1)(B). Federal is 18 hours in a school week, 40 in other weeks.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.14-15.time.not_summer",
+      "jurisdiction": "CT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "hours of seven o'clock in the morning and seven o'clock in the evening, except that from July first to the first Monday in September",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. C.G.S. 31-23(b)(1)(D).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.14-15.time.summer",
+      "jurisdiction": "CT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "any such minor may be employed until nine o'clock in the evening",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-23(b)(1)(D). The state's 9 PM time starts July 1. The app's summer starts June 1, so the app does not flag 7 to 9 PM in June; the sentence says it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.14-15.school_hours",
+      "jurisdiction": "CT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ct_wp",
+      "url": "https://portal.ct.gov/-/media/SDE/CTE/WBL/WP.pdf",
+      "quote": "No minor who is enrolled in school and under the age of 18 may be employed during school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exceptions: state-approved apprenticeships, co-op and career programs, and homeschooled teens with a school paper; the app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.school_hours",
+      "jurisdiction": "CT",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_wp",
+      "url": "https://portal.ct.gov/-/media/SDE/CTE/WBL/WP.pdf",
+      "quote": "No minor who is enrolled in school and under the age of 18 may be employed during school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no school-hours rule at 16-17. This line is in the state education department's manual; I did not find it in the labor statutes. Exceptions: state-approved apprenticeships, co-op and career programs, and homeschooled teens with a school paper; the app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.hours.school_day",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 6,
+        "day_type": "school_day_not_before_non_school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "six hours in any regularly scheduled school day unless the regularly scheduled school day immediately precedes a nonschool day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same words in C.G.S. 31-12(e), 31-13(c) and 31-18(a). Federal has no cap at 16-17. The law names stores, restaurants, factories, theaters and fun places like bowling alleys (C.G.S. 31-12, 31-13, 31-18), not every kind of job; the app cannot see the job type. The state hour rules do not cover under-18s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.hours.day",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "or eight hours in any other day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Other days: no school, or a school day right before a day off (most Fridays). The law names stores, restaurants, factories, theaters and fun places like bowling alleys (C.G.S. 31-12, 31-13, 31-18), not every kind of job; the app cannot see the job type. The state hour rules do not cover under-18s who already finished high school; the app cannot see that. Teens who left school without finishing may work 9 hours in restaurants and factories.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.hours.week.school",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 32,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "thirty-two hours in any calendar week during which the school in which such person is enrolled is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-12(e), 31-13(c), 31-18(a). Federal has no cap at 16-17. The law names stores, restaurants, factories, theaters and fun places like bowling alleys (C.G.S. 31-12, 31-13, 31-18), not every kind of job; the app cannot see the job type. The state hour rules do not cover under-18s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.hours.week.vacation",
+      "jurisdiction": "CT",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "non_school_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_hours",
+      "url": "https://portal.ct.gov/dol/knowledge-base/articles/wage-and-workplace-standards/time-hour-restrictions-for-16-17-year-old-minors",
+      "quote": "8 hours per day/48 hours per week 6 days per week",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Weeks with no school. The 48 hours are in C.G.S. 31-12, 31-13 and 31-18; the 6 days are on the labor department's page. In stores the state's poster lists 6 days in school weeks too. The law names stores, restaurants, factories, theaters and fun places like bowling alleys (C.G.S. 31-12, 31-13, 31-18), not every kind of job; the app cannot see the job type. The state hour rules do not cover under-18s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.time.school_night",
+      "jurisdiction": "CT",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "such person may be employed until eleven o'clock in the evening on days which precede a regularly scheduled school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-18(a): restaurants, theaters and fun places; start is 6 AM. In stores, factories, hair salons and bowling alleys it is 10 PM (31-14, 31-18). The app cannot see the job type, so it tests the later time, 11 PM. The state hour rules do not cover under-18s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.time.free_night",
+      "jurisdiction": "CT",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "until twelve o'clock midnight during any regular school vacation season and on days which do not precede a regularly scheduled school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-18(a); start is 6 AM. Supermarkets over 3,500 square feet may also go to midnight; other stores and factories stop at 11 PM (31-14); hair salons, bowling alleys and pool halls at 10 PM. The app tests the latest time, midnight. The state hour rules do not cover under-18s who already finished high school; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.break.meal_30_in_7h30",
+      "jurisdiction": "CT",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 7.5
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "for seven and one-half or more consecutive hours without a period of at least thirty consecutive minutes for a meal.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-51ii. The break goes after the first 2 hours and before the last 2. Exceptions the app cannot see: 30 or more total minutes of paid breaks, a written deal for other break times, a union contract, fewer than 5 workers on the shift, or a state exemption.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.permit.working_papers",
+      "jurisdiction": "CT",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "Each person who employs a minor under the age of eighteen years shall obtain a certificate stating the age of such minor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. C.G.S. 31-23(d). Called working papers or a statement of age; schools give them out. High school graduates do not need them. At 14-15 they are given only for golf, store, camp and lifeguard jobs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.under18.hazardous",
+      "jurisdiction": "CT",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "boiler_engine_rooms_hoisting",
+          "explosives",
+          "manufacturing_mining_processing",
+          "forestry_logging_sawmill",
+          "radiation",
+          "woodworking_machines",
+          "metal_forming_punching_shearing",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "demolition",
+          "forklift_crane_hoist",
+          "driving",
+          "transport_warehouse_utilities_construction"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ct_ch557",
+      "url": "https://cga.ct.gov/2025/pub/chap_557.htm",
+      "quote": "No minor under the age of eighteen years shall be employed or permitted to work in any occupation which has been or shall be pronounced",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-23(c). The state's list is in the Working Papers Manual, Appendix D (2024). It is longer than the federal list: ladders over 6 feet, welding, laundry machines, ride operator, food processing plants, ear piercing. The app tests the federal list. School and apprentice programs, and written state approval, can be exceptions.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.banned.boiler",
+      "jurisdiction": "CT",
+      "category": "banned_task",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "banned_task",
+        "task": "boiler_engine_rooms_hoisting"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_wp",
+      "url": "https://portal.ct.gov/-/media/SDE/CTE/WBL/WP.pdf",
+      "quote": "Boiler or Engine Room Occupation",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Working Papers Manual, Appendix D: hazardous in all industries under 18. Federal allows boiler and engine rooms at 16-17, but not most power hoists. The state can approve one workplace in writing; the app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.16-17.fryers",
+      "jurisdiction": "CT",
+      "category": "hazardous",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_wp",
+      "url": "https://portal.ct.gov/-/media/SDE/CTE/WBL/WP.pdf",
+      "quote": "Fryolators and Rethermalizers (may only be used by minors 16 and 17 and then only with documented training)",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Working Papers Manual, Appendix D.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.wage.min.2026",
+      "jurisdiction": "CT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1694,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_page",
+      "url": "https://portal.ct.gov/dol/divisions/wage-and-workplace-standards",
+      "quote": "$16.94 effective on January 1, 2026",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "The state changes the number every January 1. In your first 90 days at a first job under 18, 85% is allowed (separate rule). Town and state jobs can pay under-18s 85%, and short-season youth camps are outside the wage law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.wage.min.2027",
+      "jurisdiction": "CT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1748,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_page",
+      "url": "https://portal.ct.gov/dol/divisions/wage-and-workplace-standards",
+      "quote": "$17.48 effective on January 1, 2027",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Announced August 5, 2026. The state changes the number every January 1. In your first 90 days at a first job under 18, 85% is allowed (separate rule). Town and state jobs can pay under-18s 85%, and short-season youth camps are outside the wage law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.wage.first_90_days",
+      "jurisdiction": "CT",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "first_calendar_days": 90,
+        "percent_of_general_note": 85,
+        "max_age_exclusive": 18
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch558",
+      "url": "https://cga.ct.gov/2025/pub/chap_558.htm",
+      "quote": "not less than eighty-five per cent of the minimum fair wage for the first ninety days of such employment",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-58(i)(5). My math: 85% of $16.94 = $14.40 (2026), 85% of $17.48 = $14.86 (2027), rounded up because it is a floor. The labor department says it is only for a teen's first job. Not for emancipated teens. An older line on the wage poster says 200 hours; the statute says 90 days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.wage.tipped.2026",
+      "jurisdiction": "CT",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 638,
+        "tip_credit_cents": 1056,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_rest",
+      "url": "https://portal.ct.gov/dol/-/media/dol/2022-new-design-system/divisions/wage-and-workplace-standards/dol-79_revised_restaurant_final2026.pdf",
+      "quote": "Waitpersons shall be paid $6.38 per hour plus gratuities on 1-1-26",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Tip credit $10.56 is my math: $16.94 - $6.38. Bartenders: $8.23. This is for servers in restaurants and hotels; in other jobs a boss can count at most 35 cents an hour of tips (C.G.S. 31-60(b)). In a first job, the first 90 days under 18 can total 85% of the minimum.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.wage.tipped.2027",
+      "jurisdiction": "CT",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 638,
+        "tip_credit_cents": 1110,
+        "effective": "2027-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ct_ch558",
+      "url": "https://cga.ct.gov/2025/pub/chap_558.htm",
+      "quote": "six dollars and thirty-eight cents per hour for persons, other than bartenders, who are employed in the hotel and restaurant industry",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "C.G.S. 31-60(d): the boss's share stays $6.38. Tip credit $11.10 is my math: $17.48 - $6.38. Bartenders: $8.23. This is for servers in restaurants and hotels; in other jobs a boss can count at most 35 cents an hour of tips (C.G.S. 31-60(b)). In a first job, the first 90 days under 18 can total 85% of the minimum.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CT.complaint.wwsd",
+      "jurisdiction": "CT",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Connecticut Department of Labor, Wage and Workplace Standards Division",
+        "phone": "860-263-6790",
+        "url": "https://portal.ct.gov/dol/divisions/wage-and-workplace-standards/wage-complaint"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ct_complaint",
+      "url": "https://portal.ct.gov/dol/divisions/wage-and-workplace-standards/wage-complaint",
+      "quote": "please contact the Wage and Workplace Standards Division at (860) 263-6790",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Takes unpaid wage claims (last two years) and working-condition complaints, also in Spanish. The page says new claims wait 8-10 months. State posters show 860-263-6791.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "CT",
+      "topic": "seventh day pay",
+      "status": "cant_tell",
+      "why": "Connecticut restaurants pay 1.5 times the minimum for work on a seventh day in a row. The app doesn't check that.",
+      "pointer_url": "https://portal.ct.gov/dol/-/media/dol/2022-new-design-system/divisions/wage-and-workplace-standards/dol-79_revised_restaurant_final2026.pdf"
+    }
+  ]
+}

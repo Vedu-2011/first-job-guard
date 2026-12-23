@@ -1,13 +1,12 @@
 import type { Finding, Profile, Shift, Verdict } from "@/lib/schema";
-import type { Rule } from "../data/rules";
+import type { Jurisdiction, Rule } from "../data/rules";
 import { FEDERAL_PAGE } from "../common";
 import { fmtClock, fmtDate, fmtHours } from "../format";
 import { toMin } from "../time";
 import { citeFor, ruleWords, sevToVerdict } from "./adapt";
-import type { Hit } from "./engine";
+import type { Hit, OvertimeGap } from "./engine";
 
-
-/** A finding about a pseudo-rule (not one of jg2's 371 or the 3 extra hazardous orders): the app's own note, with a real link. */
+/** A finding about a pseudo-rule (not one of the rules in lib/rules/data or lib/rules/extra): the app's own note, with a real link. */
 export function noteFinding(id: string, verdict: Verdict, en: string, es: string, why: string, whyEs: string, evidence: Finding["evidence"], url = FEDERAL_PAGE): Finding {
   return { rule_id: id, verdict, plain_words: en, plain_words_es: es, why, why_es: whyEs, cite: "My check", source_url: url, evidence };
 }
@@ -42,7 +41,8 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
   const date = h.date ?? undefined;
   const onDate = shifts.filter((s) => s.date === h.date);
   const shift = h.kind === "meal" ? mealShiftFor(h, shifts)
-    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s)) ?? onDate[0];
+    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s))
+      ?? onDate.find((s) => h.kind === "time_window" && v === "cant_tell" && h.actual === toMin(s.start)) ?? onDate[0];
   const d = date ? fmtDate(date) : "";
   const dEs = date ? fmtDate(date, "es") : "";
   const ev = (scope: Finding["evidence"]["scope"], more: Partial<Finding["evidence"]> = {}): Finding["evidence"] => ({
@@ -53,6 +53,11 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
     // Only the "school week" day limit (MI) on a day without school gets here: the law doesn't say if that day counts.
     const a = h.actual ?? 0;
     const l = h.limit ?? 0;
+    // A limit that holds only for some jobs (unsureLimitHits: NM, NH).
+    if (r.check.type !== "max_hours_day") return ruleFinding(r, v,
+      `${d} adds up to ${fmtHours(a)} hours. For some jobs the limit is ${fmtHours(l)}, so I can't tell if this is OK.`,
+      `El ${dEs} suma ${fmtHours(a)} horas. Para algunos trabajos el límite es ${fmtHours(l)}, así que no puedo saber si está bien.`,
+      { scope: "day", kind: "daily_hours", date, actual: a, limit: l });
     return ruleFinding(r, v,
       `${d} adds up to ${fmtHours(a)} hours. In a school week the limit is ${fmtHours(l)} a day, and the law doesn't say if a day off school counts.`,
       `El ${dEs} suma ${fmtHours(a)} horas. En una semana de clases el límite es ${fmtHours(l)} al día, y la ley no dice si cuenta un día sin clases.`,
@@ -83,8 +88,10 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
     const l = h.limit ?? 0;
     const w = fmtDate(weekStartDate);
     return ruleFinding(r, v,
-      `The week of ${w} adds up to ${fmtHours(a)} hours. The limit is ${fmtHours(l)}.`,
-      `La semana del ${fmtDate(weekStartDate, "es")} suma ${fmtHours(a)} horas. El límite es ${fmtHours(l)}.`,
+      v === "cant_tell" ? `The week of ${w} adds up to ${fmtHours(a)} hours. The limit may be ${fmtHours(l)}, so I can't tell if this is OK.`
+        : `The week of ${w} adds up to ${fmtHours(a)} hours. The limit is ${fmtHours(l)}.`,
+      v === "cant_tell" ? `La semana del ${fmtDate(weekStartDate, "es")} suma ${fmtHours(a)} horas. El límite puede ser ${fmtHours(l)}, así que no puedo saber si está bien.`
+        : `La semana del ${fmtDate(weekStartDate, "es")} suma ${fmtHours(a)} horas. El límite es ${fmtHours(l)}.`,
       { scope: "week", kind: "weekly_hours", week_start: weekStartDate, actual: a, limit: l });
   }
   if (h.kind === "days_week") {
@@ -100,7 +107,11 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
       const a = h.actual as number;
       const l = h.limit as number;
       if (v === "cant_tell") {
-        // Only unsureLateHits gets here: the earlier limit may be the one that counts.
+        // Only unsureLateHits and unsureLimitHits get here: the earlier limit may be the one that counts.
+        if (h.at18) return ruleFinding(r, v,
+          `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. If you're 18 and still in high school, the latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
+          `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Si tienes 18 y sigues en la preparatoria, lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
+          ev("shift", { actual: a, limit: l }));
         return ruleFinding(r, v,
           `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
           `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
@@ -110,6 +121,13 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
         `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
         `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,
         ev("shift", { actual: a, limit: l }));
+    }
+    if (v === "cant_tell" && h.limit !== undefined) {
+      const a = h.actual ?? 0;
+      return ruleFinding(r, v,
+        `Your shift on ${d} starts at ${fmtClock(a)}. ${h.at18 ? "If you're 18 and still in high school, the" : "The"} earliest may be ${fmtClock(h.limit)}, so I can't tell if this is OK.`,
+        `Tu turno del ${dEs} empieza a las ${fmtClock(a, "es")}. ${h.at18 ? "Si tienes 18 y sigues en la preparatoria, lo" : "Lo"} más temprano puede ser las ${fmtClock(h.limit, "es")}, así que no puedo saber si está bien.`,
+        ev("shift", { actual: a, limit: h.limit }));
     }
     const earliest = toMin((r.check as { earliest?: string }).earliest ?? "00:00");
     const start = shift ? toMin(shift.start) : 0;
@@ -162,11 +180,62 @@ export function stateNote(profile: Profile, covered: boolean, topic: "hours" | "
       "Your state may have stricter rules. Add your state to check them.",
       "Tu estado puede tener reglas más estrictas. Agrega tu estado para revisarlas.", { scope: "profile" });
   if (covered) return null;
+  // Mississippi: a state file with only a few rules in it (isCoveredState).
+  if (profile.state === "MS") return noteFinding("state.not_covered", "cant_tell",
+    `Can't tell for your state: Mississippi's law site wouldn't open for me, so I only have a few of its rules. I checked the federal ${topic} rules.`,
+    `No puedo saberlo para tu estado: el sitio de leyes de Misisipi no me abrió, así que solo tengo unas pocas de sus reglas. Revisé las reglas federales de ${es}.`,
+    "Federal rules still apply. Your state may add stricter ones.",
+    "Las reglas federales siguen aplicando. Tu estado puede tener reglas más estrictas.", { scope: "profile" });
   return noteFinding("state.not_covered", "cant_tell",
     `Can't tell for your state: I only know federal ${topic} rules for ${profile.state} so far.`,
     `No puedo saberlo para tu estado: por ahora solo conozco las reglas federales de ${es} para ${profile.state}.`,
     "Federal rules still apply. Your state may add stricter ones.",
     "Las reglas federales siguen aplicando. Tu estado puede tener reglas más estrictas.", { scope: "profile" });
+}
+
+/**
+ * Connecticut at 14-15 (job 640): the state asks for 16 in most jobs, and lets younger teens do the rest mostly in school vacations.
+ * The kind of job is unknown, so no shift there can be a plain "Looks OK".
+ */
+export function mostJobsAt16Note(rule: Rule): Finding {
+  return ruleFinding(rule, "cant_tell",
+    "In Connecticut, most jobs are for 16 and up. Under 16, many of the others are only OK in a school vacation. I can't see your kind of job, so I can't tell.",
+    "En Connecticut, la mayoría de los trabajos son para personas de 16 años o más. Con menos de 16, muchos de los otros solo se permiten en vacaciones escolares. No veo qué trabajo tienes, así que no puedo saber.",
+    { scope: "profile" });
+}
+
+/** Overtime the tables only list as a gap (AK, CO, NV by the day; KY, CT for a 7th day). The words come from the state page the gap points to. */
+export function overtimeGapFinding(gap: OvertimeGap, why: "long_day" | "no_log" | "seventh" | "seventh_no_log", evidence: Finding["evidence"]): Finding {
+  const cite = citeFor({ url: gap.url, jurisdiction: gap.state as Jurisdiction, read_on: gap.read_on });
+  const seventh = why === "seventh";
+  return {
+    rule_id: seventh || why === "seventh_no_log" ? "paystub.seventh_day" : "paystub.daily_overtime", verdict: "cant_tell",
+    plain_words: seventh ? `You worked 7 days in a row. ${gap.name} asks for extra pay on the 7th day in some jobs, so some pay may be missing.`
+      : why === "seventh_no_log" ? `${gap.name} asks for extra pay in some jobs when you work 7 days in a row. I can't check that without a full shift log.`
+      : why === "long_day" ? `${gap.name} also pays many workers overtime after ${gap.daily} hours in a day, so some overtime may be missing.`
+      : `${gap.name} also pays many workers overtime after ${gap.daily} hours in a day. I can't check that without a full shift log.`,
+    plain_words_es: seventh ? `Trabajaste 7 días seguidos. ${gap.name} pide pago extra por el séptimo día en algunos trabajos, así que puede faltar pago.`
+      : why === "seventh_no_log" ? `${gap.name} pide pago extra en algunos trabajos cuando trabajas 7 días seguidos. No puedo revisarlo sin un registro completo de turnos.`
+      : why === "long_day" ? `${gap.name} también paga horas extra a muchos trabajadores después de ${gap.daily} horas en un día, así que puede faltar pago extra.`
+      : `${gap.name} también paga horas extra a muchos trabajadores después de ${gap.daily} horas en un día. No puedo revisarlo sin un registro completo de turnos.`,
+    why: "Some jobs are left out of this rule, and I can't see which kind yours is. The state page explains who it covers.",
+    why_es: "Algunos trabajos quedan fuera de esta regla, y no veo de qué tipo es el tuyo. La página del estado explica a quién cubre.",
+    cite, source_url: gap.url, evidence,
+  };
+}
+
+/** Fewer hours off than the state asks for between two shifts, or between a late shift and school (DE). */
+export function restFinding(rule: Rule, need: number, gap: number, s: { id?: string; date: string }, before: "shift" | "school"): Finding {
+  const d = fmtDate(s.date);
+  const dEs = fmtDate(s.date, "es");
+  return ruleFinding(rule, "cant_tell",
+    before === "shift"
+      ? `You have ${fmtHours(gap)} hours off before your shift on ${d}. You may need ${fmtHours(need)}, so I can't tell if this is OK.`
+      : `After your late shift on ${d} you have about ${fmtHours(gap)} hours before school. You may need ${fmtHours(need)}. I guessed school starts at 8 AM, so I can't tell.`,
+    before === "shift"
+      ? `Tienes ${fmtHours(gap)} horas libres antes de tu turno del ${dEs}. Puede que necesites ${fmtHours(need)}, así que no puedo saber si está bien.`
+      : `Después de tu turno del ${dEs}, que termina tarde, tienes unas ${fmtHours(gap)} horas antes de la escuela. Puede que necesites ${fmtHours(need)}. Supuse que la escuela empieza a las 8 AM, así que no puedo saber.`,
+    { scope: "shift", kind: "rest", date: s.date, shift_id: s.id, actual: gap, limit: need });
 }
 
 /**

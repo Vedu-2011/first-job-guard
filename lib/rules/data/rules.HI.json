@@ -1,0 +1,582 @@
+{
+  "jurisdiction": "HI",
+  "name": "Hawaii",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 19,
+  "sources": [
+    {
+      "id": "hi_file",
+      "url": "https://labor.hawaii.gov/wsd/filing-a-complaint-with-wage-standards-division/",
+      "title": "Hawaii DLIR — Filing a complaint",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_hi_file.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "hi_har25",
+      "url": "https://labor.hawaii.gov/wsd/files/2013/01/12-25.pdf",
+      "title": "Hawaii Administrative Rules, title 12, chapter 25 — Child labor (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_hi_har25.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "hi_mw",
+      "url": "https://labor.hawaii.gov/wsd/minimum-wage/",
+      "title": "Hawaii DLIR — Minimum wage and overtime",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_hi_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "hi_page",
+      "url": "https://labor.hawaii.gov/wsd/child-labor/",
+      "title": "Hawaii DLIR — Child labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_hi_page.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "hi_s387_9",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0387/HRS_0387-0009.htm",
+      "title": "HRS 387-9 — Special minimum wages for learners, apprentices, full-time students",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_hi_s387_9.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "title": "HRS 390-2 — Employment of minors under eighteen",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_hi_s390_2.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "hi_tipn",
+      "url": "https://labor.hawaii.gov/wsd/files/2022/06/Tip_Credit_Notice_with_exhibits_June2022.pdf",
+      "title": "Hawaii DLIR — Tip credit notice (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "June 2022",
+      "read_via": "saved copy in src/text/r3_hi_tipn.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "HI.min_age.14",
+      "jurisdiction": "HI",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "A minor under fourteen years of age may be employed or permitted to work in theatrical employment or in harvesting of coffee",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only acting and coffee picking are open under 14.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.hours.day.school_day",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "No more than three hours on any school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.hours.day.non_school_day",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "No more than eight hours on any nonschool day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.hours.week.school_week",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "No more than eighteen hours in a calendar week during which the minor is legally required to attend school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.hours.week.non_school_week",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "no more than forty hours in a calendar week during which the minor is not legally required to attend school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.days.max_6",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "No more than six consecutive days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.outside_school",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "During periods when the minor is not legally required to attend school or when the minor is excused by school authorities from attending school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.time.school_night",
+      "jurisdiction": "HI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session",
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_page",
+      "url": "https://labor.hawaii.gov/wsd/child-labor/",
+      "quote": "On school days and the day before a school day: Between 7:00 a.m. and 7:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The law says 7 AM-7 PM 'of any day', and 6 AM-9 PM 'during any authorized school break'. The labor department page reads it by day: school days and the day before one, or free days and the day before one. The app flags 7 PM only when both today and tomorrow are school days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.time.day_before_free_day",
+      "jurisdiction": "HI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_page",
+      "url": "https://labor.hawaii.gov/wsd/child-labor/",
+      "quote": "On non-school days and the day before a non-school day: Between 6:00 a.m. and 9:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter outside June 1-Labor Day (7 PM) and never lets you start before 7 AM. The law says 7 AM-7 PM 'of any day', and 6 AM-9 PM 'during any authorized school break'. The labor department page reads it by day: school days and the day before one, or free days and the day before one. The app flags 7 PM only when both today and tomorrow are school days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.time.free_day_before_school",
+      "jurisdiction": "HI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer",
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_page",
+      "url": "https://labor.hawaii.gov/wsd/child-labor/",
+      "quote": "On non-school days and the day before a non-school day: Between 6:00 a.m. and 9:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "A free day right before a school day (most Sundays) fits both lines on the page, so the app uses the looser one. The law says 7 AM-7 PM 'of any day', and 6 AM-9 PM 'during any authorized school break'. The labor department page reads it by day: school days and the day before one, or free days and the day before one. The app flags 7 PM only when both today and tomorrow are school days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.16-17.no_hours_limit",
+      "jurisdiction": "HI",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "hi_page",
+      "url": "https://labor.hawaii.gov/wsd/child-labor/",
+      "quote": "There are no restrictions on hours except when the minor is required to be in school.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.meal.30_after_5h",
+      "jurisdiction": "HI",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "hi_s390_2",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0390/HRS_0390-0002.htm",
+      "quote": "No more than five hours continuously without an interval of at least thirty consecutive minutes for a rest or lunch period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no meal break rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.under18.permit",
+      "jurisdiction": "HI",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "hi_page",
+      "url": "https://labor.hawaii.gov/wsd/child-labor/",
+      "quote": "a child labor certificate or “work permit” is required for working minors until they reach 18 years of age",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. 14-15: Certificate of Employment, the boss gets it before you start. 16-17: Certificate of Age, you apply online.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.under18.hazardous",
+      "jurisdiction": "HI",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "driving",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "bakery_machines",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "hi_har25",
+      "url": "https://labor.hawaii.gov/wsd/files/2013/01/12-25.pdf",
+      "quote": "All occupations in wrecking, demolition, and shipbreaking operations are declared hazardous for minors under eighteen years of age.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Sections 12-25-42 to 12-25-57 list the jobs one by one, close to the federal list. The state lets some 16-17s drive light cars by day; federal is stricter. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.14-15.hazardous",
+      "jurisdiction": "HI",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "public_messenger",
+          "transport_warehouse_utilities_construction",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "baking_and_most_cooking",
+          "freezer_meat_prep",
+          "loading_unloading_vehicles"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "hi_har25",
+      "url": "https://labor.hawaii.gov/wsd/files/2013/01/12-25.pdf",
+      "quote": "Occupations which involve the operation or tending of hoisting apparatus or any power-driven machinery other than office machines",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "12-25-58, about the same as the federal 14-15 list. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.wage.min.2026_27",
+      "jurisdiction": "HI",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1600,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2027-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "hi_mw",
+      "url": "https://labor.hawaii.gov/wsd/minimum-wage/",
+      "quote": "$16.00 per hour beginning January 1, 2026; and $18.00 per hour beginning January 1, 2028.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same steps in HRS 387-2(a). Not covered: some students working for their own nonprofit school, casual babysitting, family jobs, golf caddies, summer camp staff who live there (HRS 387-1). Special certificates: see HI.wage.student_certificate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.wage.student_certificate",
+      "jurisdiction": "HI",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "hi_s387_9",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol07_Ch0346-0398/HRS0387/HRS_0387-0009.htm",
+      "quote": "under special certificates issued by the director, at wages lower than the applicable minimum wage",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "For learners, apprentices and part-time workers who are full-time school students. No page read here gives a number, and the app cannot see a certificate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.wage.tipped.2026_27",
+      "jurisdiction": "HI",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1475,
+        "tip_credit_cents": 125,
+        "effective": "2026-01-01",
+        "until": "2027-12-31",
+        "full_cash_cents": 1600,
+        "min_total_cents": 2300
+      },
+      "stricter_than_federal": true,
+      "source_id": "hi_tipn",
+      "url": "https://labor.hawaii.gov/wsd/files/2022/06/Tip_Credit_Notice_with_exhibits_June2022.pdf",
+      "quote": "$16.00 + $7.00 tips = $23.00 per hour $1.25 $14.75 January 1, 2026 to December 31, 2027",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Same in HRS 387-2(b). The $14.75 is allowed only if pay plus tips come to at least $23.00 an hour. So cash under $16.00 is flagged when pay plus tips stay under $23.00. At $16.00 cash or more there is no tip credit to test.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "HI.complaint.wsd",
+      "jurisdiction": "HI",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Hawaii Wage Standards Division",
+        "phone": "808-586-8777",
+        "url": "https://labor.hawaii.gov/wsd/filing-a-complaint-with-wage-standards-division/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "hi_file",
+      "url": "https://labor.hawaii.gov/wsd/filing-a-complaint-with-wage-standards-division/",
+      "quote": "The Wage Standards Division takes complaints which allege violations regarding: •Minimum wage •Overtime •Unpaid wages",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Child labor is on the same list. Complaints must be in writing and signed. Phone from the same page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "HI",
+      "topic": "breaks at 16 and older",
+      "status": "cant_tell",
+      "why": "The Hawaii pages read here give a meal break only at 14 and 15. No page says plainly that older workers have none, so the app says it can't tell.",
+      "pointer_url": "https://labor.hawaii.gov/wsd/child-labor/"
+    }
+  ]
+}

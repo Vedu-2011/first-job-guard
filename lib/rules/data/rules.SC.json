@@ -1,0 +1,475 @@
+{
+  "jurisdiction": "SC",
+  "name": "South Carolina",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 15,
+  "sources": [
+    {
+      "id": "sc_cl",
+      "url": "https://llr.sc.gov/wage/childlabor.aspx",
+      "title": "South Carolina Department of Labor, Licensing and Regulation — Child Labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sc_cl.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sc_cll",
+      "url": "https://llr.sc.gov/wage/cll.aspx",
+      "title": "South Carolina Department of Labor, Licensing and Regulation — Child Labor Regulations Summary",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sc_cll.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sc_code6",
+      "url": "https://www.scstatehouse.gov/code/t06c001.php",
+      "title": "South Carolina Legislature — Code of Laws Title 6 Chapter 1, Local Government",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sc_code6.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sc_faq",
+      "url": "https://llr.sc.gov/wage/faq.aspx",
+      "title": "South Carolina Department of Labor, Licensing and Regulation — Wages and Child Labor FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sc_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sc_laws",
+      "url": "https://www.llr.sc.gov/wage/pdf/2018laws.pdf",
+      "title": "South Carolina Department of Labor, Licensing and Regulation — Workplace Laws poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "August 2018",
+      "read_via": "saved copy in src/text/r3_sc_laws.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sc_reg71",
+      "url": "https://www.scstatehouse.gov/coderegs/Chapter%2071.pdf",
+      "title": "South Carolina Legislature — Code of Regulations Chapter 71, Child Labor, 71-3100 to 71-3111 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_sc_reg71.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "SC.min_age.14",
+      "jurisdiction": "SC",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_faq",
+      "url": "https://llr.sc.gov/wage/faq.aspx",
+      "quote": "A minor can begin work at age 14.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Acting, newspaper delivery, some farm work and a parent's own business are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.hours.day.school_day",
+      "jurisdiction": "SC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_laws",
+      "url": "https://www.llr.sc.gov/wage/pdf/2018laws.pdf",
+      "quote": "More than 3 hours on school days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.hours.day.non_school_day",
+      "jurisdiction": "SC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_laws",
+      "url": "https://www.llr.sc.gov/wage/pdf/2018laws.pdf",
+      "quote": "More than 8 hours on non-school days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.hours.week.school_week",
+      "jurisdiction": "SC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_laws",
+      "url": "https://www.llr.sc.gov/wage/pdf/2018laws.pdf",
+      "quote": "More than 18 hours during school weeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.hours.week.non_school_week",
+      "jurisdiction": "SC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_laws",
+      "url": "https://www.llr.sc.gov/wage/pdf/2018laws.pdf",
+      "quote": "More than 40 hours in non-school weeks",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.outside_school",
+      "jurisdiction": "SC",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_faq",
+      "url": "https://llr.sc.gov/wage/faq.aspx",
+      "quote": "are only allowed to work outside of the hours of the school in the district in which they reside regardless of their schooling status",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Homeschooled teens follow the hours of the local district. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.time.school",
+      "jurisdiction": "SC",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_reg71",
+      "url": "https://www.scstatehouse.gov/coderegs/Chapter%2071.pdf",
+      "quote": "Between 7 a.m. and 7 p.m. in any one day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Counts all year except your school district's summer break, so also in August once school starts, when federal allows 9 PM. Tested on school days only; on a weekend the federal rule is the one that is checked. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.time.summer",
+      "jurisdiction": "SC",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_reg71",
+      "url": "https://www.scstatehouse.gov/coderegs/Chapter%2071.pdf",
+      "quote": "except during the period of summer break of the school district in which the minor resides, when the evening hour will be 9 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Summer here means your school district's summer break, not June 1 to Labor Day. Tested on every day with no school (the looser reading); on a normal weekend or winter break the state limit is 7 PM and the federal 7 PM rule catches it. S.C. Code Regs. 71-3106(b). Newspaper sales and delivery, acting, farm work outside school hours, and work for your own parent are left out (71-3105).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.16-17.no_limit",
+      "jurisdiction": "SC",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sc_cll",
+      "url": "https://llr.sc.gov/wage/cll.aspx",
+      "quote": "Minors ages 16 and older are exempt from the hour and scheduling restrictions.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.break.none",
+      "jurisdiction": "SC",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sc_faq",
+      "url": "https://llr.sc.gov/wage/faq.aspx",
+      "quote": "There is no requirement under South Carolina law for an employer to provide employees with breaks or a lunch period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.permit.none",
+      "jurisdiction": "SC",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": null,
+      "source_id": "sc_faq",
+      "url": "https://llr.sc.gov/wage/faq.aspx",
+      "quote": "South Carolina does not issue Worker's Permits for minors.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The FAQ also says you give your boss a copy of a legal paper with your birth date, like a birth certificate or driver's license.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.14-15.hazardous",
+      "jurisdiction": "SC",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "motor_vehicle_driving",
+          "public_messenger",
+          "transport_warehouse_utilities_construction",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "baking_and_most_cooking",
+          "fryer_manual_broiler_rotisserie",
+          "food_slicer_mixer",
+          "freezer_meat_prep",
+          "loading_unloading_vehicles"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "sc_reg71",
+      "url": "https://www.scstatehouse.gov/coderegs/Chapter%2071.pdf",
+      "quote": "Occupations which are not permitted for minors fourteen and fifteen years of age include",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "S.C. Code Regs. 71-3106(d), close to the federal list. Cooking on a flat electric or gas grill, and fryers that lift the basket by themselves, are allowed. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.16-17.hazardous",
+      "jurisdiction": "SC",
+      "category": "hazardous",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "driving",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "sc_cll",
+      "url": "https://llr.sc.gov/wage/cll.aspx",
+      "quote": "may not engage in any occupation deemed hazardous, as defined under the 17 Hazardous Occupations Orders",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "S.C. Code Regs. 71-3107, a state copy of the federal list. Apprentices and student-learners in approved programs have exceptions the app cannot see. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.wage.no_local_minimum",
+      "jurisdiction": "SC",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sc_code6",
+      "url": "https://www.scstatehouse.gov/code/t06c001.php",
+      "quote": "may not establish, mandate, or otherwise require a minimum wage rate that exceeds the federal minimum wage rate",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "S.C. Code 6-1-130(B). About cities and counties only, so there is no higher local rate to look for. It does not set a state wage.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "SC.complaint.child_labor",
+      "jurisdiction": "SC",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "South Carolina Department of Labor, Licensing and Regulation, Office of Wages and Child Labor",
+        "phone": "803-896-7756",
+        "url": "https://llr.sc.gov/wage/childlabor.aspx"
+      },
+      "stricter_than_federal": null,
+      "source_id": "sc_cl",
+      "url": "https://llr.sc.gov/wage/childlabor.aspx",
+      "quote": "complete the Child Labor Complaint Form to file complaint against an employer",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The page also lists 803-896-4840 for more information. The agency says it cannot win money back for you.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "SC",
+      "topic": "state minimum wage",
+      "status": "cant_tell",
+      "why": "I found no South Carolina minimum wage law, and no state page that says so in plain words. Two 2025 bills to make one (H. 3226 and H. 3809) show no step after committee. The federal $7.25 is the one that is checked.",
+      "pointer_url": "https://www.scstatehouse.gov/sess126_2025-2026/bills/3226.htm"
+    },
+    {
+      "jurisdiction": "SC",
+      "topic": "tipped pay",
+      "status": "cant_tell",
+      "why": "I found no South Carolina page with a cash wage for tipped workers. The federal tipped rule is the one that is checked.",
+      "pointer_url": "https://llr.sc.gov/wage/faq.aspx"
+    }
+  ]
+}

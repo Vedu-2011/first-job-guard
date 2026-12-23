@@ -1,0 +1,224 @@
+{
+  "jurisdiction": "MS",
+  "name": "Mississippi",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 5,
+  "sources": [
+    {
+      "id": "ms_dfa",
+      "url": "https://www.dfa.ms.gov/sites/default/files/Human%20Resources%20Home/HR%20News/HR%20News%20and%20Posters/Digital_Reference_Guide_FLSA.pdf",
+      "title": "Digital Reference Guide to the Fair Labor Standards Act, posted by the Mississippi Department of Finance and Administration (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ms_dfa.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ms_hb187",
+      "url": "https://billstatus.ls.state.ms.us/documents/2006/html/HB/0100-0199/HB0187IN.htm",
+      "title": "Mississippi Legislature — House Bill 187 (2006), which reprints Code Section 71-1-21",
+      "read_on": "2026-12-23",
+      "page_date": "2006 Regular Session",
+      "read_via": "saved copy in src/text/r3_ms_hb187.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ms_hb880",
+      "url": "https://billstatus.ls.state.ms.us/documents/2026/html/HB/0800-0899/HB0880IN.htm",
+      "title": "Mississippi Legislature — House Bill 880 (2026), minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "2026 Regular Session",
+      "read_via": "saved copy in src/text/r3_ms_hb880.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ms_slide",
+      "url": "https://www.ospd.ms.gov/sites/ospd/files/Training/2023SpringFamily/Human%20Trafficking%20101%20and%20Parent%20Defenders.pdf",
+      "title": "Mississippi Office of State Public Defender — training slides (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "Spring 2023",
+      "read_via": "saved copy in src/text/r3_ms_slide.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MS.min_age.14",
+      "jurisdiction": "MS",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ms_slide",
+      "url": "https://www.ospd.ms.gov/sites/ospd/files/Training/2023SpringFamily/Human%20Trafficking%20101%20and%20Parent%20Defenders.pdf",
+      "quote": "The minimum working age in Mississippi is 14 years old",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. From a state training handout, not the statute (71-1-17 could not be opened).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MS.14-15.factory_hours",
+      "jurisdiction": "MS",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "places": "mill, cannery, workshop, factory",
+        "max_hours_day": 8,
+        "max_hours_week": 44,
+        "not_between": [
+          "19:00",
+          "06:00"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ms_hb187",
+      "url": "https://billstatus.ls.state.ms.us/documents/2006/html/HB/0100-0199/HB0187IN.htm",
+      "quote": "more than eight (8) hours in one (1) day, or more than forty-four (44) hours in any one (1) week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 71-1-21, only for mills, canneries, workshops, factories and manufacturing. Same text reprinted in HB 318 (2007) and HB 998 (2010); the Legislature's index shows no later bill on this section. Also not between 7 PM and 6 AM. Shown, not tested: the app cannot see the workplace, and federal law already keeps 14-15 out of factories. These bills also proposed a 10 PM limit for everyone under 18; none became law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MS.under18.hazardous",
+      "jurisdiction": "MS",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ms_slide",
+      "url": "https://www.ospd.ms.gov/sites/ospd/files/Training/2023SpringFamily/Human%20Trafficking%20101%20and%20Parent%20Defenders.pdf",
+      "quote": "youth can only work in non-hazardous positions",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "From a state training handout; it gives no list. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MS.wage.adopts_federal",
+      "jurisdiction": "MS",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ms_hb880",
+      "url": "https://billstatus.ls.state.ms.us/documents/2026/html/HB/0800-0899/HB0880IN.htm",
+      "quote": "Mississippi, have not adopted a minimum wage, which means the federal wage applies",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The bill would have set $10.00; it died in committee on 02/03/2026, like every other minimum wage bill of 2025 and 2026. Code 17-1-51 also stops cities and counties from setting their own.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MS.complaint.us_whd",
+      "jurisdiction": "MS",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "U.S. Department of Labor, Wage and Hour Division",
+        "phone": "866-487-9243",
+        "url": "https://www.dol.gov/agencies/whd/contact"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ms_dfa",
+      "url": "https://www.dfa.ms.gov/sites/default/files/Human%20Resources%20Home/HR%20News/HR%20News%20and%20Posters/Digital_Reference_Guide_FLSA.pdf",
+      "quote": "TOLL-FREE: 1-866-487-9243 (1-866-4US-WAGE)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "I found no Mississippi office that takes wage or teen-work complaints. The number is from the federal guide the state posts.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "MS",
+      "topic": "hours 14-15 in ordinary jobs",
+      "status": "cant_tell",
+      "why": "The state law I could read only covers mills, canneries and factories. For stores, restaurants and other jobs, the federal limits are the ones that are checked.",
+      "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
+    },
+    {
+      "jurisdiction": "MS",
+      "topic": "times 14-15 in ordinary jobs",
+      "status": "cant_tell",
+      "why": "The 7 PM to 6 AM rule I could read only covers mills, canneries and factories. For other jobs, the federal times are the ones that are checked.",
+      "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
+    },
+    {
+      "jurisdiction": "MS",
+      "topic": "16-17 hours",
+      "status": "cant_tell",
+      "why": "No state page I could open shows a limit at 16-17. Bills for a 10 PM limit on school nights (2006 to 2010) did not pass.",
+      "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
+    },
+    {
+      "jurisdiction": "MS",
+      "topic": "breaks",
+      "status": "cant_tell",
+      "why": "No state page I could open says anything about breaks, for or against.",
+      "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
+    },
+    {
+      "jurisdiction": "MS",
+      "topic": "permit or school certificate",
+      "status": "cant_tell",
+      "why": "The state code may ask for school papers for under-16s in factories, but I couldn't open that section, so nothing is claimed.",
+      "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
+    },
+    {
+      "jurisdiction": "MS",
+      "topic": "tipped pay",
+      "status": "cant_tell",
+      "why": "Mississippi has no wage law of its own, so no state page gives a tipped rate. The federal tipped rule is the one that is checked.",
+      "pointer_url": "https://billstatus.ls.state.ms.us/documents/2026/html/HB/0800-0899/HB0880IN.htm"
+    }
+  ],
+  "partial": "The state's own code is only on an outside site I couldn't read, and the Secretary of State and jobs-office sites refused my requests. Factory hours come from a bill that reprints the law. For ordinary jobs I found no state hours, break, tip or work-paper page."
+}

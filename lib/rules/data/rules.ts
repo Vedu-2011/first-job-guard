@@ -23,9 +23,44 @@ import IN from "./rules.IN.json";
 import MD from "./rules.MD.json";
 import MO from "./rules.MO.json";
 import WI from "./rules.WI.json";
+import RI from "./rules.RI.json";
+import OR from "./rules.OR.json";
+import AL from "./rules.AL.json";
+import AK from "./rules.AK.json";
+import AR from "./rules.AR.json";
+import CO from "./rules.CO.json";
+import CT from "./rules.CT.json";
+import DE from "./rules.DE.json";
+import DC from "./rules.DC.json";
+import HI from "./rules.HI.json";
+import ID from "./rules.ID.json";
+import IA from "./rules.IA.json";
+import KS from "./rules.KS.json";
+import KY from "./rules.KY.json";
+import LA from "./rules.LA.json";
+import ME from "./rules.ME.json";
+import MN from "./rules.MN.json";
+import MS from "./rules.MS.json";
+import MT from "./rules.MT.json";
+import NE from "./rules.NE.json";
+import NV from "./rules.NV.json";
+import NH from "./rules.NH.json";
+import NM from "./rules.NM.json";
+import ND from "./rules.ND.json";
+import OK from "./rules.OK.json";
+import SC from "./rules.SC.json";
+import SD from "./rules.SD.json";
+import UT from "./rules.UT.json";
+import VT from "./rules.VT.json";
+import WV from "./rules.WV.json";
+import WY from "./rules.WY.json";
 
 export const STATE_CODES = ["CA", "TX", "FL", "NY", "PA", "IL", "OH", "GA", "NC", "MI",
-  "NJ", "VA", "WA", "AZ", "TN", "MA", "IN", "MD", "MO", "WI"] as const;
+  "NJ", "VA", "WA", "AZ", "TN", "MA", "IN", "MD", "MO", "WI",
+  "RI", "OR", "AL", "AK", "AR", "CO", "CT", "DE", "DC", "HI",
+  "ID", "IA", "KS", "KY", "LA", "ME", "MN", "MS", "MT", "NE",
+  "NV", "NH", "NM", "ND", "OK", "SC", "SD", "UT", "VT", "WV",
+  "WY"] as const;
 export type StateCode = (typeof STATE_CODES)[number];
 export type Jurisdiction = "US" | StateCode;
 
@@ -87,10 +122,16 @@ export interface RuleFile {
   sources: Source[];
   rules: Rule[];
   gaps: Gap[];
+  /** Only on a state whose key official pages would not open (reason in plain words). Keep the "can't tell for your state" note there. */
+  partial?: string;
 }
 
 const FILES: Record<Jurisdiction, unknown> = { US: federal, CA, TX, FL, NY, PA, IL, OH, GA, NC, MI,
-  NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI };
+  NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI,
+  RI, OR, AL, AK, AR, CO, CT, DE, DC, HI,
+  ID, IA, KS, KY, LA, ME, MN, MS, MT, NE,
+  NV, NH, NM, ND, OK, SC, SD, UT, VT, WV,
+  WY };
 
 /** Light runtime check: throws a plain error if a file is not shaped the way the app expects. */
 export function validateRuleFile(raw: unknown, label: string): RuleFile {
@@ -149,7 +190,8 @@ export function gapsFor(state: string): Gap[] {
 
 /** States I could not read an official page for show up here as "federal only — can't tell for this state". */
 export function isCoveredState(state: string): boolean {
-  return isStateCode(state);
+  // A PARTIAL state (most of its own rules are missing) must keep the "can't tell for your state" note.
+  return isStateCode(state) && !loadRuleFile(state).partial;
 }
 
 export const DISCLAIMER: string = (federal as unknown as RuleFile).disclaimer;

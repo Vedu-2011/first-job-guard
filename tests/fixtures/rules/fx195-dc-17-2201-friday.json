@@ -1,0 +1,98 @@
+{
+ "id": "fx195-dc-17-2201-friday",
+ "title": "DC 17 y/o works until 10:01 PM on a Friday",
+ "rationale": "D.C.: not after 10 PM on any day at 16-17. Federal law has no limit at 17.",
+ "profile": {
+  "age": 17,
+  "state": "DC",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-01-04": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-05": {
+   "weekday": "Tue",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-06": {
+   "weekday": "Wed",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-07": {
+   "weekday": "Thu",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-08": {
+   "weekday": "Fri",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-09": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-10": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-11": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-01-08",
+   "start": "17:00",
+   "end": "22:01",
+   "unpaid_break_minutes": 0,
+   "tasks": []
+  }
+ ],
+ "paystub": null,
+ "expected": [
+  {
+   "rule_id": "DC.16-17.time",
+   "severity": "may_break_rule",
+   "date": "2027-01-08"
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

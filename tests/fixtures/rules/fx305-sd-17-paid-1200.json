@@ -1,0 +1,125 @@
+{
+ "id": "fx305-sd-17-paid-1200",
+ "title": "SD 17 y/o paid $12.00 in Jan 2027, more than a year on the job",
+ "rationale": "Under South Dakota's $12.30.",
+ "profile": {
+  "age": 17,
+  "state": "SD",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-01-04": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-05": {
+   "weekday": "Tue",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-06": {
+   "weekday": "Wed",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-07": {
+   "weekday": "Thu",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-08": {
+   "weekday": "Fri",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  },
+  "2027-01-09": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-10": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-01-11": {
+   "weekday": "Mon",
+   "school": true,
+   "school_minutes": 360,
+   "school_start": "08:00",
+   "school_end": "15:00",
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-01-09",
+   "start": "10:00",
+   "end": "18:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  },
+  {
+   "date": "2027-01-10",
+   "start": "10:00",
+   "end": "18:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  }
+ ],
+ "paystub": {
+  "period_start": "2027-01-04",
+  "period_end": "2027-01-10",
+  "rate_cents": 1200,
+  "hours_regular": 16,
+  "hours_ot": 0,
+  "ot_rate_cents": null,
+  "cash_wage_cents": null,
+  "tips_cents": 0,
+  "premium_pay_hours": 0,
+  "items_present": [
+   "gross_wages",
+   "total_hours_worked",
+   "deductions",
+   "net_wages",
+   "pay_period_dates",
+   "employee_name_and_last4_ssn_or_id",
+   "employer_legal_name_and_address",
+   "all_hourly_rates_and_hours_at_each"
+  ]
+ },
+ "expected": [
+  {
+   "rule_id": "SD.wage.min.2027",
+   "severity": "may_break_rule",
+   "date": null
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

@@ -1,0 +1,544 @@
+{
+  "jurisdiction": "MT",
+  "name": "Montana",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 16,
+  "sources": [
+    {
+      "id": "mt_faq",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/wage-and-hour-faq",
+      "title": "Montana Department of Labor & Industry — Wage and Hour FAQs",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mt_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_guide",
+      "url": "https://erd.dli.mt.gov/labor-standards/child-labor-law/child-labor-law-reference-guide",
+      "title": "Montana Department of Labor & Industry — Child Labor Law Reference Guide",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mt_guide.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_hist",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/minimum-wage-history",
+      "title": "Montana Department of Labor & Industry — Minimum Wage History",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mt_hist.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_let",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/MW-Determination-Letter1.pdf",
+      "title": "Montana Department of Labor & Industry — Notice of the 2027 minimum wage (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "October 7, 2026",
+      "read_via": "saved copy in src/text/r3_mt_let.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_mw",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/state-minimum-wage",
+      "title": "Montana Department of Labor & Industry — Montana's Minimum Wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_mt_mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_s105",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0050/0410-0020-0010-0050.html",
+      "title": "Montana Code 41-2-105 — Prohibited employment of minors under 14",
+      "read_on": "2026-12-23",
+      "page_date": "Montana Code Annotated 2025",
+      "read_via": "saved copy in src/text/r3_mt_s105.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_s106",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0060/0410-0020-0010-0060.html",
+      "title": "Montana Code 41-2-106 — Prohibited employment of minors who are 14 and 15",
+      "read_on": "2026-12-23",
+      "page_date": "Montana Code Annotated 2025",
+      "read_via": "saved copy in src/text/r3_mt_s106.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_s107",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0070/0410-0020-0010-0070.html",
+      "title": "Montana Code 41-2-107 — Prohibited employment of minors who are 16 and 17",
+      "read_on": "2026-12-23",
+      "page_date": "Montana Code Annotated 2025",
+      "read_via": "saved copy in src/text/r3_mt_s107.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_s108",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0080/0410-0020-0010-0080.html",
+      "title": "Montana Code 41-2-108 — Employment of minors who are 14 and 15",
+      "read_on": "2026-12-23",
+      "page_date": "Montana Code Annotated 2025",
+      "read_via": "saved copy in src/text/r3_mt_s108.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "title": "Montana Code 41-2-115 — Working hours",
+      "read_on": "2026-12-23",
+      "page_date": "Montana Code Annotated 2025",
+      "read_via": "saved copy in src/text/r3_mt_s115.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MT.min_age.14",
+      "jurisdiction": "MT",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s105",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0050/0410-0020-0010-0050.html",
+      "quote": "a minor who is under 14 years of age may not be employed in or in connection with an occupation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Left out (41-2-104): working for a parent, farm work, newspapers, acting, home chores, legislative aides, nonprofit camps and nonprofit sports referees.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.hours.day.school_day",
+      "jurisdiction": "MT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "quote": "3 hours on a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception: an approved school work program (up to 23 hours in a week, also in school hours). Not for a teen who already has a high school diploma. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.hours.day.non_school_day",
+      "jurisdiction": "MT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "quote": "8 hours on a nonschool day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception: an approved school work program (up to 23 hours in a week, also in school hours). Not for a teen who already has a high school diploma. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.hours.week.school_week",
+      "jurisdiction": "MT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "quote": "18 hours in a school week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception: an approved school work program (up to 23 hours in a week, also in school hours). Not for a teen who already has a high school diploma. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.hours.week.non_school_week",
+      "jurisdiction": "MT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "quote": "40 hours in a week in a nonschool week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception: an approved school work program (up to 23 hours in a week, also in school hours). Not for a teen who already has a high school diploma. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.time.school_year",
+      "jurisdiction": "MT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "quote": "may not be employed before 7 a.m. or after 7 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception: an approved school work program (up to 23 hours in a week, also in school hours). Not for a teen who already has a high school diploma. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.time.summer",
+      "jurisdiction": "MT",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s115",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html",
+      "quote": "employed until 9 p.m. during periods outside the school year (June 1 through Labor Day, depending on local standards)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 'Depending on local standards' means a town's own school dates can matter; the app uses June 1 through Labor Day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.14-15.outside_school",
+      "jurisdiction": "MT",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s108",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0080/0410-0020-0010-0080.html",
+      "quote": "a minor 14 or 15 years of age may not be employed in any occupation during school hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. Exception: an approved school work program (up to 23 hours in a week, also in school hours). Not for a teen who already has a high school diploma. The app cannot see either.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.break.none",
+      "jurisdiction": "MT",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "mt_faq",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/wage-and-hour-faq",
+      "quote": "There is no state or federal law that requires an employer to give a break (rest periods or coffee breaks) or a meal period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.under18.hazardous",
+      "jurisdiction": "MT",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "forestry_logging_sawmill",
+          "woodworking_machines",
+          "radiation",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "bakery_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s107",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0070/0410-0020-0010-0070.html",
+      "quote": "a minor 16 or 17 years of age may not be employed in or in connection with any of the following occupations",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Much like the federal list; 41-2-106 puts the same list on 14-15. Montana (since a 2021 act) lets 16-17s do this work as apprentices, student-learners or closely supervised 'student-employees'. Federal law has no exception for the last group, so the app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.under16.hazardous",
+      "jurisdiction": "MT",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "transport_warehouse_utilities_construction",
+          "boiler_engine_rooms_hoisting",
+          "ladders_scaffolds",
+          "food_slicer_mixer",
+          "freezer_meat_prep",
+          "loading_unloading_vehicles"
+        ]
+      },
+      "stricter_than_federal": false,
+      "source_id": "mt_s106",
+      "url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0060/0410-0020-0010-0060.html",
+      "quote": "a minor 14 or 15 years of age may not be employed in the prohibited occupations in 41-2-107 or in:",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Close to the federal list. Ladders and scaffolds are only named above 20 feet, looser than federal. Public messenger work is on the department's guide, not in this section.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.wage.min.2026",
+      "jurisdiction": "MT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1085,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mt_hist",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/minimum-wage-history",
+      "quote": "$10.85/hr* 01/01/2026 - 12/31/2026",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "A business with $110,000 or less in yearly sales that federal law does not cover may pay $4.00 (39-3-409(3)); federal law still covers workers on goods that cross state lines. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.wage.min.2027",
+      "jurisdiction": "MT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1120,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mt_let",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/MW-Determination-Letter1.pdf",
+      "quote": "Montana’s Minimum Wage will increase to $11.20 per hour effective January 1, 2027.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "A business with $110,000 or less in yearly sales that federal law does not cover may pay $4.00 (39-3-409(3)); federal law still covers workers on goods that cross state lines. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.wage.no_youth_rate",
+      "jurisdiction": "MT",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mt_mw",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/state-minimum-wage",
+      "quote": "No tip credit, meal credit, or training wage is allowed under Montana's Wage & Hour Laws.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "So the federal $4.25 first-90-days wage can't be used in Montana. 39-3-406(1)(g) lets the commissioner exempt apprentices or learners for up to 30 days; the page mentions no such exemption in use.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.wage.tipped.full_min",
+      "jurisdiction": "MT",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "mt_faq",
+      "url": "https://erd.dli.mt.gov/labor-standards/wage-and-hour-payment-act/wage-and-hour-faq",
+      "quote": "Employers may not use tips as credit toward wage rates, including minimum wage, to an employee.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Also 39-3-409(1).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MT.complaint.dli",
+      "jurisdiction": "MT",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Montana Department of Labor & Industry, Compliance and Investigations Bureau",
+        "phone": "406-444-6543",
+        "url": "https://erd.dli.mt.gov/labor-standards/child-labor-law/child-labor-law-reference-guide"
+      },
+      "stricter_than_federal": null,
+      "source_id": "mt_guide",
+      "url": "https://erd.dli.mt.gov/labor-standards/child-labor-law/child-labor-law-reference-guide",
+      "quote": "Compliance & Investigations Section PO Box 201503 Helena MT 59620-1503 (406) 444-6543",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same office for wages, hours and child labor.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "MT",
+      "topic": "16-17 hours",
+      "status": "cant_tell",
+      "why": "The state's hours law only names 14- and 15-year-olds, and no state page says in words that 16 and 17 have no limit.",
+      "pointer_url": "https://mca.legmt.gov/bills/mca/title_0410/chapter_0020/part_0010/section_0150/0410-0020-0010-0150.html"
+    },
+    {
+      "jurisdiction": "MT",
+      "topic": "permit or age certificate",
+      "status": "cant_tell",
+      "why": "The state's child labor law and guide don't mention a work permit or an age certificate, but no state page says in words that you don't need one.",
+      "pointer_url": "https://erd.dli.mt.gov/labor-standards/child-labor-law/child-labor-law-reference-guide"
+    }
+  ]
+}

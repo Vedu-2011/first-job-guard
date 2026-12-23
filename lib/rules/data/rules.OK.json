@@ -1,0 +1,489 @@
+{
+  "jurisdiction": "OK",
+  "name": "Oklahoma",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 18,
+  "sources": [
+    {
+      "id": "ok_cl",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html",
+      "title": "Oklahoma Department of Labor — Child Labor Unit",
+      "read_on": "2026-12-23",
+      "page_date": "2026-10-15",
+      "read_via": "saved copy in src/text/r3_ok_cl.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "title": "Oklahoma Department of Labor — FAQs, Child Labor Unit",
+      "read_on": "2026-12-23",
+      "page_date": "2026-02-18",
+      "read_via": "saved copy in src/text/r3_ok_faq.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "title": "Oklahoma Legislature — Oklahoma Statutes, Title 40, Labor (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ok_t40.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "OK.min_age.14",
+      "jurisdiction": "OK",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "The minimum age to be employed in Oklahoma is 14 years.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Farm work, work for a parent, and newspaper sales or delivery are left out.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.hours.day.school_day",
+      "jurisdiction": "OK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_cl",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html",
+      "quote": "More than 3 hours on a school day, including Friday",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 40 O.S. 75. Farm work, housework, and work for a parent are treated differently. If the employer is not covered by the federal wage law (rare), the state allows more on days before a day off.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.hours.day.non_school_day",
+      "jurisdiction": "OK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "quote": "Eight (8) hours on a nonschool day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 40 O.S. 75. Farm work, housework, and work for a parent are treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.hours.week.school_week",
+      "jurisdiction": "OK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_cl",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html",
+      "quote": "More than 18 hours per week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 40 O.S. 75. Farm work, housework, and work for a parent are treated differently. The statute calls the Tuesday after Labor Day through May 31 'in session'; the state FAQ says up to 40 hours if school is out the entire week. The looser reading is used.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.hours.week.non_school_week",
+      "jurisdiction": "OK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "may work up to 40 hours in a non-school week if school is out for the entire week and attendance is not compulsory",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 40 O.S. 75. Farm work, housework, and work for a parent are treated differently.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.outside_school",
+      "jurisdiction": "OK",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_cl",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html",
+      "quote": "Minors aged 14 and 15 can only work: Outside of school hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.time.school_year",
+      "jurisdiction": "OK",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "quote": "between the hours of seven o'clock p.m. and seven o'clock a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 40 O.S. 76. If the employer is not covered by the federal wage law (rare), the state allows more on days before a day off.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.time.summer",
+      "jurisdiction": "OK",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "From June 1st to Labor Day, a minor under age 16 years may not work before 7:00 a.m. or after 9:00 p.m.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. 40 O.S. 76.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.16-17.no_limit",
+      "jurisdiction": "OK",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "There are no restrictions on the hours or times once the minor reaches 16 years of age.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.rest.30_after_5h",
+      "jurisdiction": "OK",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "quote": "no such child shall work more than five (5) consecutive hours unless permitted a one-half (1/2) hour cumulative rest period",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "40 O.S. 75(C). 'Cumulative' means the 30 minutes can be split up. The app sees unpaid break minutes only, not paid rest.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.rest.60_at_8h",
+      "jurisdiction": "OK",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 7.99,
+        "minutes": 60
+      },
+      "stricter_than_federal": true,
+      "source_id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "quote": "must be permitted a one (1) hour cumulative rest period for each eight (8) consecutive hours worked",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "40 O.S. 75(C). Counts at 8 hours or more of work, breaks not counted. 'Cumulative' means the hour can be split up. The app sees unpaid break minutes only, not paid rest.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.16up.no_break",
+      "jurisdiction": "OK",
+      "category": "breaks",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "Once the minor reaches 16 years of age, there are no requirements for breaks or lunches.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.permit",
+      "jurisdiction": "OK",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "ok_cl",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html",
+      "quote": "14 and 15-year-olds are required to obtain a work permit from their school before starting employment",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "40 O.S. 77-79. If you are homeschooled, your parent approves it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.14-15.hazardous",
+      "jurisdiction": "OK",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "power_machinery",
+          "food_slicer_mixer",
+          "motor_vehicle_driving",
+          "ladders_scaffolds",
+          "baking_and_most_cooking",
+          "fryer_manual_broiler_rotisserie",
+          "loading_unloading_vehicles",
+          "public_messenger",
+          "transport_warehouse_utilities_construction",
+          "manufacturing_mining_processing",
+          "boiler_engine_rooms_hoisting"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "Minors under the age of 16 years are prohibited from performing occupations related to: construction; cooking or baking; fryers or grills; hoisting devices",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "40 O.S. 72.1 plus the state labor department's list. The state lists all cooking and grills; the federal rule lets 14-15 do a little. The app tests the tasks with the US rules.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.16-17.hazardous",
+      "jurisdiction": "OK",
+      "category": "hazardous",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_cl",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html",
+      "quote": "For minors aged 16-18, additional prohibited occupations apply under the federal Fair Labor Standards Act.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The state has no list of its own at 16-17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.wage.adopts_federal",
+      "jurisdiction": "OK",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "quote": "no employer within the State of Oklahoma shall pay any employee a wage of less than the current federal minimum wage for all hours worked",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "40 O.S. 197.2. Moves by itself if the federal number changes. Voters turned down a raise (State Question 832) on June 16, 2026. Even at 18 the state law leaves out students and people under 25 hours a week; the federal $7.25 still covers most jobs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.wage.under18",
+      "jurisdiction": "OK",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ok_t40",
+      "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf",
+      "quote": "Any person who is less than eighteen (18) years of age and is not a high school graduate",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "40 O.S. 197.4(e)(10): left out of the state minimum wage law. Students under 22 are left out too. The federal rule still counts for most jobs, so it is the one that is tested.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OK.complaint.child_labor",
+      "jurisdiction": "OK",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Oklahoma Department of Labor, Child Labor Unit",
+        "phone": "405-521-6100",
+        "url": "https://oklahoma.gov/labor/workplace-rights/child-labor.html"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ok_faq",
+      "url": "https://oklahoma.gov/labor/workplace-rights/child-labor/faqs---child-labor-unit.html",
+      "quote": "please contact the Child Labor Unit at (405) 521-6100 for further assistance",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Toll free 888-269-5353. The same numbers take wage claims.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "OK",
+      "topic": "tipped pay",
+      "status": "cant_tell",
+      "why": "Oklahoma law (40 O.S. 197.16, changed November 1, 2025) says the cash pay for tipped workers is the federal one, and gives no number. Workers under 18 are mostly left out. The federal tipped rule is the one that is checked.",
+      "pointer_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf"
+    }
+  ]
+}

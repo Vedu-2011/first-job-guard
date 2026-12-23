@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { Paystub, Profile, Shift, type Finding, type PaystubInput, type ShiftInput, type Verdict } from "@/lib/schema";
-import { isStateCode, type Rule } from "./data/rules";
+import { isCoveredState, type Rule } from "./data/rules";
 import { WHERE_TO_ASK, parseOrThrow, worstOf } from "./common";
 import { fmtHours, fmtMoney } from "./format";
 import { shiftSpan, tzForState } from "./time";
 import { agesFor, groupByWeek, toEngineShift } from "./live/adapt";
 import { engineInput } from "./live/adapt";
-import { evaluate, minWageFor, overtimeRulesFor, wageMaybeFor, type EnginePay, type Hit, type WageMaybe } from "./live/engine";
-import { ruleFinding, stateNote } from "./live/findings";
+import { evaluate, minWageFor, overtimeGapFor, overtimeRulesFor, studentsLeftOut, wageMaybeFor, youthRateHours, type EnginePay, type Hit, type WageMaybe } from "./live/engine";
+import { overtimeGapFinding, ruleFinding, stateNote } from "./live/findings";
 
 export type LineKey = "hours" | "rate" | "effective" | "overtime" | "gross" | "deduction" | "net";
 export interface PaystubLine {
@@ -58,6 +58,14 @@ const MAYBE_WORDS: Record<WageMaybe["why"], Record<"en" | "es", (need: string) =
     en: (n) => `is below ${n}, the closest state minimum I have. I don't have the number for these dates`,
     es: (n) => `está por debajo de ${n}, el mínimo estatal más cercano que tengo. No tengo el número para estas fechas`,
   },
+  hours: {
+    en: (n) => `is below the full state minimum of ${n}. The lower youth wage only counts up to 24 hours in a week, and I can't see your weeks`,
+    es: (n) => `está por debajo del mínimo estatal completo de ${n}. El sueldo menor para jóvenes solo cuenta hasta 24 horas por semana, y no veo tus semanas`,
+  },
+  hours_seen: {
+    en: (n) => `is below the full state minimum of ${n}. The lower youth wage only counts up to 24 hours in a week, and this looks like more. Your boss's week may start on another day`,
+    es: (n) => `está por debajo del mínimo estatal completo de ${n}. El sueldo menor para jóvenes solo cuenta hasta 24 horas por semana, y esto parece ser más. La semana de tu jefe puede empezar otro día`,
+  },
 };
 
 export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn: ShiftInput[] | undefined): PaystubResult {
@@ -102,13 +110,17 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         premium_pay_hours: 1, items_present: ["total_hours_worked", "all_hourly_rates_and_hours_at_each"],
       };
       const res = evaluate({ ...base, shifts: wk.known.map(toEngineShift), paystub: enginePay });
-      payHits.push(...res.hits.filter((h) => h.kind === "pay"));
+      payHits.push(...res.hits.filter((h) => h.kind === "pay" && !studentsLeftOut(h.rule, age)));
       expectedForAge += res.pay?.expectedOt ?? 0;
       for (const h of res.hits) if (h.kind === "overtime") otRuleHit.set(h.rule.id, h.rule);
     }
     otExpectedLogged = Math.max(otExpectedLogged, expectedForAge);
   }
   const otRules = ages.flatMap((age) => overtimeRulesFor(profile.state, age));
+
+  // The log only settles hours by the day or by the week when it covers every hour on the stub.
+  const logFull = inPeriod.length > 0 && !loggedUnknown && logged >= stub.hours - 0.25;
+  const weekHours = (known: Shift[]) => known.reduce((h, s) => h + (shiftSpan(s, tz).workedMin ?? 0), 0) / 60;
 
   // ---- minimum wage (the worst case of every rule that applies) ----
   const wageHits = [...new Map(payHits.map((h) => [`${h.rule.id}|${h.severity}`, h])).values()];
@@ -117,12 +129,18 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const bestMw = ages.map((a) => minWageFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   // A higher state minimum that may or may not cover this age (NJ, VA, MD), or a yearly raise I don't have the number for (AZ).
   const maybeMw = ages.map((a) => wageMaybeFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
+  // Rhode Island at 14-15: the lower youth pay stops at 24 hours in a week.
+  const youthHours = ages.map((a) => youthRateHours(profile.state, a, stub.period_end)).find((x) => x !== null);
+  const overYouthHours = !!youthHours && stub.hours > youthHours.hours && stub.rate < youthHours.maybe.cents / 100
+    && !(logFull && weeksInPeriod.every((w) => weekHours(w.known) <= youthHours.hours));
+  const seenOver = !!youthHours && (stubDays <= 7 || weeksInPeriod.some((w) => weekHours(w.known) > youthHours.hours));
   const raised = bestMw?.rule.id === "AZ.wage.min" && stub.period_end >= "2027-01-01";
   // The minimum on the first day is lower than on the last (New Year): the stub doesn't say which hours came after, so only the first is sure.
   const oldMw = ages.map((a) => minWageFor(profile.state, a, stub.period_start)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   const wentUp = !!oldMw && !!bestMw && oldMw.cents < bestMw.cents;
   // ...or the table just has no state number for the first day, and the federal one stands in. Then I can't say it "started" now.
   const oldUnknown = ages.some((a) => wageMaybeFor(profile.state, a, stub.period_start)?.why === "dates");
+  const openMw: WageMaybe | undefined = overYouthHours ? { ...youthHours.maybe, why: seenOver ? "hours_seen" : "hours" } : maybeMw;
   let payRate = stub.rate;
   if (worstWage?.severity === "may_break_rule" && wentUp && (worstWage.limit ?? 0) > oldMw.cents && cents(stub.rate) >= oldMw.cents) {
     const need = (worstWage.limit ?? 0) / 100;
@@ -152,11 +170,11 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
-  } else if (maybeMw && stub.rate < maybeMw.cents / 100) {
-    const need = maybeMw.cents / 100;
-    const f = fromRule(maybeMw.rule, "cant_tell",
-      `${fmtMoney(stub.rate)} an hour ${MAYBE_WORDS[maybeMw.why].en(fmtMoney(need))}, so I can't tell.`,
-      `${fmtMoney(stub.rate)} la hora ${MAYBE_WORDS[maybeMw.why].es(fmtMoney(need))}, así que no puedo saber.`,
+  } else if (openMw && stub.rate < openMw.cents / 100) {
+    const need = openMw.cents / 100;
+    const f = fromRule(openMw.rule, "cant_tell",
+      `${fmtMoney(stub.rate)} an hour ${MAYBE_WORDS[openMw.why].en(fmtMoney(need))}, so I can't tell.`,
+      `${fmtMoney(stub.rate)} la hora ${MAYBE_WORDS[openMw.why].es(fmtMoney(need))}, así que no puedo saber.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: null, verdict: "cant_tell", finding: f });
   } else if (bestMw && raised && stub.rate * 100 < bestMw.cents * AZ_RAISE_MARGIN) {
@@ -209,11 +227,56 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const otRule = [...otRuleHit.values()][0] ?? otRules[0];
   let otExpected = otGiven;
   let onlyDailyOpen = false;
-  // The log only settles overtime by the day when it covers every hour on the stub.
-  const logFull = inPeriod.length > 0 && !loggedUnknown && logged >= stub.hours - 0.25;
   // More hours than (daily limit × days in the period) means some day went over it, whatever the schedule was.
   const dailyAfter = otRules.flatMap((r) => { const c = r.check as { type: string; after_hours?: number }; return c.type === "overtime_daily" && c.after_hours ? [c.after_hours] : []; });
   const overDaily = dailyAfter.length ? hoursTotal - Math.min(...dailyAfter) * stubDays : 0;
+  // Overtime by the day (AK, CO, NV) or for a 7th day (KY, CT) that the tables only list as a gap.
+  const mostInAWeek = logFull ? Math.max(...weeksInPeriod.map((w) => weekHours(w.known))) : hoursTotal;
+  const gap = overtimeGapFor(profile.state, cents(stub.rate), stub.period_end, ages, mostInAWeek);
+  const byDate = new Map<string, number>();
+  for (const s of shifts ?? []) byDate.set(s.date, (byDate.get(s.date) ?? 0) + (shiftSpan(s, tz).workedMin ?? 0) / 60);
+  const gapAfter = gap?.daily ?? null;
+  const inStub = (d: string) => d >= stub.period_start && d <= stub.period_end;
+  const openEnds = new Set((shifts ?? []).filter((x) => x.end === null).map((x) => x.date));
+  // Hours on a 7th day in a row (it starts over after each 7th day). A shift with no end time there counts as "some".
+  const seventhHours = new Map<string, number>();
+  if (gap?.seventhOver != null) {
+    let run: string[] = [];
+    for (const d of [...byDate.keys()].sort()) {
+      run = run.length && addDays(run[run.length - 1], 1) === d ? [...run, d] : [d];
+      if (run.length < 7) continue;
+      seventhHours.set(d, openEnds.has(d) ? Infinity : (byDate.get(d) ?? 0));
+      run = [];
+    }
+    // Kentucky counts all 7 days of one work week, and only when that week goes over 40 hours. The app's week is Monday to Sunday.
+    if (gap.sameWeek) {
+      seventhHours.clear();
+      for (const w of weeksInPeriod) {
+        const days = [0, 1, 2, 3, 4, 5, 6].map((n) => addDays(w.week_start, n));
+        const last = days[6];
+        if (days.every((d) => byDate.has(d)) && weekHours(w.known) > gap.seventhOver) seventhHours.set(last, openEnds.has(last) ? Infinity : (byDate.get(last) ?? 0));
+      }
+    }
+  }
+  // Week by week, the larger of: hours over 40, hours over the daily limit, and hours on a 7th day. One week's overtime can't cover another's.
+  let gapDue = 0;
+  let longDays = false;
+  let seventhOpen = false;
+  for (const w of weeksInPeriod) {
+    const days = [0, 1, 2, 3, 4, 5, 6].map((n) => addDays(w.week_start, n)).filter(inStub);
+    const weekly = Math.max(0, weekHours(w.known) - 40);
+    const daily = gapAfter === null ? 0 : days.reduce((n, d) => n + Math.max(0, (byDate.get(d) ?? 0) - gapAfter), 0);
+    const seventh = days.reduce((n, d) => n + (seventhHours.get(d) ?? 0), 0);
+    longDays ||= daily > weekly;
+    seventhOpen ||= seventh > weekly;
+    gapDue += Math.max(weekly, daily, seventh);
+  }
+  const short = gapDue > otGiven + 0.01;
+  longDays &&= short;
+  seventhOpen &&= short;
+  const dayOpen = gapAfter !== null && hoursTotal > gapAfter && (longDays || !logFull);
+  // No full log: 7 days in a row can't be ruled out when the stub is long enough for them.
+  const seventhUnseen = gap?.seventhOver != null && !logFull && stubDays >= 7 && hoursTotal > gap.seventhOver;
   if (otRule) {
     const weeklyOver = (otRules.find((r) => (r.check as { type: string }).type === "overtime_weekly")?.check as { after_hours?: number } | undefined)?.after_hours ?? 40;
     const multiplier = 1.5;
@@ -231,7 +294,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     } else if (expected > otGiven + 0.01 || lowRate) {
       otExpected = Math.max(expected, otGiven);
       // More overtime than the week's total explains: it comes from long days.
-      const overWeek = weeksInPeriod.reduce((n, w) => n + Math.max(0, w.known.reduce((h, s) => h + (shiftSpan(s, tz).workedMin ?? 0), 0) / 60 - weeklyOver), 0);
+      const overWeek = weeksInPeriod.reduce((n, w) => n + Math.max(0, weekHours(w.known) - weeklyOver), 0);
       const byDay = dailyAfter.length > 0 && weeksInPeriod.length > 0 && expected > overWeek + 0.01;
       const owed = (otExpected - Math.min(otGiven, otExpected)) * payRate * (multiplier - 1) + (lowRate ? otGiven * (1.5 * stub.rate - (otRateCents as number) / 100) : 0);
       f = fromRule(otRule, "may_break",
@@ -248,6 +311,11 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       onlyDailyOpen = true;
       f = fromRule(otRule, "cant_tell", `This state also counts overtime by the day, and I can't check that without a full shift log.`,
         `Este estado también cuenta las horas extra por día, y no puedo revisarlo sin un registro completo de turnos.`, ev("overtime", otGiven, "per day"));
+    } else if (gap && (dayOpen || seventhOpen || seventhUnseen)) {
+      // A long day we can see, or more hours than the days can hold, is a real question. Without one the stub still adds up.
+      const packed = gapAfter !== null && hoursTotal > gapAfter * stubDays;
+      onlyDailyOpen = !(seventhOpen || longDays || packed);
+      f = overtimeGapFinding(gap, longDays || packed ? "long_day" : seventhOpen ? "seventh" : dayOpen ? "no_log" : "seventh_no_log", ev("overtime", otGiven, "per day"));
     } else {
       otExpected = Math.max(otGiven, expected);
       f = fromRule(otRule, "ok", expected === 0 && otGiven === 0 ? `No week went over ${weeklyOver} hours, so no overtime was due.` : `${fmtHours(otGiven)} overtime hours are on the stub.`,
@@ -333,7 +401,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const grossLine = lines.find((l) => l.key === "gross");
   const owed = grossLine?.finding?.verdict === "may_break" ? (grossLine.finding.evidence.owed ?? 0) : 0;
   const notes: Finding[] = [];
-  const note = stateNote(profile, isStateCode(profile.state), "pay");
+  const note = stateNote(profile, isCoveredState(profile.state), "pay");
   if (note) notes.push(note);
   if (!shifts) notes.push(mathFinding("paystub.no_log", "cant_tell", "I didn't compare hours with a shift log.", "No comparé las horas con un registro de turnos.",
     "Add your shifts to catch hours missing from the stub.", "Agrega tus turnos para encontrar horas que falten en el talón.", { scope: "paystub", line: "hours" }));

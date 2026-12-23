@@ -1,12 +1,10 @@
 import { describe, expect, test } from "vitest";
 import { checkPaystub, checkShifts } from "@/lib/rules";
-import { STATE_CODES } from "@/lib/rules/data/rules";
 import { translateCite } from "@/lib/rules/live/adapt";
 import { getRules } from "@/lib/rules/summary";
 import { PICKABLE_STATES } from "@/lib/states";
 import { checkListing } from "@/lib/listing/check";
 import { readListing } from "@/lib/listing/read";
-import { t } from "@/lib/i18n";
 import type { PaystubInput, Profile, ShiftInput } from "@/lib/schema";
 
 /* Job 100: the 10 new states. Made-up teens only. 2027-01-12 is a Tuesday, 01-15 a Friday, 01-16 a Saturday. */
@@ -49,8 +47,7 @@ describe("one state rule fires in each new state, and stops at its limit", () =>
 });
 
 describe("the new states are known everywhere", () => {
-  test("20 states, and /method lists each new state in both languages", () => {
-    expect(STATE_CODES).toHaveLength(20);
+  test("/method lists each new state in both languages", () => {
     const { rules } = getRules();
     for (const st of NEW) {
       const mine = rules.filter((r) => r.jurisdiction === st);
@@ -70,13 +67,7 @@ describe("the new states are known everywhere", () => {
       expect(r.notes.map((n) => n.rule_id), st).not.toContain("state.not_covered");
       expect(r.verdict, st).toBe("ok");
     }
-    expect(checkShifts(P("16-17", "OR"), [S(TUE, "16:00", "18:00")]).notes.map((n) => n.rule_id)).toContain("state.not_covered");
-  });
-  test("the 'not yet' text names all 20 states in both languages", () => {
-    for (const lang of ["en", "es"] as const) {
-      for (const st of STATE_CODES) expect(t(lang).method.notYetList[0]).toMatch(new RegExp(`\\b${st}\\b`));
-      expect(t(lang).research.limits[1]).toContain("20");
-    }
+    expect(checkShifts(P("16-17", "MS"), [S(TUE, "16:00", "18:00")]).notes.map((n) => n.rule_id)).toContain("state.not_covered");
   });
   test("the extension's checker uses a new state's rule", () => {
     const r = checkListing(readListing("Cashier. Shifts Monday to Friday 5pm-10:30pm. Must be 16 or older."), P("16-17", "TN"));

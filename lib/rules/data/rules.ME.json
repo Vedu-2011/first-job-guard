@@ -1,0 +1,879 @@
+{
+  "jurisdiction": "ME",
+  "name": "Maine",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 31,
+  "sources": [
+    {
+      "id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "title": "Maine Department of Labor — Maine Laws Governing the Employment of Minors",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_me_guide.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "me_mw27",
+      "url": "https://www.maine.gov/labor/docs/2027/posters/English_minimum_wage.pdf",
+      "title": "Maine Department of Labor — Minimum Wage poster 2027 (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "rev. 9/26",
+      "read_via": "saved copy in src/text/r3_me_mw27.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "me_poster",
+      "url": "https://www.maine.gov/labor/docs/2022/posters/childlabor/childlabor_English.pdf",
+      "title": "Maine Department of Labor — Child Labor Laws poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "rev. 11/19",
+      "read_via": "saved copy in src/text/r3_me_poster.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "me_s601",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec601.html",
+      "title": "Maine Revised Statutes, Title 26, §601 — Rest breaks",
+      "read_on": "2026-12-23",
+      "page_date": "Data extracted 10/05/2026",
+      "read_via": "saved copy in src/text/r3_me_s601.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "me_s771",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec771.html",
+      "title": "Maine Revised Statutes, Title 26, §771 — Minors under 14 years of age",
+      "read_on": "2026-12-23",
+      "page_date": "Data extracted 10/05/2026",
+      "read_via": "saved copy in src/text/r3_me_s771.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "title": "Maine Revised Statutes, Title 26, §774 — Hours of employment",
+      "read_on": "2026-12-23",
+      "page_date": "Data extracted 10/05/2026",
+      "read_via": "saved copy in src/text/r3_me_s774.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "me_s775",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec775.html",
+      "title": "Maine Revised Statutes, Title 26, §775 — Work permits",
+      "read_on": "2026-12-23",
+      "page_date": "Data extracted 10/05/2026",
+      "read_via": "saved copy in src/text/r3_me_s775.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "ME.min_age.14",
+      "jurisdiction": "ME",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_s771",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec771.html",
+      "quote": "A minor under 14 years of age may not be employed, permitted or suffered to work in nonagricultural or agricultural employment",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Left out: some farm work, school lunch help and a parent's own business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.hours.day.school_day",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "More than 3 hours in any day when school is in session;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal. The poster says this counts on Fridays too.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.hours.day.non_school_day",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "More than 8 hours in any day when school is not in session;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.hours.week.school_week",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_poster",
+      "url": "https://www.maine.gov/labor/docs/2022/posters/childlabor/childlabor_English.pdf",
+      "quote": "Not more than 18 hours in a week that school is in session one or more days.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.hours.week.non_school_week",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_poster",
+      "url": "https://www.maine.gov/labor/docs/2022/posters/childlabor/childlabor_English.pdf",
+      "quote": "Not more than 40 hours in a week (school must be out entire week).",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.under18.days.6",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "More than 6 consecutive days;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit. The law counts days in a row; the check counts days in one week. At 16-17 only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.time.school_year",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "7 p.m. and 7 a.m. except during summer vacation, when that minor may not work between the hours of 9 p.m. and 7 a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.time.school_day_in_summer",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer",
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "7 p.m. and 7 a.m. except during summer vacation, when that minor may not work between the hours of 9 p.m. and 7 a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Maine's 9 PM is for summer vacation, not for dates. Many schools are still open in June and open again before Labor Day; on those school days Maine keeps 7 PM while federal allows 9 PM.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.time.summer",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "7 p.m. and 7 a.m. except during summer vacation, when that minor may not work between the hours of 9 p.m. and 7 a.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Maine says 'summer vacation'; the app uses June 1 to Labor Day, the looser reading for a June weekend before school ends.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.outside_school",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "17 years of age may not be employed during the hours that the public schools of the town or city in which the minor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16.outside_school",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        16
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "17 years of age may not be employed during the hours that the public schools of the town or city in which the minor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Fine if the principal grants early release or the teen is in an approved work program. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.hours.day.school_day",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 6,
+        "day_type": "school_day_not_before_non_school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "More than 6 hours in any day when the minor's school is in session, except that the minor may work up to 8 hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that. Tested when there is also school the next day, so the last school day of the week gets 8 hours.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.hours.day.last_school_day",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "8 hours on the last school day of the week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.hours.day.non_school_day",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 10,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "More than 10 hours in any day when the minor's school is not in session;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.hours.week.school_week",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 24,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "24 hours a week in any week with 3 or more school days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "In a week with fewer than 3 school days, and in the first and last week of the school year, the limit is 50 hours. The check counts any week with a school day, so in those short weeks it can flag a teen who is fine; the sentence says so. Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.hours.week.any",
+      "jurisdiction": "ME",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 50,
+        "week_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "More than 50 hours in any week when the minor's school is not in session;",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that. 50 is the top number in every kind of week.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.time.before_school_day",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "22:15"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "After 10:15 p.m. on a day preceding a day on which the minor's school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.time.no_school_next_day",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "after 12 midnight on a day that does not precede such a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.time.school_morning",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "Before 7 a.m. on a day on which the minor's school is in session or before 5 a.m. on any other day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.16-17.time.free_morning",
+      "jurisdiction": "ME",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "05:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s774",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec774.html",
+      "quote": "Before 7 a.m. on a day on which the minor's school is in session or before 5 a.m. on any other day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Only for teens enrolled in school. Not for a teen who has a diploma, is emancipated, or is in some school work programs (§774). The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.break.30_in_6h",
+      "jurisdiction": "ME",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 6,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_s601",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec601.html",
+      "quote": "more than 6 consecutive hours at one time unless the employee is given the opportunity to take at least 30 consecutive minutes of rest time",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Left out: a written work agreement that says otherwise, emergencies, and places with fewer than 3 people on duty that give short paid breaks. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.14-15.permit",
+      "jurisdiction": "ME",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "me_s775",
+      "url": "https://legislature.maine.gov/statutes/26/title26sec775.html",
+      "quote": "A minor under 16 years of age may not be employed without a work permit signed by the superintendent of schools",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind. One permit at a time in the school year, two in summer; a new job needs a new permit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.under16.hazardous",
+      "jurisdiction": "ME",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "manufacturing_mining_processing",
+          "power_machinery",
+          "baking_and_most_cooking",
+          "freezer_meat_prep",
+          "ladders_scaffolds",
+          "transport_warehouse_utilities_construction",
+          "door_to_door_or_street_selling"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "Operation or tending of hoisting apparatus or of any power-driven machinery other than non-hazardous office machines",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "One line of the state's under-16 list. It also names amusement rides (even selling tickets), welding, toxic chemicals and paints, and room service in hotels. Federal rules already test the tasks the app knows.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.under18.hazardous",
+      "jurisdiction": "ME",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "tasks": [
+          "explosives",
+          "driving",
+          "woodworking_machines",
+          "forklift_crane_hoist",
+          "metal_forming_punching_shearing",
+          "meat_slicer_or_meat_machines",
+          "baler_compactor_paper_machines",
+          "saws_and_cutting_discs",
+          "demolition",
+          "roofing",
+          "excavation_trenches"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "Slaughtering or meat packing, processing or rendering occupations (this includes meat slicers, grinders and choppers);",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "One line of the state's under-18 list. Maine adds: tight closed spaces, open edges more than 4 feet up, ladders over 20 feet, scaffolds over 10 feet without rails, nude entertainment and marijuana shops. At 17 a little daytime driving is allowed, much like the federal rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.wage.min.2026",
+      "jurisdiction": "ME",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1510,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_mw27",
+      "url": "https://www.maine.gov/labor/docs/2027/posters/English_minimum_wage.pdf",
+      "quote": "Agriculture and Non-Agriculture Minimum Wage is $15.10 per hour effective January 1, 2026",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Camp counselors under 18 are left out (26 §663). Some towns, like Portland and Rockland, have a higher minimum. The app checks only the state number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.wage.min.2027",
+      "jurisdiction": "ME",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1570,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_mw27",
+      "url": "https://www.maine.gov/labor/docs/2027/posters/English_minimum_wage.pdf",
+      "quote": "Effective January 1, 2027, the minimum wage in Maine is $15.70 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Camp counselors under 18 are left out (26 §663). Some towns, like Portland and Rockland, have a higher minimum. The app checks only the state number.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.wage.no_youth_rate",
+      "jurisdiction": "ME",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "Maine does not have a training wage or student wage below the minimum.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "So the federal $4.25 first-90-days wage can't be used in Maine.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.wage.min.local_higher",
+      "jurisdiction": "ME",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_mw27",
+      "url": "https://www.maine.gov/labor/docs/2027/posters/English_minimum_wage.pdf",
+      "quote": "Portland or any other municipality that passes a local minimum wage ordinance, may be subject to additional regulations",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The state's minimum wage FAQ links the ordinances of Portland and Rockland. I did not open the town pages, so no town amount is given here.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.wage.tipped.2026",
+      "jurisdiction": "ME",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 755,
+        "tip_credit_cents": 755,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "As of January 1, 2026, tipped employees must be paid a direct service wage of at least $7.55 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Tip credit $7.55 is in the state's minimum wage FAQ table. Only for a service employee who gets more than $191 a month in tips.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.wage.tipped.2027",
+      "jurisdiction": "ME",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 785,
+        "tip_credit_cents": 785,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "me_mw27",
+      "url": "https://www.maine.gov/labor/docs/2027/posters/English_minimum_wage.pdf",
+      "quote": "employers must pay a direct service wage of at least $7.85 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Tip credit $7.85 is in the state's minimum wage FAQ table. Only for a service employee who gets more than $199 a month in tips.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "ME.complaint.bureau_labor_standards",
+      "jurisdiction": "ME",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Maine Department of Labor, Bureau of Labor Standards",
+        "phone": "207-623-7900",
+        "url": "https://www.maine.gov/labor/bls"
+      },
+      "stricter_than_federal": null,
+      "source_id": "me_guide",
+      "url": "https://www.maine.gov/labor/labor_laws/minorsguide/",
+      "quote": "Anyone can report a suspected child labor violation in writing to the Maine Department of Labor Wage and Hour Division",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Phone and web address from the 2027 minimum wage poster and the same guide.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": []
+}

@@ -1,0 +1,354 @@
+{
+  "jurisdiction": "KS",
+  "name": "Kansas",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 10,
+  "sources": [
+    {
+      "id": "ks_portal",
+      "url": "https://portal.kansas.gov/services/jobs-and-unemployment/",
+      "title": "Kansas.gov — Jobs and unemployment (wage claims, child labor laws)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_portal.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ks_s1202",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch44/044_012_0002.html",
+      "title": "K.S.A. 44-1202 — Minimum wage and maximum hours law; definitions",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_s1202.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ks_s1203",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch44/044_012_0003.html",
+      "title": "K.S.A. 44-1203 — Minimum wage; computation; applicability",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_s1203.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ks_s601",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0001.html",
+      "title": "K.S.A. 38-601 — Children under 14, employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_s601.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ks_s602",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0002.html",
+      "title": "K.S.A. 38-602 — Children under 18, employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_s602.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ks_s603",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0003.html",
+      "title": "K.S.A. 38-603 — Children under 16, employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_s603.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ks_s604",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0004.html",
+      "title": "K.S.A. 38-604 — Work permit required; exception",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r3_ks_s604.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "KS.min_age.14",
+      "jurisdiction": "KS",
+      "category": "min_age",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "min_age",
+        "age": 14,
+        "scope": "most_jobs"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s601",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0001.html",
+      "quote": "No child under fourteen (14) years of age shall be at any time employed at any occupation or trade in any business or service",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.14-15.hours.day",
+      "jurisdiction": "KS",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s603",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0003.html",
+      "quote": "nor more than eight (8) hours in any one calendar day, nor more than forty (40) hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter on school days (3 hours). Covers hotels, restaurants, stores and the other jobs the act names; delivery work, casual jobs at a private home and farm work are left out (38-614). Student-learners with a written agreement and school food service are left out too.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.14-15.hours.week",
+      "jurisdiction": "KS",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s603",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0003.html",
+      "quote": "nor more than eight (8) hours in any one calendar day, nor more than forty (40) hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter in school weeks (18 hours). Covers hotels, restaurants, stores and the other jobs the act names; delivery work, casual jobs at a private home and farm work are left out (38-614). Student-learners with a written agreement and school food service are left out too.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.14-15.time.school_night",
+      "jurisdiction": "KS",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s603",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0003.html",
+      "quote": "before 7 a.m., or after 10 p.m., except on any evening that does not precede a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is stricter: 7 PM, or 9 PM from June 1 to Labor Day. Covers hotels, restaurants, stores and the other jobs the act names; delivery work, casual jobs at a private home and farm work are left out (38-614). Student-learners with a written agreement and school food service are left out too.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.14-15.time.free_night",
+      "jurisdiction": "KS",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": null
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s603",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0003.html",
+      "quote": "before 7 a.m., or after 10 p.m., except on any evening that does not precede a school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Kansas has no evening limit when the next day is not a school day. The federal one still counts: 7 PM, or 9 PM from June 1 to Labor Day. Covers hotels, restaurants, stores and the other jobs the act names; delivery work, casual jobs at a private home and farm work are left out (38-614). Student-learners with a written agreement and school food service are left out too.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.14-15.permit",
+      "jurisdiction": "KS",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required_for": "under 16 and not in secondary school"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ks_s604",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0004.html",
+      "quote": "if such children are enrolled in or attending any secondary school within the state, no such work permit shall be required",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The law asks for a permit under 16, then leaves out anyone in a secondary school in Kansas. The law read here has no permit for ages 16 and 17.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.under18.hazardous",
+      "jurisdiction": "KS",
+      "category": "hazardous",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s602",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0002.html",
+      "quote": "no child under the age of eighteen (18) shall be employed in any of the occupations declared by the United States secretary of labor",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Kansas uses the federal list of dangerous jobs (as it was on July 1, 1973). The app checks today's federal list. Kansas also bans any job that is dangerous to your life, health or safety.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.wage.federal_covers",
+      "jurisdiction": "KS",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s1203",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch44/044_012_0003.html",
+      "quote": "shall not apply to any employers and employees who are covered under the provisions of the federal fair labor standards act",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Kansas has its own $7.25 (since 2010), but only for jobs the federal law doesn't cover. So the federal $7.25 does the check. See KS.wage.under18.part_time.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.wage.under18.part_time",
+      "jurisdiction": "KS",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ks_s1202",
+      "url": "https://www.ksrevisor.gov/statutes/chapters/ch44/044_012_0002.html",
+      "quote": "persons eighteen years of age or less employed for any purpose on an occasional or part-time basis",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Left out of the state wage law only. Part-time means under 40 hours a week; students 18 and under working between school terms count as part-time at any hours. The federal $7.25 still covers most jobs.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "KS.complaint.kdol",
+      "jurisdiction": "KS",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Kansas Office of Employment Standards",
+        "phone": "785-296-5000",
+        "url": "https://portal.kansas.gov/services/jobs-and-unemployment/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ks_portal",
+      "url": "https://portal.kansas.gov/services/jobs-and-unemployment/",
+      "quote": "you can contact the Office of Employment Standards at (785) 296-5000 ext. 1068",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Extension 1068. Part of the Kansas Department of Labor; also takes wage claims. The department's own site would not open for my reader, so this links to Kansas.gov.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "KS",
+      "topic": "hours and times at 16-17",
+      "status": "cant_tell",
+      "why": "The Kansas law on hours and times (38-603) is only for under 16. No page read here says plainly that there is no limit at 16 and 17.",
+      "pointer_url": "https://www.ksrevisor.gov/statutes/chapters/ch38/038_006_0003.html"
+    },
+    {
+      "jurisdiction": "KS",
+      "topic": "breaks",
+      "status": "cant_tell",
+      "why": "The Kansas child labor and wage laws read here set no break. The state labor department's page on breaks would not open for my reader, so the app says it can't tell.",
+      "pointer_url": "https://www.dol.ks.gov/employers/workplace-laws"
+    },
+    {
+      "jurisdiction": "KS",
+      "topic": "tipped pay",
+      "status": "cant_tell",
+      "why": "Kansas sets $2.13 an hour in cash for tipped workers, the same as federal, but its pay law leaves out part-time workers 18 and under and jobs the federal law covers. The federal tip rule does the check.",
+      "pointer_url": "https://www.ksrevisor.gov/statutes/chapters/ch44/044_012_0003.html"
+    },
+    {
+      "jurisdiction": "KS",
+      "topic": "daily overtime",
+      "status": "cant_tell",
+      "why": "Kansas's own overtime starts after 46 hours in a week, for jobs the federal law doesn't cover. The law read here has no daily overtime.",
+      "pointer_url": "https://www.ksrevisor.gov/statutes/chapters/ch44/044_012_0004.html"
+    }
+  ]
+}
