@@ -1,7 +1,7 @@
 // First Job Guard service worker: the shift log works offline.
 // Pages: network first, fall back to cache. Static assets: cache first. Photo reader API calls are never cached.
-const VERSION = "fjg-v2";
-const PAGES = ["/", "/start", "/shifts", "/paystub", "/act", "/near-me", "/method", "/more", "/es", "/es/start", "/es/shifts", "/es/paystub", "/es/act", "/es/more"];
+const VERSION = "fjg-v3";
+const PAGES = ["/", "/start", "/shifts", "/paystub", "/act", "/story", "/near-me", "/method", "/more", "/es", "/es/start", "/es/shifts", "/es/paystub", "/es/act", "/es/story", "/es/more"];
 
 // Rules and help data in /data/ (548 KB total), saved at install so a first visit made offline can still use them.
 // tests/pwa/sw-precache.test.ts fails if a file in public/data is missing from this list.

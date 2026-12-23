@@ -5,7 +5,6 @@ import Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { EASE, prefersReducedMotion, setupGsap } from "@/lib/motion/gsap";
 
-/** Inline head script: on desktop with motion allowed, hide the intro pieces until GSAP reveals them (2.6 s safety timer). */
 /** Inline head script: on desktop with motion allowed, hide the intro pieces until GSAP reveals them (2.6 s safety timer).
  *  On the home page, the first visit of a browser session also gets the short preloader wipe (class `pl`). */
 export const INTRO_WAIT_SCRIPT =
@@ -25,7 +24,9 @@ export function Motion() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const gsap = setupGsap();
-    const lenis = new Lenis({ autoRaf: false, lerp: 0.11, anchors: true });
+    // allowNestedScroll: the wheel scrolls a long text box (message draft, story) instead of the page behind it.
+    // stopInertiaOnNavigate: a leftover glide never carries over, so a new page opens at its top.
+    const lenis = new Lenis({ autoRaf: false, lerp: 0.11, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);

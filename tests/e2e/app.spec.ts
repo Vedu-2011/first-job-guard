@@ -284,6 +284,52 @@ test("home flagship: app clips link to the real pages, nothing overflows sideway
   expect(await seriousViolations(page)).toEqual([]);
 });
 
+test("home, keyboard: a clip card that gets focus is on screen, and all three steps are readable without scrolling", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(1200);
+  if (page.viewportSize()!.width >= 1024) await expect(page.locator("[data-reel]")).toHaveClass(/is-pinned/);
+  for (const step of await page.locator("[data-punch] .fx-step-h").all()) {
+    expect(await step.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
+  }
+  const cards = page.locator("[data-reel] .fx-card-a");
+  await page.getByRole("button", { name: "Try Maya's sample week" }).first().focus();
+  for (let i = 0; i < 12 && !(await cards.last().evaluate((el) => el === document.activeElement)); i++) {
+    await page.keyboard.press("Tab");
+    const inReel = await page.evaluate(() => !!document.activeElement?.closest(".fx-card"));
+    if (!inReel) continue;
+    await expect.poll(() => page.evaluate(() => {
+      const r = document.activeElement!.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return x > 0 && x < innerWidth && y > 0 && y < innerHeight;
+    }), { timeout: 8000 }).toBe(true);
+  }
+  await expect(cards.last()).toBeFocused();
+});
+
+test("the wheel scrolls a long text box, not the page behind it, and the next page opens at its top", async ({ page }) => {
+  await loadMaya(page);
+  await page.goto("/story");
+  const box = page.getByLabel("What happened at work?");
+  await box.fill(Array.from({ length: 60 }, (_, i) => `Line ${i + 1}`).join("\n"));
+  await box.scrollIntoViewIfNeeded();
+  await box.evaluate((el) => { el.scrollTop = 0; });
+  await page.waitForTimeout(500);
+  const before = await page.evaluate(() => window.scrollY);
+  await box.hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => box.evaluate((el) => el.scrollTop)).toBeGreaterThan(50);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+
+  await page.goto("/");
+  await page.waitForTimeout(800);
+  await page.mouse.move(200, 400);
+  await page.mouse.wheel(0, 900);
+  await page.locator('a[href="/story"]').first().evaluate((a: HTMLAnchorElement) => a.click());
+  await expect(page).toHaveURL(/\/story$/);
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("home with reduced motion: everything is shown at once, nothing is pinned, clips stay still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

@@ -53,5 +53,17 @@ export function HomeMotion() {
       splits.forEach((s) => s.revert());
     };
   }, []);
+
+  // Tab key on the swipe version of the reel (phones, zoomed-in pages, reduced motion): bring the focused card to the middle.
+  // The pinned version does its own (reelScene), because there the row only moves with the page.
+  useEffect(() => {
+    const reel = document.querySelector<HTMLElement>("[data-reel]");
+    const onFocus = (e: FocusEvent) => {
+      if (!(e.target instanceof HTMLElement) || !e.target.matches(":focus-visible") || reel?.classList.contains("is-pinned")) return;
+      e.target.closest(".fx-card")?.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+    };
+    reel?.addEventListener("focusin", onFocus);
+    return () => reel?.removeEventListener("focusin", onFocus);
+  }, []);
   return null;
 }

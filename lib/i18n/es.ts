@@ -28,7 +28,6 @@ export const es: typeof en = {
     realWeek: "Míralo en una semana real.",
     realWeekText: "Maya tiene 15 años y trabaja en la caja de una hamburguesería. Su gerente publicó la próxima semana. Este es un turno:",
     tryMaya: "Ver la semana de ejemplo de Maya",
-    howTitle: "Cómo funciona",
     steps: [
       ["Toma una foto o escríbelo.", "Tu horario o tu talón de pago."],
       ["Revisa cada regla para tu edad.", "Horas, hora de entrada y salida, pago. Cada regla enlaza a la página oficial."],
@@ -39,8 +38,7 @@ export const es: typeof en = {
     parents: "Padres:",
     parentsText: "esto revisa las mismas reglas que aplica el Departamento de Trabajo de EE. UU. y enlaza a cada una. Es información, no asesoría legal.",
     adults: "¿No eres adolescente? La revisión del talón sirve para cualquier trabajo por hora.",
-    r2: { sub: "Mira si tus horas y tu pago siguen las reglas para tu edad.", ofLimit: (lim: string) => `de ${lim} h permitidas`, howTitle: "Tres pasos. Unos 30 segundos.", stepsLabel: "Cómo funciona", draftTitle: "El mensaje que escribe" },
-    orPaystub: "o revisa un talón de pago",
+    r2: { stepsLabel: "Cómo funciona", draftTitle: "El mensaje que escribe" },
     noSchedule: "¿No tienes horario?",
     fx: {
       reelTitle: "Esta es la app real.",
@@ -54,7 +52,6 @@ export const es: typeof en = {
         ["English", "Todo funciona también en inglés."],
       ],
       bgWord: "Tuyo",
-      clip: "Clip corto y sin sonido de la app",
     },
     tc: { title: "Tarjeta de horas", name: "Nombre", age: "Edad", job: "Trabajo", week: "Semana del", day: "Día", in: "Entrada", out: "Salida", hours: "Horas", off: "Libre", total: "Total de la semana", how: "Cómo lo calculé" },
   },

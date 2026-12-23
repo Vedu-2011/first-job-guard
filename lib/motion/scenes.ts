@@ -165,9 +165,21 @@ export function reelScene(sec: HTMLElement): () => void {
   const cards = gsap.utils.toArray<HTMLElement>(".fx-card", track);
   gsap.from(cards, { y: 120, rotate: 4, duration: 0.9, ease: EASE.out, stagger: 0.07, clearProps: "transform",
     scrollTrigger: { trigger: sec, start: "top 55%", once: true } });
-  gsap.to(track, { x: () => -distance(), ease: "none",
+  const slide = gsap.to(track, { x: () => -distance(), ease: "none",
     scrollTrigger: { trigger: sec, start: "top top", end: () => `+=${distance()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } });
-  return () => sec.classList.remove("is-pinned");
+  // Tab key: the row only moves with the page, so scroll the page to where the focused card is on screen.
+  const onFocus = (e: FocusEvent) => {
+    const card = e.target instanceof HTMLElement && e.target.matches(":focus-visible") ? e.target.closest<HTMLElement>(".fx-card") : null;
+    const st = slide.scrollTrigger;
+    if (!card || !st) return;
+    const shift = card.offsetLeft - track.offsetLeft - (view.clientWidth - card.offsetWidth) / 2;
+    window.scrollTo({ top: st.start + gsap.utils.clamp(0, distance(), shift), behavior: "instant" });
+  };
+  track.addEventListener("focusin", onFocus);
+  return () => {
+    track.removeEventListener("focusin", onFocus);
+    sec.classList.remove("is-pinned");
+  };
 }
 
 /** (d) The giant pale word behind the closing screen drifts sideways at its own speed. */
