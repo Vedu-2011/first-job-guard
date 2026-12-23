@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { body, display } from "@/lib/fonts";
 import type { Lang } from "@/lib/i18n";
 import { OG_IMAGE, SITE_URL } from "@/lib/pageMeta";
+import { INTRO_WAIT_SCRIPT, Motion } from "./Motion";
 
 export const viewport: Viewport = { themeColor: "#FFD43B", width: "device-width", initialScale: 1 };
 
@@ -24,8 +25,12 @@ export function rootMetadata(lang: Lang): Metadata {
 
 export function RootDoc({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
-    <html lang={lang} className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+    <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
+        {children}
+        <Motion />
+      </body>
     </html>
   );
 }

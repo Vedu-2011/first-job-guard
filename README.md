@@ -96,4 +96,4 @@ The tests include 141 saved fixtures (made-up work weeks and pay stubs, each wit
 - **To build it:** Claude Code (Anthropic) wrote code under my direction. I planned the idea, the design and the checks, and I test every feature before it ships.
 - Everything else (law sources, data, fonts, libraries) is credited in `docs/CREDITS.md`.
 
-More: plan `docs/PLAN.md` · architecture `docs/ARCHITECTURE.md` · credits `docs/CREDITS.md` · proof `docs/proof/`.
+More: every number and its source `docs/CLAIMS.md` · plan `docs/PLAN.md` · architecture `docs/ARCHITECTURE.md` · credits `docs/CREDITS.md` · proof `docs/proof/`.

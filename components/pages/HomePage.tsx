@@ -1,92 +1,169 @@
 import Link from "next/link";
 import { checkShifts } from "@/lib/rules";
-import { MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
-import { href, t, type Lang } from "@/lib/i18n";
+import { buildDraft } from "@/lib/drafts";
+import { MAYA_NAME, MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
+import { href, otherLangPath, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { Shell } from "../Shell";
-import { Calendar, Camera } from "../Icons";
+import { Calendar, Mark } from "../Icons";
 import { ShiftCard } from "../ShiftCard";
+import { TimeCard } from "../TimeCard";
 import { LoadSampleButton } from "../LoadSampleButton";
+import { ClockStage } from "../ClockStage";
+import { ClipTile } from "../ClipTile";
+import { HomeMotion } from "../HomeMotion";
+import { Magnetic } from "../Magnetic";
 
 const MAYA_FEATURED_DAY = "2027-01-12"; // Tuesday: 4 PM – 11:30 PM on a school night
+const MAYA_AGE = "15"; // lib/sample/maya.ts: "Maya, 15, cashier"
+const DOL_CHART = "https://www.dol.gov/agencies/whd/data/charts/child-labor";
+
+/** [clip file, page it shows] for the tile row. The last one is the app in the other language. */
+function reelTiles(lang: Lang): [string, string][] {
+  return [
+    ["shifts", href(lang, "/shifts")],
+    ["paystub", href(lang, "/paystub")],
+    ["story", href(lang, "/story")],
+    ["act", href(lang, "/act")],
+    ["near", href(lang, "/near-me")],
+    [lang === "en" ? "es" : "check", otherLangPath(lang, href(lang, "/"))],
+  ];
+}
 
 export function HomePage({ lang }: { lang: Lang }) {
   const d = t(lang);
+  const fx = d.home.fx;
   const result = checkShifts(MAYA_PROFILE, MAYA_SHIFTS);
   const featured = result.shifts.find((s) => s.shift.date === MAYA_FEATURED_DAY) ?? result.shifts[0];
-  const s = result.summary;
+  const draft = buildDraft("manager", "friendly", lang, { profile: MAYA_PROFILE, findings: result.findings, owed: 0 });
+  const claimA = d.home.claimA.trim();
+  const cut = claimA.lastIndexOf(" ");
+  const [claimHead, claimTail] = [claimA.slice(0, cut), claimA.slice(cut + 1)];
+  const tiles = reelTiles(lang);
+  const otherLang = lang === "en" ? "es" : "en";
+  const panels = [
+    <TimeCard key="tc" result={result} lang={lang} name={MAYA_NAME} age={MAYA_AGE} job={d.tasks.cashier} />,
+    <ShiftCard key="sc" sv={featured} lang={lang} open />,
+    <figure key="dr" className="draft-card">
+      <div className="tc-top">
+        <p className="tc-title">{d.home.r2.draftTitle}</p>
+      </div>
+      <pre className="draft-text" lang={lang}>{draft}</pre>
+    </figure>,
+  ];
+
   return (
     <Shell lang={lang} path="/">
-      <div className="wrap">
-        <section className="hero" aria-labelledby="claim">
-          <div>
-            <p className="kicker">{d.home.kicker}</p>
-            <h1 id="claim" className="claim">
-              {d.home.claimA}
-              <mark>{d.home.claimB}</mark>
-            </h1>
-            <p className="sub">{d.home.sub}</p>
-            <div className="ctas">
-              <Link className="btn btn-ink" href={href(lang, "/paystub")}><Camera />{d.home.ctaPaystub}</Link>
-              <Link className="btn btn-white" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
-            </div>
-            <p className="trust">{d.home.trust.map((x) => <span key={x}>{x}</span>)}</p>
-          </div>
-          <div className="phone-wrap" aria-hidden="true" inert>
-            <div className="phone">
-              <p className="ph-head">{d.shifts.mayaTitle}</p>
-              <p className="ph-sum">{d.shifts.summary(s.may_break, s.ok, s.cant_tell)}</p>
-              <ShiftCard sv={featured} lang={lang} />
-            </div>
-          </div>
-        </section>
+      <HomeMotion />
+      <div className="preload" aria-hidden="true"><span className="logo-chip"><Mark /></span><span>{d.app}</span></div>
 
-        <section className="stat" aria-label="Child labor numbers">
-          <p className="num tnum">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</p>
-          <div>
-            <p>{d.home.statText}.</p>
-            <p className="src">{d.home.statSrc}. <a className="link" href="https://www.dol.gov/agencies/whd/data/charts/child-labor" target="_blank" rel="noopener noreferrer">{d.home.statLink}</a></p>
+      {/* 1. Hero: only the claim (edge to edge, a live clip of the real app inside the first line), one button and the clock.
+          Everything else waits one scroll down (DESIGN-GUIDE 4b). */}
+      <section className="fx-hero" aria-labelledby="claim">
+        <div className="fx-bleed fx-hero-in">
+          <h1 id="claim" className="fx-claim">
+            <span className="sr-only">{claimA} {d.home.claimB}</span>
+            <span className="fx-claim-show" aria-hidden="true" data-intro="claim">
+              <span className="fx-l1">
+                <span className="fx-w" data-chars>{claimHead}</span>
+                <span className="fx-tile" data-intro-tile><ClipTile name="check" /></span>
+                <span className="fx-w" data-chars>{claimTail}</span>
+              </span>
+              <span className="fx-l2" data-chars>{d.home.claimB}</span>
+            </span>
+          </h1>
+          <div className="fx-row">
+            <div className="fx-copy">
+              <div className="fx-cta" data-intro="rise">
+                <Magnetic>
+                  <Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
+                </Magnetic>
+              </div>
+            </div>
+            <div className="clock-slot" data-intro="clock"><ClockStage /></div>
           </div>
-          <p className="extra tnum">
-            {fmtInt(NUMBERS.N2_cases_fy2025, lang)} {d.home.statCases}
-            <span>{d.home.statCasesYear}</span>
+        </div>
+      </section>
+
+      {/* 2. How it works: pinned on wide screens. The card goes into the clock, the hands sweep, the real result appears. */}
+      <section className="fx-punch" aria-labelledby="how-title" data-punch data-dark>
+        <div className="fx-bleed fx-punch-in">
+          <h2 id="how-title" className="sr-only">{d.home.r2.stepsLabel}</h2>
+          <div className="fx-clock-slot" data-clock-slot aria-hidden="true" />
+          {d.home.steps.map(([title, text], i) => (
+            <div className="fx-step" key={title} data-step={i}>
+              <div className="fx-step-text">
+                <p className="fx-step-n tnum" aria-hidden="true">0{i + 1}</p>
+                <h3 className="fx-step-h">{title}</h3>
+                <p className="fx-step-p">{text}</p>
+              </div>
+              <div className="fx-panel" data-panel={i}><div className="tilt" data-tilt>{panels[i]}</div></div>
+            </div>
+          ))}
+          <div className="fx-punch-cta">
+            <LoadSampleButton lang={lang} label={d.home.tryMaya} to="/shifts" variant="btn-vest" />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. One statement: the real number, filled in word by word as you scroll */}
+      <section className="fx-say" data-sheet aria-label={lang === "en" ? "Child labor numbers" : "Cifras de trabajo infantil"} data-say>
+        <div className="fx-bleed">
+          <p className="fx-say-t" data-scrub-fill>
+            <span className="fx-say-n tnum">{fmtInt(NUMBERS.N1_minors_fy2025, lang)}</span> {d.home.statText}.
           </p>
-        </section>
+          <p className="fx-say-src">{d.home.statSrc}. <a className="link" href={DOL_CHART} target="_blank" rel="noopener noreferrer">{d.home.statLink}</a></p>
+        </div>
+      </section>
 
-        <section className="s split">
-          <div className="stack-12">
-            <h2 className="sec-title">{d.home.realWeek}</h2>
-            <p>{d.home.realWeekText}</p>
-            <p><span className="sample">{d.sampleTag}</span></p>
-            <LoadSampleButton lang={lang} label={d.home.tryMaya} to="/shifts" />
-          </div>
-          <ShiftCard sv={featured} lang={lang} open />
-        </section>
+      {/* 4. A row of clips of the real app */}
+      <section className="fx-reel" data-sheet aria-labelledby="reel-title" data-reel data-dark>
+        <div className="fx-bleed fx-reel-head">
+          <h2 id="reel-title" className="fx-reel-h" data-reveal="lines">{fx.reelTitle}</h2>
+          <p className="fx-reel-sub"><span className="sample">{d.sampleTag}</span> {fx.reelSub}</p>
+        </div>
+        <div className="fx-reel-view" data-reel-view>
+          <ul className="fx-reel-track" data-reel-track>
+            {tiles.map(([clip, to], i) => {
+              const [name, text] = fx.tiles[i];
+              const crossLang = i === tiles.length - 1;
+              const inner = (
+                <>
+                  <span className="fx-card-media tilt" data-tilt><ClipTile name={clip} /></span>
+                  <span className="fx-card-t" lang={crossLang ? otherLang : undefined}>{name}</span>
+                  <span className="fx-card-s">{text}</span>
+                </>
+              );
+              return (
+                <li className="fx-card" key={clip}>
+                  {crossLang ? <a className="fx-card-a" href={to} hrefLang={otherLang}>{inner}</a> : <Link className="fx-card-a" href={to}>{inner}</Link>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
-        <section className="s" aria-labelledby="how">
-          <h2 id="how" className="sec-title">{d.home.howTitle}</h2>
-          <ol className="steps" style={{ listStyle: "none", padding: 0 }}>
-            {d.home.steps.map(([b, x], i) => (
-              <li className="step" key={b}>
-                <span className="n" aria-hidden="true">{i + 1}</span>
-                <span><b>{b}</b>{x}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="s split">
-          <div className="tint stack">
-            <h2 className="h2">{d.home.yoursTitle}</h2>
-            <p>{d.home.yoursText}</p>
+      {/* 5. Closing: privacy + the one action, over a giant pale word that drifts at its own speed */}
+      <section className="fx-close" aria-labelledby="close-title" data-close>
+        <p className="fx-bgword" aria-hidden="true" data-bgword>{fx.bgWord}</p>
+        <div className="fx-bleed fx-close-in">
+          <h2 id="close-title" className="fx-close-h" data-reveal="lines">{d.home.yoursTitle}</h2>
+          <div className="fx-close-side">
+            <p className="fx-close-p">{d.home.yoursText}</p>
+            <p className="fx-close-cta">
+              <Magnetic>
+                <Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
+              </Magnetic>
+            </p>
           </div>
-          <div className="ink-block stack">
-            <p><b>{d.home.parents}</b> {d.home.parentsText}</p>
-            <p className="small"><Link href={href(lang, "/method")}>{d.nav.how} →</Link></p>
+          <div className="fx-close-notes">
+            <p><b>{d.home.noSchedule}</b> <Link className="text-link" href={href(lang, "/story")}>{d.nav.story}</Link></p>
+            <p><b>{d.home.parents}</b> {d.home.parentsText} <Link className="text-link" href={href(lang, "/method")}>{d.nav.how}</Link></p>
+            <p>{d.home.adults}</p>
           </div>
-        </section>
-        <p className="small muted" style={{ marginTop: 24 }}>{d.home.adults}</p>
-      </div>
+        </div>
+      </section>
     </Shell>
   );
 }

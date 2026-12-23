@@ -193,11 +193,22 @@ test("story (demo, no AI key): facts to confirm, then code verifies the proposal
   expect(await seriousViolations(page)).toEqual([]);
 });
 
+test("/story is one tap from the home page, the footer and the desktop menu, in both languages", async ({ page, viewport }) => {
+  for (const [home, story, menu, words] of [["/", "/story", "What happened?", "Tell me what happened"], ["/es", "/es/story", "¿Qué pasó?", "Cuéntame qué pasó"]] as const) {
+    await page.goto(home);
+    await expect(page.locator("#main").getByRole("link", { name: words, exact: true })).toHaveAttribute("href", story);
+    await expect(page.locator("footer.site").getByRole("link", { name: words })).toHaveAttribute("href", story);
+    const top = page.getByRole("navigation", { name: "Main", exact: true }).getByRole("link", { name: menu });
+    if (viewport!.width >= 1024) await expect(top).toHaveAttribute("href", story);
+    else await expect(top).toBeHidden();
+  }
+});
+
 test("sample story: one tap, no profile, no network call, nothing saved", async ({ page }) => {
   const calls: string[] = [];
   page.on("request", (r) => { if (r.url().includes("/api/")) calls.push(r.url()); });
   await page.goto("/more");
-  await page.getByRole("link", { name: "Tell me what happened" }).click();
+  await page.locator("#main").getByRole("link", { name: "Tell me what happened" }).click();
   await expect(page).toHaveURL(/\/story$/);
   await page.getByRole("button", { name: "See a sample story" }).click();
   await expect(page.getByText("SAMPLE — made-up teen")).toBeVisible();
@@ -259,3 +270,88 @@ for (const [path, why] of [["/about", en.about.why], ["/es/about", es.about.why]
     await expect(page.getByRole("link", { name: "5,272", exact: true })).toHaveAttribute("href", "https://www.dol.gov/agencies/whd/data/charts/child-labor");
   });
 }
+
+test("home flagship: app clips link to the real pages, nothing overflows sideways, and the page passes axe after scrolling", async ({ page }) => {
+  await page.goto("/");
+  const reel = page.locator("[data-reel]");
+  await expect(reel.getByRole("link")).toHaveCount(6);
+  await expect(reel.getByRole("link", { name: /Paystub/ })).toHaveAttribute("href", "/paystub");
+  await expect(page.locator(".fx-tile video")).toHaveAttribute("poster", "/clips/check.jpg");
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 600) { await page.mouse.wheel(0, 600); await page.waitForTimeout(60); }
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  expect(await seriousViolations(page)).toEqual([]);
+});
+
+test("home, keyboard: a clip card that gets focus is on screen, and all three steps are readable without scrolling", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(1200);
+  if (page.viewportSize()!.width >= 1024) await expect(page.locator("[data-reel]")).toHaveClass(/is-pinned/);
+  for (const step of await page.locator("[data-punch] .fx-step-h").all()) {
+    expect(await step.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
+  }
+  const cards = page.locator("[data-reel] .fx-card-a");
+  await page.getByRole("button", { name: "Try Maya's sample week" }).first().focus();
+  for (let i = 0; i < 12 && !(await cards.last().evaluate((el) => el === document.activeElement)); i++) {
+    await page.keyboard.press("Tab");
+    const inReel = await page.evaluate(() => !!document.activeElement?.closest(".fx-card"));
+    if (!inReel) continue;
+    await expect.poll(() => page.evaluate(() => {
+      const r = document.activeElement!.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return x > 0 && x < innerWidth && y > 0 && y < innerHeight;
+    }), { timeout: 8000 }).toBe(true);
+  }
+  await expect(cards.last()).toBeFocused();
+});
+
+test("the wheel scrolls a long text box, not the page behind it, and the next page opens at its top", async ({ page }) => {
+  await loadMaya(page);
+  await page.goto("/story");
+  const box = page.getByLabel("What happened at work?");
+  await box.fill(Array.from({ length: 60 }, (_, i) => `Line ${i + 1}`).join("\n"));
+  await box.scrollIntoViewIfNeeded();
+  await box.evaluate((el) => { el.scrollTop = 0; });
+  await page.waitForTimeout(500);
+  const before = await page.evaluate(() => window.scrollY);
+  await box.hover();
+  await page.mouse.wheel(0, 200);
+  await expect.poll(() => box.evaluate((el) => el.scrollTop)).toBeGreaterThan(50);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+
+  await page.goto("/");
+  await page.waitForTimeout(800);
+  await page.mouse.move(200, 400);
+  await page.mouse.wheel(0, 900);
+  await page.locator('a[href="/story"]').first().evaluate((a: HTMLAnchorElement) => a.click());
+  await expect(page).toHaveURL(/\/story$/);
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("home, wide screen: after a jump the step text matches the card, and the 3D clock is not cut off", async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 1024, "the pinned scene is for wide screens");
+  await page.goto("/");
+  await expect(page.locator(".clock-stage")).toHaveClass(/is-live/, { timeout: 15000 });
+  await page.evaluate(() => {
+    const scene = document.querySelector<HTMLElement>("[data-punch]")!, spacer = scene.parentElement!;
+    window.scrollTo(0, spacer.getBoundingClientRect().top + window.scrollY + (spacer.offsetHeight - scene.offsetHeight) * 0.55);
+  });
+  await expect(page.locator('[data-step="1"]')).toHaveClass(/is-on/);
+  // small wheel steps make the 3D library measure the clock again while it is enlarged
+  for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 30); await page.waitForTimeout(150); }
+  await page.waitForTimeout(500);
+  const [box, canvas] = await page.evaluate(() => [".clock-fly", ".clock-fly canvas"].map((q) => document.querySelector(q)!.getBoundingClientRect().width));
+  expect(Math.abs(canvas - box)).toBeLessThan(2);
+});
+
+test("home with reduced motion: everything is shown at once, nothing is pinned, clips stay still", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".fx-claim-show")).toBeVisible();
+  await expect(page.getByText("May break a rule").first()).toBeVisible();
+  await expect(page.locator("[data-punch]")).not.toHaveClass(/is-pinned/);
+  for (const step of await page.locator("[data-punch] .fx-step-h").all()) await expect(step).toBeVisible();
+  expect(await page.locator(".fx-tile video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+});
