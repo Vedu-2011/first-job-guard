@@ -12,3 +12,4 @@ employers only). The duties and hours are typical of real teen job ads.
 | `vague-team.html` | 16, Texas: **Can't tell** (no tasks or shift times named) |
 | `apply-form.html` | 15, California, school in session: **Looks OK**. The apply form under the listing says "Google Drive", "delivery driver" and "forklift"; none of that is the job |
 | `page-in-form.html` | 16, Texas: **May break a rule**. The whole page sits inside one `<form>`, so the listing must still be read (meat slicer) |
+| `form-with-duties.html` | 16, Texas: **May break a rule**. Duties and applicant fields share one `<form>`: the meat slicer is read, the forklift question is left out |

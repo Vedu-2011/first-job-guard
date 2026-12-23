@@ -6,7 +6,7 @@ import path from "node:path";
 
 /**
  * The real extension, loaded with --load-extension, on SAVED copies of listings (made-up employers):
- * one fine, one with hazardous tasks for a 16-year-old, one too vague, two with a form on the page (job 620). Build first: EXT_TEST=1 node scripts/build-extension.mjs
+ * one fine, one with hazardous tasks for a 16-year-old, one too vague, three with a form on the page (job 620). Build first: EXT_TEST=1 node scripts/build-extension.mjs
  */
 const EXT = path.resolve("extension/dist-test");
 const LISTINGS = path.resolve("test-data/listings");
@@ -140,6 +140,17 @@ test("a listing that sits inside a page-wide form is still read (job 620)", asyn
   await popup.locator("#check").click();
   await expect(popup.locator(".stamp")).toHaveText("May break a rule");
   await expect(popup.locator(".item-may_break").first()).toContainText("food slicer");
+  await listing.close();
+  await popup.close();
+});
+
+test("duties inside the same form as the applicant fields are kept, the questions are left out (job 620)", async () => {
+  const { listing, popup } = await openPopup("form-with-duties.html");
+  await setProfile(popup, "16-17", "TX");
+  await popup.locator("#check").click();
+  await expect(popup.locator(".stamp")).toHaveText("May break a rule");
+  await expect(popup.locator(".item-may_break").first()).toContainText("food slicer");
+  await expect(popup.locator("body")).not.toContainText(/forklift/i);
   await listing.close();
   await popup.close();
 });

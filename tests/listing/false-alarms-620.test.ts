@@ -20,6 +20,8 @@ describe("phrases that are not job duties", () => {
     ["Reviewing plans for cranes, hoists and demolition.", "demolition"],
     ["Prepare design calculations for pumps, fans and hoists.", "crane_hoist"],
     ["Take part in the inspection of the system for construction, demolition, or alteration to comply with the code.", "demolition"],
+    ["Reviews maps, plans, drawings and specifications for the construction, demolition or alteration of structures.", "demolition"],
+    ["Prepare design calculations and estimates for mechanical and plumbing systems equipment such as large valves, pumps and hoists.", "crane_hoist"],
   ])("%j does not mean %s", (text, task) => {
     expect(tasks(text)).not.toContain(task);
   });
@@ -38,6 +40,19 @@ describe("real duties close to those phrases still count", () => {
     ["Review plans, then help with demolition.", "demolition"],
     ["Join our demolition crew.", "demolition"],
     ["Use design drawings to operate hoists.", "crane_hoist"],
+    // Found by the reviewer: each of these was hidden by the first version of the fix.
+    ["Review plans, demolition, excavation and trenching.", "demolition"],
+    ["Duties: review building plans, scaffolding, demolition.", "demolition"],
+    ["Follow design drawings to install hoists.", "crane_hoist"],
+    ["Read design drawings and erect cranes.", "crane_hoist"],
+    ["Follow design drawings, assemble frames and signal the crane.", "crane_hoist"],
+    ["Daily inspection of tools, demolition of walls to comply with the work order.", "demolition"],
+    ["Drive profitable routes across town.", "driving"],
+    ["Bakery helper: scoop, proof and glaze baked goods.", "baking"],
+    ["Responsible for baked goods from scratch.", "baking"],
+    ["Make bread, rolls, muffins, cookies, cakes, pies, pastries, bagels and other baked goods.", "baking"],
+    ["You will make fresh:\nBread\nBaked goods", "baking"],
+    ["Cook food including baked goods.", "baking"],
   ])("%j means %s", (text, task) => {
     expect(tasks(text)).toContain(task);
   });

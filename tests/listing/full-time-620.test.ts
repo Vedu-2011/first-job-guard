@@ -67,6 +67,7 @@ describe("when the ad plainly calls the job full-time", () => {
   test.each([
     "Cashier - Full Time - Elm Street", "Full Time Cashier", "Cashier (Full-Time)", "Food and Beverage /Full Time /On-Site", "Job type: Full-time",
     "This is a full time position that needs weekend shifts.", "We are hiring full-time team members.", "Cashier. Full-time.", "You will work full-time.",
+    "Join us in a full-time role.", "No experience needed. Full-time.", "Full-time position with health benefits", "Cashier - Full-time\nSimilar jobs\nLine cook",
   ])("yes: %s", (t) => expect(readFullTime(t)).toBe(true));
 
   test.each([
@@ -75,5 +76,10 @@ describe("when the ad plainly calls the job full-time", () => {
     "Full-time during school breaks", "Students may be employed full-time during their vacation", "Can become a full-time job",
     "Open to a full-time student", "Full-time available", "You can work full-time after you turn 18", "Weekend cashier",
     "Full-time experience in a store is a plus",
+    // Found by the reviewer: each of these was read as a full-time job.
+    "Cashier (Part/Full Time)", "Cashier (Part / Full-Time)", "Cashier, part or full-time", "Cashier, Full Time/PT", "Full-time, PT",
+    "We are not hiring full-time", "You will not work full-time", "You won't be working full-time", "This is not considered a full-time position",
+    "Our full-time chef will train you", "You report to a full-time manager", "Work alongside our full-time crew", "Is this a full-time job? No.",
+    "Benefits: Health insurance, full-time only", "Weekend cashier\nSimilar jobs\nLine cook - Full-time",
   ])("no: %s", (t) => expect(readFullTime(t)).toBe(false));
 });

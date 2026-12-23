@@ -56,31 +56,49 @@ const NOT_TASKS: RegExp[] = [
   // An upload button on the apply form ("Attach, Dropbox, Google Drive").
   /\bgoogle drives?\b/gi,
   /\bwhat (?:really |truly )?drives (?:you|us|me)\b/gi,
-  /\bdriv(?:e|es|ing) (?:(?:store|company|team|sales|overall|long-term) )?profitab(?:ility|le)\b/gi,
-  // Food on the menu ("soups, salads and baked goods"). "Prepare / make baked goods" is baking work, so it stays in.
-  /(?<!\b(?:mak(?:e|es|ing)|prepar(?:e|es|ing|ation)|prep(?:s|ping)?|produc(?:e|es|ing|tion)|creat(?:e|es|ing)|cook(?:s|ing)?|finish(?:es|ing)?|assembl(?:e|es|ing|y))\b[^.;\n]{0,60})\bbaked goods\b(?! (?:production|prep|preparation|maker|assembly|are (?:made|prepared|baked)))/gi,
+  /\bdriv(?:e|es|ing) (?:(?:store|company|team|sales|overall|long-term) )?profitability\b/gi,
 ];
 
 const PLAN_HAZARD = String.raw`(?:cranes?|hoists?|demolition|excavation|trench(?:es|ing)?|scaffold(?:s|ing)?)`;
-/** The only words allowed between "review" and "plans", so a doing word ("review the plan and operate the crane") keeps the task in. */
-const PLAN_WORD = String.raw`(?:${PLAN_HAZARD}|the|all|any|our|and|or|for|of|construction|building|site|engineering|structural|mechanical|electrical|shop|safety|contractor|submitted|proposed|alteration|repair)`;
-const PLAN_DOC = String.raw`(?:plans?|drawings?|submittals?|permits?|specifications?|calculations?)`;
+const PLAN_DOC = String.raw`(?:plans?|drawings?|submittals?|permits?|specifications?|calculations?|estimates?|maps?)`;
+/**
+ * The ONLY words allowed inside a desk-work phrase. Any other word ("review the plans and ERECT the crane") ends the phrase, so the
+ * task still counts. An allowed list is safer than a list of work verbs, which would always miss some.
+ */
+const PLAN_WORD = String.raw`(?:${PLAN_HAZARD}|the|all|any|our|other|and|or|of|for|such|as|large|construction|installation|alterations?|repairs?|buildings?|sites?|structures?|systems?|equipment|engineering|process|structural|mechanical|electrical|hvac|plumbing|shop|safety|contractor|submitted|proposed|valves|piping|pumps|fans|blowers|engines|tanks|conveyors)`;
+const PLAN_GAP = "[ ,/&]+";
+const PLAN_WORDS = String.raw`(?:${PLAN_GAP}${PLAN_WORD}\b)*`;
+/** After "plans", only "for / of ..." belongs to them. "Review plans, demolition, trenching" is a list of duties. */
+const PLAN_FOR = String.raw`(?: (?:for|of)\b${PLAN_WORDS})?`;
 /** Desk work about dangerous equipment: an engineer who reviews crane or demolition plans doesn't run the crane. */
 const DESK_WORK: RegExp[] = [
-  new RegExp(String.raw`\breview(?:s|ing)?(?:[ ,/&]+${PLAN_WORD})*[ ,/&]+${PLAN_DOC}\b(?:[ ,/&]+${PLAN_WORD}\b)*`, "gi"),
-  /\bdesign (?:calculations|drawings|specifications|estimates)\b[^.;\n]{0,200}\b(?:cranes?|hoists?)\b/gi,
-  /\binspection of\b[^.;\n]{0,100}\bdemolition\b[^.;\n]{0,40}\bto comply with\b/gi,
+  new RegExp(String.raw`\breview(?:s|ing)?(?:${PLAN_GAP}(?:${PLAN_WORD}|${PLAN_DOC})\b)*${PLAN_GAP}${PLAN_DOC}\b${PLAN_FOR}`, "gi"),
+  new RegExp(String.raw`\bdesign ${PLAN_DOC}(?:(?:, | and |, and )${PLAN_DOC})*\b${PLAN_FOR}`, "gi"),
+  new RegExp(String.raw`\binspection of\b${PLAN_WORDS} to comply with\b`, "gi"),
 ];
-const DOING = /\b(?:operat(?:e|es|ing)|run(?:s|ning)?|us(?:e|es|ing)|perform\w*|help\w*|work(?:s|ing)? (?:on|with|near)|load\w*|rig(?:s|ging)?|climb\w*|demolish\w*)\b/i;
 /** Blanks only the equipment words inside a desk-work phrase; the same words anywhere else in the ad still count. */
-const blankDeskWork = (m: string) => (DOING.test(m) ? m : m.replace(new RegExp(String.raw`\b${PLAN_HAZARD}\b`, "gi"), " "));
+const blankDeskWork = (m: string) => m.replace(new RegExp(String.raw`\b${PLAN_HAZARD}\b`, "gi"), " ");
+
+const MENU = /\b(?:sell(?:s|ing)?|serv(?:e|es|ing)|offer(?:s|ing)?|known for|menu|featur(?:es|ing)|enjoy|selection of|soups?|salads?|sandwich(?:es)?|coffee)\b/i;
+const MAKING = /\b(?:mak(?:e|es|ing)|prepar\w*|prep(?:s|ping)?|produc(?:e|es|ing|tion)|creat(?:e|es|ing)|cook(?:s|ing)?|bak(?:e|es|er|ers|ing)|mix(?:es|ing)?|knead\w*|scoop\w*|proof\w*|glaz\w*|frost\w*|ic(?:e|ing)|decorat\w*|roll(?:ing)?|shap(?:e|es|ing)|finish(?:es|ing)?|assembl\w*|responsible)\b/i;
+const MADE_AFTER = /^ (?:from scratch|production|prep|preparation|maker|assembly|are (?:made|prepared|baked))\b/i;
+/**
+ * "Baked goods" is only food on the menu when a menu or selling word is in the same sentence and no making word is
+ * ("soups, salads and baked goods"). Anything else keeps counting as baking work. Bullets under one heading count as one sentence.
+ */
+function blankMenuFood(s: string): string {
+  return s.replace(/\bbaked goods\b/gi, (m, at: number) => {
+    const before = s.slice(0, at).split(/[.;!?](?=\s)/).pop() ?? "";
+    return MENU.test(before) && !MAKING.test(before) && !MADE_AFTER.test(s.slice(at + m.length)) ? " " : m;
+  });
+}
 
 /** Keeps line breaks (they tell which day a shift time belongs to) and squeezes other spaces. */
 export function cleanListing(raw: string): string {
   let s = raw.slice(0, MAX_LISTING_CHARS).replace(/\r/g, "").replace(/[^\S\n]+/g, " ").replace(/\n\s*/g, "\n");
   for (const re of NOT_TASKS) s = s.replace(re, " ");
   for (const re of DESK_WORK) s = s.replace(re, blankDeskWork);
-  return s;
+  return blankMenuFood(s);
 }
 
 // "4pm", "4 PM", "4:30 p.m.", "7a", "3p" ("7a"/"3p" only when stuck to the number, so "3-5 a week" stays out).
@@ -295,25 +313,35 @@ export function readLateWords(text: string): string[] {
   return [...new Set([...text.matchAll(LATE)].map((m) => m[0].toLowerCase().replace(/^[-–]\s*/, "until ").replace(/\s+/g, " ").trim()))].slice(0, 5);
 }
 
-const PART_TIME = /\bpart[- ]time\b/i;
+/** Any mention of part-time, also "Part/Full Time", "part or full-time", "full/part time" and "Full-time, PT". */
+const PART_TIME = /\bpart[- ]time\b|\bpart\s*(?:[-\/&,]|or|and)[-\s]*full\b|\bfull\s*(?:[-\/&,]|or|and)[-\s]*part\b/i;
+const PT = /\bP\/?T\b/;
 const SUMMER_JOB = /\bseasonal\b|\bsummer\s+(?:jobs?|positions?|roles?|work|hires?|help|season|staff|employment|internships?|camps?)\b/i;
-/** What stands right before "full-time" when it describes the job: the start of the line, a mark, or "a / this is / hiring". */
+/** What stands right before "full-time" when it describes the job: the start of the line, a mark, or "a / this is / hiring". "To a" and "with our" point at someone else. */
 const FT_BEFORE = /(?:^|[,:;()|\/–—•*·-]|\b(?:is|are|a|an|this|our|the|work|working|hiring|seeking|need|needed|permanent|regular|temporary|\d+ hours(?: (?:a|per) week)?))\s*$/i;
-const FT_NOT_BEFORE = /(?:\bnot|n['’]t|\bno|\bnever|\bwithout|\bthan)\s+(?:be\s+)?(?:an?\s+|the\s+)?$/i;
+const FT_NOT_BEFORE = /\bnot\b|n['’]t\b|\bno\b|\bnever\b|\bwithout\b|\bthan\b|\b(?:benefits?|insurance)\b|\b(?:to|with|alongside|by|from|under)\s+(?:an?|the|our)\s*$/i;
 /** What follows "full-time" when it is about something else: past experience, who gets benefits, school, summer. */
-const FT_OTHER = /^\s*(?:[a-z-]+\s+){0,3}(?:experience|employees?|associates?|team\s+members?|staff|workers?|students?|benefits?|equivalent|enrol\w+|school|college|opportunit\w+|options?)\b|^\s*(?:hours\s+)?(?:available|possible|optional|preferred)\b/i;
+const FT_OTHER = /^\s*(?:[a-z-]+\s+){0,3}(?:experience|employees?|associates?|team\s+members?|staff|workers?|students?|benefits?|equivalent|enrol\w+|school|college|opportunit\w+|options?)\b|^\s*(?:hours\s+)?(?:available|possible|optional|preferred|only)\b/i;
+/** The words right after "full-time" name the job itself, or a verb shows it is about a person ("Our full-time chef will train you"). */
+const FT_JOB = /^\s*(?:(?!will\b|is\b|are\b|who\b|has\b)[a-z-]+\s+){0,3}(?:job|position|role|shift|schedule|opening)s?\b/i;
+const FT_PERSON = /\b(?:will|who|is|are|was|has|train\w*|report\w*|gets?|receives?|earns?|helps?|leads?)\b/i;
+/** Other jobs listed under this one. */
+const OTHER_JOBS = /^\W*(?:similar|related|other|more|recommended)\s+(?:open\s+)?(?:jobs|openings|positions|roles)\b/im;
 const HIRING = /\b(?:hiring|seeking|need|needed|looking\s+for)\s+(?:an?\s+)?$/i;
 /** Words in the same sentence that make it a "maybe" or a "later" ("can become full-time", "full-time after you turn 18"). */
 const FT_MAYBE = /\b(?:if|when|once|after|could|may|might|can|become|lead|leads|leading|grow|move|advance|eligible|vacations?|breaks?|summer|(?:over|under|turn|be|age|ages)\s+18|18\s*(?:\+|(?:or|and|years)\b))/i;
 
 /** True only when the ad plainly says this job is full-time. Anything looser stays a late word, shown as "can't tell". */
 export function readFullTime(text: string): boolean {
-  if (PART_TIME.test(text) || SUMMER_JOB.test(text)) return false;
-  return text.split(/\n|[.;!?](?=\s|$)/).some((line) => [...line.matchAll(/\bfull[- ]time\b/gi)].some((m) => {
+  if (PART_TIME.test(text) || PT.test(text) || SUMMER_JOB.test(text)) return false;
+  const own = text.split(OTHER_JOBS)[0];
+  return own.split(/\n|(?<=[.;!?])\s/).some((line) => !/\?$/.test(line.trim()) && [...line.matchAll(/\bfull[- ]time\b/gi)].some((m) => {
     const before = line.slice(0, m.index);
     const after = line.slice(m.index + m[0].length);
     if (!FT_BEFORE.test(before) || FT_NOT_BEFORE.test(before) || FT_MAYBE.test(line)) return false;
-    return !FT_OTHER.test(after) || HIRING.test(before);
+    if (HIRING.test(before)) return true;
+    if (/^\s*(?:job|position|role)s?\b/i.test(after)) return true;
+    return !FT_OTHER.test(after) && (FT_JOB.test(after) || (!/\bour\s*$/i.test(before) && !FT_PERSON.test(after)));
   }));
 }
 
