@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { preload } from "react-dom";
 import stillAvif from "@/public/3d/clock-r4.avif";
 import stillWebp from "@/public/3d/clock-r4.webp";
-import { CLOCK_READY_EVENT, INTRO_DONE_EVENT, prefersReducedMotion } from "@/lib/motion/gsap";
+import { CLOCK_READY_EVENT, INTRO_DONE_EVENT, prefersReducedMotion } from "@/lib/motion/prefs";
 
 const ClockScene = dynamic(() => import("./three/ClockScene"), { ssr: false, loading: () => null });
 const MIN_3D_WIDTH = 768;

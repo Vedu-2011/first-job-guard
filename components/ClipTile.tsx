@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "@/lib/motion/gsap";
+import { prefersReducedMotion } from "@/lib/motion/prefs";
 
 const IN_VIEW_SHARE = 0.25;
 
