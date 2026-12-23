@@ -1,6 +1,6 @@
 import type { Finding } from "@/lib/schema";
 import { t, type Lang } from "@/lib/i18n";
-import { translateCite } from "@/lib/rules/live/adapt";
+import { translateCite } from "@/lib/rules/live/cite";
 import { VerdictChip } from "./VerdictChip";
 
 /** One finding: plain words, why, and the official source link. */

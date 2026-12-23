@@ -1,8 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
-import Image from "next/image";
 import { useEffect, useState } from "react";
-import { CLOCK_READY_EVENT, INTRO_DONE_EVENT, prefersReducedMotion } from "@/lib/motion/gsap";
+import { preload } from "react-dom";
+import stillAvif from "@/public/3d/clock-r4.avif";
+import stillWebp from "@/public/3d/clock-r4.webp";
+import { CLOCK_READY_EVENT, INTRO_DONE_EVENT, prefersReducedMotion } from "@/lib/motion/prefs";
 
 const ClockScene = dynamic(() => import("./three/ClockScene"), { ssr: false, loading: () => null });
 const MIN_3D_WIDTH = 768;
@@ -23,6 +25,7 @@ function webglOk() {
 export function ClockStage() {
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
+  preload(stillAvif.src, { as: "image", type: "image/avif", fetchPriority: "high" });
 
   useEffect(() => {
     if (window.innerWidth < MIN_3D_WIDTH || prefersReducedMotion() || !webglOk()) return;
@@ -51,7 +54,12 @@ export function ClockStage() {
 
   return (
     <div className={`clock-stage${ready ? " is-live" : ""}`} aria-hidden="true">
-      <Image className="clock-still" src="/3d/clock-r4.png" alt="" width={720} height={720} preload fetchPriority="high" sizes="(min-width: 768px) 30vw, 78vw" />
+      <picture>
+        <source srcSet={stillAvif.src} type="image/avif" />
+        {/* The biggest thing on a phone's first screen, so it has to paint with the headline: ready-made small files (made from
+            clock-r4.png, same 720 px size) instead of the image optimizer, and decoded in the same frame as the text. */}
+        <img className="clock-still" src={stillWebp.src} alt="" width={720} height={720} fetchPriority="high" decoding="sync" />
+      </picture>
       {live && (
         <div className="clock-fly">
           <ClockScene onReady={() => setReady(true)} />

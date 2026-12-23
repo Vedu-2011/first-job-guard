@@ -1,6 +1,7 @@
 "use client";
 import { SplitText } from "gsap/SplitText";
-import { EASE, endIntroWait, setupGsap } from "./gsap";
+import { EASE, setupGsap } from "./gsap";
+import { endIntroWait } from "./prefs";
 
 /** When the preloader runs, everything else starts after its wipe has begun to clear. */
 const BASE_WITH_PRELOADER = 0.4;

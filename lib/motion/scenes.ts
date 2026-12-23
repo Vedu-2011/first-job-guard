@@ -2,7 +2,8 @@
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { resetClockState, clockState } from "./clockState";
-import { CLOCK_READY_EVENT, EASE, setupGsap } from "./gsap";
+import { EASE, setupGsap } from "./gsap";
+import { CLOCK_READY_EVENT } from "./prefs";
 
 /** Word fills only change -webkit-text-fill-color. axe reads the fill color, so even the "not yet filled" color
  *  keeps 3:1 (large text) on its background. */

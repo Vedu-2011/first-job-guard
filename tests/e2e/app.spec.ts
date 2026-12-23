@@ -355,3 +355,23 @@ test("home with reduced motion: everything is shown at once, nothing is pinned, 
   for (const step of await page.locator("[data-punch] .fx-step-h").all()) await expect(step).toBeVisible();
   expect(await page.locator(".fx-tile video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
 });
+
+test("home, first screen: the small clock picture is preloaded, and the animation code and rule book are not in the first scripts", async ({ page, request }) => {
+  for (const path of ["/", "/es"]) {
+    const html = await (await request.get(path)).text();
+    expect(html).toMatch(/<link rel="preload"[^>]*clock-r4[^>]*\.avif"[^>]*fetchPriority="high"/i);
+    const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
+    expect(scripts.length).toBeGreaterThan(3);
+    for (const src of scripts) {
+      const code = await (await request.get(src)).text();
+      expect(code.includes("ScrollTrigger"), `${src} has GSAP in it`).toBe(false);
+      expect(code.includes("source_id"), `${src} has the rule book in it`).toBe(false);
+    }
+  }
+  // the clips further down still get their still pictures, and the sample button still works
+  await page.goto("/");
+  await expect(page.locator("[data-reel] video").last()).toHaveAttribute("poster", "/clips/es.jpg");
+  await page.getByRole("button", { name: "Try Maya's sample week" }).first().click();
+  await expect(page).toHaveURL(/\/shifts/);
+  await expect(page.getByText(/may break/i).first()).toBeVisible();
+});
