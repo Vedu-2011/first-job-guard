@@ -9,7 +9,7 @@ const CHAR_STAGGER = 0.022;
 
 /**
  * The first 2.5 s of the home page, as ONE master timeline:
- * preloader closes to a slot → headline letters rise and un-blur → the clip tile opens inside the first line and
+ * preloader sheet lifts off → headline letters rise and un-blur → the clip tile opens inside the first line and
  * pushes the last word to the edge → the 3D clock drops in with a soft bounce → the one button rises.
  * Everything is still by ~1.9 s. The first screen is only the claim, the button and the clock (DESIGN-GUIDE 4b):
  * the numbers and the result wait one scroll down.
@@ -24,8 +24,9 @@ export function heroIntro(splits: SplitText[]) {
 
   const pre = q(".preload");
   if (hasPreloader && pre) {
-    // closes to a thin slot in the middle, like a time card pulled out of the clock
-    tl.to(pre, { clipPath: "inset(50% 0% 50% 0%)", duration: 0.5, ease: "power3.inOut" }, 0.1)
+    // the whole dark sheet lifts off in one clean move; the name leaves a beat ahead of it (never a frozen strip mid-screen)
+    tl.to(pre.children, { yPercent: -160, duration: 0.45, ease: "power3.in" }, 0.05)
+      .to(pre, { yPercent: -100, duration: 0.6, ease: "power3.inOut" }, 0.12)
       .set(pre, { display: "none" });
   }
 
