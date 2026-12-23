@@ -193,11 +193,22 @@ test("story (demo, no AI key): facts to confirm, then code verifies the proposal
   expect(await seriousViolations(page)).toEqual([]);
 });
 
+test("/story is one tap from the home page, the footer and the desktop menu, in both languages", async ({ page, viewport }) => {
+  for (const [home, story, menu, words] of [["/", "/story", "What happened?", "Tell me what happened"], ["/es", "/es/story", "¿Qué pasó?", "Cuéntame qué pasó"]] as const) {
+    await page.goto(home);
+    await expect(page.locator("#main").getByRole("link", { name: words, exact: true })).toHaveAttribute("href", story);
+    await expect(page.locator("footer.site").getByRole("link", { name: words })).toHaveAttribute("href", story);
+    const top = page.getByRole("navigation", { name: "Main", exact: true }).getByRole("link", { name: menu });
+    if (viewport!.width >= 1024) await expect(top).toHaveAttribute("href", story);
+    else await expect(top).toBeHidden();
+  }
+});
+
 test("sample story: one tap, no profile, no network call, nothing saved", async ({ page }) => {
   const calls: string[] = [];
   page.on("request", (r) => { if (r.url().includes("/api/")) calls.push(r.url()); });
   await page.goto("/more");
-  await page.getByRole("link", { name: "Tell me what happened" }).click();
+  await page.locator("#main").getByRole("link", { name: "Tell me what happened" }).click();
   await expect(page).toHaveURL(/\/story$/);
   await page.getByRole("button", { name: "See a sample story" }).click();
   await expect(page.getByText("SAMPLE — made-up teen")).toBeVisible();
