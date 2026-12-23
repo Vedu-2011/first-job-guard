@@ -295,6 +295,7 @@ export const en = {
     ],
     rulesTitle: "The rules I check",
     rulesCount: (n: number) => `${n} rules: federal and 20 states. Each one links to its official page. Some, like work permits, are reminders I can't test.`,
+    rulesWhy: (entries: number, repeats: number, n: number) => `Why ${n}: my data files hold ${entries} entries, but ${repeats} only repeat a rule from a second official page, so I count those once.`,
     rule: "Rule",
     ages: "Ages",
     where: "Where",

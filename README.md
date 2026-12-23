@@ -39,8 +39,9 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
 - **368 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
   Some are reminders, like work permits and complaint offices, that the app can list but can't test.
-  The method page lists the same 368. The data files hold 374 entries (371 in `lib/rules/data`, 3 in `lib/rules/extra`), but 6 only repeat
-  a rule from a second official page, so the app skips them. `npm run sync:rules` copies in the 371 from the rules lane's files.
+  The method page lists the same 368. **Why you may see other numbers in the code:** the data files hold 374 entries (371 in `lib/rules/data`,
+  3 in `lib/rules/extra`), but 6 only repeat a rule from a second official page, so the app counts those once. `npm run sync:rules`
+  copies in the 371 from the rules lane's files.
 - **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
 - **Honest results:** plain AI found more violations than my app. See the next section.
@@ -67,7 +68,22 @@ scored once. The table uses the 56 cases that gave an age; they hold 131 labelle
   128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then, and it needs new cases
   for a new fair score.
 
+- **No single release or state makes the result.** Without the release that has the most violations, the rule checker finds 53.3% and plain AI 98.4%.
+  Without the state that has the most (Florida), they find 55.0% and 98.2% (`docs/proof/LEAVE-ONE-OUT.md`).
+
 Full numbers: `docs/proof/RESULTS-V2.md` (fair test) · `docs/proof/ANALYSIS-V2-AFTER.md` (after the fixes).
+
+### Two smaller tests: photos and job listings
+
+Each was run once, on Dec 23, 2026. The ranges are 95% ranges.
+
+- **Photo reader:** on 20 made-up pictures it read 200 of 209 printed values right = 95.7% (92.0–97.7%), 0 wrong, and said "can't tell" on 9.
+  The pictures were drawn by code. Real camera photos are not scored yet.
+- **Job listings (the Chrome extension):** it did badly. On 50 real job ads, 7 of its 22 "may break a rule" flags were real = 31.8% (16.4–52.7%), and it caught
+  7 of the 14 ads that may break a rule = 50.0% (26.8–73.2%). It never said "Looks OK". Most false alarms came from reading a "Google Drive" button as a driving job.
+  I fixed the false alarms I found, but I haven't tested the fixes on new ads, so there is no new score.
+
+Every miss, and what these tests don't show: `docs/proof/PHOTO-AND-LISTINGS.md`.
 
 ## How to run it
 

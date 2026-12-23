@@ -18,4 +18,4 @@ Then it drafts a calm message you can send yourself. Information, not legal advi
 - Plan: docs/PLAN.md · Architecture + folder owners: docs/ARCHITECTURE.md · Lanes/ports: docs/SETUP.md
 - Design: ~/Hackathons/_data/cosmo/design/ (DESIGN.md, WIREFRAMES.md, mocks)
 - AI reads photos into a zod schema; code decides every verdict. Photos never stored. Profile + shifts stay on the device.
-- Rules: always live (jg2's 371 rules, `npm run sync:rules`). Maya is the only sample data.
+- Rules: always live (`npm run sync:rules`). Say 368 rules in public; docs/ARCHITECTURE.md explains 371 and 374. Maya is the only sample data.

@@ -297,6 +297,7 @@ export const es: typeof en = {
     ],
     rulesTitle: "Las reglas que reviso",
     rulesCount: (n: number) => `${n} reglas: federales y de 20 estados. Cada una enlaza a su página oficial. Algunas, como los permisos de trabajo, son recordatorios que no puedo comprobar.`,
+    rulesWhy: (entries: number, repeats: number, n: number) => `Por qué ${n}: mis archivos tienen ${entries} entradas, pero ${repeats} solo repiten una regla de una segunda página oficial, así que las cuento una vez.`,
     rule: "Regla",
     ages: "Edades",
     where: "Dónde",
