@@ -81,7 +81,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "From June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "Del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "Del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "US.14-15.def.week",
@@ -217,7 +217,7 @@
   "duplicate_of": null,
   "check_type": "banned_task",
   "en": "You can't run power-driven machines.",
-  "es": "No puedes manejar máquinas eléctricas."
+  "es": "No puedes operar máquinas con motor."
  },
  {
   "id": "US.14-15.banned.food_slicer_mixer",
@@ -253,7 +253,7 @@
   "duplicate_of": null,
   "check_type": "banned_task",
   "en": "You can't work on ladders or scaffolds.",
-  "es": "No puedes trabajar en escaleras ni andamios."
+  "es": "No puedes trabajar en escaleras de mano ni en andamios."
  },
  {
   "id": "US.14-15.banned.baking_and_most_cooking",
@@ -373,7 +373,7 @@
   "duplicate_of": null,
   "check_type": "banned_task",
   "en": "You can't work in boiler or engine rooms or run hoists.",
-  "es": "No puedes trabajar en cuartos de calderas o motores ni operar grúas."
+  "es": "No puedes trabajar en cuartos de calderas o de motores ni operar aparatos para levantar carga (hoists)."
  },
  {
   "id": "US.14-15.allowed.office_clerical",
@@ -493,7 +493,7 @@
   "duplicate_of": null,
   "check_type": "banned_task",
   "en": "You can't cook with rotisseries, broilers or pressure cookers, or use a fryer with no automatic basket lift.",
-  "es": "No puedes cocinar con asadores, parrillas de techo ni ollas de presión, ni usar una freidora sin elevador automático de canastas."
+  "es": "No puedes cocinar con asadores giratorios, asadores de calor superior (broilers) ni ollas de presión, ni usar una freidora sin elevador automático de canastas."
  },
  {
   "id": "US.14-15.allowed.tutor_creative_computer",
@@ -596,7 +596,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't run power-driven woodworking machines until you're 18.",
-  "es": "No puedes operar máquinas eléctricas para madera hasta los 18 años."
+  "es": "No puedes operar máquinas con motor para trabajar madera hasta los 18 años."
  },
  {
   "id": "US.under18.HO6.radiation",
@@ -624,7 +624,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't run forklifts, cranes, hoists or freight elevators until you're 18.",
-  "es": "No puedes operar montacargas, grúas, polipastos ni elevadores de carga hasta los 18 años."
+  "es": "No puedes operar montacargas, grúas, aparatos para levantar carga (hoists) ni elevadores de carga hasta los 18 años."
  },
  {
   "id": "US.under18.HO8.metal_forming_punching_shearing",
@@ -638,7 +638,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't run power metal-forming, punching or shearing machines until you're 18.",
-  "es": "No puedes operar máquinas eléctricas que doblan, perforan o cortan metal hasta los 18 años."
+  "es": "No puedes operar máquinas con motor que doblan, perforan o cortan metal hasta los 18 años."
  },
  {
   "id": "US.under18.HO10.meat_slicer_or_meat_machines",
@@ -652,7 +652,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't use meat or deli slicers or other power meat-processing machines until you're 18.",
-  "es": "No puedes usar rebanadoras de carne o de delicatessen ni otras máquinas eléctricas para procesar carne hasta los 18 años."
+  "es": "No puedes usar rebanadoras de carne o de delicatessen ni otras máquinas con motor para procesar carne hasta los 18 años."
  },
  {
   "id": "US.under18.HO11.bakery_machines",
@@ -666,7 +666,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't run power bakery machines such as dough mixers until you're 18.",
-  "es": "No puedes operar máquinas eléctricas de panadería, como amasadoras hasta los 18 años."
+  "es": "No puedes operar máquinas de panadería con motor, como amasadoras, hasta los 18 años."
  },
  {
   "id": "US.under18.HO12.baler_compactor_paper_machines",
@@ -680,7 +680,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't run balers, compactors or paper-products machines until you're 18.",
-  "es": "No puedes operar empacadoras, compactadoras ni máquinas de papel hasta los 18 años."
+  "es": "No puedes operar embaladoras, compactadoras ni máquinas de papel hasta los 18 años."
  },
  {
   "id": "US.under18.HO14.saws_and_cutting_discs",
@@ -694,7 +694,7 @@
   "duplicate_of": null,
   "check_type": "hazardous_task",
   "en": "You can't use power saws, wood chippers or abrasive cutting discs until you're 18.",
-  "es": "No puedes usar sierras eléctricas, astilladoras ni discos de corte abrasivos hasta los 18 años."
+  "es": "No puedes usar sierras con motor, astilladoras ni discos de corte abrasivos hasta los 18 años."
  },
  {
   "id": "US.under18.HO15.demolition",
@@ -813,7 +813,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "If you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "Si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "Si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "US.overtime",
@@ -955,7 +955,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In California, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En California, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En California, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "CA.16-17.hours.day.school_day",
@@ -1041,7 +1041,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In California everyone under 18 needs a work permit from their school before starting. I can't see your permit.",
-  "es": "En California, todos los menores de 18 años necesitan un permiso de trabajo de su escuela antes de empezar. No puedo ver tu permiso."
+  "es": "En California, todos los menores de 18 años necesitan, antes de empezar, el permiso de trabajo para menores que da su escuela (no es un permiso de inmigración). No puedo ver tu permiso."
  },
  {
   "id": "CA.permit.issuer",
@@ -1055,7 +1055,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Your school (or school district) gives out the California work permit.",
-  "es": "Tu escuela (o el distrito escolar) da el permiso de trabajo de California."
+  "es": "Tu escuela (o el distrito escolar) da el permiso de trabajo para menores de California (no es un permiso de inmigración)."
  },
  {
   "id": "CA.meal.after_5h",
@@ -1100,7 +1100,7 @@
   "duplicate_of": null,
   "check_type": "premium_pay",
   "en": "In California, if your boss doesn't give you your meal break, you are owed 1 extra hour of pay.",
-  "es": "En California, si tu jefe no te da tu descanso para comer, te deben 1 hora extra de pago."
+  "es": "En California, si tu jefe no te da tu descanso para comer, te debe 1 hora más de pago."
  },
  {
   "id": "CA.rest.10_per_4h",
@@ -1145,7 +1145,7 @@
   "duplicate_of": null,
   "check_type": "premium_pay",
   "en": "In California, if your boss doesn't give you your rest breaks, you are owed 1 extra hour of pay.",
-  "es": "En California, si tu jefe no te da tus descansos cortos, te deben 1 hora extra de pago."
+  "es": "En California, si tu jefe no te da tus descansos cortos, te debe 1 hora más de pago."
  },
  {
   "id": "CA.wage.min.2026",
@@ -1234,7 +1234,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In California: your boss must pay the full state minimum in cash. Tips come on top.",
-  "es": "En California: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+  "es": "En California: tu jefe debe pagarte el mínimo completo del estado, sin contar las propinas. Las propinas son aparte."
  },
  {
   "id": "CA.overtime.daily_8",
@@ -1545,7 +1545,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Texas, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Texas, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Texas, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "TX.complaint.child_labor",
@@ -1724,7 +1724,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Florida, if you get tips, your boss can pay as little as $11.98 an hour in cash, but cash plus tips must reach $15.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Florida, si recibes propinas, tu jefe puede pagarte solo $11.98 por hora en efectivo, pero el efectivo más las propinas deben llegar a $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Florida, si recibes propinas, tu jefe puede pagarte de su parte desde $11.98 por hora, pero ese pago más las propinas debe llegar a $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "FL.permit.none",
@@ -1738,7 +1738,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Florida doesn't ask teens for a work permit. Your boss must keep proof of your age.",
-  "es": "Florida no pide un permiso de trabajo a los jóvenes. Tu jefe debe guardar una prueba de tu edad."
+  "es": "Florida no pide a los jóvenes un permiso de trabajo para menores (no hablo de permisos de inmigración). Tu jefe debe guardar una prueba de tu edad."
  },
  {
   "id": "FL.complaint.child_labor",
@@ -1824,7 +1824,7 @@
   "duplicate_of": null,
   "check_type": "max_hours_week",
   "en": "In New York, in a week with no school, 14- and 15-year-olds can work up to 40 hours, 8 hours a day, 6 days, between 7 AM and 7 PM (until 9 PM from June 21 through Labor Day).",
-  "es": "En Nueva York, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 40 horas, 8 horas al día, 6 días, entre las 7 a. m. y las 7 p. m. (hasta las 9 p. m. del 21 de junio al Día del Trabajo)."
+  "es": "En Nueva York, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 40 horas, 8 horas al día, 6 días, entre las 7 a. m. y las 7 p. m. (hasta las 9 p. m. del 21 de junio al primer lunes de septiembre, Día del Trabajo)."
  },
  {
   "id": "NY.16-17.hours.day.mon_thu",
@@ -1910,7 +1910,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In New York, workers 14 to 17 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Nueva York, los trabajadores de 14 a 17 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Nueva York, los trabajadores de 14 a 17 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "NY.wage.min.2027",
@@ -2031,7 +2031,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Pennsylvania, workers under 18 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Pensilvania, los trabajadores menores de 18 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Pensilvania, los trabajadores menores de 18 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "PA.wage.min",
@@ -2061,7 +2061,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Pennsylvania, if you get tips, your boss can pay as little as $2.83 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Pensilvania, si recibes propinas, tu jefe puede pagarte solo $2.83 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Pensilvania, si recibes propinas, tu jefe puede pagarte de su parte desde $2.83 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "PA.14-15.school_in_session.press",
@@ -2123,7 +2123,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Illinois, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Illinois, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Illinois, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "IL.14-15.hours.week.school_week",
@@ -2195,7 +2195,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Illinois, workers under 16 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Illinois, los trabajadores menores de 16 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Illinois, los trabajadores menores de 16 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "IL.wage.min",
@@ -2235,7 +2235,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Illinois, if you get tips, your boss can pay as little as $9.00 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Illinois, si recibes propinas, tu jefe puede pagarte solo $9.00 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Illinois, si recibes propinas, tu jefe puede pagarte de su parte desde $9.00 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "IL.16plus.meal.20_in_7_5h",
@@ -2396,7 +2396,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Ohio, workers of school age may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Ohio, los trabajadores en edad escolar pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Ohio, los trabajadores en edad escolar pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "OH.wage.min.2026",
@@ -2447,7 +2447,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Ohio, in 2026, a business with $405,000 or more in yearly sales can pay tipped workers as little as $5.50 an hour in cash. Cash plus tips must reach $11.00.",
-  "es": "En Ohio, en 2026, un negocio con $405,000 o más en ventas al año puede pagar solo $5.50 por hora en efectivo a empleados con propinas. El efectivo más las propinas deben llegar a $11.00."
+  "es": "En Ohio, en 2026, un negocio con $405,000 o más en ventas al año puede pagar de su parte desde $5.50 por hora a empleados con propinas. Ese pago más las propinas debe llegar a $11.00."
  },
  {
   "id": "OH.wage.tipped.large_employer.2027",
@@ -2460,7 +2460,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Ohio, from January 1, 2027, a business with $419,000 or more in yearly sales can pay tipped workers as little as $5.70 an hour in cash. Cash plus tips must reach $11.40.",
-  "es": "En Ohio, desde el 1 de enero de 2027, un negocio con $419,000 o más en ventas al año puede pagar solo $5.70 por hora en efectivo a empleados con propinas. El efectivo más las propinas deben llegar a $11.40."
+  "es": "En Ohio, desde el 1 de enero de 2027, un negocio con $419,000 o más en ventas al año puede pagar de su parte desde $5.70 por hora a empleados con propinas. Ese pago más las propinas debe llegar a $11.40."
  },
  {
   "id": "OH.complaint.wage",
@@ -2523,7 +2523,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Georgia, workers under 16 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Georgia, los trabajadores menores de 16 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Georgia, los trabajadores menores de 16 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "GA.wage.min",
@@ -2553,7 +2553,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Georgia, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Georgia, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Georgia, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "GA.break.none",
@@ -2642,7 +2642,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In North Carolina, workers under 18 may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Carolina del Norte, los trabajadores menores de 18 años pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Carolina del Norte, los trabajadores menores de 18 años pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "NC.break.none_16_plus",
@@ -2685,7 +2685,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In North Carolina, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Carolina del Norte, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Carolina del Norte, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "NC.14-15.time.school",
@@ -2709,7 +2709,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In North Carolina, on summer days with no school, 14- and 15-year-olds can work between 7 AM and 9 PM. The federal 7 PM limit still counts outside June 1 to Labor Day.",
-  "es": "En Carolina del Norte, en días de verano sin escuela, los de 14 y 15 años pueden trabajar entre las 7 a. m. y las 9 p. m. El límite federal de las 7 p. m. sigue contando fuera del 1 de junio al Día del Trabajo."
+  "es": "En Carolina del Norte, en días de verano sin escuela, los de 14 y 15 años pueden trabajar entre las 7 a. m. y las 9 p. m. El límite federal de las 7 p. m. sigue contando fuera del 1 de junio al Día del Trabajo (primer lunes de septiembre)."
  },
  {
   "id": "NC.scope.flsa_employers",
@@ -2759,7 +2759,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Michigan, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Míchigan, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Míchigan, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "MI.under16.time.school_year",
@@ -2871,7 +2871,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Michigan, workers in some jobs may need a work permit or papers from school. I can't see your permit, so I can't tell.",
-  "es": "En Míchigan, los trabajadores en algunos trabajos pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
+  "es": "En Míchigan, los trabajadores en algunos trabajos pueden necesitar un permiso de trabajo para menores (no es un permiso de inmigración) o papeles de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
   "id": "MI.wage.min.2026",
@@ -2938,7 +2938,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Michigan, in 2026, if you get tips, your boss can pay as little as $5.49 an hour in cash, but cash plus tips must reach the full minimum, $13.73. If tips fall short, your boss has to make up the difference.",
-  "es": "En Míchigan, en 2026, si recibes propinas, tu jefe puede pagarte solo $5.49 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $13.73. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Míchigan, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $5.49 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $13.73. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "MI.wage.tipped.2027",
@@ -2953,7 +2953,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Michigan, from January 1, 2027, if you get tips, your boss can pay as little as $6.30 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Míchigan, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $6.30 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Míchigan, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $6.30 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "MI.complaint.wage",
@@ -3028,7 +3028,7 @@
   "duplicate_of": null,
   "check_type": "max_hours_week",
   "en": "In New Jersey, in a week with no school, 14- and 15-year-olds can work up to 8 hours a day and 40 a week, starting at 7 AM. The 9 PM end is only for the last day of school through Labor Day.",
-  "es": "En Nueva Jersey, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, desde las 7 a. m. El límite de las 9 p. m. es solo desde el último día de escuela hasta el Día del Trabajo."
+  "es": "En Nueva Jersey, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, desde las 7 a. m. El límite de las 9 p. m. es solo desde el último día de escuela hasta el Día del Trabajo (primer lunes de septiembre)."
  },
  {
   "id": "NJ.14-15.outside_school",
@@ -3130,7 +3130,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In New Jersey, everyone under 18 needs working papers. I can't see yours, so I can't tell.",
-  "es": "En Nueva Jersey, todos los menores de 18 años necesitan papeles de trabajo. No puedo ver los tuyos, así que no puedo saberlo."
+  "es": "En Nueva Jersey, todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración). No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "NJ.wage.min.2026",
@@ -3177,7 +3177,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In New Jersey, in 2026, if you get tips, your boss can pay as little as $6.05 an hour in cash, but cash plus tips must reach the full minimum, $15.92. If tips fall short, your boss has to make up the difference.",
-  "es": "En Nueva Jersey, en 2026, si recibes propinas, tu jefe puede pagarte solo $6.05 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.92. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Nueva Jersey, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $6.05 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.92. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "NJ.wage.tipped.2027",
@@ -3188,7 +3188,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In New Jersey, from January 1, 2027, if you get tips, your boss can pay as little as $6.61 an hour in cash, but cash plus tips must reach the full minimum, $16.48. If tips fall short, your boss has to make up the difference.",
-  "es": "En Nueva Jersey, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $6.61 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $16.48. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Nueva Jersey, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $6.61 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $16.48. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "NJ.complaint.wage_hour",
@@ -3275,7 +3275,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Virginia, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Virginia, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Virginia, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "VA.14-15.outside_school",
@@ -3358,7 +3358,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Virginia, in 2026, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $12.77. If tips fall short, your boss has to make up the difference.",
-  "es": "En Virginia, en 2026, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $12.77. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Virginia, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $12.77. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "VA.wage.tipped.2027",
@@ -3369,7 +3369,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Virginia, from January 1, 2027, cash plus tips must reach $13.75 an hour. Your boss can pay as little as $2.13 of that in cash. If tips fall short, your boss has to make up the difference.",
-  "es": "En Virginia, desde el 1 de enero de 2027, el efectivo más las propinas deben llegar a $13.75 por hora. Tu jefe puede pagar solo $2.13 de eso en efectivo. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Virginia, desde el 1 de enero de 2027, lo que paga tu jefe más las propinas debe llegar a $13.75 por hora. De eso, tu jefe puede pagar de su parte desde $2.13. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "VA.complaint.wage_claim",
@@ -3690,7 +3690,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Washington: your boss must pay the full state minimum in cash. Tips come on top.",
-  "es": "En Washington: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+  "es": "En Washington: tu jefe debe pagarte el mínimo completo del estado, sin contar las propinas. Las propinas son aparte."
  },
  {
   "id": "WA.wage.min.local_higher",
@@ -3837,7 +3837,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Arizona, a boss can pay tipped workers up to $3.00 an hour less than the minimum. In 2026 that was $12.15 in cash, and cash plus tips had to reach $15.15. The 2027 numbers should be higher.",
-  "es": "En Arizona, un jefe puede pagar a los empleados con propinas hasta $3.00 por hora menos que el mínimo. En 2026 eso fue $12.15 en efectivo, y el efectivo más las propinas debía llegar a $15.15. Los números de 2027 deberían ser más altos."
+  "es": "En Arizona, un jefe puede pagar a los empleados con propinas hasta $3.00 por hora menos que el mínimo. En 2026 eso fue $12.15 de parte del jefe, y ese pago más las propinas debía llegar a $15.15. Los números de 2027 deberían ser más altos."
  },
  {
   "id": "AZ.complaint.commission",
@@ -3991,7 +3991,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Tennessee, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Tennessee, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Tennessee, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "TN.complaint.labor_standards",
@@ -4042,7 +4042,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Massachusetts, under-16s can work from 6:30 AM until 9 PM from July 1 through Labor Day. In June the state limit is still 7 PM.",
-  "es": "En Massachusetts, los menores de 16 pueden trabajar de las 6:30 a. m. a las 9 p. m. del 1 de julio al Día del Trabajo. En junio el límite del estado sigue siendo las 7 p. m."
+  "es": "En Massachusetts, los menores de 16 pueden trabajar de las 6:30 a. m. a las 9 p. m. del 1 de julio al Día del Trabajo (primer lunes de septiembre). En junio el límite del estado sigue siendo las 7 p. m."
  },
  {
   "id": "MA.16-17.limits",
@@ -4107,7 +4107,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Massachusetts, your boss must have a work permit on file for you if you're under 18. I can't see it, so I can't tell.",
-  "es": "En Massachusetts, tu jefe debe tener guardado un permiso de trabajo para ti si tienes menos de 18 años. No lo puedo ver, así que no puedo saberlo."
+  "es": "En Massachusetts, tu jefe debe tener guardado tu permiso de trabajo para menores (no es un permiso de inmigración) si tienes menos de 18 años. No lo puedo ver, así que no puedo saberlo."
  },
  {
   "id": "MA.wage.min",
@@ -4137,7 +4137,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Massachusetts, if you get tips, your boss can pay as little as $6.75 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Massachusetts, si recibes propinas, tu jefe puede pagarte solo $6.75 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Massachusetts, si recibes propinas, tu jefe puede pagarte de su parte desde $6.75 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "MA.complaint.attorney_general",
@@ -4176,7 +4176,7 @@
   "duplicate_of": null,
   "check_type": "federal_hours_apply",
   "en": "In Indiana, 14- and 15-year-olds still have hour limits, with work until 9 PM only from June 1 through Labor Day. I use the federal numbers.",
-  "es": "En Indiana, los de 14 y 15 años todavía tienen límites de horas, con trabajo hasta las 9 p. m. solo del 1 de junio al Día del Trabajo. Uso los números federales."
+  "es": "En Indiana, los de 14 y 15 años todavía tienen límites de horas, con trabajo hasta las 9 p. m. solo del 1 de junio al Día del Trabajo (primer lunes de septiembre). Uso los números federales."
  },
  {
   "id": "IN.break.none",
@@ -4204,7 +4204,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Indiana doesn't ask teens for a work permit anymore.",
-  "es": "Indiana ya no pide un permiso de trabajo a los jóvenes."
+  "es": "Indiana ya no pide a los jóvenes un permiso de trabajo para menores (no hablo de permisos de inmigración)."
  },
  {
   "id": "IN.wage.min",
@@ -4234,7 +4234,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Indiana, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Indiana, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Indiana, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "IN.complaint.wage_hour",
@@ -4309,7 +4309,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Maryland, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Maryland, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Maryland, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "MD.14-15.meal.30_after_5h",
@@ -4371,7 +4371,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Maryland, everyone under 18 needs a work permit. I can't see yours, so I can't tell.",
-  "es": "En Maryland, todos los menores de 18 años necesitan un permiso de trabajo. No puedo ver el tuyo, así que no puedo saberlo."
+  "es": "En Maryland, todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración). No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "MD.wage.min",
@@ -4405,7 +4405,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Maryland, if you get tips, your boss can pay as little as $3.63 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Maryland, si recibes propinas, tu jefe puede pagarte solo $3.63 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Maryland, si recibes propinas, tu jefe puede pagarte de su parte desde $3.63 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "MD.wage.min.local_higher",
@@ -4507,7 +4507,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Missouri, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Missouri, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Missouri, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "MO.scope.under16_only",
@@ -4593,7 +4593,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Missouri, if you get tips, your boss can pay as little as $7.50 an hour in cash, but cash plus tips must reach $15.00. Small shops (under $500,000 in yearly sales) can differ, and I can't see that.",
-  "es": "En Missouri, si recibes propinas, tu jefe puede pagarte solo $7.50 por hora en efectivo, pero el efectivo más las propinas deben llegar a $15.00. Las tiendas pequeñas (menos de $500,000 en ventas al año) pueden ser diferentes, y no lo puedo ver."
+  "es": "En Missouri, si recibes propinas, tu jefe puede pagarte de su parte desde $7.50 por hora, pero ese pago más las propinas debe llegar a $15.00. Las tiendas pequeñas (menos de $500,000 en ventas al año) pueden ser diferentes, y no lo puedo ver."
  },
  {
   "id": "MO.complaint.min_wage",
@@ -4692,7 +4692,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Wisconsin, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Wisconsin, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Wisconsin, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "WI.under18.outside_school",
@@ -4732,7 +4732,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Wisconsin, most workers under 16 need a work permit. I can't see yours, so I can't tell.",
-  "es": "En Wisconsin, la mayoría de los menores de 16 años necesitan un permiso de trabajo. No puedo ver el tuyo, así que no puedo saberlo."
+  "es": "En Wisconsin, la mayoría de los menores de 16 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración). No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "WI.wage.min.under18",
@@ -4772,7 +4772,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Wisconsin, if you get tips, your boss can pay as little as $2.33 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
-  "es": "En Wisconsin, si recibes propinas, tu jefe puede pagarte solo $2.33 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Wisconsin, si recibes propinas, tu jefe puede pagarte de su parte desde $2.33 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "WI.complaint.wage_claim",
@@ -4987,7 +4987,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Rhode Island, 14- and 15-year-olds need a Special Limited Permit to Work from their school department. I can't see yours, so I can't tell.",
-  "es": "En Rhode Island, los de 14 y 15 años necesitan un permiso especial limitado de trabajo de su departamento escolar. No puedo ver el tuyo, así que no puedo saberlo."
+  "es": "En Rhode Island, los de 14 y 15 años necesitan un permiso especial limitado de trabajo para menores, que da su departamento escolar (no es un permiso de inmigración). No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "RI.16-17.permit.age_certificate",
@@ -5076,7 +5076,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Rhode Island, in 2026, if you get tips, your boss can pay as little as $3.89 an hour in cash, but cash plus tips must reach the full minimum, $16.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Rhode Island, en 2026, si recibes propinas, tu jefe puede pagarte solo $3.89 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $16.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Rhode Island, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $3.89 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $16.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "RI.wage.tipped.2027",
@@ -5089,7 +5089,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Rhode Island, from January 1, 2027, if you get tips, your boss can pay as little as $3.89 an hour in cash, but cash plus tips must reach the full minimum, $17.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Rhode Island, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $3.89 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $17.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Rhode Island, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $3.89 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $17.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "RI.complaint.labor_standards",
@@ -5188,7 +5188,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Oregon, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Oregón, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Oregón, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "OR.14-15.outside_school",
@@ -5277,7 +5277,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Oregon doesn't ask you for a work permit. Your boss needs a yearly certificate to hire anyone under 18, and must post it at work.",
-  "es": "Oregón no te pide un permiso de trabajo. Tu jefe necesita un certificado anual para contratar a menores de 18 años, y debe ponerlo a la vista en el trabajo."
+  "es": "Oregón no te pide un permiso de trabajo para menores (no hablo de permisos de inmigración). Tu jefe necesita un certificado anual para contratar a menores de 18 años, y debe ponerlo a la vista en el trabajo."
  },
  {
   "id": "OR.under18.hazardous",
@@ -5291,7 +5291,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Oregon keeps everyone under 18 out of dangerous work, like most power machines, roofs and mines.",
-  "es": "Oregón no deja que los menores de 18 años hagan trabajo peligroso, como usar la mayoría de las máquinas eléctricas, o trabajar en techos y minas."
+  "es": "Oregón no deja que los menores de 18 años hagan trabajo peligroso, como usar la mayoría de las máquinas con motor, o trabajar en techos y minas."
  },
  {
   "id": "OR.16-17.banned.driving",
@@ -5348,7 +5348,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Oregon: your boss must pay the full state minimum in cash. Tips come on top.",
-  "es": "En Oregón: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+  "es": "En Oregón: tu jefe debe pagarte el mínimo completo del estado, sin contar las propinas. Las propinas son aparte."
  },
  {
   "id": "OR.complaint.boli",
@@ -5560,7 +5560,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Alabama keeps everyone under 18 out of dangerous work, like roofing, demolition, deep digging, meat cutting, power saws and bakery machines.",
-  "es": "Alabama no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, excavaciones hondas, cortar carne, sierras eléctricas y máquinas de panadería."
+  "es": "Alabama no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, excavaciones hondas, cortar carne, sierras con motor y máquinas de panadería."
  },
  {
   "id": "AL.under16.hazardous",
@@ -5572,7 +5572,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Alabama, under 16 you also can't work in factories, warehouses or building jobs, drive for work, or work on ladders over 6 feet.",
-  "es": "En Alabama, con menos de 16 años tampoco puedes trabajar en fábricas, almacenes ni construcción, manejar para el trabajo, ni trabajar en escaleras de más de 6 pies."
+  "es": "En Alabama, con menos de 16 años tampoco puedes trabajar en fábricas, almacenes ni construcción, manejar para el trabajo, ni trabajar en escaleras de mano de más de 6 pies."
  },
  {
   "id": "AL.under16.alcohol_places",
@@ -5739,7 +5739,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Alaska, you need a work permit at 14, 15 and 16. At 17 you need one only if the place is licensed to sell alcohol.",
-  "es": "En Alaska, necesitas un permiso de trabajo a los 14, 15 y 16 años. A los 17 solo si el lugar tiene licencia para vender alcohol."
+  "es": "En Alaska, necesitas un permiso de trabajo para menores (no es un permiso de inmigración) a los 14, 15 y 16 años. A los 17 solo si el lugar tiene licencia para vender alcohol."
  },
  {
   "id": "AK.under18.hazardous",
@@ -5753,7 +5753,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Alaska keeps everyone under 18 out of dangerous work, like roofing, demolition, power saws, bakery machines, most driving and door-to-door selling.",
-  "es": "Alaska no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, sierras eléctricas, máquinas de panadería, casi todo manejo y ventas de puerta en puerta."
+  "es": "Alaska no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, sierras con motor, máquinas de panadería, casi todo manejo y ventas de puerta en puerta."
  },
  {
   "id": "AK.16-17.banned.door_to_door",
@@ -5777,7 +5777,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Alaska, at 14 and 15 you also can't work on ladders, in freezers, with slicers or mixers, load trucks, or do factory, warehouse or building work.",
-  "es": "En Alaska, a los 14 y 15 años tampoco puedes trabajar en escaleras, en congeladores, con rebanadoras o batidoras, cargar camiones, ni en fábricas, almacenes o construcción."
+  "es": "En Alaska, a los 14 y 15 años tampoco puedes trabajar en escaleras de mano, en congeladores, con rebanadoras o batidoras, cargar camiones, ni en fábricas, almacenes o construcción."
  },
  {
   "id": "AK.under16.alcohol_places",
@@ -5836,7 +5836,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Alaska: your boss must pay the full state minimum in cash. Tips come on top.",
-  "es": "En Alaska: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+  "es": "En Alaska: tu jefe debe pagarte el mínimo completo del estado, sin contar las propinas. Las propinas son aparte."
  },
  {
   "id": "AK.complaint.wage_hour",
@@ -6019,7 +6019,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Arkansas doesn't ask teens for a work permit anymore, except for entertainment jobs.",
-  "es": "Arkansas ya no pide permiso de trabajo a los jóvenes, excepto para trabajos de entretenimiento."
+  "es": "Arkansas ya no pide a los jóvenes un permiso de trabajo para menores (no hablo de permisos de inmigración), excepto para trabajos de entretenimiento."
  },
  {
   "id": "AR.under16.hazardous",
@@ -6031,7 +6031,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Arkansas, under 16 you can't do dangerous work, like using power machines, driving, building work, warehouse work, ladders, baking and most cooking.",
-  "es": "En Arkansas, con menos de 16 años no puedes hacer trabajo peligroso, como usar máquinas eléctricas, manejar, construcción, almacenes, escaleras, hornear y casi todo cocinar."
+  "es": "En Arkansas, con menos de 16 años no puedes hacer trabajo peligroso, como usar máquinas con motor, manejar, construcción, almacenes, escaleras de mano, hornear y casi todo cocinar."
  },
  {
   "id": "AR.under16.bars",
@@ -6085,7 +6085,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Arkansas, from January 1, 2021, if you get tips, your boss can pay as little as $2.63 an hour in cash, but cash plus tips must reach the full minimum, $11.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Arkansas, desde el 1 de enero de 2021, si recibes propinas, tu jefe puede pagarte solo $2.63 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $11.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Arkansas, desde el 1 de enero de 2021, si recibes propinas, tu jefe puede pagarte de su parte desde $2.63 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $11.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "AR.complaint.labor_standards",
@@ -6252,7 +6252,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Colorado doesn't ask teens for a work permit. Your boss may ask for proof of your age.",
-  "es": "Colorado no pide permiso de trabajo a los jóvenes. Tu jefe puede pedirte una prueba de tu edad."
+  "es": "Colorado no pide a los jóvenes un permiso de trabajo para menores (no hablo de permisos de inmigración). Tu jefe puede pedirte una prueba de tu edad."
  },
  {
   "id": "CO.under18.hazardous",
@@ -6266,7 +6266,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Colorado, under 18 you can't do dangerous work, like roofing, digging trenches, mining, power saws, work 10 feet or higher, or big laundry machines.",
-  "es": "En Colorado, con menos de 18 años no puedes hacer trabajo peligroso, como techos, zanjas, minas, sierras eléctricas, trabajo a 10 pies o más de altura, o máquinas grandes de lavandería."
+  "es": "En Colorado, con menos de 18 años no puedes hacer trabajo peligroso, como techos, zanjas, minas, sierras con motor, trabajo a 10 pies o más de altura, o máquinas grandes de lavandería."
  },
  {
   "id": "CO.16-17.food_machines",
@@ -6278,7 +6278,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Colorado's rules say no power food slicers, grinders or mixers under 18. A state guide says some are OK at 16. The two don't match, so ask the state office first.",
-  "es": "Las reglas de Colorado dicen que con menos de 18 años no uses rebanadoras, moledoras ni batidoras eléctricas de comida. Una guía del estado dice que algunas se permiten a los 16. No coinciden, así que pregunta primero a la oficina del estado."
+  "es": "Las reglas de Colorado dicen que con menos de 18 años no uses rebanadoras, moledoras ni batidoras de comida con motor. Una guía del estado dice que algunas se permiten a los 16. No coinciden, así que pregunta primero a la oficina del estado."
  },
  {
   "id": "CO.under18.age_limited_places",
@@ -6377,7 +6377,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Colorado, in 2026, if you get tips, your boss can pay as little as $12.14 an hour in cash, but cash plus tips must reach the full minimum, $15.16. If tips fall short, your boss has to make up the difference.",
-  "es": "En Colorado, en 2026, si recibes propinas, tu jefe puede pagarte solo $12.14 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.16. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Colorado, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $12.14 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.16. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "CO.wage.tipped.2027",
@@ -6388,7 +6388,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Colorado, in 2027, if you get tips, your boss can pay as little as $12.69 an hour in cash, but cash plus tips must reach the full minimum, $15.71. If tips fall short, your boss has to make up the difference.",
-  "es": "En Colorado, en 2027, si recibes propinas, tu jefe puede pagarte solo $12.69 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.71. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Colorado, en 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $12.69 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.71. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "CO.wage.tipped_minor.2026",
@@ -6402,7 +6402,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In 2026, if you're under 18 and get tips, a Colorado boss can pay as little as $9.87 an hour in cash, but cash plus tips must reach $12.89. Some cities, like Denver, pay more. I can't see your city.",
-  "es": "En 2026, si tienes menos de 18 y recibes propinas, un jefe en Colorado puede pagarte desde $9.87 por hora en efectivo, pero con propinas debes llegar a $12.89. Algunas ciudades, como Denver, pagan más. No puedo ver tu ciudad."
+  "es": "En 2026, si tienes menos de 18 y recibes propinas, un jefe en Colorado puede pagarte de su parte desde $9.87 por hora, pero ese pago más las propinas debe llegar a $12.89. Algunas ciudades, como Denver, pagan más. No puedo ver tu ciudad."
  },
  {
   "id": "CO.wage.tipped_minor.2027",
@@ -6416,7 +6416,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In 2027, if you're under 18 and get tips, a Colorado boss can pay as little as $10.34 an hour in cash, but cash plus tips must reach $13.36. Some cities, like Denver, pay more. I can't see your city.",
-  "es": "En 2027, si tienes menos de 18 y recibes propinas, un jefe en Colorado puede pagarte desde $10.34 por hora en efectivo, pero con propinas debes llegar a $13.36. Algunas ciudades, como Denver, pagan más. No puedo ver tu ciudad."
+  "es": "En 2027, si tienes menos de 18 y recibes propinas, un jefe en Colorado puede pagarte de su parte desde $10.34 por hora, pero ese pago más las propinas debe llegar a $13.36. Algunas ciudades, como Denver, pagan más. No puedo ver tu ciudad."
  },
  {
   "id": "CO.complaint.dlss",
@@ -6491,7 +6491,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Connecticut, under 16 you can work only between 7 AM and 7 PM, except from July 1 to Labor Day.",
-  "es": "En Connecticut, con menos de 16 años solo puedes trabajar entre las 7 a. m. y las 7 p. m., excepto del 1 de julio al Día del Trabajo."
+  "es": "En Connecticut, con menos de 16 años solo puedes trabajar entre las 7 a. m. y las 7 p. m., excepto del 1 de julio al Día del Trabajo (primer lunes de septiembre)."
  },
  {
   "id": "CT.14-15.time.summer",
@@ -6503,7 +6503,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Connecticut, under 16 you can work until 9 PM from July 1 to Labor Day. In June, the state's limit is still 7 PM.",
-  "es": "En Connecticut, con menos de 16 años puedes trabajar hasta las 9 p. m. del 1 de julio al Día del Trabajo. En junio, el límite del estado sigue siendo las 7 p. m."
+  "es": "En Connecticut, con menos de 16 años puedes trabajar hasta las 9 p. m. del 1 de julio al Día del Trabajo (primer lunes de septiembre). En junio, el límite del estado sigue siendo las 7 p. m."
  },
  {
   "id": "CT.14-15.school_hours",
@@ -6628,7 +6628,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Connecticut, you need working papers before you start a job under 18. Your school gives them out. I can't see if you have them.",
-  "es": "En Connecticut, necesitas un permiso de trabajo (working papers) antes de empezar a trabajar si tienes menos de 18 años. Te lo da tu escuela. No puedo ver si lo tienes."
+  "es": "En Connecticut, necesitas un permiso de trabajo para menores (en inglés, working papers; no es un permiso de inmigración) antes de empezar a trabajar si tienes menos de 18 años. Te lo da tu escuela. No puedo ver si lo tienes."
  },
  {
   "id": "CT.under18.hazardous",
@@ -6642,7 +6642,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Connecticut, under 18 you can't do dangerous work, like most building or factory jobs, ladders over 6 feet, welding, running rides or laundry machines, or forklifts.",
-  "es": "En Connecticut, con menos de 18 años no puedes hacer trabajo peligroso, como la mayoría de los trabajos de construcción o fábrica, escaleras de más de 6 pies, soldar, manejar juegos mecánicos, máquinas de lavandería o montacargas."
+  "es": "En Connecticut, con menos de 18 años no puedes hacer trabajo peligroso, como la mayoría de los trabajos de construcción o fábrica, escaleras de mano de más de 6 pies, soldar, manejar juegos mecánicos, máquinas de lavandería o montacargas."
  },
  {
   "id": "CT.16-17.banned.boiler",
@@ -6654,7 +6654,7 @@
   "duplicate_of": null,
   "check_type": "banned_task",
   "en": "In Connecticut, under 18 you can't work in a boiler or engine room or use hoists, unless the state approved it in writing. I can't see that.",
-  "es": "En Connecticut, con menos de 18 años no puedes trabajar en cuartos de calderas o motores ni usar grúas, a menos que el estado lo haya aprobado por escrito. No lo puedo ver."
+  "es": "En Connecticut, con menos de 18 años no puedes trabajar en cuartos de calderas o de motores ni usar aparatos para levantar carga (hoists), a menos que el estado lo haya aprobado por escrito. No lo puedo ver."
  },
  {
   "id": "CT.16-17.fryers",
@@ -6849,7 +6849,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Delaware, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Delaware, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Delaware, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "DE.14-15.school_hours",
@@ -6929,7 +6929,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Delaware, everyone under 18 needs a work permit, and a new one for each new job. I can't see yours, so I can't tell.",
-  "es": "En Delaware, todos los menores de 18 años necesitan un permiso de trabajo, y uno nuevo para cada trabajo. No puedo ver el tuyo, así que no puedo saberlo."
+  "es": "En Delaware, todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración), y uno nuevo para cada trabajo. No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "DE.under16.hazardous",
@@ -6941,7 +6941,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Delaware, under 16 you can't use power machines, meat slicers, deep fryers, steamers or pressure cookers, and you can't do building or demolition work.",
-  "es": "En Delaware, con menos de 16 años no puedes usar máquinas eléctricas, rebanadoras de carne, freidoras, vaporeras ni ollas de presión, ni trabajar en construcción o demolición."
+  "es": "En Delaware, con menos de 16 años no puedes usar máquinas con motor, rebanadoras de carne, freidoras, vaporeras ni ollas de presión, ni trabajar en construcción o demolición."
  },
  {
   "id": "DE.14-15.banned.fryer",
@@ -7040,7 +7040,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Delaware, a tipped job can pay $2.23 an hour in cash, but only if your tips bring you up to at least $15.00 an hour. If not, your boss must pay the rest.",
-  "es": "En Delaware, un trabajo con propinas puede pagar $2.23 por hora en efectivo, pero solo si tus propinas te llevan a por lo menos $15.00 por hora. Si no, tu jefe debe pagar lo que falta."
+  "es": "En Delaware, en un trabajo con propinas tu jefe puede pagarte de su parte $2.23 por hora, pero solo si tus propinas te llevan a por lo menos $15.00 por hora. Si no, tu jefe debe pagar lo que falta."
  },
  {
   "id": "DE.complaint.wage_hour",
@@ -7153,7 +7153,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Washington, D.C., from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Washington, D. C., del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Washington, D. C., del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "DC.16-17.time",
@@ -7179,7 +7179,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Washington, D.C., everyone under 18 needs a work permit, and your boss must keep it on file. I can't see yours, so I can't tell.",
-  "es": "En Washington, D. C., todos los menores de 18 años necesitan un permiso de trabajo, y tu jefe debe guardarlo. No puedo ver el tuyo, así que no puedo saberlo."
+  "es": "En Washington, D. C., todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración), y tu jefe debe guardarlo. No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "DC.under16.hazardous",
@@ -7191,7 +7191,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Washington, D.C., under 16 you can't run power machines, or oil or clean machines. School-approved job training is left out, and I can't see that.",
-  "es": "En Washington, D. C., con menos de 16 años no puedes manejar máquinas eléctricas, ni aceitar o limpiar máquinas. La capacitación aprobada por la escuela queda fuera, y no lo puedo ver."
+  "es": "En Washington, D. C., con menos de 16 años no puedes operar máquinas con motor, ni aceitar o limpiar máquinas. La capacitación aprobada por la escuela queda fuera, y no lo puedo ver."
  },
  {
   "id": "DC.under18.hazardous",
@@ -7241,7 +7241,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Washington, D.C., at 18 and older, if you get tips your boss can pay $10.30 an hour in cash, but cash plus tips must reach $18.40. If not, your boss pays the rest. This is through June 30, 2027.",
-  "es": "En Washington, D. C., a partir de los 18 años, si recibes propinas tu jefe puede pagarte $10.30 por hora en efectivo, pero el efectivo más las propinas deben llegar a $18.40. Si no, tu jefe paga el resto. Vale hasta el 30 de junio de 2027."
+  "es": "En Washington, D. C., a partir de los 18 años, si recibes propinas tu jefe puede pagarte de su parte $10.30 por hora, pero ese pago más las propinas debe llegar a $18.40. Si no, tu jefe paga el resto. Vale hasta el 30 de junio de 2027."
  },
  {
   "id": "DC.complaint.does",
@@ -7379,7 +7379,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Hawaii, at 14 and 15, when there's no school the next day, you can work between 6 AM and 9 PM. The federal limit is tighter (7 AM to 7 PM, or 9 PM from June 1 to Labor Day) and still counts.",
-  "es": "En Hawái, a los 14 y 15 años, cuando no hay escuela al día siguiente, puedes trabajar entre las 6 a. m. y las 9 p. m. El límite federal es más estricto (7 a. m. a 7 p. m., o 9 p. m. del 1 de junio al Día del Trabajo) y también cuenta."
+  "es": "En Hawái, a los 14 y 15 años, cuando no hay escuela al día siguiente, puedes trabajar entre las 6 a. m. y las 9 p. m. El límite federal es más estricto (7 a. m. a 7 p. m., o 9 p. m. del 1 de junio al primer lunes de septiembre, Día del Trabajo) y también cuenta."
  },
  {
   "id": "HI.14-15.time.free_day_before_school",
@@ -7429,7 +7429,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Hawaii, everyone under 18 needs a free work permit. At 14 and 15 your boss gets it before you start. At 16 and 17 you apply for it online. I can't see yours.",
-  "es": "En Hawái, todos los menores de 18 años necesitan un permiso de trabajo gratis. A los 14 y 15 años lo consigue tu jefe antes de que empieces. A los 16 y 17 lo pides tú en línea. No puedo ver el tuyo."
+  "es": "En Hawái, todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración). Es gratis. A los 14 y 15 años lo consigue tu jefe antes de que empieces. A los 16 y 17 lo pides tú en línea. No puedo ver el tuyo."
  },
  {
   "id": "HI.under18.hazardous",
@@ -7443,7 +7443,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Hawaii keeps everyone under 18 out of dangerous work, like wrecking, roofing, digging trenches, forklifts, and most power saws and bakery machines.",
-  "es": "Hawái no deja que los menores de 18 años hagan trabajo peligroso, como demolición, techos, zanjas, montacargas, y la mayoría de las sierras eléctricas y máquinas de panadería."
+  "es": "Hawái no deja que los menores de 18 años hagan trabajo peligroso, como demolición, techos, zanjas, montacargas, y la mayoría de las sierras con motor y máquinas de panadería."
  },
  {
   "id": "HI.14-15.hazardous",
@@ -7455,7 +7455,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Hawaii, under 16 you also can't run power machines, work on ladders, bake, load trucks, or work in factories, warehouses, building sites or meat freezers.",
-  "es": "En Hawái, con menos de 16 años tampoco puedes manejar máquinas eléctricas, trabajar en escaleras, hornear, cargar camiones, ni trabajar en fábricas, almacenes, obras o congeladores de carne."
+  "es": "En Hawái, con menos de 16 años tampoco puedes operar máquinas con motor, trabajar en escaleras de mano, hornear, cargar camiones, ni trabajar en fábricas, almacenes, obras o congeladores de carne."
  },
  {
   "id": "HI.wage.min.2026_27",
@@ -7563,7 +7563,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Idaho, at 14 and 15 you can't work before 6 AM or after 9 PM, all year. The federal limit is tighter (7 AM to 7 PM, or 9 PM from June 1 to Labor Day) and still counts.",
-  "es": "En Idaho, a los 14 y 15 años no puedes trabajar antes de las 6 a. m. ni después de las 9 p. m., todo el año. El límite federal es más estricto (7 a. m. a 7 p. m., o 9 p. m. del 1 de junio al Día del Trabajo) y también cuenta."
+  "es": "En Idaho, a los 14 y 15 años no puedes trabajar antes de las 6 a. m. ni después de las 9 p. m., todo el año. El límite federal es más estricto (7 a. m. a 7 p. m., o 9 p. m. del 1 de junio al primer lunes de septiembre, Día del Trabajo) y también cuenta."
  },
  {
   "id": "ID.14-15.school_hours",
@@ -7654,7 +7654,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Idaho, if you get tips your boss can pay $3.35 an hour in cash, but cash plus tips must reach $7.25. If not, your boss pays the rest.",
-  "es": "En Idaho, si recibes propinas tu jefe puede pagarte $3.35 por hora en efectivo, pero el efectivo más las propinas deben llegar a $7.25. Si no, tu jefe paga el resto."
+  "es": "En Idaho, si recibes propinas tu jefe puede pagarte de su parte $3.35 por hora, pero ese pago más las propinas debe llegar a $7.25. Si no, tu jefe paga el resto."
  },
  {
   "id": "ID.complaint.wage_hour",
@@ -7753,7 +7753,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Iowa, at 14 and 15 you can't work before 7 AM or after 9 PM from after Labor Day to May 31. The federal limit is earlier, 7 PM, and still counts for most jobs.",
-  "es": "En Iowa, a los 14 y 15 años no puedes trabajar antes de las 7 a. m. ni después de las 9 p. m. desde después del Día del Trabajo hasta el 31 de mayo. El límite federal es más temprano, las 7 p. m., y también cuenta en la mayoría de los trabajos."
+  "es": "En Iowa, a los 14 y 15 años no puedes trabajar antes de las 7 a. m. ni después de las 9 p. m. desde después del Día del Trabajo (primer lunes de septiembre) hasta el 31 de mayo. El límite federal es más temprano, las 7 p. m., y también cuenta en la mayoría de los trabajos."
  },
  {
   "id": "IA.14-15.time.summer",
@@ -7765,7 +7765,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Iowa, at 14 and 15 you can't work before 7 AM or after 11 PM from June 1 to Labor Day. The federal limit is earlier, 9 PM, and still counts for most jobs.",
-  "es": "En Iowa, a los 14 y 15 años no puedes trabajar antes de las 7 a. m. ni después de las 11 p. m. del 1 de junio al Día del Trabajo. El límite federal es más temprano, las 9 p. m., y también cuenta en la mayoría de los trabajos."
+  "es": "En Iowa, a los 14 y 15 años no puedes trabajar antes de las 7 a. m. ni después de las 11 p. m. del 1 de junio al Día del Trabajo (primer lunes de septiembre). El límite federal es más temprano, las 9 p. m., y también cuenta en la mayoría de los trabajos."
  },
  {
   "id": "IA.16-17.no_hours_limit",
@@ -7816,7 +7816,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Iowa, you don't need a work permit. The state ended them in 2023.",
-  "es": "En Iowa, no necesitas un permiso de trabajo. El estado los eliminó en 2023."
+  "es": "En Iowa no necesitas el permiso de trabajo para menores (no hablo de permisos de inmigración). El estado lo eliminó en 2023."
  },
  {
   "id": "IA.under18.hazardous",
@@ -7830,7 +7830,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Iowa, under 18 you can't do dangerous jobs like roofing, digging trenches or running power saws. You also can't make deliveries from 10 PM to 5 AM. A state-approved training program can be different.",
-  "es": "En Iowa, los menores de 18 no pueden hacer trabajos peligrosos como techar, cavar zanjas o usar sierras eléctricas. Tampoco pueden hacer entregas de 10 p. m. a 5 a. m. Un programa de capacitación aprobado por el estado puede ser distinto."
+  "es": "En Iowa, los menores de 18 no pueden hacer trabajos peligrosos como techar, cavar zanjas o usar sierras con motor. Tampoco pueden hacer entregas de 10 p. m. a 5 a. m. Un programa de capacitación aprobado por el estado puede ser distinto."
  },
  {
   "id": "IA.14-15.hazardous",
@@ -7842,7 +7842,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Iowa, at 14 and 15 you can't work with power machines, on ladders, in factories, warehouses or building sites, or do most baking and cooking.",
-  "es": "En Iowa, a los 14 y 15 años no puedes trabajar con máquinas eléctricas, en escaleras, en fábricas, almacenes u obras, ni hornear o cocinar en la mayoría de los casos."
+  "es": "En Iowa, a los 14 y 15 años no puedes trabajar con máquinas con motor, en escaleras de mano, en fábricas, almacenes u obras, ni hornear o cocinar en la mayoría de los casos."
  },
  {
   "id": "IA.wage.min",
@@ -7887,7 +7887,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Iowa, a restaurant, hotel or inn can pay you $4.35 an hour in cash if you make over $30 a month in tips. Cash plus tips must reach $7.25. In other kinds of jobs you may be owed the full $7.25 in cash.",
-  "es": "En Iowa, un restaurante, hotel o posada puede pagarte $4.35 por hora en efectivo si ganas más de $30 al mes en propinas. El efectivo más las propinas deben llegar a $7.25. En otros trabajos quizá te deben los $7.25 completos en efectivo."
+  "es": "En Iowa, un restaurante, hotel o posada puede pagarte de su parte $4.35 por hora si ganas más de $30 al mes en propinas. Ese pago más las propinas debe llegar a $7.25. En otros trabajos quizá tu jefe te debe los $7.25 completos, sin contar las propinas."
  },
  {
   "id": "IA.complaint.wclu",
@@ -7974,7 +7974,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Kansas, at 14 and 15 you need a work permit only if you're not in a secondary school (middle or high school) in the state. If you go to one, you don't need it. I can't see that.",
-  "es": "En Kansas, a los 14 y 15 años necesitas un permiso de trabajo solo si no estás en una escuela secundaria (middle o high school) del estado. Si vas a una, no lo necesitas. Eso no lo puedo ver."
+  "es": "En Kansas, a los 14 y 15 años necesitas un permiso de trabajo para menores (no es un permiso de inmigración) solo si no estás en una escuela secundaria (middle o high school) del estado. Si vas a una, no lo necesitas. Eso no lo puedo ver."
  },
  {
   "id": "KS.under18.hazardous",
@@ -8129,7 +8129,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Kentucky, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Kentucky, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Kentucky, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "KY.16-17.hours.school_day",
@@ -8243,7 +8243,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Kentucky, your boss must keep proof of your age if you're under 18, like a copy of your birth certificate, driver's license or school ID. The state page doesn't ask for a work permit.",
-  "es": "En Kentucky, tu jefe debe guardar una prueba de tu edad si tienes menos de 18, como una copia de tu acta de nacimiento, licencia de manejar o identificación de la escuela. La página del estado no pide un permiso de trabajo."
+  "es": "En Kentucky, tu jefe debe guardar una prueba de tu edad si tienes menos de 18, como una copia de tu acta de nacimiento, licencia de manejar o identificación de la escuela. La página del estado no pide un permiso de trabajo para menores (no hablo de permisos de inmigración)."
  },
  {
   "id": "KY.under18.hazardous",
@@ -8283,7 +8283,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Kentucky, at 14 and 15 you can't work with power machines, on ladders, in factories, warehouses or building sites, in freezers, or do most cooking and baking.",
-  "es": "En Kentucky, a los 14 y 15 años no puedes trabajar con máquinas eléctricas, en escaleras, en fábricas, almacenes u obras, en congeladores, ni cocinar u hornear en la mayoría de los casos."
+  "es": "En Kentucky, a los 14 y 15 años no puedes trabajar con máquinas con motor, en escaleras de mano, en fábricas, almacenes u obras, en congeladores, ni cocinar u hornear en la mayoría de los casos."
  },
  {
   "id": "KY.wage.min",
@@ -8328,7 +8328,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Kentucky, if you usually get more than $30 a month in tips, your boss can pay the federal tipped rate, $2.13 an hour in cash. Cash plus tips must reach $7.25. If not, your boss pays the rest.",
-  "es": "En Kentucky, si normalmente recibes más de $30 al mes en propinas, tu jefe puede pagarte la tarifa federal con propinas, $2.13 por hora en efectivo. El efectivo más las propinas deben llegar a $7.25. Si no, tu jefe paga el resto."
+  "es": "En Kentucky, si normalmente recibes más de $30 al mes en propinas, tu jefe puede pagarte de su parte la tarifa federal para trabajos con propinas, $2.13 por hora. Ese pago más las propinas debe llegar a $7.25. Si no, tu jefe paga el resto."
  },
  {
   "id": "KY.complaint.elc",
@@ -8439,7 +8439,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Louisiana, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Luisiana, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Luisiana, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "LA.14-15.outside_school",
@@ -8557,7 +8557,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Louisiana, under 16 you can't work with power machines, in factories, in pool halls, right by a bar, or delivering packages or messages.",
-  "es": "En Luisiana, con menos de 16 años no puedes trabajar con máquinas eléctricas, en fábricas, en salones de billar, junto a un bar, ni entregando paquetes o mensajes."
+  "es": "En Luisiana, con menos de 16 años no puedes trabajar con máquinas con motor, en fábricas, en salones de billar, junto a un bar, ni entregando paquetes o mensajes."
  },
  {
   "id": "LA.under18.hazardous",
@@ -8571,7 +8571,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Louisiana keeps everyone under 18 out of dangerous work, like wood saws, logging, hoists, spray painting and bars. You also can't serve alcohol.",
-  "es": "Luisiana no deja que los menores de 18 años hagan trabajo peligroso, como sierras para madera, tala, elevadores de carga, pintura con pistola y bares. Tampoco puedes servir alcohol."
+  "es": "Luisiana no deja que los menores de 18 años hagan trabajo peligroso, como sierras para madera, tala, aparatos para levantar carga (hoists), pintura con pistola y bares. Tampoco puedes servir alcohol."
  },
  {
   "id": "LA.wage.adopts_federal",
@@ -8869,7 +8869,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Maine, under 16 you need a work permit before you start. Get it through your school superintendent's office. I can't see yours, so I can't tell.",
-  "es": "En Maine, con menos de 16 años necesitas un permiso de trabajo antes de empezar. Pídelo en la oficina del superintendente de tu escuela. No puedo ver el tuyo, así que no puedo saberlo."
+  "es": "En Maine, con menos de 16 años necesitas un permiso de trabajo para menores (no es un permiso de inmigración) antes de empezar. Pídelo en la oficina del superintendente de tu escuela. No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "ME.under16.hazardous",
@@ -8881,7 +8881,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Maine, under 16 you can't work with power machines, bake, work in freezers, on ladders, in warehouses, on amusement rides, or sell door to door (school fundraisers are fine).",
-  "es": "En Maine, con menos de 16 años no puedes usar máquinas eléctricas, hornear, ni trabajar en congeladores, escaleras, almacenes o juegos mecánicos, ni vender de puerta en puerta (sí para recaudar fondos de la escuela)."
+  "es": "En Maine, con menos de 16 años no puedes usar máquinas con motor, hornear, ni trabajar en congeladores, en escaleras de mano, en almacenes o en juegos mecánicos, ni vender de puerta en puerta (sí para recaudar fondos de la escuela)."
  },
  {
   "id": "ME.under18.hazardous",
@@ -8895,7 +8895,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Maine keeps everyone under 18 out of dangerous work, like meat slicers, roofing, demolition, power saws, ladders over 20 feet, tight closed spaces and marijuana shops.",
-  "es": "Maine no deja que los menores de 18 años hagan trabajo peligroso, como rebanadoras de carne, techos, demolición, sierras eléctricas, escaleras de más de 20 pies, espacios cerrados y tiendas de marihuana."
+  "es": "Maine no deja que los menores de 18 años hagan trabajo peligroso, como rebanadoras de carne, techos, demolición, sierras con motor, escaleras de mano de más de 20 pies, espacios cerrados y tiendas de marihuana."
  },
  {
   "id": "ME.wage.min.2026",
@@ -8970,7 +8970,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Maine, in 2026, if you get tips, your boss can pay as little as $7.55 an hour in cash, but cash plus tips must reach the full minimum, $15.10. If tips fall short, your boss has to make up the difference.",
-  "es": "En Maine, en 2026, si recibes propinas, tu jefe puede pagarte solo $7.55 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.10. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Maine, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $7.55 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.10. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "ME.wage.tipped.2027",
@@ -8985,7 +8985,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Maine, from January 1, 2027, if you get tips, your boss can pay as little as $7.85 an hour in cash, but cash plus tips must reach the full minimum, $15.70. If tips fall short, your boss has to make up the difference.",
-  "es": "En Maine, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $7.85 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.70. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Maine, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $7.85 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.70. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "ME.complaint.bureau_labor_standards",
@@ -9128,7 +9128,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Minnesota you don't need a work permit for a normal after-school job. But your boss must see proof of your age, like a birth certificate or driver's license.",
-  "es": "En Minnesota no necesitas un permiso de trabajo para un trabajo normal después de la escuela. Pero tu jefe debe ver una prueba de tu edad, como tu acta de nacimiento o tu licencia de manejar."
+  "es": "En Minnesota no necesitas el permiso de trabajo para menores (no hablo de permisos de inmigración) para un trabajo normal después de la escuela. Pero tu jefe debe ver una prueba de tu edad, como tu acta de nacimiento o tu licencia de manejar."
  },
  {
   "id": "MN.14-15.permit.school_hours",
@@ -9166,7 +9166,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Minnesota, under 18 you can't work at construction sites, or run machines like forklifts, meat grinders and power saws. Mowing lawns at 16 or 17 is OK only for some bosses, like a golf course.",
-  "es": "En Minnesota, con menos de 18 años no puedes trabajar en obras de construcción ni manejar máquinas como montacargas, moledoras de carne o sierras eléctricas. Cortar el pasto a los 16 o 17 años solo se permite con algunos jefes, como un campo de golf."
+  "es": "En Minnesota, con menos de 18 años no puedes trabajar en obras de construcción ni operar máquinas como montacargas, moledoras de carne o sierras con motor. Cortar el pasto a los 16 o 17 años solo se permite con algunos jefes, como un campo de golf."
  },
  {
   "id": "MN.under18.alcohol",
@@ -9255,7 +9255,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Minnesota: your boss must pay the full state minimum in cash. Tips come on top.",
-  "es": "En Minnesota: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+  "es": "En Minnesota: tu jefe debe pagarte el mínimo completo del estado, sin contar las propinas. Las propinas son aparte."
  },
  {
   "id": "MN.complaint.labor_standards",
@@ -9308,7 +9308,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Mississippi, teens can only do work that isn't dangerous. The U.S. list says which jobs those are, like no roofing, no power saws and no meat slicers under 18.",
-  "es": "En Mississippi, los jóvenes solo pueden hacer trabajo que no sea peligroso. La lista de EE. UU. dice cuáles: por ejemplo, nada de techos, sierras eléctricas ni rebanadoras de carne antes de los 18."
+  "es": "En Mississippi, los jóvenes solo pueden hacer trabajo que no sea peligroso. La lista de EE. UU. dice cuáles: por ejemplo, nada de techos, sierras con motor ni rebanadoras de carne antes de los 18."
  },
  {
   "id": "MS.wage.adopts_federal",
@@ -9422,7 +9422,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Montana, from June 1 through Labor Day, 14- and 15-year-olds can work from 7 AM to 9 PM. Your town's school dates can change that a little.",
-  "es": "En Montana, del 1 de junio al Día del Trabajo, los de 14 y 15 años pueden trabajar de 7 a. m. a 9 p. m. Las fechas de escuela de tu pueblo pueden cambiarlo un poco."
+  "es": "En Montana, del 1 de junio al Día del Trabajo (primer lunes de septiembre), los de 14 y 15 años pueden trabajar de 7 a. m. a 9 p. m. Las fechas de escuela de tu pueblo pueden cambiarlo un poco."
  },
  {
   "id": "MT.14-15.outside_school",
@@ -9463,7 +9463,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "Montana keeps under-18s out of dangerous work, like roofing, demolition, deep digging, logging, power saws and bakery machines. Some training jobs at 16 and 17 are different, and I can't see that.",
-  "es": "Montana no deja que los menores de 18 hagan trabajo peligroso, como techos, demolición, excavaciones, tala, sierras eléctricas y máquinas de panadería. Algunos trabajos de entrenamiento a los 16 y 17 son distintos, y no lo puedo ver."
+  "es": "Montana no deja que los menores de 18 hagan trabajo peligroso, como techos, demolición, excavaciones, tala, sierras con motor y máquinas de panadería. Algunos trabajos de entrenamiento a los 16 y 17 son distintos, y no lo puedo ver."
  },
  {
   "id": "MT.under16.hazardous",
@@ -9475,7 +9475,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Montana, under 16 you also can't work in factories, warehouses or construction, run power machines or food slicers, work in freezers, or load trucks.",
-  "es": "En Montana, con menos de 16 años tampoco puedes trabajar en fábricas, almacenes ni construcción, usar máquinas eléctricas ni rebanadoras, trabajar en congeladores, ni cargar camiones."
+  "es": "En Montana, con menos de 16 años tampoco puedes trabajar en fábricas, almacenes ni construcción, usar máquinas con motor ni rebanadoras, trabajar en congeladores, ni cargar camiones."
  },
  {
   "id": "MT.wage.min.2026",
@@ -9535,7 +9535,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Montana: your boss must pay the full state minimum in cash. Tips come on top.",
-  "es": "En Montana: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+  "es": "En Montana: tu jefe debe pagarte el mínimo completo del estado, sin contar las propinas. Las propinas son aparte."
  },
  {
   "id": "MT.complaint.dli",
@@ -9736,7 +9736,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Nebraska, from July 18, 2026, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $13.50. If tips fall short, your boss has to make up the difference.",
-  "es": "En Nebraska, desde el 18 de julio de 2026, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $13.50. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Nebraska, desde el 18 de julio de 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $13.50. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "NE.wage.tipped.2026",
@@ -9749,7 +9749,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Nebraska, in 2026, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
-  "es": "En Nebraska, en 2026, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Nebraska, en 2026, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "NE.wage.tipped.2027",
@@ -9762,7 +9762,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Nebraska, in 2027, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $15.26. If tips fall short, your boss has to make up the difference.",
-  "es": "En Nebraska, en 2027, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.26. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Nebraska, en 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $2.13 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $15.26. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "NE.wage.local.omaha_lincoln",
@@ -9840,7 +9840,7 @@
   "duplicate_of": null,
   "check_type": "federal_hours_apply",
   "en": "In Nevada, the federal hours for 14- and 15-year-olds count too: 7 AM to 7 PM (9 PM from June 1 to Labor Day), and not during school hours.",
-  "es": "En Nevada también cuentan las horas federales para los de 14 y 15 años: de 7 a. m. a 7 p. m. (9 p. m. del 1 de junio al Día del Trabajo), y no durante la escuela."
+  "es": "En Nevada también cuentan las horas federales para los de 14 y 15 años: de 7 a. m. a 7 p. m. (9 p. m. del 1 de junio al primer lunes de septiembre, Día del Trabajo), y no durante la escuela."
  },
  {
   "id": "NV.16-17.time.latest_before_school_day",
@@ -10391,7 +10391,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In New Mexico, you need a work permit until you turn 16. Your school or the state labor office can give you one. It lasts one year.",
-  "es": "En Nuevo México, necesitas un permiso de trabajo hasta que cumplas 16 años. Tu escuela o la oficina laboral del estado te lo puede dar. Dura un año."
+  "es": "En Nuevo México, necesitas un permiso de trabajo para menores (no es un permiso de inmigración) hasta que cumplas 16 años. Tu escuela o la oficina laboral del estado te lo puede dar. Dura un año."
  },
  {
   "id": "NM.under16.hazardous",
@@ -10403,7 +10403,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In New Mexico, under 16 you can't work with belted or wood-cutting machines, hoists, explosives or electrical dangers, or where alcohol is made. Door-to-door selling is mostly out too.",
-  "es": "En Nuevo México, con menos de 16 años no puedes trabajar con máquinas de banda o de cortar madera, grúas, explosivos o peligros eléctricos, ni donde se hace alcohol. Vender de puerta en puerta casi nunca se permite."
+  "es": "En Nuevo México, con menos de 16 años no puedes trabajar con máquinas de banda o de cortar madera, aparatos para levantar carga (hoists), explosivos o peligros eléctricos, ni donde se hace alcohol. Vender de puerta en puerta casi nunca se permite."
  },
  {
   "id": "NM.under18.mines_explosives",
@@ -10588,7 +10588,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In North Dakota, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Dakota del Norte, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Dakota del Norte, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "ND.16-17.no_limit",
@@ -10654,7 +10654,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In North Dakota, at 14 or 15 you can't cook, bake, grill or fry, drive, use power machines, work above 6 feet, use chemicals, or sell door to door.",
-  "es": "En Dakota del Norte, a los 14 o 15 años no puedes cocinar, hornear, asar ni freír, manejar, usar máquinas eléctricas, trabajar a más de 6 pies de altura, usar químicos ni vender de puerta en puerta."
+  "es": "En Dakota del Norte, a los 14 o 15 años no puedes cocinar, hornear, asar ni freír, manejar, usar máquinas con motor, trabajar a más de 6 pies de altura, usar químicos ni vender de puerta en puerta."
  },
  {
   "id": "ND.16-17.hazardous",
@@ -10822,7 +10822,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Oklahoma, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Oklahoma, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Oklahoma, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "OK.16-17.no_limit",
@@ -10883,7 +10883,7 @@
   "duplicate_of": null,
   "check_type": "permit_required",
   "en": "In Oklahoma, at 14 or 15 you need a work permit from your school before you start. If you're homeschooled, your parent approves it.",
-  "es": "En Oklahoma, a los 14 o 15 años necesitas un permiso de trabajo de tu escuela antes de empezar. Si estudias en casa, lo aprueba tu padre, madre o tutor."
+  "es": "En Oklahoma, a los 14 o 15 años necesitas, antes de empezar, el permiso de trabajo para menores que da tu escuela (no es un permiso de inmigración). Si estudias en casa, lo aprueba tu padre, madre o tutor."
  },
  {
   "id": "OK.14-15.hazardous",
@@ -11084,7 +11084,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "South Carolina has no work permits for teens. You do need to give your boss a copy of a paper that shows your birth date, like a birth certificate.",
-  "es": "Carolina del Sur no tiene permisos de trabajo para jóvenes. Sí debes darle a tu jefe una copia de un papel con tu fecha de nacimiento, como el acta de nacimiento."
+  "es": "Carolina del Sur no tiene permisos de trabajo para menores (no hablo de permisos de inmigración). Sí debes darle a tu jefe una copia de un papel con tu fecha de nacimiento, como el acta de nacimiento."
  },
  {
   "id": "SC.14-15.hazardous",
@@ -11096,7 +11096,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In South Carolina, at 14 or 15 you can't drive for work, use power machines or ladders, bake, load trucks, work in freezers, or do warehouse or building work.",
-  "es": "En Carolina del Sur, a los 14 o 15 años no puedes manejar para el trabajo, usar máquinas eléctricas ni escaleras, hornear, cargar camiones, trabajar en congeladores, ni en almacenes o construcción."
+  "es": "En Carolina del Sur, a los 14 o 15 años no puedes manejar para el trabajo, usar máquinas con motor ni escaleras de mano, hornear, cargar camiones, trabajar en congeladores, ni en almacenes o construcción."
  },
  {
   "id": "SC.16-17.hazardous",
@@ -11108,7 +11108,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "South Carolina uses the federal list of dangerous jobs, like roofing, demolition, power saws and meat slicers. At 16 or 17 you can't do them. Some approved school programs have exceptions.",
-  "es": "Carolina del Sur usa la lista federal de trabajos peligrosos, como techos, demolición, sierras eléctricas y cortadoras de carne. A los 16 o 17 años no puedes hacerlos. Algunos programas escolares aprobados tienen excepciones."
+  "es": "Carolina del Sur usa la lista federal de trabajos peligrosos, como techos, demolición, sierras con motor y cortadoras de carne. A los 16 o 17 años no puedes hacerlos. Algunos programas escolares aprobados tienen excepciones."
  },
  {
   "id": "SC.wage.no_local_minimum",
@@ -11309,7 +11309,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In South Dakota in 2026, if you get tips, your boss must pay at least half the minimum in cash, about $5.92 an hour. Cash plus tips must reach $11.85, or your boss adds the rest.",
-  "es": "En Dakota del Sur en 2026, si recibes propinas, tu jefe debe pagarte al menos la mitad del mínimo en efectivo, unos $5.92 por hora. El efectivo más las propinas debe llegar a $11.85, o tu jefe pone lo que falta."
+  "es": "En Dakota del Sur en 2026, si recibes propinas, tu jefe debe pagarte de su parte al menos la mitad del mínimo, unos $5.92 por hora. Ese pago más las propinas debe llegar a $11.85, o tu jefe pone lo que falta."
  },
  {
   "id": "SD.wage.tipped.2027",
@@ -11324,7 +11324,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In South Dakota, from January 1, 2027, if you get tips, your boss can pay as little as $6.15 an hour in cash, but cash plus tips must reach the full minimum, $12.30. If tips fall short, your boss has to make up the difference.",
-  "es": "En Dakota del Sur, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $6.15 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $12.30. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "es": "En Dakota del Sur, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte de su parte desde $6.15 por hora, pero ese pago más las propinas debe llegar al mínimo completo, $12.30. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
   "id": "SD.complaint.dlr",
@@ -11423,7 +11423,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Utah, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Utah, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Utah, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "UT.14-15.school_hours",
@@ -11489,7 +11489,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Utah, you don't need a work permit. Your boss can ask your school for proof of your age.",
-  "es": "En Utah, no necesitas un permiso de trabajo. Tu jefe puede pedirle a tu escuela una prueba de tu edad."
+  "es": "En Utah, no necesitas el permiso de trabajo para menores (no hablo de permisos de inmigración). Tu jefe puede pedirle a tu escuela una prueba de tu edad."
  },
  {
   "id": "UT.hazardous.federal_list",
@@ -11547,7 +11547,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Utah, if you get tips, your boss can pay you $2.13 an hour in cash. Cash plus tips must reach $7.25 an hour, or your boss adds the rest.",
-  "es": "En Utah, si recibes propinas, tu jefe puede pagarte $2.13 por hora en efectivo. El efectivo más las propinas debe llegar a $7.25 por hora, o tu jefe pone lo que falta."
+  "es": "En Utah, si recibes propinas, tu jefe puede pagarte de su parte $2.13 por hora. Ese pago más las propinas debe llegar a $7.25 por hora, o tu jefe pone lo que falta."
  },
  {
   "id": "UT.complaint.uald",
@@ -11658,7 +11658,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In Vermont, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Vermont, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Vermont, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "VT.14-15.school_hours",
@@ -11699,7 +11699,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In Vermont, you don't need a work permit for work outside school hours. Under 16, you need a state certificate only to work during school hours.",
-  "es": "En Vermont, no necesitas un permiso para trabajar fuera del horario escolar. Con menos de 16 años, solo necesitas un certificado del estado para trabajar durante el horario escolar."
+  "es": "En Vermont, no necesitas el permiso de trabajo para menores (no hablo de permisos de inmigración) para trabajar fuera del horario escolar. Con menos de 16 años, solo necesitas un certificado del estado para trabajar durante el horario escolar."
  },
  {
   "id": "VT.hazardous.federal_list",
@@ -11761,7 +11761,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Vermont in 2026, tipped hotel and restaurant workers get at least $7.21 an hour in cash. Cash plus tips must reach $14.42. It may not count for students, and I can't see that.",
-  "es": "En Vermont en 2026, quienes reciben propinas en hoteles y restaurantes ganan al menos $7.21 por hora en efectivo. Con propinas debe llegar a $14.42. Puede no contar para estudiantes, y no lo puedo ver."
+  "es": "En Vermont en 2026, quienes ganan propinas en hoteles y restaurantes reciben de su jefe al menos $7.21 por hora. Ese pago más las propinas debe llegar a $14.42. Puede no contar para estudiantes, y no lo puedo ver."
  },
  {
   "id": "VT.wage.tipped.2027",
@@ -11772,7 +11772,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Vermont from January 1, 2027, tipped hotel and restaurant workers get at least $7.46 an hour in cash. Cash plus tips must reach $14.91. It may not count for students, and I can't see that.",
-  "es": "En Vermont desde el 1 de enero de 2027, quienes reciben propinas en hoteles y restaurantes ganan al menos $7.46 por hora en efectivo. Con propinas debe llegar a $14.91. Puede no contar para estudiantes, y no lo puedo ver."
+  "es": "En Vermont desde el 1 de enero de 2027, quienes ganan propinas en hoteles y restaurantes reciben de su jefe al menos $7.46 por hora. Ese pago más las propinas debe llegar a $14.91. Puede no contar para estudiantes, y no lo puedo ver."
  },
  {
   "id": "VT.complaint.wage_hour",
@@ -11871,7 +11871,7 @@
   "duplicate_of": null,
   "check_type": "time_window",
   "en": "In West Virginia, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
-  "es": "En Virginia Occidental, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+  "es": "En Virginia Occidental, del 1 de junio al Día del Trabajo (primer lunes de septiembre), no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
  },
  {
   "id": "WV.14-15.school_hours",
@@ -11946,7 +11946,7 @@
   "duplicate_of": null,
   "check_type": "info",
   "en": "In West Virginia, at 16 and 17 the law doesn't ask you for a work permit. Your boss may ask for an age certificate to check your age.",
-  "es": "En Virginia Occidental, a los 16 y 17 años la ley no te pide un permiso de trabajo. Tu jefe puede pedir un certificado de edad para comprobar tu edad."
+  "es": "En Virginia Occidental, a los 16 y 17 años la ley no te pide un permiso de trabajo para menores (no hablo de permisos de inmigración). Tu jefe puede pedir un certificado de edad para comprobar tu edad."
  },
  {
   "id": "WV.hazardous.federal_list",
@@ -12022,7 +12022,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In West Virginia, if you get tips, your boss can pay $2.62 an hour in cash, but cash plus tips must reach $8.75. Part-time student workers and places with fewer than 6 workers are left out, and I can't see that.",
-  "es": "En Virginia Occidental, si recibes propinas, tu jefe puede pagarte $2.62 por hora en efectivo, pero con propinas debe llegar a $8.75. No cuenta para estudiantes de medio tiempo ni lugares con menos de 6 trabajadores, y no lo puedo ver."
+  "es": "En Virginia Occidental, si recibes propinas, tu jefe puede pagarte de su parte $2.62 por hora, pero ese pago más las propinas debe llegar a $8.75. No cuenta para estudiantes de medio tiempo ni lugares con menos de 6 trabajadores, y no lo puedo ver."
  },
  {
   "id": "WV.complaint.wage_hour",
@@ -12166,7 +12166,7 @@
   "duplicate_of": null,
   "check_type": "tipped",
   "en": "In Wyoming, if you get tips, your boss can pay $2.13 an hour in cash. In most jobs, cash plus tips must reach the federal $7.25, or your boss pays the rest.",
-  "es": "En Wyoming, si recibes propinas, tu jefe puede pagarte $2.13 por hora en efectivo. En la mayoría de los trabajos, con propinas debe llegar a los $7.25 federales, o tu jefe paga lo que falta."
+  "es": "En Wyoming, si recibes propinas, tu jefe puede pagarte de su parte $2.13 por hora. En la mayoría de los trabajos, ese pago más las propinas debe llegar a los $7.25 federales, o tu jefe paga lo que falta."
  },
  {
   "id": "WY.complaint.labor_standards",
