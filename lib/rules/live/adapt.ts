@@ -30,7 +30,7 @@ const JURIS_NAME: Record<string, { en: string; es: string }> = {
   MA: { en: "Massachusetts rule", es: "Regla de Massachusetts" },
   IN: { en: "Indiana rule", es: "Regla de Indiana" },
   MD: { en: "Maryland rule", es: "Regla de Maryland" },
-  MO: { en: "Missouri rule", es: "Regla de Misuri" },
+  MO: { en: "Missouri rule", es: "Regla de Missouri" },
   WI: { en: "Wisconsin rule", es: "Regla de Wisconsin" },
 };
 /** Short label for the "Read the law" chip: the official site + the date I read it. */

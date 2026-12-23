@@ -64,6 +64,11 @@ export interface Hit {
   actual?: number;
   limit?: number;
 }
+/**
+ * One hit per rule, severity, date and kind. The kind matters: one rule can hold several limits (MA 16-17: 9 hours a day, 6 days and
+ * 48 hours a week), and going over one must not hide going over another.
+ */
+export const hitKey = (h: Hit): string => `${h.rule.id}|${h.severity}|${h.date ?? ""}|${h.kind}`;
 export interface PayNote { expectedOt: number; givenOt: number }
 export interface EngineResult { hits: Hit[]; pay: PayNote | null; unhandled: string[] }
 
@@ -253,7 +258,10 @@ function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string
       const after = c.after_hours || c.by_consecutive_hours;
       for (const s of ctx.shifts) {
         if (s.net > after * 60 && s.brk < c.minutes) {
-          if (c.only_if_shift_hours_at_least && s.net < c.only_if_shift_hours_at_least * 60) continue;
+          // TN ("if scheduled to work six hours") and IL ("7.5-hour shift") go by the whole shift, so a short break can't take the shift
+          // under the line. FL goes by hours worked.
+          const length = r.jurisdiction === "FL" ? s.net : s.b - s.a;
+          if (c.only_if_shift_hours_at_least && length < c.only_if_shift_hours_at_least * 60) continue;
           const wv = c.waivable_if_total_hours_le;
           hit(wv && s.net <= wv * 60 ? C : M, s.date, "meal", s.net / 60, after);
         }
@@ -297,17 +305,18 @@ function evalPayRules(input: EngineInput, allRules: Rule[], rules: Rule[], shift
     if (t === "min_wage" && !p.tipped) {
       if (c.effective && end < c.effective) continue;
       if (c.until && end > c.until) continue;
-      if (c.by_region) continue;
-      if (st.rate_cents < c.amount_cents) {
+      const least = lowestAmount(c);
+      if (st.rate_cents < least) {
         if (rid === "US.wage.min" && inYouth) continue; // replaced by the youth rule for the first 90 days
-        if (inYouth && !rid.startsWith("US") && !hasNoYouth) hit(r, C, "pay", st.rate_cents, c.amount_cents);
-        else hit(r, M, "pay", st.rate_cents, c.amount_cents);
+        if (inYouth && !rid.startsWith("US") && !hasNoYouth) hit(r, C, "pay", st.rate_cents, least);
+        else hit(r, M, "pay", st.rate_cents, least);
       }
     } else if (t === "youth_min_wage" && !p.tipped) {
       if (rid === "US.wage.youth_90_days" && inYouth && st.rate_cents < c.amount_cents) hit(r, M, "pay", st.rate_cents, c.amount_cents);
       else if ("percent_of_general" in c) {
         const amt = c[`amount_${end.slice(0, 4)}_cents`];
-        if (st.rate_cents < amt) hit(r, M, "pay", st.rate_cents, amt);
+        // A first-90-days wage may be allowed instead (MI has its own), so in that window it is "can't tell", like the adult minimums.
+        if (st.rate_cents < amt) hit(r, inYouth && !hasNoYouth ? C : M, "pay", st.rate_cents, amt);
       } else if ("max_hours_per_calendar_year" in c) {
         const adult = (allRules.find((x) => x.id === "IL.wage.min")!.check as Chk).amount_cents;
         if (st.rate_cents < c.amount_cents) hit(r, M, "pay", st.rate_cents, c.amount_cents);
@@ -388,10 +397,10 @@ export function evaluate(input: EngineInput): EngineResult {
     hits = [...shiftHits, ...r.hits];
     pay = r.note;
   }
-  // Same rule + severity + date only counts once (the reference checker does the same).
+  // Each finding counts once.
   const seen = new Set<string>();
   const unique = hits.filter((h) => {
-    const key = `${h.rule.id}|${h.severity}|${h.date ?? ""}`;
+    const key = hitKey(h);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -443,33 +452,56 @@ export function weeklyLimit(input: EngineInput): number | null {
   return best;
 }
 
+/** What a wage rule asks for on `date` in cents, or null when it sets no number then. By region (NY): the lowest one, which holds everywhere. */
+function wageCents(r: Rule, date: string): number | null {
+  const c = r.check as Chk;
+  // A youth rate set as a share of the state minimum (MI, MD, WA) has one amount per year.
+  if (c.type === "youth_min_wage") return "percent_of_general" in c ? (c[`amount_${date.slice(0, 4)}_cents`] ?? null) : null;
+  if (c.type !== "min_wage" || (c.effective && date < c.effective) || (c.until && date > c.until)) return null;
+  return lowestAmount(c);
+}
+const lowestAmount = (c: Chk): number => (c.by_region ? Math.min(...(Object.values(c.by_region) as number[])) : c.amount_cents);
+
 /** The highest plain minimum wage (cents) that applies on `date` for this age, with the rule it comes from. */
 export function minWageFor(state: string, age: number, date: string): { rule: Rule; cents: number } | null {
   let best: { rule: Rule; cents: number } | null = null;
   for (const r of allRulesFor(state)) {
-    const c = r.check as Chk;
-    if (!r.ages.includes(age) || c.by_region) continue;
-    // A youth rate set as a share of the state minimum (MI, MD, WA) has one amount per year.
-    const cents: number | undefined = c.type === "min_wage" ? c.amount_cents
-      : c.type === "youth_min_wage" && "percent_of_general" in c ? c[`amount_${date.slice(0, 4)}_cents`] : undefined;
-    if (cents === undefined) continue;
-    if ((c.effective && date < c.effective) || (c.until && date > c.until)) continue;
-    if (!best || cents > best.cents) best = { rule: r, cents };
+    const cents = r.ages.includes(age) ? wageCents(r, date) : null;
+    if (cents !== null && (!best || cents > best.cents)) best = { rule: r, cents };
   }
   return best;
 }
 
+export interface WageMaybe { rule: Rule; cents: number; why: "age" | "region" | "dates" }
 /**
- * jg1 addition (job 100): the state's minimum for older workers when no state wage rule covers this age (NJ and VA under 18, MD under 16).
- * The state rate may or may not cover the person, so pay between the federal and the state number is "can't tell", never "OK".
+ * jg1 addition (job 100): a higher state minimum that may or may not count, so pay under it is "can't tell", never "OK".
+ *  - age: no state wage rule covers this age (NJ under 18, VA 16-17, MD under 16), so the adult number is only a maybe;
+ *  - region: the state has a higher number in some places (NY);
+ *  - dates: the table has no number for that date (before 2026 in most states), only a later one.
  */
-export function wageMaybeFor(state: string, age: number, date: string): { rule: Rule; cents: number } | null {
+export function wageMaybeFor(state: string, age: number, date: string): WageMaybe | null {
   if (!isStateCode(state)) return null;
-  const covered = loadRuleFile(state).rules.some((r) => ["min_wage", "youth_min_wage"].includes((r.check as Chk).type) && r.ages.includes(age));
-  const older = covered ? null : minWageFor(state, 18, date);
-  if (!older || older.rule.id.startsWith("US.")) return null;
-  const why = loadRuleFile(state).rules.find((r) => r.id.includes(".wage.under18") && (r.check as Chk).type === "info" && r.ages.includes(age));
-  return { rule: why ?? older.rule, cents: older.cents };
+  const all = loadRuleFile(state).rules;
+  const wageRules = (a: number) => all.filter((r) => r.ages.includes(a)
+    && ((r.check as Chk).type === "min_wage" || ((r.check as Chk).type === "youth_min_wage" && "percent_of_general" in r.check)));
+  // Settled by the law itself: the state uses the federal number (OH under 16, TX), or leaves everyone under 16 out (VA).
+  if (all.some((r) => r.ages.includes(age) && (r.check as Chk).type === "state_adopts_federal_minimum") || (state === "VA" && age < 16)) return null;
+  const own = wageRules(age);
+  const rules = own.length ? own : wageRules(18);
+  const now = rules.flatMap((r) => { const cents = wageCents(r, date); return cents === null ? [] : [{ rule: r, cents }]; }).sort((a, b) => b.cents - a.cents)[0];
+  if (!now) {
+    const later = rules.flatMap((r) => {
+      const c = r.check as Chk;
+      if (c.type === "min_wage") return c.effective && c.effective > date ? [{ rule: r, from: c.effective as string, cents: lowestAmount(c) }] : [];
+      return Object.entries(c).flatMap(([k, v]) => { const y = /^amount_(\d{4})_cents$/.exec(k)?.[1]; return y && `${y}-01-01` > date ? [{ rule: r, from: `${y}-01-01`, cents: v as number }] : []; });
+    }).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : b.cents - a.cents))[0];
+    return later ? { rule: later.rule, cents: later.cents, why: "dates" } : null;
+  }
+  const regions = (now.rule.check as Chk).by_region as Record<string, number> | undefined;
+  if (regions) return { rule: now.rule, cents: Math.max(...Object.values(regions)), why: "region" };
+  if (own.length) return null;
+  const note = all.find((r) => r.id.includes(".wage.under18") && (r.check as Chk).type === "info" && r.ages.includes(age));
+  return { rule: note ?? now.rule, cents: now.cents, why: "age" };
 }
 
 /** Overtime rules (weekly, and daily at 1.5x) that apply to this age. */

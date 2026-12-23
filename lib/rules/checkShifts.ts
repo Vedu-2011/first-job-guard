@@ -6,7 +6,7 @@ import { isWeekday, shiftSpan, tzForState, type Span } from "./time";
 import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type TimeProblem } from "./sanity";
 import { fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
-import { allRulesFor, evaluateShifts, unsureLateHits, weeklyLimit, type Hit } from "./live/engine";
+import { allRulesFor, evaluateShifts, hitKey, unsureLateHits, weeklyLimit, type Hit } from "./live/engine";
 import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
@@ -101,7 +101,7 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     // The same rule can fire for both ages in a band: keep one copy, then keep the stricter rule per day/week.
     const seen = new Set<string>();
     const unique = hits.filter((h) => {
-      const k = `${h.rule.id}|${h.severity}|${h.date ?? ""}`;
+      const k = hitKey(h);
       return seen.has(k) ? false : (seen.add(k), true);
     });
     const fs: Finding[] = [];

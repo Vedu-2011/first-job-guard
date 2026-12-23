@@ -85,7 +85,7 @@ describe("the new states are known everywhere", () => {
 });
 
 describe("what the new tables can't settle is 'can't tell', never a silent OK", () => {
-  test.each([["NJ", "16-17", 10, "NJ.wage.under18"], ["VA", "14-15", 10, "VA.wage.under18_exempt"], ["MD", "14-15", 12, "MD.wage.min"]] as const)(
+  test.each([["NJ", "16-17", 10, "NJ.wage.under18"], ["VA", "16-17", 10, "VA.wage.under18_exempt"], ["MD", "14-15", 12, "MD.wage.min"]] as const)(
     "%s %s at $%i: the state minimum may or may not cover this age", (state, age, rate, id) => {
       const r = checkPaystub(P(age, state), stub(rate), undefined);
       const l = r.lines.find((x) => x.key === "rate");
@@ -118,5 +118,75 @@ describe("what the new tables can't settle is 'can't tell', never a silent OK", 
     const r = checkShifts(P(age, state, date === FRI), [S(date, start, end, { break_min: 30 })]);
     expect(r.findings.find((f) => f.evidence.kind === "time_window")?.verdict ?? null).toBe(want);
     if (want) expect(r.verdict).toBe(want);
+  });
+});
+
+describe("review fixes (job 100)", () => {
+  const line = (p: Profile, s: PaystubInput, key: string) => checkPaystub(p, s, undefined).lines.find((l) => l.key === key);
+  const kinds = (p: Profile, shifts: ShiftInput[]) => checkShifts(p, shifts).findings.filter((f) => f.verdict === "may_break").map((f) => f.evidence.kind);
+
+  test("a rule with several limits reports each one: MA 6 days AND 48 hours", () => {
+    const week = Array.from({ length: 7 }, (_, i) => S(`2027-07-${12 + i}`, "09:00", "17:00", { break_min: 0 }));
+    expect(kinds(P("16-17", "MA", false), week)).toEqual(expect.arrayContaining(["days_week", "weekly_hours"]));
+  });
+  test.each([[55, "may_break"], [49, "may_break"], [48, null]] as const)("MA listing, up to %i hours a week → %s", (h, want) => {
+    const r = checkListing(readListing(`Cashier. Up to ${h} hours per week.`), P("16-17", "MA"));
+    expect(r.items.find((i) => i.rule_id === "MA.16-17.limits")?.verdict ?? null).toBe(want);
+  });
+  test("NJ summer: a too-long shift still shows that it ends past 3 AM", () => {
+    expect(kinds(P("16-17", "NJ", false), [S("2027-07-15", "15:00", "03:30", { break_min: 30 })])).toEqual(expect.arrayContaining(["daily_hours", "time_window"]));
+  });
+
+  test.each([
+    ["TN", "09:00", "15:00", 20, "TN.meal.30_in_6h_shift", true], ["TN", "09:00", "15:00", 30, "TN.meal.30_in_6h_shift", false],
+    ["TN", "09:00", "14:59", 0, "TN.meal.30_in_6h_shift", false],
+    ["IL", "09:00", "16:30", 10, "IL.16plus.meal.20_in_7_5h", true], ["IL", "09:00", "16:30", 20, "IL.16plus.meal.20_in_7_5h", false],
+    ["FL", "09:00", "17:00", 20, "FL.16-17.meal_8h_day", false], ["FL", "09:00", "17:20", 20, "FL.16-17.meal_8h_day", true],
+  ] as const)("%s %s–%s with a %i-minute break: %s → %s", (state, a, b, brk, id, fires) => {
+    const f = checkShifts(P("16-17", state), [S(SAT, a, b, { break_min: brk })]).findings.find((x) => x.rule_id === id);
+    expect(f?.verdict).toBe(fires ? "may_break" : undefined);
+  });
+
+  test.each([[15.99, "may_break"], [16, "cant_tell"], [16.99, "cant_tell"], [17, "ok"]] as const)("NY at $%d in 2027 → %s", (rate, want) => {
+    const r = checkPaystub(P("16-17", "NY"), stub(rate), undefined);
+    expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe(want);
+    expect(r.adds_up).toBe(want === "ok");
+  });
+  test("NY has no first-90-days wage, so low pay may break the rule from day one", () => {
+    expect(rateLine(P("16-17", "NY"), stub(10, { days_employed: 10 }))?.verdict).toBe("may_break");
+  });
+
+  test.each([["OH", 7.25, "ok"], ["OH", 7.24, "may_break"], ["VA", 7.25, "ok"], ["VA", 7.24, "may_break"]] as const)(
+    "%s 14-15 at $%d → %s (the state uses the federal number at that age)", (state, rate, want) => {
+      expect(rateLine(P("14-15", state), stub(rate))?.verdict).toBe(want);
+    });
+
+  const ACROSS = { period_start: "2026-12-21", period_end: "2027-01-03", hours: 20 };
+  test("a stub across New Year: between the old and the new minimum is can't tell, with nothing owed", () => {
+    const r = checkPaystub(P("18+", "NJ"), stub(15.92, { ...ACROSS, gross: 318.4 }), undefined);
+    expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe("cant_tell");
+    expect(r.owed).toBe(0);
+    expect(line(P("18+", "NJ"), stub(16.48, { ...ACROSS, gross: 329.6 }), "rate")?.verdict).toBe("ok");
+  });
+  test("a stub across New Year, under the old minimum too: owed is counted from the old number", () => {
+    const r = checkPaystub(P("18+", "NJ"), stub(15, { ...ACROSS, gross: 300 }), undefined);
+    expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe("may_break");
+    expect(r.owed).toBeCloseTo(0.92 * 20, 2);
+  });
+  test("a stub across New Year: gross ÷ hours between the two numbers is can't tell, under both may break", () => {
+    expect(line(P("18+", "NJ"), stub(17, { ...ACROSS, gross: 320 }), "effective")?.verdict).toBe("cant_tell");
+    expect(line(P("18+", "NJ"), stub(17, { ...ACROSS, gross: 300 }), "effective")?.verdict).toBe("may_break");
+  });
+
+  test.each([["WA", "14-15", 14], ["MD", "16-17", 12], ["MI", "16-17", 12]] as const)("%s %s at $%d: can't tell in the first 90 days, may break after", (state, age, rate) => {
+    expect(rateLine(P(age, state), stub(rate, { days_employed: 30 }))?.verdict).toBe("cant_tell");
+    expect(rateLine(P(age, state), stub(rate, { days_employed: 91 }))?.verdict).toBe("may_break");
+    expect(rateLine(P(age, state), stub(4.24, { days_employed: 30 }))?.verdict).toBe("may_break");
+  });
+
+  test.each(["NJ", "VA", "WA", "AZ", "MO", "OH", "MI", "NY"])("%s pay in December 2025: no state number for that date, so $10 is can't tell", (state) => {
+    const r = checkPaystub(P("18+", state), stub(10, { period_start: "2025-12-08", period_end: "2025-12-14" }), undefined);
+    expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe("cant_tell");
+    expect(r.adds_up).toBe(false);
   });
 });
