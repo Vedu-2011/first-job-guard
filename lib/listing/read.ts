@@ -33,7 +33,7 @@ export const MAX_LISTING_CHARS = 20000;
  * They are blanked before matching so they can't raise a false alarm.
  */
 const NOT_TASKS: RegExp[] = [
-  /\bdriv(e|es|ing)\s+(sales|results|growth|traffic|revenue|engagement|success|change|customer\s+\w+|guest\s+\w+|performance|loyalty|excellence|the\s+business|business)\b/gi,
+  /\bdriv(e|es|ing)\s+(sales|results|growth|traffic|revenue|engagement|success|change|customer\s+(satisfaction|experience|service|loyalty|engagement|delight|success)|guest\s+(satisfaction|experience|service|loyalty|engagement|delight)|performance|loyalty|excellence|the\s+business|business)\b/gi,
   /\b(self|highly|results?|customer|data|goal|guest|mission|purpose|people|team)[- ]driven\b/gi,
   /\bdriv(e|ing)[- ]?(thr(u|ough)|in)\b/gi,
   /\b(valid\s+)?driver'?s?\s+licen[cs]e\s+(is\s+)?(not\s+required|not\s+needed)\b/gi,

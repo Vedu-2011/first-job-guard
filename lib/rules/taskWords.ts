@@ -19,7 +19,7 @@ const WORDS: ReadonlyArray<readonly [Task, RegExp]> = [
   ["forklift", /\b(fork\s*lifts?|lift\s+trucks?|high-lift\s+trucks?|powered\s+(industrial\s+trucks?|pallet\s+jacks?))\b/i],
   ["baler_compactor", /\b(balers?|baling|(cardboard|paper|trash)\s+(balers?|compactors?|crushers?)|compactors?)\b/i],
   ["power_mower", /\b((lawn|riding|power|zero[- ]turn)\s+mowers?|mowers?|mowing|weed[- ]?(whackers?|eaters?)|string\s+trimmers?|hedge\s+trimmers?|edgers?)\b/i],
-  ["driving", /\b(driv(e|es|ing)(?![- ]?(thr(u|ough)|in\b|way|range))(?!\s+(to|home|me|us|myself)\b)|drivers?(?!('s)?\s+(ed|education|license|permit)\b)|delivery\s+driver|drove(?!\s+(to|home|me|us|myself)\b))\b/i],
+  ["driving", /\b(driv(e|es|ing)(?![- ]?(thr(u|ough)|in\b|way|range))(?!\s+(to\s+(work|school|and|the\s+(job|office|store|site|interview))|home|me|us|myself)\b)|drivers?(?!('s)?\s+(ed|education|license|permit)\b)|delivery\s+driver|drove(?!\s+(to|home|me|us|myself)\b))\b/i],
   ["ladder", /\b(ladders?|scaffold(s|ing)?)\b/i],
   ["roofing", /\b(roof(s|ing|er|ers)?)\b/i],
   ["demolition", /\b(demolition|demolish\w*|wrecking|ship\s*breaking)\b/i],

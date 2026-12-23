@@ -237,3 +237,44 @@ describe("second review pass (job 070)", () => {
     expect(f.late_words).toEqual([]);
   });
 });
+
+describe("job 080 review fixes", () => {
+  const run = (text: string, p: Profile) => checkListing(readListing(text), p);
+
+  test("driving jobs worded 'drive customer…', 'drive guest…' or 'driving to deliver…' still count as driving", () => {
+    for (const text of ["Drive customer orders to homes. 4pm-8pm", "Drive guest shuttle. 4pm-8pm", "Driving to deliver pizzas. 4pm-8pm"]) {
+      const r = run(text, P("16-17", "TX"));
+      expect(r.facts.tasks, text).toContain("driving");
+      expect(r.verdict, text).toBe("may_break");
+    }
+  });
+
+  test("abstract 'drive customer satisfaction' and 'driving to work' are still not driving tasks", () => {
+    expect(readListing("Drive customer satisfaction and sales. 4pm-8pm").tasks).not.toContain("driving");
+    expect(readListing("Reliable transport needed for driving to work. 4pm-8pm").tasks).not.toContain("driving");
+  });
+
+  test("a Sunday-evening or weekend range is also checked on a Sunday (a school night in some states)", () => {
+    const sun = run("Cashier Sunday 5pm-11:30pm", P("16-17", "OH"));
+    expect(sun.verdict).toBe("may_break");
+    expect(sun.items.some((i) => i.topic === "time" && i.fact?.day === "sunday")).toBe(true);
+    expect(run("Cashier weekend shifts 5pm-11:30pm", P("16-17", "OH")).verdict).toBe("may_break");
+  });
+
+  test("the same weekend finding is not said twice (Saturday and Sunday give the same numbers)", () => {
+    const r = run("Cashier weekend shifts 9am-11pm", P("14-15", "CA"));
+    const keys = r.items.filter((i) => i.topic === "time").map((i) => `${i.rule_id}|${i.fact?.kind}|${i.fact?.actual}|${i.fact?.limit}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  test("a listing that asks for an older age is never a plain 'Looks OK'", () => {
+    const r = run("Must be 18 or older. Cashier 4pm-8pm Mon", P("16-17", "CA"));
+    expect(r.asks_older).toBe(18);
+    expect(r.verdict).toBe("cant_tell");
+    expect(r.items.some((i) => i.rule_id === "listing.asks_older")).toBe(true);
+  });
+
+  test("a fine listing for an old-enough teen still says ok", () => {
+    expect(run("Cashier 4pm-8pm Mon-Thu. Must be 16 or older.", P("16-17", "CA")).verdict).toBe("ok");
+  });
+});

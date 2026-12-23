@@ -18,6 +18,7 @@ const DAYS_PLURAL: Record<DayKey, Record<Lang, string>> = {
   weekday: { en: "school days", es: "días de escuela" },
   summer: { en: "summer weekdays", es: "días entre semana en verano" },
   saturday: { en: "weekends", es: "fines de semana" },
+  sunday: { en: "Sundays", es: "domingos" },
 };
 
 function taskWords(i: ListingItem, lang: Lang): string {

@@ -32,7 +32,7 @@ export interface ListingItem {
   fact?: { kind: string; day: DayKey | "week"; actual: number | null; limit: number | null };
 }
 
-export type DayKey = "weekday" | "summer" | "saturday";
+export type DayKey = "weekday" | "summer" | "saturday" | "sunday";
 
 export interface ListingResult {
   verdict: Verdict;
@@ -44,8 +44,8 @@ export interface ListingResult {
 
 // Example dates: a school week in January 2027 and a summer week in July 2027 (no holidays on these days).
 const DAYS = {
-  school: { weekday: "2027-01-12", saturday: "2027-01-16", weekStart: "2027-01-11" },
-  summer: { weekday: "2027-07-13", saturday: "2027-07-17", weekStart: "2027-07-12" },
+  school: { weekday: "2027-01-12", saturday: "2027-01-16", sunday: "2027-01-17", weekStart: "2027-01-11" },
+  summer: { weekday: "2027-07-13", saturday: "2027-07-17", sunday: "2027-07-18", weekStart: "2027-07-12" },
 } as const;
 
 const LOW_AGE: Record<Profile["age_band"], number> = { "under-14": 13, "14-15": 14, "16-17": 16, "18+": 18 };
@@ -56,6 +56,7 @@ const DAY_WORDS: Record<DayKey, Record<Lang, string>> = {
   weekday: { en: "a school day", es: "un día de escuela" },
   summer: { en: "a summer weekday", es: "un día entre semana en verano" },
   saturday: { en: "a Saturday", es: "un sábado" },
+  sunday: { en: "a Sunday", es: "un domingo" },
 };
 
 /** "On Tue, Jan 12 your shift…" → "On a school day your shift…" (the listing has no real dates). */
@@ -90,7 +91,8 @@ function checkTimes(profile: Profile, r: TimeRange): ListingItem[] {
   const weekdayKey = profile.school_in_session ? ("weekday" as const) : ("summer" as const);
   const plan: [string, DayKey][] = [];
   if (r.days !== "weekend") plan.push([days.weekday, weekdayKey]);
-  if (r.days !== "weekday") plan.push([days.saturday, "saturday"]);
+  // A weekend or open-ended range is checked on a Saturday AND a Sunday: Sunday night is a school night in some states.
+  if (r.days !== "weekday") plan.push([days.saturday, "saturday"], [days.sunday, "sunday"]);
   for (const [date, key] of plan) {
     const shift: ShiftInput = { id: "t", date, start: hhmm(r.start), end: hhmm(r.end), break_min: 0, tasks: [] };
     const res = checkShifts(profile, [shift]);
@@ -98,6 +100,9 @@ function checkTimes(profile: Profile, r: TimeRange): ListingItem[] {
       if (!TIME_KINDS.has(f.evidence.kind ?? "")) continue;
       const num = (v: unknown) => (typeof v === "number" ? v : null);
       const fact = { kind: f.evidence.kind ?? "", day: key, actual: num(f.evidence.actual), limit: num(f.evidence.limit) };
+      // Same rule, same numbers as the Saturday finding: say it once.
+      const same = (o: ListingItem) => o.rule_id === f.rule_id && o.fact?.kind === fact.kind && o.fact.actual === fact.actual && o.fact.limit === fact.limit;
+      if (key === "sunday" && out.some(same)) continue;
       out.push(toItem(f, "time", profile.state, { date, label: DAY_WORDS[key] }, { range: r.text, fact }));
     }
   }
@@ -199,6 +204,22 @@ const NO_HOURS: ListingItem = {
   cite: "", url: DOL_CHILD_LABOR, quote: null,
 };
 
+/** The listing asks for an age above the person's: not a law problem, but never a plain "Looks OK" either. */
+function asksOlderItem(age: number): ListingItem {
+  return {
+    rule_id: "listing.asks_older", verdict: "cant_tell", topic: "profile",
+    text: {
+      en: `The listing asks for age ${age} or older, so this job may not be open to you.`,
+      es: `El anuncio pide ${age} años o más, así que es posible que este trabajo no esté abierto para ti.`,
+    },
+    why: {
+      en: "This is the employer's own rule, not a law. You can ask if they hire younger workers for some roles.",
+      es: "Es una regla del empleador, no una ley. Puedes preguntar si contratan a menores para algunos puestos.",
+    },
+    cite: "", url: DOL_CHILD_LABOR, quote: null,
+  };
+}
+
 function unclearItem(times: string[]): ListingItem {
   const list = times.join(", ");
   return {
@@ -230,11 +251,12 @@ export function checkListing(facts: ListingFacts, profile: Profile): ListingResu
   const noHours = facts.ranges.length === 0 && facts.weekly_hours === null && facts.late_words.length === 0 && unclear.length === 0;
   if (noHours && tasks.length === 0) items.push(VAGUE);
   else if (noHours && youth) items.push(NO_HOURS);
+  const asks = facts.min_age !== null && facts.min_age > LOW_AGE[profile.age_band] ? facts.min_age : null;
+  if (asks !== null) items.push(asksOlderItem(asks));
   items.push(...notes);
   const unique = [...new Map(items.map((i) => [itemKey(i), i])).values()];
   const order: Record<Verdict, number> = { may_break: 0, cant_tell: 1, ok: 2 };
   unique.sort((a, b) => order[a.verdict] - order[b.verdict]);
-  const asks = facts.min_age !== null && facts.min_age > LOW_AGE[profile.age_band] ? facts.min_age : null;
   return { verdict: worstOf(unique.map((i) => i.verdict)), items: unique, facts, asks_older: asks };
 }
 
