@@ -33,6 +33,8 @@ export interface ListingFacts {
   min_age: number | null;
   /** Words that mean late or overnight work without a clear clock time ("closing shifts", "overnight", "until 11pm"). */
   late_words: string[];
+  /** The ad plainly calls THIS job full-time. Not set for "full-time or part-time", "benefits for full-time staff" or summer jobs. */
+  full_time: boolean;
   /** Clock ranges with no AM/PM at all ("7:00-9:30"): shown as "can't tell", never guessed. */
   unclear_times: string[];
 }
@@ -293,6 +295,28 @@ export function readLateWords(text: string): string[] {
   return [...new Set([...text.matchAll(LATE)].map((m) => m[0].toLowerCase().replace(/^[-–]\s*/, "until ").replace(/\s+/g, " ").trim()))].slice(0, 5);
 }
 
+const PART_TIME = /\bpart[- ]time\b/i;
+const SUMMER_JOB = /\bseasonal\b|\bsummer\s+(?:jobs?|positions?|roles?|work|hires?|help|season|staff|employment|internships?|camps?)\b/i;
+/** What stands right before "full-time" when it describes the job: the start of the line, a mark, or "a / this is / hiring". */
+const FT_BEFORE = /(?:^|[,:;()|\/–—•*·-]|\b(?:is|are|a|an|this|our|the|work|working|hiring|seeking|need|needed|permanent|regular|temporary|\d+ hours(?: (?:a|per) week)?))\s*$/i;
+const FT_NOT_BEFORE = /(?:\bnot|n['’]t|\bno|\bnever|\bwithout|\bthan)\s+(?:be\s+)?(?:an?\s+|the\s+)?$/i;
+/** What follows "full-time" when it is about something else: past experience, who gets benefits, school, summer. */
+const FT_OTHER = /^\s*(?:[a-z-]+\s+){0,3}(?:experience|employees?|associates?|team\s+members?|staff|workers?|students?|benefits?|equivalent|enrol\w+|school|college|opportunit\w+|options?)\b|^\s*(?:hours\s+)?(?:available|possible|optional|preferred)\b/i;
+const HIRING = /\b(?:hiring|seeking|need|needed|looking\s+for)\s+(?:an?\s+)?$/i;
+/** Words in the same sentence that make it a "maybe" or a "later" ("can become full-time", "full-time after you turn 18"). */
+const FT_MAYBE = /\b(?:if|when|once|after|could|may|might|can|become|lead|leads|leading|grow|move|advance|eligible|vacations?|breaks?|summer|(?:over|under|turn|be|age|ages)\s+18|18\s*(?:\+|(?:or|and|years)\b))/i;
+
+/** True only when the ad plainly says this job is full-time. Anything looser stays a late word, shown as "can't tell". */
+export function readFullTime(text: string): boolean {
+  if (PART_TIME.test(text) || SUMMER_JOB.test(text)) return false;
+  return text.split(/\n|[.;!?](?=\s|$)/).some((line) => [...line.matchAll(/\bfull[- ]time\b/gi)].some((m) => {
+    const before = line.slice(0, m.index);
+    const after = line.slice(m.index + m[0].length);
+    if (!FT_BEFORE.test(before) || FT_NOT_BEFORE.test(before) || FT_MAYBE.test(line)) return false;
+    return !FT_OTHER.test(after) || HIRING.test(before);
+  }));
+}
+
 /** Spanish job words, and small Spanish words. */
 const ES_JOB = /(?<![\p{L}])(montacargas|camionetas?|rebanadora|manejar|conducir|chofer(?:es)?|reparto|repartidor\w*|techos?|techado|techador\w*|demolici[oó]n|construcci[oó]n|andamios?|escaleras?|gr[uú]as?|m[aá]quinas?|limpiar|limpieza|cocinar|cociner[oa]s?|cajer[oa]s?|meser[oa]s?|ayudantes?|operador(?:es)?|operarios?|trabajador\w*|trabajar|trabajo|empleo|puesto|horario|horas|semana|s[aá]bados?|domingos?|entregas|cargar|descargar|sierra|compactadora|parrilla|freidora|albañil(?:es)?|soldador\w*|jardiner\w*|solicitan?)(?![\p{L}])/giu;
 const ES_SMALL = /(?<![\p{L}])(el|la|los|las|de|del|para|con|una?|que|por|y|en|se|su|tu|al|sin|eres|debes?|ser|más|años)(?![\p{L}])/gu;
@@ -325,6 +349,7 @@ export function readListing(raw: string): ListingFacts {
     weekly_school: week.school,
     min_age: readMinAge(neg.ageText),
     late_words: readLateWords(rest),
+    full_time: readFullTime(text),
     unclear_times: unclear,
   };
 }
