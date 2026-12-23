@@ -187,6 +187,7 @@ export const es: typeof en = {
     rateLimited: "Fueron muchas historias en poco tiempo. Espera un minuto e intenta de nuevo. O escribe tus turnos.",
     offline: "Leer una historia necesita internet. Puedes escribir tus turnos.",
     error: "Algo falló aquí. No se guardó nada. Intenta de nuevo.",
+    askLeadSample: "Estas reglas también podrían importar, pero la historia de Maya no tiene los datos para revisarlas. Esto no quiere decir que se rompió una regla. Una historia real recibe preguntas como esta:",
     askLeadAge: "Tu historia y tu perfil tienen edades distintas, así que no puedo decir que estas reglas están bien. Esto no quiere decir que rompiste una regla. Corrige tu edad y revisa de nuevo:",
     askAge: "tu edad correcta. No sé qué reglas son para ti hasta que las dos edades coincidan.",
     sampleTry: "Ver una historia de ejemplo",

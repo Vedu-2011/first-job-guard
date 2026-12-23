@@ -202,6 +202,8 @@ test("sample story: one tap, no profile, no network call, nothing saved", async 
   await expect(page.getByRole("heading", { name: "What the rules say" })).toBeVisible();
   await expect(page.getByText("May break a rule").first()).toBeVisible();
   expect(await seriousViolations(page)).toEqual([]);
+  // No AI ran on the sample, so the page must not credit one with these picks.
+  await expect(page.getByText("The AI thought these rules might matter")).toHaveCount(0);
   expect(calls).toEqual([]);
   expect(await page.evaluate(() => localStorage.getItem("fjg.profile"))).toBeNull();
   await page.getByRole("button", { name: "Write my own story" }).click();

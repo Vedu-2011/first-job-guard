@@ -185,6 +185,7 @@ export const en = {
     rateLimited: "That was a lot of stories in a short time. Wait a minute, then try again. Or type your shifts instead.",
     offline: "Reading a story needs internet. You can type your shifts instead.",
     error: "Something went wrong here. Nothing was saved. Try again.",
+    askLeadSample: "These rules might matter too, but Maya's story doesn't have the facts to check them. This is not a sign a rule was broken. A real story gets questions like this:",
     askLeadAge: "Your story and your profile have different ages, so I can't clear these rules. This is not a sign you broke a rule. Fix your age, then check again:",
     askAge: "your right age. I don't know which rules fit you until the two ages match.",
     sampleTry: "See a sample story",
