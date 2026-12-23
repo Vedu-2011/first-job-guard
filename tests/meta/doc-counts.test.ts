@@ -1,0 +1,95 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, test } from "vitest";
+import { MethodPage } from "@/components/pages/InfoPages";
+import { getRules } from "@/lib/rules";
+import { loadRuleFile, STATE_CODES } from "@/lib/rules/data/rules";
+import { federalRules } from "@/lib/rules/federal";
+import { allRulesFor } from "@/lib/rules/live/engine";
+
+// The counts and scores in the docs must equal the data. If one of these fails, fix the doc, not the test.
+const read = (p: string) => readFileSync(join(__dirname, "../..", p), "utf8");
+const README = read("README.md");
+const ARCH = read("docs/ARCHITECTURE.md");
+const CREDITS = read("docs/CREDITS.md");
+/** Every number a pattern captures, so a second, stale mention also fails. */
+const nums = (s: string, re: RegExp) => [...s.matchAll(re)].map((m) => Number(m[1]));
+
+const synced = (["US", ...STATE_CODES] as const).flatMap((j) => loadRuleFile(j).rules);
+const entries = [...federalRules(), ...STATE_CODES.flatMap((s) => loadRuleFile(s).rules)];
+const repeats = entries.filter((r) => r.duplicate_of).length;
+const shown = getRules().rules.length;
+const fixtures = readdirSync(join(__dirname, "../fixtures/rules")).filter((f) => /^fx.*\.json$/.test(f)).length;
+
+describe("rule count: README = app = data", () => {
+  test("the list on /method is exactly what the engine checks", () => {
+    const checked = new Set(["", ...STATE_CODES].flatMap((s) => allRulesFor(s).map((r) => r.id)));
+    expect(new Set(getRules().rules.map((r) => r.id))).toEqual(checked);
+    expect(shown).toBe(checked.size);
+    expect(shown).toBe(entries.length - repeats);
+  });
+  test("README", () => {
+    expect(nums(README, /\*\*(\d+) rules\*\*/g)).toEqual([shown]);
+    expect(nums(README, /lists the same (\d+)/g)).toEqual([shown]);
+    expect(nums(README, /hold (\d+) entries/g)).toEqual([entries.length]);
+    expect(nums(README, /(\d+) in `lib\/rules\/data`/g)).toEqual([synced.length]);
+    expect(nums(README, /(\d+) in `lib\/rules\/extra`/g)).toEqual([entries.length - synced.length]);
+    expect(nums(README, /but (\d+) only repeat/g)).toEqual([repeats]);
+    expect(nums(README, /copies in the (\d+) /g)).toEqual([synced.length]);
+  });
+  test("ARCHITECTURE and CREDITS", () => {
+    expect(nums(ARCH, /jg2's (\d+) checked rules/g)).toEqual([synced.length]);
+    expect(nums(ARCH, /That is (\d+) entries/g)).toEqual([entries.length]);
+    expect(nums(ARCH, /entries; (\d+) are marked/g)).toEqual([repeats]);
+    expect(nums(ARCH, /lists (\d+) rules/g)).toEqual([shown]);
+    expect(nums(ARCH, /Say (\d+) in public/g)).toEqual([shown]);
+    expect(nums(CREDITS, /\((\d+) rules with source links/g)).toEqual([shown]);
+  });
+  test("/method says the number in both languages and has one row per rule", () => {
+    for (const [lang, words] of [["en", `${shown} rules: federal and ${STATE_CODES.length} states`], ["es", `${shown} reglas: federales y de ${STATE_CODES.length} estados`]] as const) {
+      const html = renderToStaticMarkup(createElement(MethodPage, { lang }));
+      expect(html).toContain(words);
+      expect(html.match(/<tr/g)).toHaveLength(shown + 1); // + the header row
+    }
+  });
+});
+
+describe("fixture count: docs = data", () => {
+  test("README and ARCHITECTURE", () => {
+    expect(nums(README, /(\d+) saved fixtures/g)).toEqual([fixtures]);
+    const arch = nums(ARCH, /(\d+) fixtures/g);
+    expect(arch.length).toBeGreaterThan(0);
+    for (const n of arch) expect(n).toBe(fixtures);
+  });
+});
+
+describe("README scores = docs/proof", () => {
+  /** "label | k = **x%** (lo–hi%) | k of n = **y%** (lo–hi%)" from a README table row, as plain numbers. */
+  const readmeRow = (label: string) => {
+    const row = README.split("\n").find((l) => l.startsWith(`| ${label}`));
+    expect(row, label).toBeDefined();
+    return (row!.split("|").slice(2).join("|").match(/\d+(\.\d+)?/g) ?? []).map(Number);
+  };
+  const strict = read("docs/proof/RESULTS-V2.md").split("### Strict (every labelled code)")[1].split("###")[0];
+  test.each([
+    ["Plain AI model", "Plain AI model"],
+    ["App: rule checker", "App strict (rule table only)"],
+    ["App: hybrid", "App hybrid as shipped — verified |"],
+  ])("%s", (label, source) => {
+    const cells = strict.split("\n").find((l) => l.startsWith(`| ${source}`))!.split("|").map((c) => c.trim());
+    const cell = (c: string) => c.match(/^([\d.]+)% \((\d+)\/(\d+); ([\d.]+)%–([\d.]+)%\)$/)!.slice(1).map(Number);
+    const [p, pk, pn, plo, phi] = cell(cells[5]);
+    const [r, rk, rn, rlo, rhi] = cell(cells[6]);
+    expect(rn).toBe(131);
+    expect(readmeRow(label)).toEqual([rk, r, rlo, rhi, pk, pn, p, plo, phi]);
+  });
+  test("the after-fix score matches its source and is labelled as not a fair test", () => {
+    const after = read("docs/proof/ANALYSIS-V2-AFTER.md").split("\n").find((l) => l.startsWith("| **Rule table, after"))!;
+    const [recall, precision] = [...after.matchAll(/([\d.]+)% \(([\d.]+)–([\d.]+)\)/g)].map((m) => m.slice(1));
+    const bullet = README.split("\n- ").find((b) => b.includes(`${recall[0]}%`))!;
+    expect(bullet).toMatch(/^\*\*Cases already seen, not a fair test:\*\*/);
+    for (const [v, lo, hi] of [recall, precision]) expect(bullet).toContain(`${v}% (${lo}–${hi}%)`);
+  });
+});

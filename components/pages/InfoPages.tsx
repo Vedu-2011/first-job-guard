@@ -26,6 +26,7 @@ export function MethodPage({ lang }: { lang: Lang }) {
         </div>
         <section className="stack-12" aria-labelledby="rules">
           <h2 id="rules" className="h2">{m.rulesTitle}</h2>
+          <p>{m.rulesCount(rules.length)}</p>
           <div className="tbl-wrap">
             <table className="tbl tbl-rules">
               <thead><tr><th scope="col">{m.rule}</th><th scope="col">{m.ages}</th><th scope="col">{m.where}</th><th scope="col">{m.source}</th><th scope="col">{m.read}</th></tr></thead>

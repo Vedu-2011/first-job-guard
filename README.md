@@ -37,13 +37,33 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 ## How it works
 
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
-- **371 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
-  They come from the rules lane's files: `npm run sync:rules` copies them in.
+- **368 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
+  The method page lists the same 368. The data files hold 374 entries (371 in `lib/rules/data`, 3 in `lib/rules/extra`), but 6 only repeat
+  a rule from a second official page, so the app skips them. `npm run sync:rules` copies in the 371 from the rules lane's files.
 - **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
-- **Honest results:** in `docs/proof/RESULTS-V2.md` I scored the app against a plain AI model on real Department of Labor cases.
-  The plain model found more violations (98.5% recall); the app's rule table found fewer but with higher precision, and cites a law for every call.
-  The app does **not** claim to be "more accurate" than plain AI.
+- **Honest results:** plain AI found more violations than my app. See the next section.
+
+## Does it work? The fair test
+
+62 real U.S. Department of Labor cases were frozen before any scoring, then each system was scored once. The table uses the 56 cases that gave an age;
+they hold 131 labelled violations. The ranges are 95% ranges.
+
+| System | Found (of 131 violations) | Precision (its flags that matched a label) |
+|---|---|---|
+| Plain AI model, no rules | 129 = **98.5%** (94.6–99.6%) | 129 of 157 = **82.2%** (75.4–87.4%) |
+| App: rule checker, no AI | 72 = **55.0%** (46.4–63.2%) | 72 of 74 = **97.3%** (90.7–99.3%) |
+| App: hybrid (AI reads the story, code checks it) | 58 = **44.3%** (36.1–52.8%) | 58 of 72 = **80.6%** (70.0–88.0%) |
+
+- The rule checker missed almost half. When it did flag something, it was right more often than plain AI, and every flag links to a law.
+- Hybrid found the least, and its precision was about the same as plain AI's. I do **not** claim the app is "more accurate" than plain AI.
+- Every real case is a violation, so this test can't show how often the app would wrongly flag a legal job. An AI labelled the cases, and no person
+  has checked the labels yet. Facts from one case are related, so the true ranges are wider.
+- **Cases already seen, not a fair test:** after the fair test, Claude Code read the misses and changed the app and the test's fact mapping to
+  fix them. Then the rule checker ran on the same cases again. It found
+  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then, and it needs new cases for a new fair score.
+
+Full numbers: `docs/proof/RESULTS-V2.md` (fair test) · `docs/proof/ANALYSIS-V2-AFTER.md` (after the fixes).
 
 ## How to run it
 
@@ -63,7 +83,7 @@ npx tsc --noEmit && npx eslint && npx vitest run && npm run build && npx playwri
 npm run e2e:ext                 # loads the real extension in Playwright's Chromium
 ```
 
-The tests include 85 saved fixtures of real rule cases, Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
+The tests include 141 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
 
 ## AI use (how AI was used)
 

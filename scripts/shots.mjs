@@ -32,7 +32,7 @@ for (const [size, viewport] of SIZES) {
     await page.waitForTimeout(400);
     // The phone tab bar is fixed; in a full-page picture it would float mid-page, so pin it to the page bottom.
     await page.addStyleTag({ content: ".tabs, .sticky-cta{position:static !important}" });
-    // The how-it-works page lists all 371 rules (tens of thousands of pixels): picture only the top.
+    // The how-it-works page lists every rule (tens of thousands of pixels): picture only the top.
     const clip = name === "method" ? { x: 0, y: 0, width: viewport.width, height: size === "375" ? 2400 : 1800 } : undefined;
     await page.screenshot({ path: `${OUT}/${name}-${size}.png`, fullPage: true, ...(clip ? { clip } : {}) });
   }
