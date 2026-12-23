@@ -419,3 +419,32 @@ test("home, first screen: the small clock picture is preloaded, and the animatio
   await expect(page).toHaveURL(/\/shifts/);
   await expect(page.getByText(/may break/i).first()).toBeVisible();
 });
+
+test("method: the state picker shows one state's rules, and every place again", async ({ page }) => {
+  await page.goto("/method");
+  const rows = page.locator(".tbl-rules tbody tr:visible");
+  const all = await rows.count();
+  await page.getByLabel("Show rules for").selectOption("OR");
+  const oregon = await rows.count();
+  expect(oregon).toBeGreaterThan(0);
+  expect(oregon).toBeLessThan(all);
+  await expect(page.locator('.tbl-rules tr[data-where="OR"]:visible')).toHaveCount(oregon);
+  expect(await seriousViolations(page)).toEqual([]);
+  await page.getByLabel("Show rules for").selectOption("");
+  await expect(rows).toHaveCount(all);
+});
+
+for (const [state, answer] of [["MS", "Can't tell"], ["OR", "Looks OK"]] as const) {
+  test(`${state} at 16-17: a short after-school shift says "${answer}"`, async ({ page }) => {
+    await page.goto("/start");
+    await page.getByRole("button", { name: "16–17" }).click();
+    await page.getByLabel("State", { exact: true }).selectOption(state);
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Yes, school weeks" }).click();
+    await page.evaluate(() => localStorage.setItem("fjg.shifts", JSON.stringify([{ id: "a", date: "2027-01-12", start: "16:00", end: "18:00", break_min: 0, tasks: [] }])));
+    await page.goto("/shifts");
+    await expect(page.getByText(answer).first()).toBeVisible();
+    await expect(page.getByText("Mississippi's law site wouldn't open for me")).toHaveCount(state === "MS" ? 1 : 0);
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}

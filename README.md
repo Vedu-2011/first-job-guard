@@ -37,11 +37,11 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 ## How it works
 
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
-- **368 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
+- **943 rules** (federal + all 50 states and Washington, D.C.; Mississippi only in part, and the app says so). Each one has an official source link, a short quote and the date it was read.
   Some are reminders, like work permits and complaint offices, that the app can list but can't test.
-  The method page lists the same 368. **Why you may see other numbers in the code:** the data files hold 374 entries (371 in `lib/rules/data`,
+  The method page lists the same 943. **Why you may see other numbers in the code:** the data files hold 949 entries (946 in `lib/rules/data`,
   3 in `lib/rules/extra`), but 6 only repeat a rule from a second official page, so the app counts those once. `npm run sync:rules`
-  copies in the 371 from the rules lane's files.
+  copies in the 946 from the rules lane's files.
 - **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
 - **Honest results:** plain AI found more violations than my app. See the next section.
@@ -103,7 +103,7 @@ npx tsc --noEmit && npx eslint && npx vitest run && npm run build && npx playwri
 npm run e2e:ext                 # loads the real extension in Playwright's Chromium
 ```
 
-The tests include 141 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
+The tests include 323 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
 Last full run, Dec 23, 2026: 774 unit tests, 119 browser tests and 8 extension tests, all passing.
 
 ## AI use (how AI was used)

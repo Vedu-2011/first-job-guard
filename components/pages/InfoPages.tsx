@@ -3,8 +3,9 @@ import { getRules } from "@/lib/rules";
 import { translateCite } from "@/lib/rules/live/adapt";
 import { href, t, type Lang } from "@/lib/i18n";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
-import { stateName } from "@/lib/states";
+import { PICKABLE_STATES, stateName } from "@/lib/states";
 import { PageBody } from "./simple";
+import { RulesFilter } from "./RulesFilter";
 import { ProofResults } from "./ProofResults";
 import { REPO_URL } from "../Shell";
 
@@ -15,6 +16,7 @@ export function MethodPage({ lang }: { lang: Lang }) {
   const d = t(lang);
   const m = d.method;
   const { rules, repeats } = getRules();
+  const places = ["US", ...PICKABLE_STATES].map((code) => ({ code, name: code === "US" ? m.federal : stateName(code), count: rules.filter((r) => r.jurisdiction === code).length }));
   return (
     <PageBody lang={lang} path="/method" wide>
       <div className="stack-20">
@@ -28,12 +30,13 @@ export function MethodPage({ lang }: { lang: Lang }) {
           <h2 id="rules" className="h2">{m.rulesTitle}</h2>
           <p>{m.rulesCount(rules.length)}</p>
           <p className="small muted">{m.rulesWhy(rules.length + repeats, repeats, rules.length)}</p>
+          <RulesFilter label={m.showFor} all={m.showAll(rules.length)} places={places} />
           <div className="tbl-wrap">
             <table className="tbl tbl-rules">
               <thead><tr><th scope="col">{m.rule}</th><th scope="col">{m.ages}</th><th scope="col">{m.where}</th><th scope="col">{m.source}</th><th scope="col">{m.read}</th></tr></thead>
               <tbody>
                 {rules.map((r) => (
-                  <tr key={r.id}>
+                  <tr key={r.id} data-where={r.jurisdiction}>
                     <td style={{ minWidth: 220 }}>
                       <p style={{ fontWeight: 700 }}>{lang === "en" ? r.plain : r.plain_es}</p>
                       <p className="small muted" lang="en">{lang === "es" && <span lang="es">Texto oficial en inglés: </span>}“{r.quote}”</p>

@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { Profile, Shift, type Finding, type ShiftInput, type Verdict } from "@/lib/schema";
-import { isStateCode } from "./data/rules";
+import { isCoveredState } from "./data/rules";
 import { FEDERAL_PAGE, parseOrThrow, worstOf } from "./common";
-import { isWeekday, shiftSpan, tzForState, type Span } from "./time";
+import { addDays, isWeekday, shiftSpan, tzForState, type Span } from "./time";
 import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type TimeProblem } from "./sanity";
 import { fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
-import { allRulesFor, evaluateShifts, hitKey, unsureLateHits, weeklyLimit, type Hit } from "./live/engine";
-import { hitToFinding, mealShiftFor, noteFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
+import { allRulesFor, evaluateShifts, hitKey, restRuleFor, unsureLateHits, unsureLimitHits, weeklyLimit, type Hit } from "./live/engine";
+import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
   shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[];
@@ -31,7 +31,7 @@ export interface ShiftResult {
 const JOB_START_UNKNOWN = "1900-01-01";
 const UNDER_16 = (age: number) => age < 16;
 
-/** Check a person's shifts against every rule that applies (jg2's 371 rules + jg1's 3 extra hazardous orders; see lib/rules/live/engine.ts).
+/** Check a person's shifts against every rule that applies (federal + the state's; see lib/rules/live/engine.ts).
  * With `also_states` (works in two states), each state is checked and the answers are merged. */
 export function checkShifts(profileIn: unknown, shiftsIn: ShiftInput[]): ShiftResult {
   const profile = parseOrThrow(Profile, profileIn);
@@ -94,7 +94,7 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     let limit: number | null = null;
     for (const age of ages) {
       const input = engineInput(wk, profile, age, JOB_START_UNKNOWN);
-      hits.push(...evaluateShifts(input).hits, ...unsureLateHits(input));
+      hits.push(...evaluateShifts(input).hits, ...unsureLateHits(input), ...unsureLimitHits(input));
       const l = weeklyLimit(input);
       if (l !== null) limit = limit === null ? l : Math.min(limit, l);
     }
@@ -144,6 +144,7 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     });
   }
 
+  findings.push(...shortRest(profile, ages, counted, schoolOn));
   for (const o of overlaps) findings.push(overlapFinding(o.earlier, o.later));
   const youthRulesApply = profile.age_band !== "18+";
   const federalHoursUrl = allRulesFor("").find((r) => (r.check as { type?: string }).type === "max_hours_day")?.url ?? FEDERAL_PAGE;
@@ -155,8 +156,8 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
         "I checked daily and weekly hours, the clock, breaks and tasks.", "Revisé horas por día y por semana, el horario, descansos y tareas.",
         { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)
       : noteFinding("shift.ok", "ok",
-        "No youth-hour rules apply at 18 or older, so there was nothing to check on this shift.", "A los 18 años o más no hay reglas de horas para menores, así que no había nada que revisar en este turno.",
-        "The federal and state child labor hour limits stop at 18. Pay rules (minimum wage, overtime) still apply; check a paystub for those.", "Los límites de horas del trabajo infantil terminan a los 18 años. Las reglas de pago (salario mínimo, horas extra) siguen; revisa un talón de pago para eso.",
+        "No youth-hour rules apply at 18 or older. Nothing else I checked is outside the rules for this shift.", "A los 18 años o más no hay reglas de horas para menores. Nada más de lo que revisé está fuera de las reglas para este turno.",
+        "I checked breaks where your state has a rule for them. Pay rules (minimum wage, overtime) still apply; check a paystub for those.", "Revisé los descansos si tu estado tiene una regla para eso. Las reglas de pago (salario mínimo, horas extra) siguen; revisa un talón de pago para eso.",
         { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)];
     const shownSpan = shiftSpan(odd.has(s.id as string) ? { ...s, end: null } : s, tz);
     return {
@@ -166,9 +167,10 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   });
   const summary: Record<Verdict, number> = { ok: 0, cant_tell: 0, may_break: 0 };
   for (const v of shiftVerdicts) summary[v.verdict] += 1;
-  const note = profile.age_band === "18+" ? null : stateNote(profile, isStateCode(profile.state), "hours");
+  const note = profile.age_band === "18+" ? null : stateNote(profile, isCoveredState(profile.state), "hours");
   const young = shifts.length > 0 ? youngNote(profile) : null;
-  const notes = [young, note].filter((n): n is Finding => n !== null);
+  const mostAt16 = shifts.length > 0 ? sixteenNote(profile) : null;
+  const notes = [young, mostAt16, note].filter((n): n is Finding => n !== null);
   return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
 }
 
@@ -177,6 +179,40 @@ export function youngNote(profile: Pick<Profile, "age_band">): Finding | null {
   if (profile.age_band !== "under-14") return null;
   const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
   return minAge ? underFourteenNote(minAge) : null;
+}
+
+/** Connecticut's "most jobs need 16" note at 14-15, or null. */
+function sixteenNote(profile: Profile): Finding | null {
+  if (profile.age_band !== "14-15") return null;
+  const rule = allRulesFor(profile.state).find((r) => r.check.type === "min_age" && r.check.scope === "most_jobs" && r.check.age === 16);
+  return rule ? mostJobsAt16Note(rule) : null;
+}
+
+const DAY_MS = 86400000;
+const SCHOOL_STARTS = 8 * 60;
+/** Too few hours off between shifts (LA, RI, DE), across week lines too. "Can't tell": the tables only show these rules as reminders. */
+function shortRest(profile: Profile, ages: number[], shifts: Shift[], schoolOn: (s: Shift) => boolean): Finding[] {
+  const rest = restRuleFor(profile.state, ages);
+  if (!rest) return [];
+  const known = shifts.filter((s) => s.end !== null).map((s) => {
+    const a = Date.parse(s.date) / DAY_MS * 1440 + toMinOf(s.start);
+    const len = toMinOf(s.end as string) - toMinOf(s.start);
+    return { s, a, b: a + (len <= 0 ? len + 1440 : len) };
+  }).sort((x, y) => x.a - y.a);
+  const out: Finding[] = [];
+  known.forEach((x, i) => {
+    const next = known[i + 1];
+    const gap = next ? (next.a - x.b) / 60 : Infinity;
+    // No gap at all is one long stretch (a shift split in two), not a short night.
+    if (next && gap > 0 && gap < rest.hours && (rest.sameDay || next.s.date !== x.s.date)) out.push(restFinding(rest.rule, rest.hours, gap, next.s, "shift"));
+    if (!rest.school) return;
+    const tomorrow = addDays(x.s.date, 1);
+    const sameDate = shifts.find((s) => s.date === tomorrow);
+    const school = sameDate ? schoolOn(sameDate) : profile.school_in_session && isWeekday(tomorrow);
+    const free = (Date.parse(tomorrow) / DAY_MS * 1440 + SCHOOL_STARTS - x.b) / 60;
+    if (school && free > 0 && free < rest.hours) out.push(restFinding(rest.rule, rest.hours, free, x.s, "school"));
+  });
+  return out;
 }
 
 /** Used by the headline: how many weeks (by their total hours) may break a rule or can't be told. */

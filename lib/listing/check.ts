@@ -137,8 +137,8 @@ function checkWeek(profile: Profile, hours: number): ListingItem[] {
       ...item,
       fact: { kind: "weekly_hours", day: "week" as const, actual: hours, limit },
       text: {
-        en: `The listing says up to ${hours} hours a week. The limit for your age is ${f.evidence.limit} hours in a week.`,
-        es: `El anuncio dice hasta ${hours} horas por semana. El límite para tu edad es ${f.evidence.limit} horas por semana.`,
+        en: `The listing says up to ${hours} hours a week. The limit for your age ${f.verdict === "cant_tell" ? "may be" : "is"} ${f.evidence.limit} hours in a week.`,
+        es: `El anuncio dice hasta ${hours} horas por semana. El límite para tu edad ${f.verdict === "cant_tell" ? "puede ser" : "es"} ${f.evidence.limit} horas por semana.`,
       },
     };
   });

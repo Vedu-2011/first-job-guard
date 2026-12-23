@@ -1,4 +1,5 @@
 import type { Jurisdiction, Rule } from "../data/rules";
+import { NEW_JURIS_NAME } from "../data/juris-names";
 
 /** Names of the places and the "Read the law" chip text. Kept away from the rule data, so a page that only shows a
  *  finished result (the home page) does not need the whole rule book to show its first screen. adapt.ts re-exports all of it. */
@@ -24,9 +25,10 @@ const JURIS_NAME: Record<string, { en: string; es: string }> = {
   MD: { en: "Maryland rule", es: "Regla de Maryland" },
   MO: { en: "Missouri rule", es: "Regla de Missouri" },
   WI: { en: "Wisconsin rule", es: "Regla de Wisconsin" },
+  ...NEW_JURIS_NAME,
 };
 /** Short label for the "Read the law" chip: the official site + the date I read it. */
-export function citeFor(r: Rule): string {
+export function citeFor(r: Pick<Rule, "url" | "jurisdiction" | "read_on">): string {
   const host = new URL(r.url).hostname.replace(/^www\./, "");
   return `${JURIS_NAME[r.jurisdiction]?.en ?? r.jurisdiction} · ${host} · read ${r.read_on}`;
 }

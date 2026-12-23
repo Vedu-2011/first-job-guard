@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, test } from "vitest";
 import { MethodPage } from "@/components/pages/InfoPages";
 import { getRules } from "@/lib/rules";
-import { loadRuleFile, STATE_CODES } from "@/lib/rules/data/rules";
+import { isCoveredState, loadRuleFile, STATE_CODES } from "@/lib/rules/data/rules";
+import { PICKABLE_STATES } from "@/lib/states";
 import { federalRules } from "@/lib/rules/federal";
 import { allRulesFor } from "@/lib/rules/live/engine";
 
@@ -34,7 +35,9 @@ describe("rule count: README = app = data", () => {
     const mentions = nums(README, /(\d+)\*{0,2} (?:\w+ )?rules\b/g);
     expect(mentions.length).toBeGreaterThan(0);
     for (const n of mentions) expect(n).toBe(shown);
-    expect(README).toContain(`(federal + ${STATE_CODES.join(", ")})`);
+    expect(new Set(STATE_CODES)).toEqual(new Set(PICKABLE_STATES));
+    expect(README).toContain(`(federal + all ${STATE_CODES.length - 1} states and Washington, D.C.; Mississippi only in part`);
+    expect(STATE_CODES.filter((s) => !isCoveredState(s))).toEqual(["MS"]);
     expect(nums(README, /lists the same (\d+)/g)).toEqual([shown]);
     expect(nums(README, /hold (\d+) entries/g)).toEqual([entries.length]);
     expect(nums(README, /(\d+) in `lib\/rules\/data`/g)).toEqual([synced.length]);
@@ -51,7 +54,7 @@ describe("rule count: README = app = data", () => {
     expect(nums(CREDITS, /\((\d+) rules with source links/g)).toEqual([shown]);
   });
   test("/method says the number in both languages and has one row per rule", () => {
-    for (const [lang, words] of [["en", `${shown} rules: federal and ${STATE_CODES.length} states`], ["es", `${shown} reglas: federales y de ${STATE_CODES.length} estados`]] as const) {
+    for (const [lang, words] of [["en", `${shown} rules: federal, all ${STATE_CODES.length - 1} states and Washington, D.C.`], ["es", `${shown} reglas: federales, de los ${STATE_CODES.length - 1} estados y de Washington, D. C.`]] as const) {
       const html = renderToStaticMarkup(createElement(MethodPage, { lang }));
       expect(html).toContain(words);
       expect(html.match(/<tr/g)).toHaveLength(shown + 1); // + the header row
