@@ -275,7 +275,7 @@ export const es: typeof en = {
       ["\"No puedo saberlo\" es honesto.", "Si falta un dato, lo digo en vez de adivinar."],
     ],
     rulesTitle: "Las reglas que reviso",
-    rulesCount: (n: number) => `${n} reglas: federales y de 20 estados. Cada una enlaza a su página oficial.`,
+    rulesCount: (n: number) => `${n} reglas: federales y de 20 estados. Cada una enlaza a su página oficial. Algunas, como los permisos de trabajo, son recordatorios que no puedo comprobar.`,
     rule: "Regla",
     ages: "Edades",
     where: "Dónde",

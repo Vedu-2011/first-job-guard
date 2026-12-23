@@ -38,6 +38,7 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
 - **368 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
+  Some are reminders, like work permits and complaint offices, that the app can list but can't test.
   The method page lists the same 368. The data files hold 374 entries (371 in `lib/rules/data`, 3 in `lib/rules/extra`), but 6 only repeat
   a rule from a second official page, so the app skips them. `npm run sync:rules` copies in the 371 from the rules lane's files.
 - **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
@@ -46,8 +47,8 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 
 ## Does it work? The fair test
 
-62 real U.S. Department of Labor cases were frozen before any scoring, then each system was scored once. The table uses the 56 cases that gave an age;
-they hold 131 labelled violations. The ranges are 95% ranges.
+62 real child-labor cases (60 from the U.S. Department of Labor, 2 from Minnesota) were frozen before any scoring, then each system was
+scored once. The table uses the 56 cases that gave an age; they hold 131 labelled violations. The ranges are 95% ranges.
 
 | System | Found (of 131 violations) | Precision (its flags that matched a label) |
 |---|---|---|
@@ -57,11 +58,14 @@ they hold 131 labelled violations. The ranges are 95% ranges.
 
 - The rule checker missed almost half. When it did flag something, it was right more often than plain AI, and every flag links to a law.
 - Hybrid found the least, and its precision was about the same as plain AI's. I do **not** claim the app is "more accurate" than plain AI.
+- An earlier, smaller fair test (26 cases) had the two about even on precision: 93.2% for the app and 92.6% for plain AI. Plain AI found more
+  there too: 96.2% against 70.5% (`docs/proof/RESULTS.md`).
 - Every real case is a violation, so this test can't show how often the app would wrongly flag a legal job. An AI labelled the cases, and no person
   has checked the labels yet. Facts from one case are related, so the true ranges are wider.
 - **Cases already seen, not a fair test:** after the fair test, Claude Code read the misses and changed the app and the test's fact mapping to
-  fix them. Then the rule checker ran on the same cases again. It found
-  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then, and it needs new cases for a new fair score.
+  fix them. The rule checker ran on the same cases again, got three more mapping fixes for its false alarms, and ran once more. It found
+  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then, and it needs new cases
+  for a new fair score.
 
 Full numbers: `docs/proof/RESULTS-V2.md` (fair test) · `docs/proof/ANALYSIS-V2-AFTER.md` (after the fixes).
 

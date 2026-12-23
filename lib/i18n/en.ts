@@ -273,7 +273,7 @@ export const en = {
       ["Can't tell is honest.", "If a fact is missing, I say so instead of guessing."],
     ],
     rulesTitle: "The rules I check",
-    rulesCount: (n: number) => `${n} rules: federal and 20 states. Each one links to its official page.`,
+    rulesCount: (n: number) => `${n} rules: federal and 20 states. Each one links to its official page. Some, like work permits, are reminders I can't test.`,
     rule: "Rule",
     ages: "Ages",
     where: "Where",

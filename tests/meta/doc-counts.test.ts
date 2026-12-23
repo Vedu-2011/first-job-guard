@@ -14,7 +14,7 @@ const read = (p: string) => readFileSync(join(__dirname, "../..", p), "utf8");
 const README = read("README.md");
 const ARCH = read("docs/ARCHITECTURE.md");
 const CREDITS = read("docs/CREDITS.md");
-/** Every number a pattern captures, so a second, stale mention also fails. */
+/** Every number a pattern captures, so a second mention with a stale number also fails. */
 const nums = (s: string, re: RegExp) => [...s.matchAll(re)].map((m) => Number(m[1]));
 
 const synced = (["US", ...STATE_CODES] as const).flatMap((j) => loadRuleFile(j).rules);
@@ -24,14 +24,17 @@ const shown = getRules().rules.length;
 const fixtures = readdirSync(join(__dirname, "../fixtures/rules")).filter((f) => /^fx.*\.json$/.test(f)).length;
 
 describe("rule count: README = app = data", () => {
-  test("the list on /method is exactly what the engine checks", () => {
+  test("the list on /method is exactly what the engine loads", () => {
     const checked = new Set(["", ...STATE_CODES].flatMap((s) => allRulesFor(s).map((r) => r.id)));
     expect(new Set(getRules().rules.map((r) => r.id))).toEqual(checked);
     expect(shown).toBe(checked.size);
     expect(shown).toBe(entries.length - repeats);
   });
   test("README", () => {
-    expect(nums(README, /\*\*(\d+) rules\*\*/g)).toEqual([shown]);
+    const mentions = nums(README, /(\d+)\*{0,2} (?:\w+ )?rules\b/g);
+    expect(mentions.length).toBeGreaterThan(0);
+    for (const n of mentions) expect(n).toBe(shown);
+    expect(README).toContain(`(federal + ${STATE_CODES.join(", ")})`);
     expect(nums(README, /lists the same (\d+)/g)).toEqual([shown]);
     expect(nums(README, /hold (\d+) entries/g)).toEqual([entries.length]);
     expect(nums(README, /(\d+) in `lib\/rules\/data`/g)).toEqual([synced.length]);
@@ -85,10 +88,29 @@ describe("README scores = docs/proof", () => {
     expect(rn).toBe(131);
     expect(readmeRow(label)).toEqual([rk, r, rlo, rhi, pk, pn, p, plo, phi]);
   });
+  test("the case counts and the first test's scores", () => {
+    const v2 = read("docs/proof/RESULTS-V2.md");
+    const [, cases] = v2.match(/On (\d+) real held-out cases/)!;
+    const [, aged] = v2.match(/(\d+) cases and \d+ facts with an age stated/)!;
+    const [, federal, minnesota] = README.match(/\((\d+) from the U\.S\. Department of Labor, (\d+) from Minnesota\)/)!;
+    expect(nums(README, /(\d+) real child-labor cases/g)).toEqual([Number(cases)]);
+    expect(Number(federal) + Number(minnesota)).toBe(Number(cases));
+    expect(nums(README, /uses the (\d+) cases/g)).toEqual([Number(aged)]);
+    // First test, "Held-out" rows: | Held-out | 26 | App | precision | recall |, then the plain AI model's row.
+    const rows = read("docs/proof/RESULTS.md").split("\n");
+    const i = rows.findIndex((l) => l.startsWith("| Held-out |"));
+    const [app, ai] = [rows[i], rows[i + 1]].map((l) => [...l.matchAll(/([\d.]+)% \(/g)].map((m) => m[1]));
+    const bullet = README.split("\n- ").find((b) => b.startsWith("An earlier, smaller fair test"))!;
+    expect(bullet).toContain(`(${rows[i].split("|")[2].trim()} cases)`);
+    expect(bullet).toContain(`${app[0]}% for the app and ${ai[0]}% for plain AI`);
+    expect(bullet).toContain(`${ai[1]}% against ${app[1]}%`);
+  });
   test("the after-fix score matches its source and is labelled as not a fair test", () => {
     const after = read("docs/proof/ANALYSIS-V2-AFTER.md").split("\n").find((l) => l.startsWith("| **Rule table, after"))!;
     const [recall, precision] = [...after.matchAll(/([\d.]+)% \(([\d.]+)–([\d.]+)\)/g)].map((m) => m.slice(1));
+    const found = after.split("|").map((c) => c.replaceAll("*", "").trim())[2];
     const bullet = README.split("\n- ").find((b) => b.includes(`${recall[0]}%`))!;
+    expect(bullet).toContain(`${found} of 131 =`);
     expect(bullet).toMatch(/^\*\*Cases already seen, not a fair test:\*\*/);
     for (const [v, lo, hi] of [recall, precision]) expect(bullet).toContain(`${v}% (${lo}–${hi}%)`);
   });
