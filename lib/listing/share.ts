@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { AgeBand, Task, type Profile } from "@/lib/schema";
-import { LATE_ONE, type ListingFacts, type TimeRange } from "./read";
+import { LATE_ONE, MAX_WEEKLY, type ListingFacts, type TimeRange } from "./read";
 
 /**
  * The extension opens the site's draft page with the FACTS it found (age band, state, task tags, times), never the listing text
@@ -58,7 +58,7 @@ export function decodeCheck(query: string | URLSearchParams, lang: "en" | "es"):
   const unclear = (p.get("u") ?? "").split("|").map((w) => w.trim()).filter((w) => /^\d{1,2}(:\d{2})?\s?(-|–|—|to|until|till|thru|through)\s?\d{1,2}(:\d{2})?$/.test(w)).slice(0, 4);
   return {
     profile: { age_band: age.data, state: /^[A-Z]{2}$/.test(st) ? st : "", school_in_session: p.get("sc") !== "0" },
-    facts: { tasks: tags("t"), adult_tasks: tags("at"), ruled_out_tasks: tags("rt"), spanish: p.get("es") === "1", ranges, weekly_hours: num("w", 80), weekly_summer: num("ws", 80), weekly_school: num("wy", 80), min_age: num("m", 21), late_words: late, unclear_times: unclear },
+    facts: { tasks: tags("t"), adult_tasks: tags("at"), ruled_out_tasks: tags("rt"), spanish: p.get("es") === "1", ranges, weekly_hours: num("w", MAX_WEEKLY), weekly_summer: num("ws", MAX_WEEKLY), weekly_school: num("wy", MAX_WEEKLY), min_age: num("m", 21), late_words: late, unclear_times: unclear },
     lang,
   };
 }

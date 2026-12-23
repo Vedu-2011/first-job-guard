@@ -31,7 +31,7 @@ const NOUNS = words(`
   mixer mixers dough baler balers compactor compactors trash cardboard paper ladder ladders climbing scaffold scaffolds scaffolding
   saw saws chainsaw chainsaws band circular table fryer fryers grill grills frying grilling cooking baking oven ovens
   mower mowers mowing lawn riding crane cranes hoist hoists scissor boom logging mining freezer freezers cooler coolers walk-in walk in`);
-const VERBS = words("operate use drive work handle clean touch run perform do climb load unload ride cook bake mow to be asked allowed permitted expected assigned required");
+const VERBS = words("operate use drive work handle clean touch run perform do climb load unload ride cook bake mow to be asked allowed permitted expected assigned required have");
 const END = words("required needed involved included allowed permitted");
 const BARE_VERBS = words("operate use drive work handle clean touch run perform do climb load unload ride cook bake mow");
 
@@ -39,7 +39,11 @@ const tokens = (s: string) => s.toLowerCase().replace(/[’]/g, "'").split(/[\s,
 const known = (w: string, verbs: boolean) => NOUNS.has(w) || (verbs && VERBS.has(w)) || (w.includes("-") && w.split("-").every((x) => NOUNS.has(x) || x === "driven"));
 
 /** Words anywhere else in the sentence that make a plain "not" uncertain. */
-const UNSURE = /\b(if|unless|until|till|except|without|only|just|while|when|whenever|during|before|after|alone|first|later|eventually|soon|once|yet|might|maybe|sometimes|occasional\w*|usually|often|mostly|mainly|primarily|always|preferred|plus|helpful|bonus|extra|optional|encouraged|desired|problem|worry|worries|but\s+(?:may|can|could|will|it|you|helps?))\b/i;
+const UNSURE = /\b(if|unless|until|till|except|without|only|just|while|when|whenever|during|before|after|alone|first|later|eventually|soon|once|yet|might|maybe|sometimes|occasional\w*|usually|often|mostly|mainly|primarily|always|preferred|plus|helpful|bonus|extra|optional|encouraged|desired|problem|worry|worries|train\w*|waive\w*|exceptions?|it\s+is|it['’]s|but\s+(?:may|can|could|will|it|you|helps?))\b|:\s*(?:yes|no)\b/i;
+/** Younger people right after an "18 or older" line: the task may be open to them after all. */
+const YOUNGER = /\b(?:minors?|teens?|teenagers?|younger|1[4-7])\b/i;
+/** A next sentence that takes the "not" back ("You will run it.", "Except on weekends.", "After 30 days you will."). */
+const TAKES_BACK = /^\s*(?:except|unless|until|but|after\s+\d+)\b|\b(?:will|can|may|must)\s+(?:\w+\s+){0,2}(?:it|them|one)\b|\b(?:waive\w*|exceptions?)\b|\b(?:minors?|teens?|teenagers?|1[4-7][- ]year[- ]olds?)\s+(?:can|may|will|are\s+(?:allowed|ok|okay))\b(?!\s+not)/i;
 /** The one kind of "until / if / unless" that is clear: it names 18 (or older). */
 const ADULT_TAIL = String.raw`\s*,?\s+(?:(?:until|unless)\s+(?:(?:you|they)\s+(?:turn|are)|you['’]re|they['’]re|(?:the\s+)?age(?:\s+of)?)|before(?:\s+(?:you\s+(?:turn|are)|(?:the\s+)?age(?:\s+of)?))?|if\s+(?:(?:you|they)\s+are|you['’]re|they['’]re)\s+(?:under|below|younger\s+than))\s+(?:at\s+least\s+)?(1[89]|2[01])(?:\s+years?(?:\s+old|\s+of\s+age)?|\s+or\s+older)?`;
 const UNDER_ADULT = String.raw`(?:who\s+(?:are|is)\s+)?(?:under|below|younger\s+than)\s+(?:the\s+age\s+of\s+)?(1[89]|2[01])(?:\s+years?(?:\s+old|\s+of\s+age)?)?`;
@@ -48,7 +52,7 @@ const MINORS = String.raw`(?:minors|a\s+minor|minor\s+employees|workers\s+who\s+
 
 const MODAL = String.raw`(?:(?:do|does|will|would|may|must|can|should|shall|is|are)\s+(?:not|never)|(?:do|does|wo|would|must|ca|should|is|are)n['’]?t|cannot)`;
 const LINK = String.raw`(?:\s+(?:involve|include|require)|\s+(?:ever\s+)?(?:be\s+)?(?=[a-z]))`;
-const SUBJECT = String.raw`(?:(?:this|the|our)\s+(?:job|role|position|work)|this|it|you|${MINORS}|${PEOPLE}(?:\s+${UNDER_ADULT})?)`;
+const SUBJECT = String.raw`(?:(?:this|the|our)\s+(?:job|role|position|work)|this|it|you|${MINORS}|${UNDER_ADULT}|${PEOPLE}(?:\s+${UNDER_ADULT})?)`;
 /** Where a sentence part may begin: the start, or after a separator. */
 const START = String.raw`(?:^|[.;:!?•()\n,–—|]|\s-)\s*(?:(?:and|but|so|please\s+note(?:\s+that)?|note(?:\s+that)?|also)[\s:,]+)?`;
 
@@ -76,10 +80,10 @@ interface Phrase { end: number; tasks: Task[]; adult: boolean }
  */
 function phraseAfter(rest: string, verbs: boolean): Phrase | null {
   const full = sentence(rest);
-  if (rest[full.length] === "?") return null;
+  if (rest[full.length] === "?" || TAKES_BACK.test(sentence(rest.slice(full.length + 1)))) return null;
   const tail = new RegExp(`${ADULT_TAIL}\\s*$`, "i").exec(full);
   const body = tail ? full.slice(0, tail.index) : full;
-  const cuts = [...body.matchAll(/,|\s(?:and|but|however|though|although|so|then)\b|\s[-–—|]\s|[()]/gi)].map((m) => m.index);
+  const cuts = [...body.matchAll(/,|\s(?:and|but|however|though|although|so|then)\b|\s[-–—|]\s|[():]/gi)].map((m) => m.index);
   for (const end of [body.length, ...cuts.reverse()]) {
     const part = body.slice(0, end);
     const left = body.slice(end);
@@ -113,7 +117,7 @@ export function readNegation(input: string): NegationRead {
     const rest = input.slice(from, from + 240);
     if (age < 18 || age > 21 || JOB_VERB.test(rest) || NOT_BEFORE.test(sentenceBefore(input, m.index))) continue;
     // "… or have a parent's OK", "… or 16 with training": an exception, so it isn't only for adults.
-    const p = /\bor\s+(?:\d|have|get|with|be)/i.test(sentence(rest)) ? null : phraseAfter(rest, true);
+    const p = /\bor\s+(?:\d|have|get|with|be)/i.test(sentence(rest)) || YOUNGER.test(sentence(rest)) ? null : phraseAfter(rest, true);
     if (!p) continue;
     p.tasks.forEach((k) => adult.add(k));
     text = blank(text, m.index, from + p.end);
@@ -138,7 +142,7 @@ export function readNegation(input: string): NegationRead {
   for (const m of input.matchAll(POST)) {
     const at = m.index + m[0].indexOf(m[1]);
     const rest = sentence(input.slice(m.index + m[0].length));
-    if (UNSURE.test(rest) || !tokens(m[1]).every((w) => known(w, false))) continue;
+    if (UNSURE.test(rest) || TAKES_BACK.test(sentence(input.slice(m.index + m[0].length + rest.length + 1))) || !tokens(m[1]).every((w) => known(w, false))) continue;
     const found = tasksFromWords(m[1]);
     if (!found.length) continue;
     found.forEach((k) => out.add(k));

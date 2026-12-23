@@ -81,6 +81,20 @@ describe("job 090 review: 'adds up' is never said over open pay questions", () =
     expect(line(r, "overtime")?.finding?.plain_words).toBe("4 hours over 8 in a day weren't paid as overtime.");
     expect(r.owed).toBe(40);
   });
+  test("two weeks of four 10-hour days: the day rule, since no week passed 40", () => {
+    const log = [11, 12, 13, 14, 18, 19, 20, 21].map((d) => ({ id: `d${d}`, date: `2027-01-${d}`, start: "08:00", end: "18:00", break_min: 0, tasks: [] }));
+    const r = checkPaystub(P("18+", "CA"), stub({ rate: 20, hours: 80, gross: 1600, period_end: "2027-01-24" }), log);
+    expect(line(r, "overtime")?.finding?.plain_words).toBe("16 hours over 8 in a day weren't paid as overtime.");
+    expect(r.owed).toBe(160);
+  });
+  test("an overtime rate rounded to the cent still adds up", () => {
+    for (const [rate, ot, gross] of [[17.35, 7.5, 889.23], [17.35, 5, 824.15], [16.55, 10, 910.3], [12.25, 5, 581.9]])
+      expect(checkPaystub(P("18+", "TX"), stub({ rate, hours: 40 + ot, ot_hours: ot, gross }), undefined).adds_up, `${rate} x ${ot}`).toBe(true);
+  });
+  test("a log that covers only part of the hours doesn't settle daily overtime", () => {
+    const r = checkPaystub(P("18+", "CA"), stub({ rate: 20, hours: 30, gross: 600, period_end: "2027-01-12" }), [{ id: "a", date: "2027-01-11", start: "08:00", end: "16:00", break_min: 0, tasks: [] }]);
+    expect(line(r, "overtime")?.verdict).toBe("cant_tell");
+  });
   test("gross far above the hours, or hours of 0, is can't tell", () => {
     for (const s of [stub({ gross: 500 }), stub({ hours: 0, gross: 100 })]) {
       const r = checkPaystub(P("18+", "CA"), s, undefined);

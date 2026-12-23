@@ -121,7 +121,7 @@ function checkTimes(profile: Profile, r: TimeRange): ListingItem[] {
 function checkWeek(profile: Profile, hours: number): ListingItem[] {
   const days = profile.school_in_session ? DAYS.school : DAYS.summer;
   // Rounded down, so 40 hours never becomes 40 hours and 1 minute.
-  const perDay = Math.floor((hours * 60) / 7);
+  const perDay = Math.min(16 * 60, Math.floor((hours * 60) / 7));
   const [y, m, d] = days.weekStart.split("-").map(Number);
   const shifts: ShiftInput[] = Array.from({ length: 7 }, (_, i) => {
     const date = new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10);

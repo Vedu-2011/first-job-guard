@@ -25,6 +25,7 @@ describe("N1: tasks the ad rules out are not flagged", () => {
     "Cashier. No one under 18 may operate the slicer.",
     "Cashier. You may not use the slicer until you turn 18.",
     "Cashier. Employees can't use the slicer if they are under 18.",
+    "Cashier. You will not have to drive.", "Cashier. Under 18 may not operate the slicer.", "Cashier. No slicers: this is a counter job.",
   ])("%s → softened: no flag, but a question, never a silent OK", (ad) => {
     const r = run(ad + HOURS);
     expect(r.facts.tasks.filter((k) => k !== "cashier")).toEqual([]);
@@ -101,6 +102,14 @@ describe("N1 the other way: a real task is never dropped", () => {
     "You will not drive, at first.", "No driving? Not a deal: forklift work.", "Driving is not required but preferred.",
     "Can't drive? You can't drive the forklift? We teach you.", "No forklift, no problem, we train you.",
     "You will not drive, except on Fridays.", "No driving (except on weekends).", "You will not operate the slicer daily.",
+    "18+ may operate the forklift and minors can too.", "Must be 18 to use the slicer, but teens can use it too.",
+    "Must be 18 to use the slicer. Teens can use it with a manager.", "Must be 18 to operate the forklift, but 16 year olds can with training.",
+    "Must be 18 to operate the forklift, though 16 is fine too.", "Must be 18 to operate the forklift, but we can waive that.",
+    "Must be 18 to use the slicer (we make exceptions).",
+    "You will drive in our truck.", "Driving in the city every day.", "Must enjoy driving in our delivery van.", "Pizza delivery, driving in your own car.",
+    "You will not be required to drive in your first month.",
+    "You will not clean the slicer. You will run it.", "Forklift not required and you will be trained on it.", "You will not drive. Except on weekends.",
+    "No driving required. Unless we are short staffed.", "You will not operate the slicer. After 30 days you will.", "Driving is not part of the job, it is the job.",
     "Never drive the forklift.", "Do you have to be 18 to drive? Nope.", "You will not drive but you may later.",
   ])("%s is still flagged", (ad) => {
     const r = run(ad + HOURS);
@@ -112,13 +121,30 @@ describe("N1 the other way: a real task is never dropped", () => {
     expect(readListing("You don't have to be 18 to operate the forklift.").min_age).toBeNull();
     expect(readListing("No need to be 18 to apply.").min_age).toBeNull();
   });
-  test.each(["Operador de montacargas, techos y demolición.", "Manejar la camioneta y limpiar la rebanadora de carne."])("Spanish ad %s is never Looks OK", (ad) => {
+  test.each(["Operador de montacargas, techos y demolición.", "Manejar la camioneta y limpiar la rebanadora de carne.", "Chofer de reparto.", "Operario de grúa.", "Techado y construcción.", "Trabajador de construcción.", "Se solicitan choferes y albañiles.", "OPERADOR DE MONTACARGAS."])("Spanish ad %s is never Looks OK", (ad) => {
     const r = run(ad + HOURS);
     expect(r.verdict).toBe("cant_tell");
     expect(r.items.map((i) => i.rule_id)).toContain("listing.spanish");
   });
-  test("an English ad with a few Spanish names is not called Spanish", () => {
-    expect(readListing("Cashier in Los Angeles, near La Brea. Se habla español. El Pollo Loco.").spanish).toBe(false);
+  test.each([
+    "Cashier in Los Angeles, near La Brea. Se habla español. El Pollo Loco.", "Cashier at Puesto in La Jolla.", "Sierra Nevada resort gift shop cashier.",
+    "Hostess at La Parrilla Mexican Restaurant.", "Cashier, Santo Domingo Pueblo gift shop.",
+    "Counter help: tacos al pastor, pico de gallo, chips con queso and tortas a la plancha.",
+  ])("English ad %s is not called Spanish", (ad) => {
+    expect(readListing(ad).spanish).toBe(false);
+  });
+  test("a drive-in or drive-thru is a place, not driving", () => {
+    for (const ad of ["Carhop at a drive-in.", "Drive in theater cashier.", "Work the drive-thru window.", "Drive through cashier."]) expect(readListing(ad).tasks).not.toContain("driving");
+  });
+  test("an ad that asks for 16 next to an 18-only task is still softened", () => {
+    expect(readListing("Must be 18 to operate the slicer. Must be 16 to apply.")).toMatchObject({ tasks: [], adult_tasks: ["food_slicer"], min_age: 16 });
+  });
+  test("a very long ad is read quickly", () => {
+    for (const w of ["no driving ", "no driving, ", "must be 18 to drive or ", "30 hours a week in summer and "]) {
+      const t0 = performance.now();
+      readListing(w.repeat(2000));
+      expect(performance.now() - t0).toBeLessThan(2000);
+    }
   });
   test("a job-wide age is still read", () => {
     expect(readListing("Must be 18 to apply.").min_age).toBe(18);
@@ -150,9 +176,29 @@ describe("N8: weekly hours tied to a season", () => {
     "30 hours per week year-round including summer.", "30 hours per week in summer and during the school year.",
     "Summer hire 30 hours per week, continues in fall.", "Not a summer job: 30 hours per week.", "Work after summer 30 hours per week.",
     "In summer, 30 hours per week and the same in fall.",
+    "During the school year and summer, 30 hours per week.", "School year and summer: 30 hours per week.", "School year / summer: 30 hours per week.",
+    "Hiring for school year and summer, 30 hours per week.", "Summer: 30 hours per week, and the school year too.",
+    "In summer, 30 hours per week, and in the school year.", "Summer, 30 hours per week, more during the school year.",
+    "30 hours per week in summer, all year really.", "All year, summer, 30 hours per week.", "Weekends and summer, 30 hours per week.",
+    "30 hrs. per week.", "30h/week.", "30 hours in a week.", "30 hours of work per week.", "30 weekly hours.", "Weekly hours: 30.", "Thirty hours per week.",
   ])("%s counts for a school week too", (h) => {
     expect(readListing(h)).toMatchObject({ weekly_hours: 30, weekly_summer: null });
     expect(run(`Cashier. ${h} Saturday 10am-2pm.`, P("14-15", "TX")).verdict).toBe("may_break");
+  });
+  test("100 hours a week is not ignored", () => {
+    expect(run("Cashier. Saturday 10am-2pm. 100 hours per week.", P("14-15", "TX")).verdict).toBe("may_break");
+  });
+  test("one number for both seasons counts in summer too", () => {
+    expect(run("Cashier. Saturday 10am-2pm. During the school year, 45 hours per week, and summer.", P("14-15", "TX", false)).verdict).toBe("may_break");
+  });
+  test.each([
+    "40 hours per week in summer! 15 hours per week during the school year!", "40 hours per week in the summer (June-August). 15 hours per week in the school year.",
+    "40 hours per week in summer, 15 hours per week in fall.",
+  ])("%s: each number stays in its season", (h) => {
+    expect(readListing(h)).toMatchObject({ weekly_hours: null, weekly_summer: 40, weekly_school: 15 });
+  });
+  test.each(["40 hours per week this summer.", "Up to 40 hours per week in summer\nIncludes free meals"])("%s is summer only", (h) => {
+    expect(readListing(h)).toMatchObject({ weekly_hours: null, weekly_summer: 40 });
   });
   test.each(["when school is out", "when school is not in session", "when not in school"])("hours %s are summer hours", (w) => {
     expect(readListing(`45 hours a week ${w}.`)).toMatchObject({ weekly_summer: 45, weekly_school: null, weekly_hours: null });

@@ -46,7 +46,7 @@ export const MAX_LISTING_CHARS = 20000;
 const NOT_TASKS: RegExp[] = [
   /\bdriv(e|es|ing)\s+(sales|results|growth|traffic|revenue|engagement|success|change|customer\s+(satisfaction|experience|service|loyalty|engagement|delight|success)|guest\s+(satisfaction|experience|service|loyalty|engagement|delight)|performance|loyalty|excellence|the\s+business|business)\b/gi,
   /\b(self|highly|results?|customer|data|goal|guest|mission|purpose|people|team)[- ]driven\b/gi,
-  /\bdriv(e|ing)[- ]?(thr(u|ough)|in)\b/gi,
+  /\bdriv(e|ing)(?:[- ]?thr(u|ough)|-in|in|\s+in(?=\s+(?:theat|movie|cinema|restaurant|window)\w*))\b/gi,
   /\b(valid\s+)?driver'?s?\s+licen[cs]e\s+(is\s+)?(not\s+required|not\s+needed)\b/gi,
   /\b(reliable|own)\s+transportation\b/gi,
   /\bregister(ed)?\s+(online|now|for|to|today|here)\b/gi,
@@ -172,28 +172,47 @@ export function readRangesFull(text: string): RangeRead {
 
 export const readRanges = (text: string): TimeRange[] => readRangesFull(text).ranges;
 
-const WEEKLY = /\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?\+?\s*(?:hours|hrs)(?:\s*(?:per|a|\/|each|every)\s*(?:week|wk)\b|\s+weekly\b|\s+(?:a|per)\s+wk\b)/gi;
-const WEEKLY_UPTO = /\bup\s+to\s+(\d{1,2})\s*(?:hours|hrs)\b/gi;
+const HRS = String.raw`(?:hours?|hrs?\b\.?|h\b)`;
+const SPAN = String.raw`(\d{1,3})(?:\s*(?:-|–|to)\s*(\d{1,3}))?`;
+/** "20-25 hours a week", "30 hrs. per week", "30h/week", "30 hours of work in a week". */
+const WEEKLY = new RegExp(String.raw`\b${SPAN}\+?\s*${HRS}(?:\s+of\s+work)?(?:\s*(?:per|an?|\/|each|every|in\s+(?:a|one))\s*(?:week|wk)\b|\s+weekly\b)`, "gi");
+const WEEKLY_UPTO = new RegExp(String.raw`\bup\s+to\s+(\d{1,3})()\s*(?:hours|hrs)\b(?!\.?\s*(?:of\s+work\s+)?(?:(?:per|an?|each|every|weekly|in\s+(?:a|one))\b|\/))`, "gi");
+/** "30 weekly hours", "Weekly hours: 30". */
+const WEEKLY_WORD = [new RegExp(String.raw`\b${SPAN}\+?\s+weekly\s+${HRS}`, "gi"), new RegExp(String.raw`\bweekly\s+hours\s*(?::|-|–|are|is)?\s*(?:up\s+to\s+)?${SPAN}(?!\s*(?:%|:))`, "gi")];
+const NUMBER_WORDS: [RegExp, string][] = [["fifteen", 15], ["twenty", 20], ["thirty", 30], ["forty", 40], ["fifty", 50], ["sixty", 60]].flatMap(([w, n]) => [
+  [new RegExp(`\\b${w}[- ]five(?=\\s+(?:hours|hrs))`, "gi"), String(Number(n) + 5)] as [RegExp, string],
+  [new RegExp(`\\b${w}(?=\\s+(?:hours|hrs))`, "gi"), String(n)] as [RegExp, string],
+]);
+/** More than this in a week isn't a work schedule (a store "open 168 hours a week"). */
+export const MAX_WEEKLY = 120;
 
 export interface WeeklyRead { any: number | null; summer: number | null; school: number | null }
-const LEAD = String.raw`(?:(?:in|during|over|for)\s+)?(?:the\s+)?`;
+const LEAD = String.raw`(?:(?:in|during|over|for)\s+)?(?:(?:the|this)\s+)?`;
 const SUMMER = `(?:${LEAD}(?:summers?(?:\\s+(?:months|time|break|vacation|hours))?|summertime|school\\s+(?:breaks?|vacations?))|when\\s+(?:school\\s+is\\s+(?:out|not\\s+in\\s+session)|not\\s+in\\s+school))`;
-const SCHOOL_YEAR = `(?:${LEAD}(?:school(?:\\s+(?:year|weeks?|months?|term|semester))?)|when\\s+(?:school\\s+is\\s+in(?:\\s+session)?|in\\s+school))`;
+const SCHOOL_YEAR = `(?:${LEAD}(?:school(?:\\s+(?:year|weeks?|months?|term|semester))?|fall|winter|spring)|when\\s+(?:school\\s+is\\s+in(?:\\s+session)?|in\\s+school))`;
 /** After the season the thought must end, or go on to another number of hours. */
-const NEXT = String.raw`(?=\s*(?:$|[.;,)\n]|(?:and|but|\/)\s+(?:up\s+to\s+)?\d{1,2}(?:\s*(?:-|–|to)\s*\d{1,2})?\s*(?:hours|hrs)))`;
+const NEXT = String.raw`(?=\s*(?:$|[.;,!)(/\n]|(?:and|but|\/)\s+(?:up\s+to\s+)?\d{1,2}(?:\s*(?:-|–|to)\s*\d{1,2})?\s*(?:hours|hrs)))`;
 /** Words that say the hours also run outside the season they were named with. */
-const ALL_YEAR = /\b(year[- ]round|includ\w*|continu\w*|fall|autumn|winter|spring|after\s+summer|rest\s+of\s+the\s+year|also|same)\b/i;
+const ALL_YEAR = /\b(year[- ]round|all\s+year|includ\w*|continu\w*|after\s+summer|rest\s+of\s+the\s+year)\b/i;
+const ANY_SUMMER = /\bsummer|\bschool\s+(?:breaks?|vacations?|is\s+(?:out|not))|\bnot\s+in\s+school/i;
+const ANY_SCHOOL = /\bschool\s+(?:years?|weeks?|months?|term|semester)|(?<!\bnot\s)\b(?:in|during)\s+(?:the\s+)?school\b(?!\s+(?:breaks?|vacations?))|\b(?:fall|autumn|winter|spring|also|same|too)\b/i;
+const HOUR_COUNT = /\d{1,3}\+?\s*(?:hours?|hrs?)\b/gi;
 
 /**
  * The season a weekly number belongs to: only when the season is named right next to it and nothing else is ("40 hours a week in summer").
  * Anything looser ("year-round including summer", "summer hire, 30 hours a week, continues in fall") counts for the whole year.
  */
 function seasonOf(text: string, start: number, end: number): "summer" | "school" | "any" {
-  const before = text.slice(Math.max(0, start - 60), start).split(/[.;\n](?=\s|$)/).pop() ?? "";
+  const line = (x: string) => x.split(/[.;!](?=\s|$)|\n/);
+  // Only the words since the last hours number belong to this one.
+  const before = (line(text.slice(Math.max(0, start - 80), start)).pop() ?? "").split(HOUR_COUNT).pop() ?? "";
   const after = text.slice(end, end + 80);
-  if (ALL_YEAR.test(`${before} ${after.split(/[.;\n](?=\s|$)/)[0]}`)) return "any";
+  const whole = `${line(text.slice(Math.max(0, start - 160), start)).pop()} ${line(text.slice(end, end + 160))[0]}`;
+  if (ALL_YEAR.test(whole)) return "any";
+  // One number and both seasons ("school year and summer: 30 hours a week"): it counts for both.
+  if (!whole.match(HOUR_COUNT) && ANY_SUMMER.test(whole) && ANY_SCHOOL.test(whole)) return "any";
   const next = (s: string) => new RegExp(`^\\s*[,(]?\\s*${s}${NEXT}`, "i").test(after);
-  const prev = (s: string) => new RegExp(`(?:^|[,(/]|\\band|\\bbut)\\s*${s}\\s*[:,–-]?\\s*(?:up\\s+to\\s+)?$`, "i").test(before);
+  const prev = (s: string) => new RegExp(`(?:^\\s*(?:and|but)?|[,(/]\\s*(?:and|but)?)\\s*${s}\\s*[:,–-]?\\s*(?:up\\s+to\\s+)?$`, "i").test(before);
   if (next(SUMMER)) return "summer";
   if (next(SCHOOL_YEAR)) return "school";
   // Something else follows the number ("30 hours a week and more in fall"): the season before it isn't the whole story.
@@ -202,15 +221,15 @@ function seasonOf(text: string, start: number, end: number): "summer" | "school"
 }
 
 /** Highest weekly hours the ad mentions, kept apart when it names summer or the school year. */
-export function readWeekly(text: string): WeeklyRead {
+export function readWeekly(raw: string): WeeklyRead {
+  const text = NUMBER_WORDS.reduce((s, [re, n]) => s.replace(re, n), raw);
   const out: WeeklyRead = { any: null, summer: null, school: null };
   const add = (n: number, at: number, len: number) => {
-    if (!(n > 0 && n <= 80)) return;
+    if (!(n > 0 && n <= MAX_WEEKLY)) return;
     const k = seasonOf(text, at, at + len);
     out[k] = Math.max(out[k] ?? 0, n);
   };
-  for (const m of text.matchAll(WEEKLY)) add(Number(m[2] ?? m[1]), m.index, m[0].length);
-  for (const m of text.matchAll(WEEKLY_UPTO)) add(Number(m[1]), m.index, m[0].length);
+  for (const re of [WEEKLY, WEEKLY_UPTO, ...WEEKLY_WORD]) for (const m of text.matchAll(re)) add(Number(m[2] || m[1]), m.index, m[0].length);
   return out;
 }
 
@@ -243,7 +262,7 @@ export function readMinAge(text: string): number | null {
  * Words that hide the real hours: late, overnight or closing work, a lone end time ("until 11pm"), "full-time" and
  * hour counts not said per week ("25-30 hours"). Read AFTER the clock ranges are blanked out.
  */
-const LATE_SRC = String.raw`full[- ]time|\d{1,2}\s*(?:-|–|to)\s*\d{1,2}\s*(?:hours|hrs)(?!\s*(?:per|a|\/|each|every|weekly)\b)|overnight|over-night|graveyard|night\s+shifts?|closing(?:\s+shifts?)?|close\s+the\s+(?:store|restaurant|shop)|(?:until|till|til|to|-|–)\s*close\b|late\s+nights?|third\s+shift|midnight|(?:until|till|til)\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)`;
+const LATE_SRC = String.raw`full[- ]time|\d{1,2}\s*(?:-|–|to)\s*\d{1,2}\s*(?:hours|hrs)\b(?!\.?\s*(?:of\s+work\s+)?(?:(?:per|a|each|every|weekly|in\s+(?:a|one))\b|\/))|overnight|over-night|graveyard|night\s+shifts?|closing(?:\s+shifts?)?|close\s+the\s+(?:store|restaurant|shop)|(?:until|till|til|to|-|–)\s*close\b|late\s+nights?|third\s+shift|midnight|(?:until|till|til)\s+\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?)`;
 // "-close" may sit right after "4pm" (no space), so it gets its own branch without the letter guard.
 const LATE = new RegExp(String.raw`(?<![a-z\d])(?:${LATE_SRC})(?![a-z])|[-–]\s*close(?![a-z])`, "gi");
 /** One late word on its own (checks a draft link). */
@@ -253,11 +272,17 @@ export function readLateWords(text: string): string[] {
   return [...new Set([...text.matchAll(LATE)].map((m) => m[0].toLowerCase().replace(/^[-–]\s*/, "until ").replace(/\s+/g, " ").trim()))].slice(0, 5);
 }
 
-/** Spanish job words, and small lowercase Spanish words (four different ones, so "Los Angeles" or "se habla español" isn't enough). */
-const ES_JOB = /(?<![\p{L}])(montacargas|camioneta|rebanadora|manejar|conducir|techos?|techador\w*|demolici[oó]n|andamios?|escaleras?|limpiar|limpieza|cocinar|cocinero|cajer[oa]s?|mesero|ayudante|operador|trabajar|trabajo|empleo|puesto|horario|horas|semana|s[aá]bados?|domingos?|entregas|cargar|descargar|sierra|compactadora|parrilla|freidora)(?![\p{L}])/iu;
+/** Spanish job words, and small Spanish words. */
+const ES_JOB = /(?<![\p{L}])(montacargas|camionetas?|rebanadora|manejar|conducir|chofer(?:es)?|reparto|repartidor\w*|techos?|techado|techador\w*|demolici[oó]n|construcci[oó]n|andamios?|escaleras?|gr[uú]as?|m[aá]quinas?|limpiar|limpieza|cocinar|cociner[oa]s?|cajer[oa]s?|meser[oa]s?|ayudantes?|operador(?:es)?|operarios?|trabajador\w*|trabajar|trabajo|empleo|puesto|horario|horas|semana|s[aá]bados?|domingos?|entregas|cargar|descargar|sierra|compactadora|parrilla|freidora|albañil(?:es)?|soldador\w*|jardiner\w*|solicitan?)(?![\p{L}])/giu;
 const ES_SMALL = /(?<![\p{L}])(el|la|los|las|de|del|para|con|una?|que|por|y|en|se|su|tu|al|sin|eres|debes?|ser|más|años)(?![\p{L}])/gu;
+/**
+ * A lowercase or ALL-CAPS Spanish job word, a capital one next to a small Spanish word ("Chofer de reparto"), or five small words.
+ * A capital word alone is often a name ("Puesto in La Jolla", "Sierra Vista"), and a menu has a few small words ("pico de gallo").
+ */
 export function looksSpanish(text: string): boolean {
-  return ES_JOB.test(text) || new Set([...text.matchAll(ES_SMALL)].map((m) => m[1].toLowerCase())).size >= 4;
+  const jobs = [...text.matchAll(ES_JOB)].map((m) => m[1]);
+  const small = new Set([...text.matchAll(ES_SMALL)].map((m) => m[1]));
+  return jobs.some((w) => w === w.toLowerCase() || w === w.toUpperCase()) || (jobs.length > 0 && small.size > 0) || small.size >= 5;
 }
 
 export function readListing(raw: string): ListingFacts {
