@@ -79,7 +79,7 @@ export function ExtensionDraft({ lang }: { lang: Lang }) {
             <p className="what">{i.text[lang]}</p>
             <p className="small">{i.why[lang]}</p>
             {i.url && (
-              <a className="src-chip" href={i.url} target="_blank" rel="noopener noreferrer">{d.readLaw} · {translateCite(i.cite, lang)}</a>
+              <a className="src-chip" href={i.url} target="_blank" rel="noopener noreferrer">{i.cite.includes(" · ") ? `${d.readLaw} · ${translateCite(i.cite, lang)}` : d.readLaw}</a>
             )}
           </div>
         ))}

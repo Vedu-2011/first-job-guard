@@ -3,7 +3,8 @@ import { AGE_BANDS } from "@/lib/schema";
 import type { Lang } from "@/lib/rules/format";
 import { PICKABLE_STATES, stateName } from "@/lib/states";
 import { readListing } from "@/lib/listing/read";
-import { checkListing, rangeLabel, type ListingItem, type ListingResult } from "@/lib/listing/check";
+import { checkListing, rangeLabel, weeklyFor, type ListingItem, type ListingResult } from "@/lib/listing/check";
+import { translateCite } from "@/lib/rules/live/adapt";
 import { encodeCheck } from "@/lib/listing/share";
 import { t } from "@/lib/i18n";
 import { readPage } from "./page";
@@ -97,6 +98,11 @@ function status(msg: string) {
   n.hidden = msg === "";
 }
 
+/** "Official source: Texas rule · …" in the picked language. The app's own notes ("My check") aren't a source, so only the link is named. */
+function sourceLabel(cite: string, lang: Lang): string {
+  return cite.includes(" · ") ? `${S[lang].source}: ${translateCite(cite, lang)}` : S[lang].source;
+}
+
 function itemBlock(i: ListingItem, lang: Lang): HTMLElement {
   const li = el("li", `item item-${i.verdict}`);
   const tag = el("span", "chip", S[lang].verdict[i.verdict]);
@@ -108,7 +114,7 @@ function itemBlock(i: ListingItem, lang: Lang): HTMLElement {
     li.append(q);
   }
   if (i.url) {
-    const a = el("a", "source", i.cite ? `${S[lang].source}: ${i.cite}` : S[lang].source);
+    const a = el("a", "source", sourceLabel(i.cite, lang));
     a.href = i.url;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
@@ -125,10 +131,11 @@ function factsBlock(r: ListingResult, lang: Lang): HTMLElement {
   const dl = el("dl");
   const tasks = r.facts.tasks.filter((k) => k !== "other").map((k) => t(lang).tasks[k]).join(", ");
   const times = r.facts.ranges.map((x) => `${rangeLabel(x, lang)} (${s[x.days]})`).join(" · ");
+  const week = weeklyFor(r.facts, settings.school);
   const rows: [string, string][] = [
     [s.tasks, tasks || s.none],
     [s.times, times || s.none],
-    [s.week, r.facts.weekly_hours === null ? s.none : String(r.facts.weekly_hours)],
+    [s.week, week === null ? s.none : String(week)],
   ];
   for (const [k, v] of rows) dl.append(el("dt", undefined, k), el("dd", undefined, v));
   box.append(dl);

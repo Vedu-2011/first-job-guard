@@ -1,5 +1,6 @@
 import type { Task } from "@/lib/schema";
 import { tasksFromWords } from "@/lib/rules/taskWords";
+import { readNegation } from "./negation";
 
 /**
  * Reads a job listing's text with code (no AI): the duties it names, shift times it shows, weekly hours and any age it asks for.
@@ -14,10 +15,16 @@ export interface TimeRange {
 }
 
 export interface ListingFacts {
+  /** Tasks the ad gives this job. Tasks it rules out ("does not involve driving", "under 18 may not…") are left out. */
   tasks: Task[];
+  /** Tasks the ad keeps for people 18 or older ("must be 18 to use the baler"): shown to a teen as "can't tell", never as a break. */
+  adult_tasks: Task[];
   ranges: TimeRange[];
-  /** Highest weekly hours the listing mentions ("20-25 hours a week" → 25). */
+  /** Highest weekly hours the listing mentions with no season ("20-25 hours a week" → 25). */
   weekly_hours: number | null;
+  /** Weekly hours the ad ties to summer or to the school year ("40 hrs/wk in summer, 15 hrs/wk in school year"). */
+  weekly_summer: number | null;
+  weekly_school: number | null;
   /** Lowest age the listing asks for ("must be 16 or older" → 16). */
   min_age: number | null;
   /** Words that mean late or overnight work without a clear clock time ("closing shifts", "overnight", "until 11pm"). */
@@ -164,11 +171,40 @@ export const readRanges = (text: string): TimeRange[] => readRangesFull(text).ra
 const WEEKLY = /\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?\+?\s*(?:hours|hrs)(?:\s*(?:per|a|\/|each|every)\s*(?:week|wk)\b|\s+weekly\b|\s+(?:a|per)\s+wk\b)/gi;
 const WEEKLY_UPTO = /\bup\s+to\s+(\d{1,2})\s*(?:hours|hrs)\b/gi;
 
+export interface WeeklyRead { any: number | null; summer: number | null; school: number | null }
+const SUMMER = /\b(summers?|school\s+(?:breaks?|vacations?)|(?:out|out\s+of)\s+school)\b/i;
+const SCHOOL_YEAR = /\b(school\s+(?:year|weeks?|months?|term|semester)|during\s+(?:the\s+)?school|(?:in|when)\s+school|school\s+is\s+in(?:\s+session)?)\b/i;
+
+/** The season a weekly number belongs to: words right after it, else right before it, inside the same clause. */
+function seasonOf(text: string, start: number, end: number): "summer" | "school" | "any" {
+  const after = text.slice(end, end + 45).split(/[,;.\n(]|\d|\s(?:and|but)\s/)[0] ?? "";
+  const before = text.slice(Math.max(0, start - 40), start).split(/[,;.\n)]|\d|\s(?:and|but)\s/).pop() ?? "";
+  for (const s of [after, before]) {
+    const su = SUMMER.test(s);
+    const sc = SCHOOL_YEAR.test(s);
+    if (su !== sc) return su ? "summer" : "school";
+    if (su && sc) return "any";
+  }
+  return "any";
+}
+
+/** Highest weekly hours the ad mentions, kept apart when it names summer or the school year. */
+export function readWeekly(text: string): WeeklyRead {
+  const out: WeeklyRead = { any: null, summer: null, school: null };
+  const add = (n: number, at: number, len: number) => {
+    if (!(n > 0 && n <= 80)) return;
+    const k = seasonOf(text, at, at + len);
+    out[k] = Math.max(out[k] ?? 0, n);
+  };
+  for (const m of text.matchAll(WEEKLY)) add(Number(m[2] ?? m[1]), m.index, m[0].length);
+  for (const m of text.matchAll(WEEKLY_UPTO)) add(Number(m[1]), m.index, m[0].length);
+  return out;
+}
+
+/** The highest weekly number of any season. */
 export function readWeeklyHours(text: string): number | null {
-  const nums: number[] = [];
-  for (const m of text.matchAll(WEEKLY)) nums.push(Number(m[2] ?? m[1]));
-  for (const m of text.matchAll(WEEKLY_UPTO)) nums.push(Number(m[1]));
-  const ok = nums.filter((n) => n > 0 && n <= 80);
+  const w = readWeekly(text);
+  const ok = [w.any, w.summer, w.school].filter((n) => n !== null);
   return ok.length ? Math.max(...ok) : null;
 }
 
@@ -206,11 +242,16 @@ export function readListing(raw: string): ListingFacts {
   // Late words are read with the clock ranges blanked, so "5pm to midnight" isn't counted twice.
   let rest = text;
   for (const [a, b] of spans) rest = rest.slice(0, a) + " ".repeat(b - a) + rest.slice(b);
+  const neg = readNegation(text);
+  const week = readWeekly(text);
   return {
-    tasks: tasksFromWords(text),
+    tasks: tasksFromWords(neg.text),
+    adult_tasks: neg.adult_tasks,
     ranges,
-    weekly_hours: readWeeklyHours(text),
-    min_age: readMinAge(text),
+    weekly_hours: week.any,
+    weekly_summer: week.summer,
+    weekly_school: week.school,
+    min_age: readMinAge(neg.ageText),
     late_words: readLateWords(rest),
     unclear_times: unclear,
   };

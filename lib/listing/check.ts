@@ -12,7 +12,7 @@ import type { ListingFacts, TimeRange } from "./read";
  * Code decides every verdict; nothing here calls AI or the network.
  */
 
-export type Topic = "task" | "time" | "week" | "late" | "vague" | "profile";
+export type Topic = "task" | "adult" | "time" | "week" | "late" | "vague" | "profile";
 
 export interface ListingItem {
   rule_id: string;
@@ -68,7 +68,15 @@ export function undate(s: string, date: string, label: Record<Lang, string>, lan
   return s.replaceAll(d, label.en);
 }
 
+/**
+ * One federal rule covers transport, warehouses and building work, and its saved quote is the warehouse line. The app only reaches it
+ * from roofing, demolition and digging, so it quotes the building line: 29 CFR 570.33(n)(4), word for word from the saved eCFR page.
+ */
+const WIDE_RULE = "US.14-15.banned.transport_warehouse_utilities_construction";
+const BUILDING_QUOTE = "Construction (including demolition and repair);";
+
 function quoteFor(state: string, ruleId: string): string | null {
+  if (ruleId === WIDE_RULE) return BUILDING_QUOTE;
   return allRulesFor(state).find((r) => r.id === ruleId)?.quote ?? null;
 }
 
@@ -112,7 +120,8 @@ function checkTimes(profile: Profile, r: TimeRange): ListingItem[] {
 /** Weekly hours spread evenly over 7 days; only the weekly total is kept from this made-up week. */
 function checkWeek(profile: Profile, hours: number): ListingItem[] {
   const days = profile.school_in_session ? DAYS.school : DAYS.summer;
-  const perDay = Math.round((hours * 60) / 7);
+  // Rounded down, so 40 hours never becomes 40 hours and 1 minute.
+  const perDay = Math.floor((hours * 60) / 7);
   const [y, m, d] = days.weekStart.split("-").map(Number);
   const shifts: ShiftInput[] = Array.from({ length: 7 }, (_, i) => {
     const date = new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10);
@@ -175,6 +184,25 @@ function lateItem(profile: Profile, words: string[]): ListingItem {
   };
 }
 
+/** "Must be 18 to use the baler": the employer keeps it for adults. Not a problem in the ad, but worth asking about. */
+function adultItem(tasks: Task[]): ListingItem {
+  const list = (lang: Lang) => tasks.map((k) => t(lang).tasks[k].toLowerCase()).join(", ");
+  return {
+    rule_id: "listing.adult_tasks", verdict: "cant_tell", topic: "adult",
+    text: {
+      en: `The listing says you must be 18 for some work: ${list("en")}.`,
+      es: `El anuncio dice que hay que tener 18 años para algunas tareas: ${list("es")}.`,
+    },
+    why: {
+      en: "That's a good sign. Ask if the job works without those tasks, so you're never asked to do them.",
+      es: "Eso es buena señal. Pregunta si el trabajo se puede hacer sin esas tareas, para que nunca te las pidan.",
+    },
+    cite: "", url: DOL_CHILD_LABOR, quote: null, tasks,
+  };
+}
+
+const DOL_CHILD_LABOR = "https://www.dol.gov/agencies/whd/child-labor";
+
 const VAGUE: ListingItem = {
   rule_id: "listing.vague", verdict: "cant_tell", topic: "vague",
   text: {
@@ -185,10 +213,8 @@ const VAGUE: ListingItem = {
     en: "Ask what you would do and what hours you would work. Then check again or log the shifts in the app.",
     es: "Pregunta qué harías y en qué horario. Luego revisa otra vez o anota los turnos en la app.",
   },
-  cite: "", url: "https://www.dol.gov/agencies/whd/child-labor", quote: null,
+  cite: "", url: DOL_CHILD_LABOR, quote: null,
 };
-
-const DOL_CHILD_LABOR = "https://www.dol.gov/agencies/whd/child-labor";
 
 /** Under 18 and the listing shows no shift times or weekly hours: hour limits can't be checked, so never "Looks OK". */
 const NO_HOURS: ListingItem = {
@@ -236,6 +262,12 @@ function unclearItem(times: string[]): ListingItem {
   };
 }
 
+/** The weekly hours that fit now: the season the ad names, or the plain number. A summer-only number says nothing about a school week. */
+export function weeklyFor(facts: ListingFacts, school: boolean): number | null {
+  const ok = [facts.weekly_hours, school ? facts.weekly_school : facts.weekly_summer].filter((n) => n !== null);
+  return ok.length ? Math.max(...ok) : null;
+}
+
 const itemKey = (i: ListingItem) => `${i.rule_id}|${i.topic}|${i.verdict}|${i.text.en}`;
 
 export function checkListing(facts: ListingFacts, profile: Profile): ListingResult {
@@ -244,12 +276,15 @@ export function checkListing(facts: ListingFacts, profile: Profile): ListingResu
   const youth = profile.age_band !== "18+";
   const items: ListingItem[] = [...taskItems];
   for (const r of facts.ranges) items.push(...checkTimes(profile, r));
-  if (facts.weekly_hours !== null) items.push(...checkWeek(profile, facts.weekly_hours));
+  const weekly = weeklyFor(facts, profile.school_in_session);
+  if (weekly !== null) items.push(...checkWeek(profile, weekly));
+  const adult = facts.adult_tasks.filter((k) => k !== "other" && !tasks.includes(k));
+  if (youth && adult.length) items.push(adultItem(adult));
   const unclear = facts.unclear_times ?? [];
   if (youth && facts.late_words.length > 0) items.push(lateItem(profile, facts.late_words));
   if (youth && unclear.length > 0) items.push(unclearItem(unclear));
-  const noHours = facts.ranges.length === 0 && facts.weekly_hours === null && facts.late_words.length === 0 && unclear.length === 0;
-  if (noHours && tasks.length === 0) items.push(VAGUE);
+  const noHours = facts.ranges.length === 0 && weekly === null && facts.late_words.length === 0 && unclear.length === 0;
+  if (noHours && tasks.length === 0 && adult.length === 0) items.push(VAGUE);
   else if (noHours && youth) items.push(NO_HOURS);
   const asks = facts.min_age !== null && facts.min_age > LOW_AGE[profile.age_band] ? facts.min_age : null;
   if (asks !== null) items.push(asksOlderItem(asks));

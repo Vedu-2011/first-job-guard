@@ -22,6 +22,9 @@ export function encodeCheck(c: SharedCheck): string {
   if (c.facts.tasks.length) p.set("t", c.facts.tasks.join(","));
   if (c.facts.ranges.length) p.set("r", c.facts.ranges.map((r) => `${r.start}-${r.end}-${r.days}`).join(","));
   if (c.facts.weekly_hours !== null) p.set("w", String(c.facts.weekly_hours));
+  if (c.facts.adult_tasks.length) p.set("at", c.facts.adult_tasks.join(","));
+  if (c.facts.weekly_summer !== null) p.set("ws", String(c.facts.weekly_summer));
+  if (c.facts.weekly_school !== null) p.set("wy", String(c.facts.weekly_school));
   if (c.facts.min_age !== null) p.set("m", String(c.facts.min_age));
   if (c.facts.late_words.length) p.set("lw", c.facts.late_words.join("|"));
   if (c.facts.unclear_times.length) p.set("u", c.facts.unclear_times.join("|"));
@@ -37,7 +40,7 @@ export function decodeCheck(query: string | URLSearchParams, lang: "en" | "es"):
   const age = AgeBand.safeParse(p.get("a"));
   if (!age.success) return null;
   const st = (p.get("s") ?? "").toUpperCase();
-  const tasks = (p.get("t") ?? "").split(",").map((x) => Task.safeParse(x)).flatMap((r) => (r.success ? [r.data] : []));
+  const tags = (k: string) => [...new Set((p.get(k) ?? "").split(",").map((x) => Task.safeParse(x)).flatMap((r) => (r.success ? [r.data] : [])))];
   const ranges: TimeRange[] = (p.get("r") ?? "").split(",").filter(Boolean).flatMap((raw) => {
     const r = Range.safeParse(raw.split("-"));
     if (!r.success) return [];
@@ -53,7 +56,7 @@ export function decodeCheck(query: string | URLSearchParams, lang: "en" | "es"):
   const unclear = (p.get("u") ?? "").split("|").map((w) => w.trim()).filter((w) => /^\d{1,2}(:\d{2})?\s?(-|–|—|to|until|till|thru|through)\s?\d{1,2}(:\d{2})?$/.test(w)).slice(0, 4);
   return {
     profile: { age_band: age.data, state: /^[A-Z]{2}$/.test(st) ? st : "", school_in_session: p.get("sc") !== "0" },
-    facts: { tasks: [...new Set(tasks)], ranges, weekly_hours: num("w", 80), min_age: num("m", 21), late_words: late, unclear_times: unclear },
+    facts: { tasks: tags("t"), adult_tasks: tags("at"), ranges, weekly_hours: num("w", 80), weekly_summer: num("ws", 80), weekly_school: num("wy", 80), min_age: num("m", 21), late_words: late, unclear_times: unclear },
     lang,
   };
 }

@@ -60,6 +60,11 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
     return en ? `The listing shows ${range} shifts. On ${days}, would my hours fit around school and the limits for my age?${cite}`
       : `El anuncio muestra turnos de ${range}. En ${days}, ¿mi horario respetaría la escuela y los límites para mi edad?${cite}`;
   }
+  if (i.topic === "adult") {
+    const what = taskWords(i, lang);
+    return en ? `The listing says some work is for people 18 or older (${what}). Can I do this job without that?`
+      : `El anuncio dice que algunas tareas son para mayores de 18 (${what}). ¿Puedo hacer este trabajo sin eso?`;
+  }
   if (i.topic === "late") return en ? "What time do the late or closing shifts end?" : "¿A qué hora terminan los turnos de noche o de cierre?";
   if (i.topic === "vague") return en ? "What tasks would I do, and what days and hours would I work?" : "¿Qué tareas haría y qué días y horas trabajaría?";
   return null;
