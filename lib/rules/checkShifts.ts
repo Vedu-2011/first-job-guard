@@ -6,7 +6,7 @@ import { addDays, isWeekday, shiftSpan, tzForState, type Span } from "./time";
 import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type TimeProblem } from "./sanity";
 import { fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
-import { allRulesFor, evaluateShifts, hitKey, restRuleFor, unsureLateHits, unsureLimitHits, weeklyLimit, type Hit } from "./live/engine";
+import { allRulesFor, evaluateShifts, hitKey, restRuleFor, studentLimitsAt18, unsureLateHits, unsureLimitHits, weeklyLimit, type Hit } from "./live/engine";
 import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
@@ -147,21 +147,32 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   findings.push(...shortRest(profile, ages, counted, schoolOn));
   for (const o of overlaps) findings.push(overlapFinding(o.earlier, o.later));
   const youthRulesApply = profile.age_band !== "18+";
+  // Mississippi: most of its own rules are missing, so a shift that passes the federal ones is still not a plain "Looks OK".
+  const stateMissing = youthRulesApply && profile.state !== "" && !isCoveredState(profile.state);
   const federalHoursUrl = allRulesFor("").find((r) => (r.check as { type?: string }).type === "max_hours_day")?.url ?? FEDERAL_PAGE;
   const shiftVerdicts: ShiftVerdict[] = shifts.map((s) => {
     const own = findings.filter((f) => f.evidence.shift_id === s.id || (f.evidence.scope === "day" && f.evidence.date === s.date));
-    const list = own.length ? own : [youthRulesApply
+    const list = own.length ? own : [stateMissing
+      ? noteFinding("shift.state_missing", "cant_tell",
+        "This shift is inside the federal rules I checked. Most of your state's own rules are missing here, so I can't tell.",
+        "Este turno cumple las reglas federales que revisé. Aquí faltan casi todas las reglas de tu estado, así que no puedo saber.",
+        "I checked federal daily and weekly hours, the clock and tasks.", "Revisé las horas federales por día y por semana, el horario y las tareas.",
+        { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)
+      : youthRulesApply
       ? noteFinding("shift.ok", "ok",
         "Nothing I checked is outside the rules for this shift.", "Nada de lo que revisé está fuera de las reglas para este turno.",
-        "I checked daily and weekly hours, the clock, breaks and tasks.", "Revisé horas por día y por semana, el horario, descansos y tareas.",
+        "I checked daily and weekly hours, the clock, meal breaks and tasks. Other rest breaks aren't checked.", "Revisé horas por día y por semana, el horario, descansos para comer y tareas. Los otros descansos no se revisan.",
         { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)
       : noteFinding("shift.ok", "ok",
-        "No youth-hour rules apply at 18 or older. Nothing else I checked is outside the rules for this shift.", "A los 18 años o más no hay reglas de horas para menores. Nada más de lo que revisé está fuera de las reglas para este turno.",
-        "I checked breaks where your state has a rule for them. Pay rules (minimum wage, overtime) still apply; check a paystub for those.", "Revisé los descansos si tu estado tiene una regla para eso. Las reglas de pago (salario mínimo, horas extra) siguen; revisa un talón de pago para eso.",
+        studentLimitsAt18(profile.state) ? "Nothing I checked is outside the rules for this shift. At 18, only students still in high school have night limits here."
+          : "No youth-hour rules apply at 18 or older. Nothing else I checked is outside the rules for this shift.",
+        studentLimitsAt18(profile.state) ? "Nada de lo que revisé está fuera de las reglas para este turno. A los 18, aquí solo tienen límites de noche quienes siguen en la preparatoria."
+          : "A los 18 años o más no hay reglas de horas para menores. Nada más de lo que revisé está fuera de las reglas para este turno.",
+        "I checked meal breaks where your state gives a clear number. Other breaks aren't checked. Pay rules (minimum wage, overtime) still apply; check a paystub for those.", "Revisé los descansos para comer si tu estado da un número claro. Los otros descansos no se revisan. Las reglas de pago (salario mínimo, horas extra) siguen; revisa un talón de pago para eso.",
         { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)];
     const shownSpan = shiftSpan(odd.has(s.id as string) ? { ...s, end: null } : s, tz);
     return {
-      shift: s, span: shownSpan, school_day: schoolOn(s), findings: own.length ? own : list, verdict: worstOf(own.map((f) => f.verdict)),
+      shift: s, span: shownSpan, school_day: schoolOn(s), findings: list, verdict: worstOf(list.map((f) => f.verdict)),
       counted_min: odd.has(s.id as string) || s.end === null ? null : (countedMin.get(s.id as string) ?? shownSpan.workedMin),
     };
   });
@@ -190,7 +201,11 @@ function sixteenNote(profile: Profile): Finding | null {
 
 const DAY_MS = 86400000;
 const SCHOOL_STARTS = 8 * 60;
-/** Too few hours off between shifts (LA, RI, DE), across week lines too. "Can't tell": the tables only show these rules as reminders. */
+/**
+ * Too few hours off between shifts (LA, RI, DE, MD), across week lines too. "Can't tell": the tables only show these rules as reminders.
+ * DE and MD count school too, once a day ("each 24-hour day"): a shift that starts after midnight comes 8 or more hours after school let
+ * out, so only the school day after a late shift is looked at.
+ */
 function shortRest(profile: Profile, ages: number[], shifts: Shift[], schoolOn: (s: Shift) => boolean): Finding[] {
   const rest = restRuleFor(profile.state, ages);
   if (!rest) return [];

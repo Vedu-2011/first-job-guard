@@ -41,7 +41,8 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
   const date = h.date ?? undefined;
   const onDate = shifts.filter((s) => s.date === h.date);
   const shift = h.kind === "meal" ? mealShiftFor(h, shifts)
-    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s)) ?? onDate[0];
+    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s))
+      ?? onDate.find((s) => h.kind === "time_window" && v === "cant_tell" && h.actual === toMin(s.start)) ?? onDate[0];
   const d = date ? fmtDate(date) : "";
   const dEs = date ? fmtDate(date, "es") : "";
   const ev = (scope: Finding["evidence"]["scope"], more: Partial<Finding["evidence"]> = {}): Finding["evidence"] => ({
@@ -107,6 +108,10 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
       const l = h.limit as number;
       if (v === "cant_tell") {
         // Only unsureLateHits and unsureLimitHits get here: the earlier limit may be the one that counts.
+        if (h.at18) return ruleFinding(r, v,
+          `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. If you're 18 and still in high school, the latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
+          `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Si tienes 18 y sigues en la preparatoria, lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
+          ev("shift", { actual: a, limit: l }));
         return ruleFinding(r, v,
           `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
           `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
@@ -116,6 +121,13 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
         `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
         `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,
         ev("shift", { actual: a, limit: l }));
+    }
+    if (v === "cant_tell" && h.limit !== undefined) {
+      const a = h.actual ?? 0;
+      return ruleFinding(r, v,
+        `Your shift on ${d} starts at ${fmtClock(a)}. ${h.at18 ? "If you're 18 and still in high school, the" : "The"} earliest may be ${fmtClock(h.limit)}, so I can't tell if this is OK.`,
+        `Tu turno del ${dEs} empieza a las ${fmtClock(a, "es")}. ${h.at18 ? "Si tienes 18 y sigues en la preparatoria, lo" : "Lo"} más temprano puede ser las ${fmtClock(h.limit, "es")}, así que no puedo saber si está bien.`,
+        ev("shift", { actual: a, limit: h.limit }));
     }
     const earliest = toMin((r.check as { earliest?: string }).earliest ?? "00:00");
     const start = shift ? toMin(shift.start) : 0;
@@ -188,20 +200,22 @@ export function stateNote(profile: Profile, covered: boolean, topic: "hours" | "
 export function mostJobsAt16Note(rule: Rule): Finding {
   return ruleFinding(rule, "cant_tell",
     "In Connecticut, most jobs are for 16 and up. Under 16, many of the others are only OK in a school vacation. I can't see your kind of job, so I can't tell.",
-    "En Connecticut, la mayoría de los trabajos son para mayores de 16. Con menos de 16, muchos de los otros solo se permiten en vacaciones escolares. No veo qué trabajo tienes, así que no puedo saber.",
+    "En Connecticut, la mayoría de los trabajos son para personas de 16 años o más. Con menos de 16, muchos de los otros solo se permiten en vacaciones escolares. No veo qué trabajo tienes, así que no puedo saber.",
     { scope: "profile" });
 }
 
 /** Overtime the tables only list as a gap (AK, CO, NV by the day; KY, CT for a 7th day). The words come from the state page the gap points to. */
-export function overtimeGapFinding(gap: OvertimeGap, why: "long_day" | "no_log" | "seventh", evidence: Finding["evidence"]): Finding {
+export function overtimeGapFinding(gap: OvertimeGap, why: "long_day" | "no_log" | "seventh" | "seventh_no_log", evidence: Finding["evidence"]): Finding {
   const cite = citeFor({ url: gap.url, jurisdiction: gap.state as Jurisdiction, read_on: gap.read_on });
   const seventh = why === "seventh";
   return {
-    rule_id: seventh ? "paystub.seventh_day" : "paystub.daily_overtime", verdict: "cant_tell",
+    rule_id: seventh || why === "seventh_no_log" ? "paystub.seventh_day" : "paystub.daily_overtime", verdict: "cant_tell",
     plain_words: seventh ? `You worked 7 days in a row. ${gap.name} asks for extra pay on the 7th day in some jobs, so some pay may be missing.`
+      : why === "seventh_no_log" ? `${gap.name} asks for extra pay in some jobs when you work 7 days in a row. I can't check that without a full shift log.`
       : why === "long_day" ? `${gap.name} also pays many workers overtime after ${gap.daily} hours in a day, so some overtime may be missing.`
       : `${gap.name} also pays many workers overtime after ${gap.daily} hours in a day. I can't check that without a full shift log.`,
     plain_words_es: seventh ? `Trabajaste 7 días seguidos. ${gap.name} pide pago extra por el séptimo día en algunos trabajos, así que puede faltar pago.`
+      : why === "seventh_no_log" ? `${gap.name} pide pago extra en algunos trabajos cuando trabajas 7 días seguidos. No puedo revisarlo sin un registro completo de turnos.`
       : why === "long_day" ? `${gap.name} también paga horas extra a muchos trabajadores después de ${gap.daily} horas en un día, así que puede faltar pago extra.`
       : `${gap.name} también paga horas extra a muchos trabajadores después de ${gap.daily} horas en un día. No puedo revisarlo sin un registro completo de turnos.`,
     why: "Some jobs are left out of this rule, and I can't see which kind yours is. The state page explains who it covers.",

@@ -62,6 +62,10 @@ const MAYBE_WORDS: Record<WageMaybe["why"], Record<"en" | "es", (need: string) =
     en: (n) => `is below the full state minimum of ${n}. The lower youth wage only counts up to 24 hours in a week, and I can't see your weeks`,
     es: (n) => `está por debajo del mínimo estatal completo de ${n}. El sueldo menor para jóvenes solo cuenta hasta 24 horas por semana, y no veo tus semanas`,
   },
+  hours_seen: {
+    en: (n) => `is below the full state minimum of ${n}. The lower youth wage only counts up to 24 hours in a week, and this looks like more. Your boss's week may start on another day`,
+    es: (n) => `está por debajo del mínimo estatal completo de ${n}. El sueldo menor para jóvenes solo cuenta hasta 24 horas por semana, y esto parece ser más. La semana de tu jefe puede empezar otro día`,
+  },
 };
 
 export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn: ShiftInput[] | undefined): PaystubResult {
@@ -129,13 +133,14 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const youthHours = ages.map((a) => youthRateHours(profile.state, a, stub.period_end)).find((x) => x !== null);
   const overYouthHours = !!youthHours && stub.hours > youthHours.hours && stub.rate < youthHours.maybe.cents / 100
     && !(logFull && weeksInPeriod.every((w) => weekHours(w.known) <= youthHours.hours));
+  const seenOver = !!youthHours && (stubDays <= 7 || weeksInPeriod.some((w) => weekHours(w.known) > youthHours.hours));
   const raised = bestMw?.rule.id === "AZ.wage.min" && stub.period_end >= "2027-01-01";
   // The minimum on the first day is lower than on the last (New Year): the stub doesn't say which hours came after, so only the first is sure.
   const oldMw = ages.map((a) => minWageFor(profile.state, a, stub.period_start)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   const wentUp = !!oldMw && !!bestMw && oldMw.cents < bestMw.cents;
   // ...or the table just has no state number for the first day, and the federal one stands in. Then I can't say it "started" now.
   const oldUnknown = ages.some((a) => wageMaybeFor(profile.state, a, stub.period_start)?.why === "dates");
-  const openMw = overYouthHours ? youthHours.maybe : maybeMw;
+  const openMw: WageMaybe | undefined = overYouthHours ? { ...youthHours.maybe, why: seenOver ? "hours_seen" : "hours" } : maybeMw;
   let payRate = stub.rate;
   if (worstWage?.severity === "may_break_rule" && wentUp && (worstWage.limit ?? 0) > oldMw.cents && cents(stub.rate) >= oldMw.cents) {
     const need = (worstWage.limit ?? 0) / 100;
@@ -226,17 +231,52 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const dailyAfter = otRules.flatMap((r) => { const c = r.check as { type: string; after_hours?: number }; return c.type === "overtime_daily" && c.after_hours ? [c.after_hours] : []; });
   const overDaily = dailyAfter.length ? hoursTotal - Math.min(...dailyAfter) * stubDays : 0;
   // Overtime by the day (AK, CO, NV) or for a 7th day (KY, CT) that the tables only list as a gap.
-  const gap = overtimeGapFor(profile.state, cents(stub.rate), stub.period_end);
+  const mostInAWeek = logFull ? Math.max(...weeksInPeriod.map((w) => weekHours(w.known))) : hoursTotal;
+  const gap = overtimeGapFor(profile.state, cents(stub.rate), stub.period_end, ages, mostInAWeek);
   const byDate = new Map<string, number>();
   for (const s of shifts ?? []) byDate.set(s.date, (byDate.get(s.date) ?? 0) + (shiftSpan(s, tz).workedMin ?? 0) / 60);
   const gapAfter = gap?.daily ?? null;
-  const longDays = gapAfter === null ? 0 : [...byDate].reduce((n, [d, h]) => n + (d >= stub.period_start && d <= stub.period_end ? Math.max(0, h - gapAfter) : 0), 0);
-  const dayOpen = gapAfter !== null && hoursTotal > gapAfter && !(logFull && longDays <= otGiven + 0.01);
-  const seventhOpen = gap?.seventhOver != null && [...byDate.keys()].some((d) => {
-    const run = [0, 1, 2, 3, 4, 5, 6].map((n) => byDate.get(addDays(d, n)));
-    const last = addDays(d, 6);
-    return last >= stub.period_start && last <= stub.period_end && run.every((h) => h !== undefined) && run.reduce<number>((a, h) => a + (h ?? 0), 0) > (gap.seventhOver ?? 0);
-  });
+  const inStub = (d: string) => d >= stub.period_start && d <= stub.period_end;
+  const openEnds = new Set((shifts ?? []).filter((x) => x.end === null).map((x) => x.date));
+  // Hours on a 7th day in a row (it starts over after each 7th day). A shift with no end time there counts as "some".
+  const seventhHours = new Map<string, number>();
+  if (gap?.seventhOver != null) {
+    let run: string[] = [];
+    for (const d of [...byDate.keys()].sort()) {
+      run = run.length && addDays(run[run.length - 1], 1) === d ? [...run, d] : [d];
+      if (run.length < 7) continue;
+      seventhHours.set(d, openEnds.has(d) ? Infinity : (byDate.get(d) ?? 0));
+      run = [];
+    }
+    // Kentucky counts all 7 days of one work week, and only when that week goes over 40 hours. The app's week is Monday to Sunday.
+    if (gap.sameWeek) {
+      seventhHours.clear();
+      for (const w of weeksInPeriod) {
+        const days = [0, 1, 2, 3, 4, 5, 6].map((n) => addDays(w.week_start, n));
+        const last = days[6];
+        if (days.every((d) => byDate.has(d)) && weekHours(w.known) > gap.seventhOver) seventhHours.set(last, openEnds.has(last) ? Infinity : (byDate.get(last) ?? 0));
+      }
+    }
+  }
+  // Week by week, the larger of: hours over 40, hours over the daily limit, and hours on a 7th day. One week's overtime can't cover another's.
+  let gapDue = 0;
+  let longDays = false;
+  let seventhOpen = false;
+  for (const w of weeksInPeriod) {
+    const days = [0, 1, 2, 3, 4, 5, 6].map((n) => addDays(w.week_start, n)).filter(inStub);
+    const weekly = Math.max(0, weekHours(w.known) - 40);
+    const daily = gapAfter === null ? 0 : days.reduce((n, d) => n + Math.max(0, (byDate.get(d) ?? 0) - gapAfter), 0);
+    const seventh = days.reduce((n, d) => n + (seventhHours.get(d) ?? 0), 0);
+    longDays ||= daily > weekly;
+    seventhOpen ||= seventh > weekly;
+    gapDue += Math.max(weekly, daily, seventh);
+  }
+  const short = gapDue > otGiven + 0.01;
+  longDays &&= short;
+  seventhOpen &&= short;
+  const dayOpen = gapAfter !== null && hoursTotal > gapAfter && (longDays || !logFull);
+  // No full log: 7 days in a row can't be ruled out when the stub is long enough for them.
+  const seventhUnseen = gap?.seventhOver != null && !logFull && stubDays >= 7 && hoursTotal > gap.seventhOver;
   if (otRule) {
     const weeklyOver = (otRules.find((r) => (r.check as { type: string }).type === "overtime_weekly")?.check as { after_hours?: number } | undefined)?.after_hours ?? 40;
     const multiplier = 1.5;
@@ -271,11 +311,11 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       onlyDailyOpen = true;
       f = fromRule(otRule, "cant_tell", `This state also counts overtime by the day, and I can't check that without a full shift log.`,
         `Este estado también cuenta las horas extra por día, y no puedo revisarlo sin un registro completo de turnos.`, ev("overtime", otGiven, "per day"));
-    } else if (gap && (dayOpen || seventhOpen)) {
+    } else if (gap && (dayOpen || seventhOpen || seventhUnseen)) {
       // A long day we can see, or more hours than the days can hold, is a real question. Without one the stub still adds up.
-      const seen = seventhOpen || longDays > otGiven + 0.01 || (gapAfter !== null && hoursTotal > gapAfter * stubDays);
-      onlyDailyOpen = !seen;
-      f = overtimeGapFinding(gap, seventhOpen && !(longDays > otGiven + 0.01) ? "seventh" : seen ? "long_day" : "no_log", ev("overtime", otGiven, "per day"));
+      const packed = gapAfter !== null && hoursTotal > gapAfter * stubDays;
+      onlyDailyOpen = !(seventhOpen || longDays || packed);
+      f = overtimeGapFinding(gap, longDays || packed ? "long_day" : seventhOpen ? "seventh" : dayOpen ? "no_log" : "seventh_no_log", ev("overtime", otGiven, "per day"));
     } else {
       otExpected = Math.max(otGiven, expected);
       f = fromRule(otRule, "ok", expected === 0 && otGiven === 0 ? `No week went over ${weeklyOver} hours, so no overtime was due.` : `${fmtHours(otGiven)} overtime hours are on the stub.`,

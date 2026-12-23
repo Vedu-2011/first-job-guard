@@ -63,6 +63,8 @@ export interface Hit {
   kind: "daily_hours" | "work_plus_school" | "weekly_hours" | "days_week" | "time_window" | "school_hours" | "task" | "meal" | "pay" | "overtime";
   actual?: number;
   limit?: number;
+  /** Set when the rule only covers an 18-year-old who is still in high school (AL, NV). */
+  at18?: true;
 }
 /**
  * One hit per rule, severity, date and kind. The kind matters: one rule can hold several limits (MA 16-17: 9 hours a day, 6 days and
@@ -422,11 +424,20 @@ export const evaluateShifts = (input: EngineInput): EngineResult => evaluate({ .
  *  - Massachusetts and Connecticut under 16 in June: the state's 9 PM only starts July 1, but the shared "summer" starts June 1.
  */
 const JUNE_STILL_7PM = new Set(["MA.under16.time.summer", "CT.14-15.time.summer"]);
+/** School-night limits that also cover 18-year-olds still in high school (the rules' own notes). The app can't see who still is. */
+const STUDENTS_AT_18 = new Set(["AL.16-17.time.night", "AL.16-17.time.morning", "NV.16-17.time.latest_before_school_day", "NV.16-17.time.earliest_school_day"]);
+export const studentLimitsAt18 = (state: string): boolean => allRulesFor(state).some((r) => STUDENTS_AT_18.has(r.id));
 const STORES_LATEST: Record<string, string> = { "CT.16-17.time.school_night": "22:00", "CT.16-17.time.free_night": "23:00" };
 export function unsureLateHits(input: EngineInput): Hit[] {
   const ignore = new Set<string>();
   return allRulesFor(input.profile.state).flatMap((r) => {
     const c = r.check as Chk;
+    if (input.profile.age === 18 && STUDENTS_AT_18.has(r.id))
+      return evalShiftRules(input, [{ ...r, ages: [18] }], ignore).map((h): Hit => {
+        // A start that is too early is told by its start time, a late end by its end.
+        const start = c.earliest ? new Ctx(input, "US").shifts.find((s) => s.date === h.date && s.a < mins(c.earliest))?.a : undefined;
+        return { ...h, rule: r, severity: C, at18: true, ...(start === undefined ? {} : { actual: start, limit: mins(c.earliest) }) };
+      });
     const june = JUNE_STILL_7PM.has(r.id);
     const soft: string | undefined = june ? "19:00" : (c.most_jobs_latest ?? STORES_LATEST[r.id]);
     if (!soft) return [];
@@ -439,26 +450,44 @@ export function unsureLateHits(input: EngineInput): Hit[] {
 /** Limits the tables only show as reminders, because they hold for some jobs or some weeks. Numbers from the rules' own sentences. */
 const SOME_JOBS_DAY: Record<string, number> = { "NM.all.restaurant_hotel_10h": 10, "NH.under18.manual_labor": 10.25 };
 const NH_WEEK = "NH.16-17.hours.week.school_week";
+const NH_LABOR = "NH.under18.manual_labor";
+const NH_LABOR_WEEK = 54;
 const AR_MIDNIGHT = "AR.16.time.after_midnight";
+/**
+ * Night limits for the hours before a day off. The tables test the evening side by the day a shift starts and the 6 AM side on school days,
+ * so a shift that starts after midnight on a Saturday matches neither. `schoolWeek`: the limit only holds while school is in session.
+ */
+const NIGHT_BEFORE_DAY_OFF: Record<string, { schoolWeek: boolean }> = {
+  [AR_MIDNIGHT]: { schoolWeek: false }, "RI.16-17.time.no_school_next_day": { schoolWeek: false },
+  "NY.16-17.time.school": { schoolWeek: true }, "PA.16-17.school_in_session": { schoolWeek: true }, "KY.16-17.time.free_night": { schoolWeek: true },
+};
+const SIX_AM = 6 * 60;
 
 /**
  * jg1 addition (job 640): shifts over a limit that may not be this person's limit are "can't tell", never a silent "Looks OK".
  *  - NM restaurants and hotels 10 hours a day, NH hands-on labor 10 1/4 hours: the kind of job is unknown;
+ *  - the same NH rule stops at 54 hours in a week;
  *  - NH 16-17, 35 hours in a week with 5 school days: the school calendar is only a guess;
- *  - AR at 16, past midnight before a day off: not allowed in many places, and the workplace is unknown.
+ *  - AR at 16, past midnight before a day off: not allowed in many places, and the workplace is unknown;
+ *  - AR, KY, NY, PA, RI: a start between midnight and 6 AM on a day off (NIGHT_BEFORE_DAY_OFF).
  */
 export function unsureLimitHits(input: EngineInput): Hit[] {
   const ctx = new Ctx(input, "US");
   const days = ctx.dayMinutes();
   const out: Hit[] = [];
+  const total = [...days.values()].reduce((a, b) => a + b, 0) / 60;
   for (const r of allRulesFor(input.profile.state)) {
     if (!r.ages.includes(input.profile.age)) continue;
+    const night = NIGHT_BEFORE_DAY_OFF[r.id];
+    if (night && (!night.schoolWeek || ctx.schoolWeek())) {
+      for (const s of ctx.shifts) if (s.a < SIX_AM && !ctx.school(s.date)) out.push({ rule: r, severity: C, date: s.date, kind: "time_window", actual: s.a, limit: SIX_AM });
+    }
+    if (r.id === NH_LABOR && total > NH_LABOR_WEEK) out.push({ rule: r, severity: C, date: null, kind: "weekly_hours", actual: total, limit: NH_LABOR_WEEK });
     const day = SOME_JOBS_DAY[r.id];
     if (day) {
       for (const [date, m] of days) if (m > day * 60) out.push({ rule: r, severity: C, date, kind: "daily_hours", actual: m / 60, limit: day });
     } else if (r.id === NH_WEEK) {
       const c = r.check as Chk;
-      const total = [...days.values()].reduce((a, b) => a + b, 0) / 60;
       if (total > c.max_hours && ctx.weekDates.filter((d) => ctx.school(d)).length >= c.min_school_days)
         out.push({ rule: r, severity: C, date: null, kind: "weekly_hours", actual: total, limit: c.max_hours });
     } else if (r.id === AR_MIDNIGHT) {
@@ -468,12 +497,12 @@ export function unsureLimitHits(input: EngineInput): Hit[] {
   return out;
 }
 
-/** The rule that asks for hours off between shifts (LA, RI, DE), or null. `sameDay`: it also counts between two shifts on one day (RI). */
+/** The rule that asks for hours off between shifts (LA, RI, DE, MD), or null. `sameDay`: it also counts between two shifts on one day (RI). */
 export function restRuleFor(state: string, ages: number[]): { rule: Rule; hours: number; sameDay: boolean; school: boolean } | null {
   for (const r of allRulesFor(state)) {
     const c = r.check as Chk;
     const hours = c.hours_between_shifts ?? c.consecutive_hours_off;
-    // Delaware's hours off are free of work AND school; Rhode Island's count from any shift to the next one.
+    // Delaware's and Maryland's hours off are free of work AND school; Rhode Island's count from any shift to the next one.
     if (hours && ages.some((a) => r.ages.includes(a))) return { rule: r, hours, sameDay: r.jurisdiction === "RI", school: Boolean(c.consecutive_hours_off) };
   }
   return null;
@@ -527,7 +556,8 @@ export function minWageFor(state: string, age: number, date: string): { rule: Ru
   return best;
 }
 
-export interface WageMaybe { rule: Rule; cents: number; why: "age" | "region" | "dates" | "hours" }
+/** "hours": the youth rate may not hold for this many hours. "hours_seen": a week over the limit is right there on the stub or in the log. */
+export interface WageMaybe { rule: Rule; cents: number; why: "age" | "region" | "dates" | "hours" | "hours_seen" }
 /** Rhode Island at 14-15: the lower youth pay only holds up to 24 hours in a week. Over that, the full minimum counts. */
 export function youthRateHours(state: string, age: number, date: string): { maybe: WageMaybe; hours: number } | null {
   const r = allRulesFor(state).find((x) => x.ages.includes(age) && (x.check as Chk).max_hours_week_for_rate);
@@ -539,17 +569,20 @@ export function youthRateHours(state: string, age: number, date: string): { mayb
  * `after`: hours in a day. `underRate`: Nevada only owes it when pay is under 1.5 times the minimum.
  */
 const DAILY_GAP: Record<string, { after: number; underRate?: number }> = { AK: { after: 8 }, CO: { after: 12 }, NV: { after: 8, underRate: 1.5 } };
-const SEVENTH_GAP: Record<string, { over: number }> = { KY: { over: 40 }, CT: { over: 0 } };
-export interface OvertimeGap { state: string; name: string; url: string; read_on: string; daily: number | null; seventhOver: number | null }
-export function overtimeGapFor(state: string, rateCents: number, date: string): OvertimeGap | null {
+const SEVENTH_GAP: Record<string, { over: number; sameWeek: boolean }> = { KY: { over: 40, sameWeek: true }, CT: { over: 0, sameWeek: false } };
+/** Alaska leaves out workers under 18 at 30 hours a week or less. */
+const AK_YOUTH_HOURS = 30;
+export interface OvertimeGap { state: string; name: string; url: string; read_on: string; daily: number | null; seventhOver: number | null; sameWeek: boolean }
+export function overtimeGapFor(state: string, rateCents: number, date: string, ages: number[], weekHours: number): OvertimeGap | null {
   const daily = DAILY_GAP[state];
   const seventh = SEVENTH_GAP[state];
   if (!isStateCode(state) || (!daily && !seventh)) return null;
+  if (state === "AK" && ages.every((a) => a < 18) && weekHours <= AK_YOUTH_HOURS) return null;
   if (daily?.underRate && rateCents >= daily.underRate * (minWageFor(state, 18, date)?.cents ?? Infinity)) return null;
   const file = loadRuleFile(state);
   const gap = file.gaps.find((g) => /daily overtime|seventh day/.test(g.topic));
   if (!gap?.pointer_url) return null;
-  return { state, name: file.name, url: gap.pointer_url, read_on: file.read_on, daily: daily?.after ?? null, seventhOver: seventh?.over ?? null };
+  return { state, name: file.name, url: gap.pointer_url, read_on: file.read_on, daily: daily?.after ?? null, seventhOver: seventh?.over ?? null, sameWeek: seventh?.sameWeek ?? false };
 }
 /**
  * jg1 addition (job 100): a higher state minimum that may or may not count, so pay under it is "can't tell", never "OK".
