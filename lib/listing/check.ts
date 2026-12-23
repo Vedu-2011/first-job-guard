@@ -12,7 +12,7 @@ import type { ListingFacts, TimeRange } from "./read";
  * Code decides every verdict; nothing here calls AI or the network.
  */
 
-export type Topic = "task" | "adult" | "time" | "week" | "late" | "vague" | "profile";
+export type Topic = "task" | "adult" | "ruled_out" | "season" | "spanish" | "time" | "week" | "late" | "vague" | "profile";
 
 export interface ListingItem {
   rule_id: string;
@@ -201,6 +201,51 @@ function adultItem(tasks: Task[]): ListingItem {
   };
 }
 
+/** "Does not involve driving": the employer says so, and a teen should hear it from them too. */
+function ruledOutItem(tasks: Task[]): ListingItem {
+  const list = (lang: Lang) => tasks.map((k) => t(lang).tasks[k].toLowerCase()).join(", ");
+  return {
+    rule_id: "listing.ruled_out_tasks", verdict: "cant_tell", topic: "ruled_out",
+    text: {
+      en: `The listing seems to say this is not part of the job: ${list("en")}.`,
+      es: `El anuncio parece decir que esto no es parte del trabajo: ${list("es")}.`,
+    },
+    why: {
+      en: "Read that line yourself, then ask to be sure. The rules for your age may not allow it.",
+      es: "Lee esa línea y pregunta para estar seguro. Puede que las reglas para tu edad no lo permitan.",
+    },
+    cite: "", url: DOL_CHILD_LABOR, quote: null, tasks,
+  };
+}
+
+/** Weekly hours named only for the other part of the year. */
+function seasonItem(school: boolean): ListingItem {
+  return {
+    rule_id: "listing.other_season", verdict: "cant_tell", topic: "season",
+    text: school
+      ? { en: "The listing gives weekly hours for summer, but not for school weeks.", es: "El anuncio da las horas por semana del verano, pero no las de semanas con escuela." }
+      : { en: "The listing gives weekly hours for the school year, but not for summer.", es: "El anuncio da las horas por semana del año escolar, pero no las del verano." },
+    why: {
+      en: "The limits can change when school is in session. Ask how many hours you would work now.",
+      es: "Los límites pueden cambiar cuando hay clases. Pregunta cuántas horas trabajarías ahora.",
+    },
+    cite: "", url: DOL_CHILD_LABOR, quote: null,
+  };
+}
+
+const SPANISH: ListingItem = {
+  rule_id: "listing.spanish", verdict: "cant_tell", topic: "spanish",
+  text: {
+    en: "Some of this listing looks like Spanish. I only read job tasks in English, so I may have missed some.",
+    es: "Parte de este anuncio parece estar en español. Solo leo las tareas en inglés, así que puede que me falten algunas.",
+  },
+  why: {
+    en: "Read the tasks yourself. Then add them to a shift in the app to check them.",
+    es: "Lee las tareas. Luego agrégalas a un turno en la app para revisarlas.",
+  },
+  cite: "", url: "https://www.dol.gov/agencies/whd/child-labor", quote: null,
+};
+
 const DOL_CHILD_LABOR = "https://www.dol.gov/agencies/whd/child-labor";
 
 const VAGUE: ListingItem = {
@@ -280,11 +325,17 @@ export function checkListing(facts: ListingFacts, profile: Profile): ListingResu
   if (weekly !== null) items.push(...checkWeek(profile, weekly));
   const adult = facts.adult_tasks.filter((k) => k !== "other" && !tasks.includes(k));
   if (youth && adult.length) items.push(adultItem(adult));
+  const ruledOut = facts.ruled_out_tasks.filter((k) => k !== "other" && !tasks.includes(k) && !adult.includes(k));
+  // Only tasks a rule limits at this age are worth a question: "no cashier work" isn't.
+  const limited = youth ? ruledOut.filter((k) => checkTasks(profile, [k]).items.length > 0) : [];
+  if (limited.length) items.push(ruledOutItem(limited));
+  if (youth && facts.spanish) items.push(SPANISH);
+  if (youth && weekly === null && (facts.weekly_summer ?? facts.weekly_school) !== null) items.push(seasonItem(profile.school_in_session));
   const unclear = facts.unclear_times ?? [];
   if (youth && facts.late_words.length > 0) items.push(lateItem(profile, facts.late_words));
   if (youth && unclear.length > 0) items.push(unclearItem(unclear));
   const noHours = facts.ranges.length === 0 && weekly === null && facts.late_words.length === 0 && unclear.length === 0;
-  if (noHours && tasks.length === 0 && adult.length === 0) items.push(VAGUE);
+  if (noHours && tasks.length === 0 && adult.length === 0 && ruledOut.length === 0) items.push(VAGUE);
   else if (noHours && youth) items.push(NO_HOURS);
   const asks = facts.min_age !== null && facts.min_age > LOW_AGE[profile.age_band] ? facts.min_age : null;
   if (asks !== null) items.push(asksOlderItem(asks));

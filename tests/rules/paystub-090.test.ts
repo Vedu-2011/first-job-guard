@@ -65,6 +65,31 @@ describe("B6: a correct stub says it adds up", () => {
   });
 });
 
+describe("job 090 review: 'adds up' is never said over open pay questions", () => {
+  test.each([[1, 12, 240], [2, 30, 600], [3, 40, 800]])("CA, %i day(s), %i hours with no overtime: some day went over 8", (days, hours, gross) => {
+    const r = checkPaystub(P("18+", "CA"), stub({ rate: 20, hours, gross, period_end: `2027-01-${10 + days}` }), undefined);
+    expect(r.adds_up).toBe(false);
+    expect(r.verdict).toBe("cant_tell");
+    expect(line(r, "overtime")?.finding?.plain_words).toContain("more than 8 a day");
+  });
+  test("exactly 8 a day adds up, and so does the same stub in Texas", () => {
+    expect(checkPaystub(P("18+", "CA"), stub({ rate: 20, hours: 16, gross: 320, period_end: "2027-01-12" }), undefined).adds_up).toBe(true);
+    expect(checkPaystub(P("18+", "TX"), stub({ rate: 20, hours: 12, gross: 240, period_end: "2027-01-11" }), undefined).adds_up).toBe(true);
+  });
+  test("a long day in the shift log names the day rule, not 40 hours", () => {
+    const r = checkPaystub(P("18+", "CA"), stub({ rate: 20, hours: 12, gross: 240 }), [{ id: "a", date: "2027-01-12", start: "08:00", end: "20:00", break_min: 0, tasks: [] }]);
+    expect(line(r, "overtime")?.finding?.plain_words).toBe("4 hours over 8 in a day weren't paid as overtime.");
+    expect(r.owed).toBe(40);
+  });
+  test("gross far above the hours, or hours of 0, is can't tell", () => {
+    for (const s of [stub({ gross: 500 }), stub({ hours: 0, gross: 100 })]) {
+      const r = checkPaystub(P("18+", "CA"), s, undefined);
+      expect(r.adds_up).toBe(false);
+      expect(line(r, "gross")?.verdict).toBe("cant_tell");
+    }
+  });
+});
+
 describe("B4: too many hours for the pay period", () => {
   test("30 hours in one day is flagged as can't tell", () => {
     const r = checkPaystub(P("16-17", "TX"), stub({ hours: 30, gross: 540, period_end: "2027-01-11" }), undefined);

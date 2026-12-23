@@ -15,10 +15,14 @@ export interface TimeRange {
 }
 
 export interface ListingFacts {
-  /** Tasks the ad gives this job. Tasks it rules out ("does not involve driving", "under 18 may not…") are left out. */
+  /** Tasks the ad gives this job. Tasks it plainly rules out are in the next two lists instead. */
   tasks: Task[];
   /** Tasks the ad keeps for people 18 or older ("must be 18 to use the baler"): shown to a teen as "can't tell", never as a break. */
   adult_tasks: Task[];
+  /** Tasks the ad says are not part of the job ("does not involve driving"): shown to a teen as "can't tell", with a question. */
+  ruled_out_tasks: Task[];
+  /** The ad looks Spanish. Task words are read in English only, so duties may be missed: never a plain "Looks OK". */
+  spanish: boolean;
   ranges: TimeRange[];
   /** Highest weekly hours the listing mentions with no season ("20-25 hours a week" → 25). */
   weekly_hours: number | null;
@@ -172,20 +176,29 @@ const WEEKLY = /\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?\+?\s*(?:hours|hrs)(?
 const WEEKLY_UPTO = /\bup\s+to\s+(\d{1,2})\s*(?:hours|hrs)\b/gi;
 
 export interface WeeklyRead { any: number | null; summer: number | null; school: number | null }
-const SUMMER = /\b(summers?|school\s+(?:breaks?|vacations?)|(?:out|out\s+of)\s+school)\b/i;
-const SCHOOL_YEAR = /\b(school\s+(?:year|weeks?|months?|term|semester)|during\s+(?:the\s+)?school|(?:in|when)\s+school|school\s+is\s+in(?:\s+session)?)\b/i;
+const LEAD = String.raw`(?:(?:in|during|over|for)\s+)?(?:the\s+)?`;
+const SUMMER = `(?:${LEAD}(?:summers?(?:\\s+(?:months|time|break|vacation|hours))?|summertime|school\\s+(?:breaks?|vacations?))|when\\s+(?:school\\s+is\\s+(?:out|not\\s+in\\s+session)|not\\s+in\\s+school))`;
+const SCHOOL_YEAR = `(?:${LEAD}(?:school(?:\\s+(?:year|weeks?|months?|term|semester))?)|when\\s+(?:school\\s+is\\s+in(?:\\s+session)?|in\\s+school))`;
+/** After the season the thought must end, or go on to another number of hours. */
+const NEXT = String.raw`(?=\s*(?:$|[.;,)\n]|(?:and|but|\/)\s+(?:up\s+to\s+)?\d{1,2}(?:\s*(?:-|–|to)\s*\d{1,2})?\s*(?:hours|hrs)))`;
+/** Words that say the hours also run outside the season they were named with. */
+const ALL_YEAR = /\b(year[- ]round|includ\w*|continu\w*|fall|autumn|winter|spring|after\s+summer|rest\s+of\s+the\s+year|also|same)\b/i;
 
-/** The season a weekly number belongs to: words right after it, else right before it, inside the same clause. */
+/**
+ * The season a weekly number belongs to: only when the season is named right next to it and nothing else is ("40 hours a week in summer").
+ * Anything looser ("year-round including summer", "summer hire, 30 hours a week, continues in fall") counts for the whole year.
+ */
 function seasonOf(text: string, start: number, end: number): "summer" | "school" | "any" {
-  const after = text.slice(end, end + 45).split(/[,;.\n(]|\d|\s(?:and|but)\s/)[0] ?? "";
-  const before = text.slice(Math.max(0, start - 40), start).split(/[,;.\n)]|\d|\s(?:and|but)\s/).pop() ?? "";
-  for (const s of [after, before]) {
-    const su = SUMMER.test(s);
-    const sc = SCHOOL_YEAR.test(s);
-    if (su !== sc) return su ? "summer" : "school";
-    if (su && sc) return "any";
-  }
-  return "any";
+  const before = text.slice(Math.max(0, start - 60), start).split(/[.;\n](?=\s|$)/).pop() ?? "";
+  const after = text.slice(end, end + 80);
+  if (ALL_YEAR.test(`${before} ${after.split(/[.;\n](?=\s|$)/)[0]}`)) return "any";
+  const next = (s: string) => new RegExp(`^\\s*[,(]?\\s*${s}${NEXT}`, "i").test(after);
+  const prev = (s: string) => new RegExp(`(?:^|[,(/]|\\band|\\bbut)\\s*${s}\\s*[:,–-]?\\s*(?:up\\s+to\\s+)?$`, "i").test(before);
+  if (next(SUMMER)) return "summer";
+  if (next(SCHOOL_YEAR)) return "school";
+  // Something else follows the number ("30 hours a week and more in fall"): the season before it isn't the whole story.
+  if (!/^\s*(?:$|[.;,)\n/]|(?:and|but)\s)/.test(after)) return "any";
+  return prev(SUMMER) ? "summer" : prev(SCHOOL_YEAR) ? "school" : "any";
 }
 
 /** Highest weekly hours the ad mentions, kept apart when it names summer or the school year. */
@@ -217,7 +230,11 @@ const AGE = [
 
 export function readMinAge(text: string): number | null {
   const ages: number[] = [];
-  for (const re of AGE) for (const m of text.matchAll(re)) ages.push(Number(m[1]));
+  for (const re of AGE) for (const m of text.matchAll(re)) {
+    // "You don't have to be 18" and "no need to be 18" ask for nothing.
+    if (/(?:\bnot|n['’]t|\bno|\bnever)\s+$/i.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
+    ages.push(Number(m[1]));
+  }
   const ok = ages.filter((a) => a >= 12 && a <= 21);
   return ok.length ? Math.min(...ok) : null;
 }
@@ -236,6 +253,13 @@ export function readLateWords(text: string): string[] {
   return [...new Set([...text.matchAll(LATE)].map((m) => m[0].toLowerCase().replace(/^[-–]\s*/, "until ").replace(/\s+/g, " ").trim()))].slice(0, 5);
 }
 
+/** Spanish job words, and small lowercase Spanish words (four different ones, so "Los Angeles" or "se habla español" isn't enough). */
+const ES_JOB = /(?<![\p{L}])(montacargas|camioneta|rebanadora|manejar|conducir|techos?|techador\w*|demolici[oó]n|andamios?|escaleras?|limpiar|limpieza|cocinar|cocinero|cajer[oa]s?|mesero|ayudante|operador|trabajar|trabajo|empleo|puesto|horario|horas|semana|s[aá]bados?|domingos?|entregas|cargar|descargar|sierra|compactadora|parrilla|freidora)(?![\p{L}])/iu;
+const ES_SMALL = /(?<![\p{L}])(el|la|los|las|de|del|para|con|una?|que|por|y|en|se|su|tu|al|sin|eres|debes?|ser|más|años)(?![\p{L}])/gu;
+export function looksSpanish(text: string): boolean {
+  return ES_JOB.test(text) || new Set([...text.matchAll(ES_SMALL)].map((m) => m[1].toLowerCase())).size >= 4;
+}
+
 export function readListing(raw: string): ListingFacts {
   const text = cleanListing(raw);
   const { ranges, unclear, spans } = readRangesFull(text);
@@ -247,6 +271,8 @@ export function readListing(raw: string): ListingFacts {
   return {
     tasks: tasksFromWords(neg.text),
     adult_tasks: neg.adult_tasks,
+    ruled_out_tasks: neg.ruled_out_tasks,
+    spanish: looksSpanish(text),
     ranges,
     weekly_hours: week.any,
     weekly_summer: week.summer,

@@ -157,6 +157,9 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const otRule = [...otRuleHit.values()][0] ?? otRules[0];
   let otExpected = otGiven;
   let onlyDailyOpen = false;
+  // More hours than (daily limit × days in the period) means some day went over it, whatever the schedule was.
+  const dailyAfter = otRules.flatMap((r) => { const c = r.check as { type: string; after_hours?: number }; return c.type === "overtime_daily" && c.after_hours ? [c.after_hours] : []; });
+  const overDaily = dailyAfter.length ? hoursTotal - Math.min(...dailyAfter) * stubDays : 0;
   if (otRule) {
     const weeklyOver = (otRules.find((r) => (r.check as { type: string }).type === "overtime_weekly")?.check as { after_hours?: number } | undefined)?.after_hours ?? 40;
     const multiplier = 1.5;
@@ -173,11 +176,19 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         `Este talón cubre ${stubDays} días y ${fmtHours(hoursTotal)} horas.`, ev("overtime", otGiven, "per week"));
     } else if (expected > otGiven + 0.01 || lowRate) {
       otExpected = Math.max(expected, otGiven);
+      // More overtime than the week's total explains: it comes from long days.
+      const byDay = dailyAfter.length > 0 && expected > Math.max(0, hoursTotal - weeklyOver) + 0.01;
       const owed = (otExpected - Math.min(otGiven, otExpected)) * payRate * (multiplier - 1) + (lowRate ? otGiven * (1.5 * stub.rate - (otRateCents as number) / 100) : 0);
       f = fromRule(otRule, "may_break",
-        lowRate && expected <= otGiven + 0.01 ? `The overtime hours on the stub are paid at less than time and a half.` : `${fmtHours(expected - otGiven)} hours over ${weeklyOver} in a week weren't paid as overtime.`,
-        lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de una vez y media.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
+        lowRate && expected <= otGiven + 0.01 ? `The overtime hours on the stub are paid at less than time and a half.` : byDay ? `${fmtHours(expected - otGiven)} hours over ${Math.min(...dailyAfter)} in a day weren't paid as overtime.` : `${fmtHours(expected - otGiven)} hours over ${weeklyOver} in a week weren't paid as overtime.`,
+        lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de una vez y media.` : byDay ? `${fmtHours(expected - otGiven)} horas de más de ${Math.min(...dailyAfter)} en un día no se pagaron como extra.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
         ev("overtime", otGiven, round2(expected), owed));
+    } else if (overDaily > otGiven + 0.01 && !(inPeriod.length && !loggedUnknown)) {
+      const perDay = Math.min(...dailyAfter);
+      f = fromRule(otRule, "cant_tell",
+        `${fmtHours(hoursTotal)} hours in ${stubDays} ${stubDays === 1 ? "day" : "days"} is more than ${perDay} a day. This state pays overtime after ${perDay} hours in a day, so some overtime may be missing.`,
+        `${fmtHours(hoursTotal)} horas en ${stubDays} ${stubDays === 1 ? "día" : "días"} son más de ${perDay} al día. Este estado paga horas extra después de ${perDay} horas en un día, así que puede faltar pago extra.`,
+        ev("overtime", otGiven, round2(overDaily)));
     } else if (expected === 0 && otGiven === 0 && otRules.some((r) => (r.check as { type: string }).type === "overtime_daily") && !(inPeriod.length && !loggedUnknown)) {
       onlyDailyOpen = true;
       f = fromRule(otRule, "cant_tell", `This state also counts overtime by the day, and I can't check that without a full shift log.`,
@@ -197,6 +208,12 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         `El pago bruto es ${fmtMoney(stub.gross)}, pero tus horas y tarifa suman ${fmtMoney(shouldGross)}.`,
         "Gross pay = regular hours × rate + overtime hours × 1.5 × rate.", "Pago bruto = horas normales × tarifa + horas extra × 1.5 × tarifa.",
         ev("gross", stub.gross, shouldGross, shouldGross - stub.gross))
+      : cents(stub.gross) > cents(shouldGross) + PENNY
+      ? mathFinding("paystub.gross", "cant_tell", `Gross pay is ${fmtMoney(stub.gross)}, more than the ${fmtMoney(shouldGross)} your hours and rate add up to.`,
+        `El pago bruto es ${fmtMoney(stub.gross)}, más que los ${fmtMoney(shouldGross)} que suman tus horas y tarifa.`,
+        "It may include tips, a bonus or hours the stub doesn't show. Ask what the extra pay is for.",
+        "Puede incluir propinas, un bono u horas que el talón no muestra. Pregunta de qué es el pago extra.",
+        ev("gross", stub.gross, shouldGross))
       : mathFinding("paystub.gross", "ok", `Gross pay ${fmtMoney(stub.gross)} adds up.`, `El pago bruto de ${fmtMoney(stub.gross)} cuadra.`,
         "Gross pay = regular hours × rate + overtime hours × 1.5 × rate.", "Pago bruto = horas normales × tarifa + horas extra × 1.5 × tarifa.",
         ev("gross", stub.gross, shouldGross));

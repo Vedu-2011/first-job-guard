@@ -65,6 +65,13 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
     return en ? `The listing says some work is for people 18 or older (${what}). Can I do this job without that?`
       : `El anuncio dice que algunas tareas son para mayores de 18 (${what}). ¿Puedo hacer este trabajo sin eso?`;
   }
+  if (i.topic === "ruled_out") {
+    const what = taskWords(i, lang);
+    return en ? `The listing seems to say the job doesn't include ${what}. Is that right?`
+      : `El anuncio parece decir que el trabajo no incluye ${what}. ¿Es así?`;
+  }
+  if (i.topic === "season") return en ? "How many hours a week would I work at this time of year?" : "¿Cuántas horas por semana trabajaría en esta época del año?";
+  if (i.topic === "spanish") return en ? "What tasks would I do?" : "¿Qué tareas haría?";
   if (i.topic === "late") return en ? "What time do the late or closing shifts end?" : "¿A qué hora terminan los turnos de noche o de cierre?";
   if (i.topic === "vague") return en ? "What tasks would I do, and what days and hours would I work?" : "¿Qué tareas haría y qué días y horas trabajaría?";
   return null;
