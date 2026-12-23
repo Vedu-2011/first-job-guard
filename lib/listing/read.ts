@@ -51,12 +51,33 @@ const NOT_TASKS: RegExp[] = [
   /\b(reliable|own)\s+transportation\b/gi,
   /\bregister(ed)?\s+(online|now|for|to|today|here)\b/gi,
   /\b(clean|cleanly)\s+(background|record|driving\s+record|criminal)\b/gi,
+  // An upload button on the apply form ("Attach, Dropbox, Google Drive").
+  /\bgoogle drives?\b/gi,
+  /\bwhat (?:really |truly )?drives (?:you|us|me)\b/gi,
+  /\bdriv(?:e|es|ing) (?:(?:store|company|team|sales|overall|long-term) )?profitab(?:ility|le)\b/gi,
+  // Food on the menu ("soups, salads and baked goods"). "Prepare / make baked goods" is baking work, so it stays in.
+  /(?<!\b(?:mak(?:e|es|ing)|prepar(?:e|es|ing|ation)|prep(?:s|ping)?|produc(?:e|es|ing|tion)|creat(?:e|es|ing)|cook(?:s|ing)?|finish(?:es|ing)?|assembl(?:e|es|ing|y))\b[^.;\n]{0,60})\bbaked goods\b(?! (?:production|prep|preparation|maker|assembly|are (?:made|prepared|baked)))/gi,
 ];
+
+const PLAN_HAZARD = String.raw`(?:cranes?|hoists?|demolition|excavation|trench(?:es|ing)?|scaffold(?:s|ing)?)`;
+/** The only words allowed between "review" and "plans", so a doing word ("review the plan and operate the crane") keeps the task in. */
+const PLAN_WORD = String.raw`(?:${PLAN_HAZARD}|the|all|any|our|and|or|for|of|construction|building|site|engineering|structural|mechanical|electrical|shop|safety|contractor|submitted|proposed|alteration|repair)`;
+const PLAN_DOC = String.raw`(?:plans?|drawings?|submittals?|permits?|specifications?|calculations?)`;
+/** Desk work about dangerous equipment: an engineer who reviews crane or demolition plans doesn't run the crane. */
+const DESK_WORK: RegExp[] = [
+  new RegExp(String.raw`\breview(?:s|ing)?(?:[ ,/&]+${PLAN_WORD})*[ ,/&]+${PLAN_DOC}\b(?:[ ,/&]+${PLAN_WORD}\b)*`, "gi"),
+  /\bdesign (?:calculations|drawings|specifications|estimates)\b[^.;\n]{0,200}\b(?:cranes?|hoists?)\b/gi,
+  /\binspection of\b[^.;\n]{0,100}\bdemolition\b[^.;\n]{0,40}\bto comply with\b/gi,
+];
+const DOING = /\b(?:operat(?:e|es|ing)|run(?:s|ning)?|us(?:e|es|ing)|perform\w*|help\w*|work(?:s|ing)? (?:on|with|near)|load\w*|rig(?:s|ging)?|climb\w*|demolish\w*)\b/i;
+/** Blanks only the equipment words inside a desk-work phrase; the same words anywhere else in the ad still count. */
+const blankDeskWork = (m: string) => (DOING.test(m) ? m : m.replace(new RegExp(String.raw`\b${PLAN_HAZARD}\b`, "gi"), " "));
 
 /** Keeps line breaks (they tell which day a shift time belongs to) and squeezes other spaces. */
 export function cleanListing(raw: string): string {
   let s = raw.slice(0, MAX_LISTING_CHARS).replace(/\r/g, "").replace(/[^\S\n]+/g, " ").replace(/\n\s*/g, "\n");
   for (const re of NOT_TASKS) s = s.replace(re, " ");
+  for (const re of DESK_WORK) s = s.replace(re, blankDeskWork);
   return s;
 }
 
