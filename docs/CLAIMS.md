@@ -12,29 +12,38 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | Line | Number | Source | Status |
 |---|---|---|---|
 | 11 | Cosmo Hacks **2026** | https://cosmohacks.com/rules.html section 2 (Dec 19, 2026 to Jan 18, 2027) | OK |
+| 20 | Wrongly flagged **12 of 27** unclear ads | `docs/proof/PHOTO-AND-LISTINGS.md:11` | OK |
 | 23 | Extension install takes "about **a minute**" | no source | Estimate, not timed |
 | 40 | **368** rules, federal + **20** states listed by code | `tests/meta/doc-counts.test.ts:23` counts the data; states: `lib/rules/data/rules.ts:27` | OK |
 | 42 | **368** on the method page, **374** entries | `tests/meta/doc-counts.test.ts:23`, `tests/meta/doc-counts.test.ts:21` | OK |
 | 42 | **371** in `lib/rules/data`, **3** in `lib/rules/extra` | `tests/meta/doc-counts.test.ts:20`; the 3: `lib/rules/extra/rules.federal.extra.json:39` | OK |
 | 42 | **6** only repeat another rule | `tests/meta/doc-counts.test.ts:22` | OK |
-| 43 | `npm run sync:rules` copies in **371** | `tests/meta/doc-counts.test.ts:20` | OK |
-| 45 | Maya is **15** (made up) | `lib/sample/maya.ts:3` | OK |
-| 50 | **62** real cases | `docs/proof/RESULTS-V2.md:5` | OK |
-| 50 | **60** from the U.S. Department of Labor, **2** from Minnesota | `_data/cosmo/data/proof/v2/PROOF-V2.md:14` | OK |
-| 51 | **56** cases with an age | `docs/proof/RESULTS-V2.md:31` | OK |
-| 51 | **131** labelled violations; "each system was scored **once**"; **95%** ranges | `docs/proof/RESULTS-V2.md:37`; `docs/proof/RESULTS-V2.md:1`; `docs/proof/RESULTS-V2.md:35` | OK |
-| 55 | Plain AI: **129** = **98.5%** (94.6–99.6); **129 of 157** = **82.2%** (75.4–87.4) | `docs/proof/RESULTS-V2.md:37` | OK |
-| 56 | Rule checker: **72** = **55.0%** (46.4–63.2); **72 of 74** = **97.3%** (90.7–99.3) | `docs/proof/RESULTS-V2.md:38` | OK |
-| 57 | Hybrid: **58** = **44.3%** (36.1–52.8); **58 of 72** = **80.6%** (70.0–88.0) | `docs/proof/RESULTS-V2.md:39` | OK |
-| 59 | "Missed **almost half**" (59 of 131 = 45.0%) | `docs/proof/RESULTS-V2.md:38` | OK |
-| 61 | First test: **26** cases; app precision **93.2%**, plain AI **92.6%** | `docs/proof/RESULTS.md:26`, `docs/proof/RESULTS.md:27` | OK |
-| 62 | First test, found: plain AI **96.2%**, app **70.5%** | `docs/proof/RESULTS.md:27`, `docs/proof/RESULTS.md:26` | OK |
-| 66 | "Got **three** more mapping fixes" | `docs/proof/ANALYSIS-V2-AFTER.md:72` | OK |
-| 67 | After the fixes: **128 of 131** = **97.7%** (93.5–99.2); precision **88.9%** (82.7–93.0) | `docs/proof/ANALYSIS-V2-AFTER.md:18` | OK, must stay labelled "not a fair test" |
-| 76 | Port **3070** (2 mentions) | `docs/SETUP.md:11` | OK |
-| 90 | **141** saved fixtures | `tests/meta/doc-counts.test.ts:24` counts `tests/fixtures/rules/fx*.json` | OK |
-| 90 | Checks at **375** and **1440** px | `playwright.config.ts:12`, `playwright.config.ts:13` | OK |
-| 94 | Model **claude-opus-5-5** | `lib/ai/read.ts:13` | OK |
+| 43–44 | `npm run sync:rules` copies in **371** | `tests/meta/doc-counts.test.ts:20` | OK |
+| 46 | Maya is **15** (made up) | `lib/sample/maya.ts:3` | OK |
+| 51 | **62** real cases | `docs/proof/RESULTS-V2.md:5` | OK |
+| 51 | **60** from the U.S. Department of Labor, **2** from Minnesota | `_data/cosmo/data/proof/v2/PROOF-V2.md:14` | OK |
+| 52 | **56** cases with an age | `docs/proof/RESULTS-V2.md:31` | OK |
+| 52 | **131** labelled violations; "each system was scored **once**"; **95%** ranges | `docs/proof/RESULTS-V2.md:37`; `docs/proof/RESULTS-V2.md:1`; `docs/proof/RESULTS-V2.md:35` | OK |
+| 56 | Plain AI: **129** = **98.5%** (94.6–99.6); **129 of 157** = **82.2%** (75.4–87.4) | `docs/proof/RESULTS-V2.md:37` | OK |
+| 57 | Rule checker: **72** = **55.0%** (46.4–63.2); **72 of 74** = **97.3%** (90.7–99.3) | `docs/proof/RESULTS-V2.md:38` | OK |
+| 58 | Hybrid: **58** = **44.3%** (36.1–52.8); **58 of 72** = **80.6%** (70.0–88.0) | `docs/proof/RESULTS-V2.md:39` | OK |
+| 60 | "Missed **almost half**" (59 of 131 = 45.0%) | `docs/proof/RESULTS-V2.md:38` | OK |
+| 62 | First test: **26** cases; app precision **93.2%**, plain AI **92.6%** | `docs/proof/RESULTS.md:26`, `docs/proof/RESULTS.md:27` | OK |
+| 63 | First test, found: plain AI **96.2%**, app **70.5%** | `docs/proof/RESULTS.md:27`, `docs/proof/RESULTS.md:26` | OK |
+| 66 | Without the biggest release: rule checker **53.3%**, plain AI **98.4%** | `docs/proof/LEAVE-ONE-OUT.md:12`, `docs/proof/LEAVE-ONE-OUT.md:11`; made by `scripts/proof/leave-one-out.mjs` | OK |
+| 67 | Without Florida: **55.0%** and **98.2%** | `docs/proof/LEAVE-ONE-OUT.md:12`, `docs/proof/LEAVE-ONE-OUT.md:11` | OK |
+| 69 | "Got **three** more mapping fixes" | `docs/proof/ANALYSIS-V2-AFTER.md:72` | OK |
+| 70 | After the fixes: **128 of 131** = **97.7%** (93.5–99.2); precision **88.9%** (82.7–93.0) | `docs/proof/ANALYSIS-V2-AFTER.md:18` | OK, must stay labelled "not a fair test" |
+| 79 | Photos: **20** made-up pictures; **200 of 209** = **95.7%** (92.0–97.7); **0** wrong; **9** can't tell | `docs/proof/PHOTO-AND-LISTINGS.md:8` | OK, must say "drawn by code" and that the reader changed after the test |
+| 80 | Duties: **22 of 24** (91.7%, 74.2–97.7); **2** wrong | `docs/proof/PHOTO-AND-LISTINGS.md:9` | OK |
+| 80 | All **9** "can't tell" were dates with no year | `docs/proof/PHOTO-AND-LISTINGS.md:40` | OK |
+| 82 | Listings: **50** real ads; **7 of 22** flags real = **31.8%** (16.4–52.7) | `docs/proof/PHOTO-AND-LISTINGS.md:73` | OK, from before the fixes; no new score yet |
+| 83 | Caught **7 of 14** = **50.0%** (26.8–73.2); never said "Looks OK" | `docs/proof/PHOTO-AND-LISTINGS.md:72`, `docs/proof/PHOTO-AND-LISTINGS.md:75` | OK, from before the fixes |
+| 92 | Port **3070** (2 mentions) | `docs/SETUP.md:11` | OK |
+| 106 | **141** saved fixtures | `tests/meta/doc-counts.test.ts:24` counts `tests/fixtures/rules/fx*.json` | OK |
+| 106 | Checks at **375** and **1440** px | `playwright.config.ts:12`, `playwright.config.ts:13` | OK |
+| 107 | **774** unit, **119** browser, **8** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Run Dec 23 (job 630), all passing; 1 browser test skips itself at 375 px (desktop only) |
+| 110 | Model **claude-opus-5-5** | `lib/ai/read.ts:13` | OK |
 
 ## DEVPOST-v2.md (below its paste line)
 
@@ -56,7 +65,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 59 | Made-up deli job open to **16**-year-olds: slicer and baler flagged | `tests/extension/extension.spec.ts:92`, `tests/listing/listing.test.ts:58` | OK |
 | 66 | Alameda: **126** minors in **60** cases | `public/data/numbers.json:21`, `public/data/numbers.json:20`; shown from `public/data/near-me/by-state/CA.json:1` | OK. Cases since the file began, not one year |
 | 71 | **371** rules = **66** federal + **305** from **20** states; **3** more = **374**; page lists **368**; **6** repeats | `tests/meta/doc-counts.test.ts:20`, `tests/meta/doc-counts.test.ts:21`, `tests/meta/doc-counts.test.ts:23`, `tests/meta/doc-counts.test.ts:22`; states: `lib/rules/data/rules.ts:27` | OK |
-| 76 | **622** unit, **102** browser, **5** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Latest run, Dec 23 (job 610): 632, 115 and 5, all passing |
+| 76 | **622** unit, **102** browser, **5** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Out of date in the Devpost draft. Latest run, Dec 23 (job 630): 774, 119 and 8, all passing |
 | 83 | **62** cases, **60** + **2**, scored **once**, **56** with an age | `docs/proof/RESULTS-V2.md:5`, `_data/cosmo/data/proof/v2/PROOF-V2.md:14`, `docs/proof/RESULTS-V2.md:31` | OK |
 | 83 | **56** cases, **131** violations | `docs/proof/RESULTS-V2.md:31`, `docs/proof/RESULTS-V2.md:37` | OK |
 | 87 | **72 of 131** = **55.0%** (46.4–63.2); **72 of 74** = **97.3%** (90.7–99.3) | `docs/proof/RESULTS-V2.md:38` | OK |

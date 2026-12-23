@@ -17,7 +17,7 @@ Built for Cosmo Hacks 2026 (Middle/High School division, theme: Tech for Student
 - **Story:** describe what happened in your own words. AI pulls out the facts, you confirm them, and code checks each one.
 - **Near me:** U.S. Department of Labor child-labor cases by state and county.
 - **Chrome extension:** open a job listing, click the icon, and see "Looks OK / May break a rule / Can't tell" for your age and state.
-  If the listing leaves hours, days or tasks unclear, it says "Can't tell", never "Looks OK".
+  If the listing leaves hours, days or tasks unclear, it should say "Can't tell", never "Looks OK". In its first test it wrongly flagged 12 of 27 unclear ads.
 - **Spanish:** every page and the extension, in English and Spanish.
 
 ## Install the Chrome extension (about a minute)
@@ -39,8 +39,9 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
 - **368 rules** (federal + CA, TX, FL, NY, PA, IL, OH, GA, NC, MI, NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI). Each one has an official source link, a short quote and the date it was read.
   Some are reminders, like work permits and complaint offices, that the app can list but can't test.
-  The method page lists the same 368. The data files hold 374 entries (371 in `lib/rules/data`, 3 in `lib/rules/extra`), but 6 only repeat
-  a rule from a second official page, so the app skips them. `npm run sync:rules` copies in the 371 from the rules lane's files.
+  The method page lists the same 368. **Why you may see other numbers in the code:** the data files hold 374 entries (371 in `lib/rules/data`,
+  3 in `lib/rules/extra`), but 6 only repeat a rule from a second official page, so the app counts those once. `npm run sync:rules`
+  copies in the 371 from the rules lane's files.
 - **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
 - **Honest results:** plain AI found more violations than my app. See the next section.
@@ -62,12 +63,27 @@ scored once. The table uses the 56 cases that gave an age; they hold 131 labelle
   there too: 96.2% against 70.5% (`docs/proof/RESULTS.md`).
 - Every real case is a violation, so this test can't show how often the app would wrongly flag a legal job. An AI labelled the cases, and no person
   has checked the labels yet. Facts from one case are related, so the true ranges are wider.
+- **In the fair test, no single release or state makes the result.** Without the release that has the most violations, the rule checker finds 53.3% and plain AI 98.4%.
+  Without the state that has the most (Florida), they find 55.0% and 98.2% (`docs/proof/LEAVE-ONE-OUT.md`).
 - **Cases already seen, not a fair test:** after the fair test, Claude Code read the misses and changed the app and the test's fact mapping to
   fix them. The rule checker ran on the same cases again, got three more mapping fixes for its false alarms, and ran once more. It found
   128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then, and it needs new cases
   for a new fair score.
 
 Full numbers: `docs/proof/RESULTS-V2.md` (fair test) · `docs/proof/ANALYSIS-V2-AFTER.md` (after the fixes).
+
+### Two smaller tests: photos and job listings
+
+Each was run once, on Dec 23, 2026. The ranges are 95% ranges.
+
+- **Photo reader:** on 20 made-up pictures it read 200 of 209 printed values right = 95.7% (92.0–97.7%), 0 wrong, and said "can't tell" on 9.
+  It also read 22 of 24 job duties right (91.7%, 74.2–97.7%) and got 2 wrong. All 9 "can't tell" answers were dates with no year. I changed how the reader
+  handles those after this test, and I have not scored the new version. The pictures were drawn by code. Real camera photos are not scored yet.
+- **Job listings (the Chrome extension):** it did badly. On 50 real job ads, 7 of its 22 "may break a rule" flags were real = 31.8% (16.4–52.7%), and it caught
+  7 of the 14 ads that may break a rule = 50.0% (26.8–73.2%). It never said "Looks OK". Most false alarms came from reading a "Google Drive" button as a driving job.
+  I fixed the false alarms I found, but I haven't tested the fixes on new ads, so there is no new score.
+
+What went wrong, and what these tests don't show: `docs/proof/PHOTO-AND-LISTINGS.md`.
 
 ## How to run it
 
@@ -88,6 +104,7 @@ npm run e2e:ext                 # loads the real extension in Playwright's Chrom
 ```
 
 The tests include 141 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
+Last full run, Dec 23, 2026: 774 unit tests, 119 browser tests and 8 extension tests, all passing.
 
 ## AI use (how AI was used)
 

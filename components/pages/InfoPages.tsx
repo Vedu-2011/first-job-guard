@@ -14,7 +14,7 @@ const DOL_CHART = "https://www.dol.gov/agencies/whd/data/charts/child-labor";
 export function MethodPage({ lang }: { lang: Lang }) {
   const d = t(lang);
   const m = d.method;
-  const { rules } = getRules();
+  const { rules, repeats } = getRules();
   return (
     <PageBody lang={lang} path="/method" wide>
       <div className="stack-20">
@@ -27,6 +27,7 @@ export function MethodPage({ lang }: { lang: Lang }) {
         <section className="stack-12" aria-labelledby="rules">
           <h2 id="rules" className="h2">{m.rulesTitle}</h2>
           <p>{m.rulesCount(rules.length)}</p>
+          <p className="small muted">{m.rulesWhy(rules.length + repeats, repeats, rules.length)}</p>
           <div className="tbl-wrap">
             <table className="tbl tbl-rules">
               <thead><tr><th scope="col">{m.rule}</th><th scope="col">{m.ages}</th><th scope="col">{m.where}</th><th scope="col">{m.source}</th><th scope="col">{m.read}</th></tr></thead>

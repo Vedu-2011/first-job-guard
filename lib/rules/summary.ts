@@ -15,14 +15,14 @@ export interface RuleSummary {
   read_on: string;
 }
 
-/** Every rule the checker uses, except the ones that only repeat another rule. */
-export function getRules(): { rules: RuleSummary[]; isSample: false } {
+/** Every rule the checker uses, except the ones that only repeat another rule. `repeats` counts those. */
+export function getRules(): { rules: RuleSummary[]; repeats: number; isSample: false } {
   const juris: Jurisdiction[] = ["US", ...STATE_CODES];
-  const rules = juris.flatMap((j) => (j === "US" ? federalRules() : loadRuleFile(j).rules))
-    .filter((r) => !r.duplicate_of)
+  const entries = juris.flatMap((j) => (j === "US" ? federalRules() : loadRuleFile(j).rules));
+  const rules = entries.filter((r) => !r.duplicate_of)
     .map((r) => ({
       id: r.id, jurisdiction: r.jurisdiction, plain: ruleWords(r, "en"), plain_es: ruleWords(r, "es"), quote: r.quote,
       ages: r.ages, source_url: r.url, cite: citeFor(r), read_on: r.read_on,
     }));
-  return { rules, isSample: false };
+  return { rules, repeats: entries.length - rules.length, isSample: false };
 }

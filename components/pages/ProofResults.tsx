@@ -1,8 +1,10 @@
 import proof from "@/lib/proofResults.json";
+import pl from "@/lib/photoListingResults.json";
 import v2 from "@/lib/proofResultsV2.json";
 import { t, type Lang } from "@/lib/i18n";
 import { REPO_URL } from "../Shell";
-import { pct, type Side } from "./proofFormat";
+import { PhotoListingResults } from "./PhotoListingResults";
+import { pct, withRange, type Side } from "./proofFormat";
 import { ProofResultsV2 } from "./ProofResultsV2";
 
 function Row({ name, s, lang }: { name: string; s: Side; lang: Lang }) {
@@ -51,7 +53,7 @@ export function ProofResults({ lang }: { lang: Lang }) {
     ? [
         "Every real case is a violation, so the real cases cannot show false alarms. Only the made-up weeks can, and an AI made them from the official text.",
         `Only 9 real California cases. One does not give an age, so I scored ${ca.cases}.`,
-        "I tested typed facts, not photos. The photo reader is not tested here.",
+        `This test used typed facts, not photos. I tested the photo reader on its own, on ${pl.photo.pictures} made-up pictures: ${withRange(pl.photo.right, lang)} of the printed values were right. See the photo test below.`,
         "The plain AI model may have seen these public releases when it was trained.",
         "One AI labelled each case. A person has not checked the labels yet.",
         "I did not run the plain AI model more than once, so I do not know how much it changes from run to run.",
@@ -60,7 +62,7 @@ export function ProofResults({ lang }: { lang: Lang }) {
     : [
         "Todos los casos reales son infracciones, así que no sirven para medir falsas alarmas. Solo las semanas inventadas, y las hizo una IA con el texto oficial.",
         `Solo 9 casos reales de California. Uno no da la edad, así que califiqué ${ca.cases}.`,
-        "Probé hechos escritos, no fotos. El lector de fotos no se probó aquí.",
+        `Esta prueba usó hechos escritos, no fotos. Probé el lector de fotos aparte, con ${pl.photo.pictures} imágenes inventadas: ${withRange(pl.photo.right, lang)} de los valores impresos salieron bien. Mira la prueba de fotos más abajo.`,
         "El modelo de IA sin reglas pudo haber visto estos comunicados públicos al entrenarse.",
         "Una IA etiquetó cada caso. Todavía ninguna persona revisó las etiquetas.",
         "No corrí el modelo de IA más de una vez, así que no sé cuánto cambia entre corridas.",
@@ -124,6 +126,7 @@ export function ProofResults({ lang }: { lang: Lang }) {
           <a className="link" href={`${REPO_URL}/blob/next/docs/proof/RESULTS.md`}>docs/proof/RESULTS.md</a>.
         </p>
       </section>
+      <PhotoListingResults lang={lang} />
     </section>
   );
 }

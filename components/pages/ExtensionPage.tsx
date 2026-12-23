@@ -2,6 +2,7 @@ import type { Lang } from "@/lib/i18n";
 import { t } from "@/lib/i18n";
 import { PageBody } from "./simple";
 import { EXT_COPY } from "./extensionCopy";
+import { ListingResult } from "./PhotoListingResults";
 
 export const EXT_ZIP = "/extension/first-job-guard-extension.zip";
 
@@ -51,6 +52,11 @@ export function ExtensionPage({ lang }: { lang: Lang }) {
         <section className="stack-12" aria-labelledby="how">
           <h2 id="how" className="h2">{c.howTitle}</h2>
           <ul className="stack" style={{ paddingLeft: 20, maxWidth: "65ch" }}>{c.how.map((x) => <li key={x}>{x}</li>)}</ul>
+        </section>
+
+        <section className="stack read" aria-labelledby="tested">
+          <h2 id="tested" className="h2">{c.testedTitle}</h2>
+          <ListingResult lang={lang} />
         </section>
 
         <section className="tint stack" aria-labelledby="privacy">
