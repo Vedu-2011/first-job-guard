@@ -3,6 +3,8 @@
  * test-data/listing-test/README.md, which were written before the labels and before this run.
  * Usage: node scripts/listing-test/run.mjs <folder with L01.txt ... L50.txt>   (runs the checker, saves results.json, never overwrites it)
  *        node scripts/listing-test/run.mjs --score                              (scores the saved results again)
+ *        node scripts/listing-test/run.mjs --what-if <folder>   (AFTER the run, not the score: same checker, with the apply form's
+ *                                                                "Google Drive" button words taken out; saved in what-if.json)
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -36,14 +38,14 @@ export function scoreOne(label, verdict, reasons) {
   return "right";
 }
 
-async function runChecker(dir) {
+async function runChecker(dir, edit = (s) => s) {
   const jiti = createJiti(import.meta.url, { alias: { "@": root }, interopDefault: true });
   const { readListing } = await jiti.import(path.join(root, "lib/listing/read.ts"));
   const { checkListing } = await jiti.import(path.join(root, "lib/listing/check.ts"));
   return read("sample.json").listings.map((l) => {
     const text = readFileSync(path.join(dir, `${l.id}.txt`), "utf8");
     if (createHash("sha256").update(text).digest("hex") !== l.sha256) throw new Error(`${l.id}: the saved text is not the one in sample.json`);
-    const facts = readListing(text);
+    const facts = readListing(edit(text));
     const res = checkListing(facts, { age_band: l.age_band, state: l.state, school_in_session: l.school_in_session });
     return {
       id: l.id, verdict: res.verdict, reasons: checkerReasons(res.items),
@@ -76,6 +78,12 @@ function report(results) {
 
 if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
   const arg = process.argv[2];
+  if (arg === "--what-if") {
+    const results = await runChecker(process.argv[3], (s) => s.replace(/Google Drive/g, " "));
+    writeFileSync(path.join(DIR, "what-if.json"), JSON.stringify({ note: "Made after the real run. Not the score.", results }, null, 1) + "\n");
+    report(results);
+    process.exit(0);
+  }
   if (arg && arg !== "--score") {
     if (existsSync(OUT)) throw new Error("results.json is already there. One run, no reruns: use --score.");
     writeFileSync(OUT, JSON.stringify({ run: "2026-12-23", checker_commit: process.env.CHECKER_COMMIT ?? null, results: await runChecker(arg) }, null, 1) + "\n");

@@ -1,6 +1,6 @@
 /**
  * G9.4 step 1: draw 50 real job listings with a fixed seed and save the text the extension would read.
- * In:  <data>/api/*.json = public job feeds (Greenhouse Job Board API, Lever Postings API, NYC Open Data kpav-sd4t).
+ * In:  <data>/boards.json = the job boards read (order matters for the draw); <data>/api/*.json = public job feeds (Greenhouse Job Board API, Lever Postings API, NYC Open Data kpav-sd4t).
  * Out: <data>/texts/Lnn.txt (phones, emails and links masked; stays OUT of git) and test-data/listing-test/sample.json (no employer names).
  * The draw looks only at source, job title and place, never at the duties or the checker's answer.
  * Usage: node scripts/listing-test/collect.mjs <data dir>
