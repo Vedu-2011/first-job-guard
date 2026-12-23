@@ -80,10 +80,9 @@ export function punchScene(sec: HTMLElement): () => void {
 
   const tl = gsap.timeline({
     defaults: { ease: "none" },
-    scrollTrigger: {
-      trigger: sec, start: "top top", end: `+=${PIN_SCREENS * 100}%`, pin: true, scrub: 0.6,
-      onUpdate: () => { const t = tl.time(); setActive(t < T.result - 0.15 ? 0 : t < T.message + 0.2 ? 1 : 2); },
-    },
+    // on the timeline, not the ScrollTrigger: the timeline runs a little behind the scroll, so after a jump only it ends on the right step
+    onUpdate: () => { const t = tl.time(); setActive(t < T.result - 0.15 ? 0 : t < T.message + 0.2 ? 1 : 2); },
+    scrollTrigger: { trigger: sec, start: "top top", end: `+=${PIN_SCREENS * 100}%`, pin: true, scrub: 0.6 },
   });
   // the card goes in, the clock turns to face the result, the hands run to the end of the shift
   tl.to(clockState, { punch: 1, duration: 0.7, ease: "power2.in" }, T.punch)

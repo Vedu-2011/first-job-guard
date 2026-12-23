@@ -330,6 +330,22 @@ test("the wheel scrolls a long text box, not the page behind it, and the next pa
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test("home, wide screen: after a jump the step text matches the card, and the 3D clock is not cut off", async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 1024, "the pinned scene is for wide screens");
+  await page.goto("/");
+  await expect(page.locator(".clock-stage")).toHaveClass(/is-live/, { timeout: 15000 });
+  await page.evaluate(() => {
+    const scene = document.querySelector<HTMLElement>("[data-punch]")!, spacer = scene.parentElement!;
+    window.scrollTo(0, spacer.getBoundingClientRect().top + window.scrollY + (spacer.offsetHeight - scene.offsetHeight) * 0.55);
+  });
+  await expect(page.locator('[data-step="1"]')).toHaveClass(/is-on/);
+  // small wheel steps make the 3D library measure the clock again while it is enlarged
+  for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 30); await page.waitForTimeout(150); }
+  await page.waitForTimeout(500);
+  const [box, canvas] = await page.evaluate(() => [".clock-fly", ".clock-fly canvas"].map((q) => document.querySelector(q)!.getBoundingClientRect().width));
+  expect(Math.abs(canvas - box)).toBeLessThan(2);
+});
+
 test("home with reduced motion: everything is shown at once, nothing is pinned, clips stay still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

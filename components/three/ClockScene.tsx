@@ -225,7 +225,10 @@ export default function ClockScene({ onReady }: { onReady: () => void }) {
     <div ref={wrap} className="clock-canvas">
       <Canvas
         frameloop={visible ? "always" : "never"}
-        dpr={[1, 2]}
+        // the scroll scene enlarges the clock up to 1.5x with a CSS scale: draw it sharp enough for that, and measure its
+        // unscaled size (offsetSize), or the canvas grows a second time and its right side is cut off
+        dpr={Math.min(3, window.devicePixelRatio * 1.5)}
+        resize={{ offsetSize: true }}
         camera={{ position: [0, 0.6, 8.2], fov: 32 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: true }}
       >
