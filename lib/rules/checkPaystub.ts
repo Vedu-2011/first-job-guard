@@ -55,8 +55,8 @@ const MAYBE_WORDS: Record<WageMaybe["why"], Record<"en" | "es", (need: string) =
     es: (n) => `está por debajo de ${n}, el mínimo en algunas partes del estado. No sé dónde está tu trabajo`,
   },
   dates: {
-    en: (n) => `is below ${n}, a later state minimum. I don't have the state's number for these dates`,
-    es: (n) => `está por debajo de ${n}, un mínimo estatal posterior. No tengo el número del estado para estas fechas`,
+    en: (n) => `is below ${n}, the closest state minimum I have. I don't have the number for these dates`,
+    es: (n) => `está por debajo de ${n}, el mínimo estatal más cercano que tengo. No tengo el número para estas fechas`,
   },
 };
 
@@ -118,23 +118,28 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   // A higher state minimum that may or may not cover this age (NJ, VA, MD), or a yearly raise I don't have the number for (AZ).
   const maybeMw = ages.map((a) => wageMaybeFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   const raised = bestMw?.rule.id === "AZ.wage.min" && stub.period_end >= "2027-01-01";
-  // The minimum went up inside this pay period (New Year): the stub doesn't say which hours came after, so only the old number is sure.
+  // The minimum on the first day is lower than on the last (New Year): the stub doesn't say which hours came after, so only the first is sure.
   const oldMw = ages.map((a) => minWageFor(profile.state, a, stub.period_start)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   const wentUp = !!oldMw && !!bestMw && oldMw.cents < bestMw.cents;
+  // ...or the table just has no state number for the first day, and the federal one stands in. Then I can't say it "started" now.
+  const oldUnknown = ages.some((a) => wageMaybeFor(profile.state, a, stub.period_start)?.why === "dates");
   let payRate = stub.rate;
-  if (worstWage?.severity === "may_break_rule" && wentUp && (worstWage.limit ?? 0) > oldMw.cents && stub.rate >= oldMw.cents / 100) {
+  if (worstWage?.severity === "may_break_rule" && wentUp && (worstWage.limit ?? 0) > oldMw.cents && cents(stub.rate) >= oldMw.cents) {
     const need = (worstWage.limit ?? 0) / 100;
     const f = fromRule(worstWage.rule, "cant_tell",
-      `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}, which started during this pay period. The stub doesn't show which hours came after, so I can't tell.`,
-      `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}, que empezó durante este periodo de pago. El talón no muestra qué horas fueron después, así que no puedo saber.`,
+      oldUnknown ? `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}. I don't have the state's number for the start of this pay period, so I can't tell.`
+        : `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}, which started during this pay period. The stub doesn't show which hours came after, so I can't tell.`,
+      oldUnknown ? `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. No tengo el número del estado para el inicio de este periodo de pago, así que no puedo saber.`
+        : `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}, que empezó durante este periodo de pago. El talón no muestra qué horas fueron después, así que no puedo saber.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
   } else if (worstWage) {
     // Under the old number too: count what is owed from the old one, which holds for every hour.
-    const need = (wentUp && worstWage.severity === "may_break_rule" ? Math.min(worstWage.limit ?? 0, oldMw.cents) : worstWage.limit ?? 0) / 100;
+    const useOld = wentUp && worstWage.severity === "may_break_rule" && (worstWage.limit ?? 0) > oldMw.cents;
+    const need = (useOld ? oldMw.cents : worstWage.limit ?? 0) / 100;
     const broke = worstWage.severity === "may_break_rule";
     if (broke) payRate = need;
-    const f = fromRule(worstWage.rule, broke ? "may_break" : "cant_tell",
+    const f = fromRule(useOld ? oldMw.rule : worstWage.rule, broke ? "may_break" : "cant_tell",
       `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}.`,
       `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}.`,
       ev("rate", stub.rate, need, broke ? (need - stub.rate) * stub.hours : 0));
@@ -284,11 +289,11 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       const f = fromRule(bestMw.rule, maybeYouth || maybeOld ? "cant_tell" : "may_break",
         maybeYouth
           ? `Your gross pay works out to ${fmtMoney(effective)} an hour, below the ${fmtMoney(need)} minimum. A lower wage is allowed for under-20s in the first 90 days of a job, so I can't tell.`
-          : maybeOld ? `Your gross pay works out to ${fmtMoney(effective)} an hour. The ${fmtMoney(need)} minimum started during this pay period, so I can't tell.`
+          : maybeOld ? `Your gross pay works out to ${fmtMoney(effective)} an hour, below ${fmtMoney(need)}. That minimum may not count for the whole pay period, so I can't tell.`
           : `Your gross pay works out to ${fmtMoney(effective)} an hour, below the ${fmtMoney(need)} minimum.`,
         maybeYouth
           ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`
-          : maybeOld ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora. El mínimo de ${fmtMoney(need)} empezó durante este periodo de pago, así que no puedo saber.`
+          : maybeOld ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo de ${fmtMoney(need)}. Puede que ese mínimo no cuente para todo el periodo de pago, así que no puedo saber.`
           : `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}.`,
         ev("effective", effective, need));
       const at = lines.findIndex((l) => l.key === "rate") + 1;

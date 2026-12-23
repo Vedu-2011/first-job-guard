@@ -461,6 +461,7 @@ function wageCents(r: Rule, date: string): number | null {
   return lowestAmount(c);
 }
 const lowestAmount = (c: Chk): number => (c.by_region ? Math.min(...(Object.values(c.by_region) as number[])) : c.amount_cents);
+const highestAmount = (c: Chk): number => (c.by_region ? Math.max(...(Object.values(c.by_region) as number[])) : c.amount_cents);
 
 /** The highest plain minimum wage (cents) that applies on `date` for this age, with the rule it comes from. */
 export function minWageFor(state: string, age: number, date: string): { rule: Rule; cents: number } | null {
@@ -477,7 +478,7 @@ export interface WageMaybe { rule: Rule; cents: number; why: "age" | "region" | 
  * jg1 addition (job 100): a higher state minimum that may or may not count, so pay under it is "can't tell", never "OK".
  *  - age: no state wage rule covers this age (NJ under 18, VA 16-17, MD under 16), so the adult number is only a maybe;
  *  - region: the state has a higher number in some places (NY);
- *  - dates: the table has no number for that date (before 2026 in most states), only a later one.
+ *  - dates: the table has no number for that date (before 2026 in most states, after 2027 in MO), only one for another date.
  */
 export function wageMaybeFor(state: string, age: number, date: string): WageMaybe | null {
   if (!isStateCode(state)) return null;
@@ -490,15 +491,16 @@ export function wageMaybeFor(state: string, age: number, date: string): WageMayb
   const rules = own.length ? own : wageRules(18);
   const now = rules.flatMap((r) => { const cents = wageCents(r, date); return cents === null ? [] : [{ rule: r, cents }]; }).sort((a, b) => b.cents - a.cents)[0];
   if (!now) {
-    const later = rules.flatMap((r) => {
+    // The closest number the table does have: the next one, or else the last one that ran out.
+    const known = rules.flatMap((r) => {
       const c = r.check as Chk;
-      if (c.type === "min_wage") return c.effective && c.effective > date ? [{ rule: r, from: c.effective as string, cents: lowestAmount(c) }] : [];
-      return Object.entries(c).flatMap(([k, v]) => { const y = /^amount_(\d{4})_cents$/.exec(k)?.[1]; return y && `${y}-01-01` > date ? [{ rule: r, from: `${y}-01-01`, cents: v as number }] : []; });
-    }).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : b.cents - a.cents))[0];
-    return later ? { rule: later.rule, cents: later.cents, why: "dates" } : null;
+      if (c.type === "min_wage") return [{ rule: r, from: (c.effective ?? "") as string, cents: highestAmount(c) }];
+      return Object.entries(c).flatMap(([k, v]) => { const y = /^amount_(\d{4})_cents$/.exec(k)?.[1]; return y ? [{ rule: r, from: `${y}-01-01`, cents: v as number }] : []; });
+    }).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : b.cents - a.cents));
+    const near = known.find((k) => k.from > date) ?? known.at(-1);
+    return near ? { rule: near.rule, cents: near.cents, why: "dates" } : null;
   }
-  const regions = (now.rule.check as Chk).by_region as Record<string, number> | undefined;
-  if (regions) return { rule: now.rule, cents: Math.max(...Object.values(regions)), why: "region" };
+  if ((now.rule.check as Chk).by_region) return { rule: now.rule, cents: highestAmount(now.rule.check as Chk), why: "region" };
   if (own.length) return null;
   const note = all.find((r) => r.id.includes(".wage.under18") && (r.check as Chk).type === "info" && r.ages.includes(age));
   return { rule: note ?? now.rule, cents: now.cents, why: "age" };

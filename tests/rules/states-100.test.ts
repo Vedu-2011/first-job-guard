@@ -189,4 +189,28 @@ describe("review fixes (job 100)", () => {
     expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe("cant_tell");
     expect(r.adds_up).toBe(false);
   });
+
+  test("NY before 2027: between the two region numbers is can't tell too", () => {
+    expect(rateLine(P("18+", "NY"), stub(16.5, { period_start: "2026-12-07", period_end: "2026-12-13" }))?.verdict).toBe("cant_tell");
+  });
+  test("'started during this pay period' is only said when the earlier state number is known", () => {
+    const words = (st: string, rate: number) => rateLine(P("18+", st), stub(rate, { ...ACROSS, gross: rate * 20 }))?.finding;
+    expect(words("NJ", 16)?.plain_words).toContain("started during this pay period");
+    expect(words("NY", 10)?.verdict).toBe("cant_tell");
+    expect(words("NY", 10)?.plain_words).not.toContain("started");
+    expect(words("NY", 7)?.rule_id).toMatch(/^US\./);
+    expect(words("NJ", 15)?.rule_id).toBe("NJ.wage.min.2026");
+  });
+  test("a rate that rounds to the old minimum is not under it", () => {
+    const r = checkPaystub(P("18+", "NJ"), stub(15.915, { ...ACROSS, gross: 318.3 }), undefined);
+    expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe("cant_tell");
+    expect(r.owed).toBe(0);
+  });
+  test("two rules with the same 6-day limit give one finding (NY)", () => {
+    const week = Array.from({ length: 7 }, (_, i) => S(`2027-07-${12 + i}`, "10:00", "19:00", { break_min: 60 }));
+    expect(kinds(P("16-17", "NY", false), week).filter((k) => k === "days_week")).toHaveLength(1);
+  });
+  test("Missouri after its table ends: low pay is can't tell, not OK", () => {
+    expect(rateLine(P("18+", "MO"), stub(8, { period_start: "2027-12-20", period_end: "2028-01-02" }))?.verdict).toBe("cant_tell");
+  });
 });
