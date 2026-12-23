@@ -80,4 +80,6 @@ export interface AskCard {
   question_es: string;
   relied_on: string;
   source_url: string;
+  /** The story has the facts, but its age doesn't match the profile: only the right age settles this. */
+  because_age?: true;
 }

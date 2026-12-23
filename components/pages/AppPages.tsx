@@ -10,27 +10,33 @@ import { ActView } from "./ActView";
 import { NearMe } from "./NearMe";
 import { StoryView } from "./StoryView";
 import { ExtensionDraft } from "./ExtensionDraft";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
+
+/** These pages fill in from the phone's own storage after they load. The frame is a screen tall before and after, so the
+ *  footer starts below the fold and never jumps. */
+function Steady({ children }: { children: ReactNode }) {
+  return <div style={{ minHeight: "100svh" }}>{children}</div>;
+}
 
 interface PageProps { lang: Lang }
 
 export function StartPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/start"><StartFlow lang={lang} /></PageBody>;
+  return <PageBody lang={lang} path="/start"><Steady><StartFlow lang={lang} /></Steady></PageBody>;
 }
 export function ShiftsPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/shifts" wide><ShiftsView lang={lang} /></PageBody>;
+  return <PageBody lang={lang} path="/shifts" wide><Steady><ShiftsView lang={lang} /></Steady></PageBody>;
 }
 export function CheckPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/shifts/check"><SnapFlow lang={lang} /></PageBody>;
+  return <PageBody lang={lang} path="/shifts/check"><Steady><SnapFlow lang={lang} /></Steady></PageBody>;
 }
 export function StoryPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/story"><StoryView lang={lang} /></PageBody>;
+  return <PageBody lang={lang} path="/story"><Steady><StoryView lang={lang} /></Steady></PageBody>;
 }
 export function PaystubPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/paystub" wide><PaystubView lang={lang} /></PageBody>;
+  return <PageBody lang={lang} path="/paystub" wide><Steady><PaystubView lang={lang} /></Steady></PageBody>;
 }
 export function ActPage({ lang }: PageProps) {
-  return <PageBody lang={lang} path="/act" wide><ActView lang={lang} /></PageBody>;
+  return <PageBody lang={lang} path="/act" wide><Steady><ActView lang={lang} /></Steady></PageBody>;
 }
 
 function readData<T>(name: string): T {
@@ -45,9 +51,9 @@ export function NearMePage({ lang }: PageProps) {
 export function ExtensionDraftPage({ lang }: PageProps) {
   return (
     <PageBody lang={lang} path="/extension/draft" wide>
-      <Suspense fallback={<div className="skeleton" aria-hidden="true" style={{ height: 200 }} />}>
+      <Steady><Suspense fallback={<div className="skeleton" aria-hidden="true" style={{ height: 200 }} />}>
         <ExtensionDraft lang={lang} />
-      </Suspense>
+      </Suspense></Steady>
     </PageBody>
   );
 }

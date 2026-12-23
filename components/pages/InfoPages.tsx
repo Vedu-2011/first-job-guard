@@ -115,7 +115,6 @@ export function AboutPage({ lang }: { lang: Lang }) {
       <div className="stack-20">
         <h1 className="h1">{d.about.title}</h1>
         <p>{d.about.text}</p>
-        <p className="muted">{d.about.reasonPending}</p>
         <section id="credits" className="stack-12" aria-labelledby="cr">
           <h2 id="cr" className="h2">{d.about.credits}</h2>
           <ul className="stack-12" style={{ listStyle: "none", padding: 0 }}>
@@ -132,7 +131,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
 export function MorePage({ lang }: { lang: Lang }) {
   const d = t(lang);
-  const links: [string, string][] = [["/start", d.nav.start], ["/act", d.nav.act], ["/method", d.nav.how], ["/research", d.nav.research], ["/about", d.nav.about]];
+  const links: [string, string][] = [["/start", d.nav.start], ["/story", d.nav.story], ["/act", d.nav.act], ["/method", d.nav.how], ["/research", d.nav.research], ["/about", d.nav.about]];
   return (
     <PageBody lang={lang} path="/more">
       <div className="stack-12">

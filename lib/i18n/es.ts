@@ -6,7 +6,7 @@ export const es: typeof en = {
   langPill: "EN",
   langPillLabel: "View in English",
   skip: "Ir al contenido",
-  nav: { home: "Inicio", shifts: "Turnos", paystub: "Talón de pago", near: "Cerca de mí", more: "Más", how: "Cómo funciona", research: "Pruebas", about: "Acerca de", credits: "Créditos", start: "Mis datos", act: "Actuar" },
+  nav: { home: "Inicio", shifts: "Turnos", paystub: "Talón de pago", near: "Cerca de mí", more: "Más", how: "Cómo funciona", research: "Pruebas", about: "Acerca de", credits: "Créditos", start: "Mis datos", act: "Actuar", story: "Cuéntame qué pasó" },
   disclaimer: "Esto es información, no asesoría legal. Que un turno pueda romper una regla no quiere decir que alguien rompió la ley; solo un tribunal o la agencia laboral puede decidirlo.",
   footer: "Reglas del Departamento de Trabajo de EE. UU. y de las oficinas laborales estatales. Hecho por un estudiante de preparatoria para Cosmo Hacks 2026.",
   sampleTag: "EJEMPLO — adolescente inventada",
@@ -85,8 +85,16 @@ export const es: typeof en = {
     clear: "Borrar mis turnos",
     clearSample: "Quitar el ejemplo",
     actCta: "¿Qué puedo hacer?",
-    summary: (b: number, o: number, c: number) => `${b} puede romper una regla · ${o} se ven bien · ${c} no puedo saberlo`,
-    weekBreak: (n: number) => (n === 1 ? "El total de horas de esta semana también puede romper una regla." : `El total de horas de ${n} semanas también puede romper una regla.`),
+    summary: (b: number, o: number, c: number) => `${b} ${b === 1 ? "puede" : "pueden"} romper una regla · ${o} ${o === 1 ? "se ve" : "se ven"} bien · ${c} no puedo saberlo`,
+    summaryWeek: (b: number, o: number, c: number, w: number, weeks: number) => {
+      const total = `el total de horas de ${w > 1 ? `${w} semanas` : weeks > 1 ? "una semana" : "esta semana"}`;
+      const n = (k: number) => `${k} ${k === 1 ? "turno" : "turnos"}`;
+      return [
+        b ? `${n(b)} y ${total} pueden romper una regla` : `E${total.slice(1)} puede romper una regla`,
+        ...(o ? [`${n(o)} ${o === 1 ? "se ve" : "se ven"} bien`] : []),
+        ...(c ? [`${n(c)}: no puedo saberlo`] : []),
+      ].join(" · ");
+    },
     weekOf: (h: string, lim: string) => `${h} h de ${lim} h`,
     weekHours: "Horas esta semana",
     schoolDay: "día de clases",
@@ -132,6 +140,7 @@ export const es: typeof en = {
     tryAgain: "Intentar de nuevo",
     error: "Algo falló aquí. No se guardó nada. Intenta de nuevo.",
     offline: "Las fotos necesitan internet. Puedes escribirlo.",
+    rateLimited: "Fueron muchas fotos en poco tiempo. Espera un minuto e intenta de nuevo. O escríbelo a mano.",
     demo: "Lectura de demostración (sin clave de IA) — revisa cada campo.",
     thrownAway: "Tu foto se leyó y se borró.",
   },
@@ -174,6 +183,17 @@ export const es: typeof en = {
     howItWorks: "Cómo funciona: la IA solo sugiere qué reglas mirar. El código revisa cada una con los datos que confirmaste. Si los datos no alcanzan, recibes una pregunta, nunca un veredicto.",
     needProfile: "Primero dime tu edad y tu estado.",
     unreadable: "No encontré una historia de trabajo ahí. Intenta de nuevo o escribe tus turnos.",
+    dailyCap: "La lectura de historias llegó a su límite de hoy. Puedes escribir tus turnos: la revisión funciona igual.",
+    rateLimited: "Fueron muchas historias en poco tiempo. Espera un minuto e intenta de nuevo. O escribe tus turnos.",
+    offline: "Leer una historia necesita internet. Puedes escribir tus turnos.",
+    error: "Algo falló aquí. No se guardó nada. Intenta de nuevo.",
+    askLeadAge: "Tu historia y tu perfil tienen edades distintas, así que no puedo decir que estas reglas están bien. Esto no quiere decir que rompiste una regla. Corrige tu edad y revisa de nuevo:",
+    askAge: "tu edad correcta. No sé qué reglas son para ti hasta que las dos edades coincidan.",
+    sampleTry: "Ver una historia de ejemplo",
+    sampleHint: "Un toque. No necesitas dar tu edad ni tu estado.",
+    sampleSaid: "La historia de Maya:",
+    sampleNote: "Escribí los datos de este ejemplo de antemano, así que la IA no leyó nada. La revisión de reglas es real.",
+    writeOwn: "Escribir mi propia historia",
   },
   paystub: {
     title: "Revisar un talón de pago",
@@ -285,7 +305,6 @@ export const es: typeof en = {
   about: {
     title: "Por qué lo hice",
     text: "Hecho por Vedhanth, estudiante de preparatoria, para Cosmo Hacks 2026 (división Middle/High School).",
-    reasonPending: "Pronto pondré aquí mi propia razón.",
     credits: "Créditos",
     github: "Código en GitHub",
   },

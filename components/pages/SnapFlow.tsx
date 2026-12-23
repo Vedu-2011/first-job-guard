@@ -6,6 +6,7 @@ import type { ReadError, ReadShift, ScheduleRead } from "@/lib/schema/read";
 import { addShift } from "@/lib/client/store";
 import { readPhoto } from "@/lib/client/photo";
 import { href, t, type Lang } from "@/lib/i18n";
+import { readErrorText } from "@/lib/i18n/readError";
 import { Camera, Upload } from "../Icons";
 import { ShiftForm } from "../ShiftForm";
 
@@ -115,7 +116,7 @@ export function SnapFlow({ lang }: { lang: Lang }) {
         </div>
         {phase.k === "error" && (
           <div className="banner" role="alert" style={{ color: "var(--ink)" }}>
-            <p>{phase.error === "unreadable" ? c.unreadable : phase.error === "daily_cap" ? c.dailyCap : phase.error === "offline" ? c.offline : c.error}</p>
+            <p>{readErrorText(phase.error, c)}</p>
             {phase.error === "unreadable" && <p className="small" style={{ fontWeight: 400 }}>{c.unreadableText}</p>}
           </div>
         )}

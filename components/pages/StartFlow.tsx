@@ -48,7 +48,7 @@ export function StartFlow({ lang }: { lang: Lang }) {
       <p className="kicker" aria-live="polite">{d.start.stepOf(step === "done" ? 3 : step)}</p>
       {step === 1 && (
         <fieldset className="stack-12" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="h1" style={{ marginBottom: 8 }}>{d.start.ageQ}</legend>
+          <legend style={{ marginBottom: 8 }}><h1 className="h1">{d.start.ageQ}</h1></legend>
           <p className="muted">{d.start.ageHint}</p>
           {AgeBand.options.map((a) => (
             <button key={a} className="choice" aria-pressed={p.age_band === a} onClick={() => { set({ age_band: a }); setStep(2); }}>
@@ -94,7 +94,7 @@ export function StartFlow({ lang }: { lang: Lang }) {
       )}
       {step === 3 && (
         <fieldset className="stack-12" style={{ border: 0, padding: 0, margin: 0 }}>
-          <legend className="h1" style={{ marginBottom: 8 }}>{d.start.schoolQ}</legend>
+          <legend style={{ marginBottom: 8 }}><h1 className="h1">{d.start.schoolQ}</h1></legend>
           <button className="choice" aria-pressed={p.school_in_session === true} onClick={() => finish(true)}>{d.start.schoolYes}</button>
           <button className="choice" aria-pressed={p.school_in_session === false} onClick={() => finish(false)}>{d.start.schoolNo}</button>
           <button className="btn btn-ghost" onClick={() => setStep(2)}>{d.start.back}</button>

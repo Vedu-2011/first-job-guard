@@ -3,6 +3,9 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ReadError, ReadResponse } from "@/lib/schema/read";
 import type { Profile } from "@/lib/schema";
+import { nothingToCheck, storyTasks } from "@/lib/hybrid/storyFacts";
+import { SAMPLE_STORY_PROFILE, sampleStory } from "@/lib/sample/story";
+import { readErrorText } from "@/lib/i18n/readError";
 import { STORY_MAX_CHARS, type StoryRead, type StoryShift } from "@/lib/hybrid/schema";
 import { verifyStory, type HybridResult } from "@/lib/hybrid/verify";
 import { useHydrated, useProfile } from "@/lib/client/store";
@@ -15,6 +18,7 @@ type Phase =
   | { k: "reading" }
   | { k: "confirm"; read: StoryRead; demo: boolean }
   | { k: "result"; read: StoryRead; result: HybridResult }
+  | { k: "sample"; text: string; read: StoryRead; result: HybridResult }
   | { k: "error"; error: ReadError };
 
 const toMin = (s: string) => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
@@ -51,7 +55,19 @@ export function StoryView({ lang }: { lang: Lang }) {
     </div>
   );
 
-  if (!profile) {
+  // One tap to a full result: Maya's made-up story, facts written ahead of time, checked live. Nothing is sent or saved.
+  const showSample = () => {
+    const { text: story, read } = sampleStory(lang);
+    setPhase({ k: "sample", text: story, read, result: verifyStory(SAMPLE_STORY_PROFILE, read, story) });
+  };
+  const sampleButton = (
+    <div className="stack">
+      <button className="btn btn-white" onClick={showSample}>{s.sampleTry}</button>
+      <p className="small muted">{s.sampleHint}</p>
+    </div>
+  );
+
+  if (!profile && phase.k !== "sample") {
     return (
       <div className="stack-20">
         {head}
@@ -59,11 +75,13 @@ export function StoryView({ lang }: { lang: Lang }) {
           <p className="h3">{s.needProfile}</p>
           <Link className="btn btn-ink" href={href(lang, "/start")}>{d.shifts.setProfile}</Link>
         </div>
+        {sampleButton}
       </div>
     );
   }
 
   const submit = async () => {
+    if (!profile) return;
     setPhase({ k: "reading" });
     const res = await sendStory(text, profile);
     if (!res.ok) return setPhase({ k: "error", error: res.error });
@@ -85,21 +103,27 @@ export function StoryView({ lang }: { lang: Lang }) {
   const restart = () => setPhase({ k: "write" });
   const typeLink = <Link className="btn btn-white" href={href(lang, "/shifts")}>{s.typeInstead}</Link>;
 
-  if (phase.k === "confirm" || phase.k === "result") {
+  if (phase.k === "confirm" || phase.k === "result" || phase.k === "sample") {
     const read = phase.read;
-    const empty = read.shifts.length === 0 && read.week_hours === null && read.tasks.length === 0;
+    const isSample = phase.k === "sample";
+    const checkedProfile = isSample ? SAMPLE_STORY_PROFILE : profile;
+    if (!checkedProfile) return null;
+    const empty = nothingToCheck(read);
+    const work = storyTasks(read);
     const facts = (
       <div className="tint stack-12">
         <h2 className="h3">{s.understood}</h2>
-        {empty ? <p>{s.nothingRead}</p> : (
+        {empty && <p>{s.nothingRead}</p>}
+        {empty && work.other.length > 0 && <p>{s.otherLabel}: {work.other.join(", ")}</p>}
+        {!empty && (
           <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>
             {read.age !== null && <li>{s.ageSaid(read.age)}</li>}
             {read.school_in_session !== null && <li>{read.school_in_session ? s.schoolYear : s.summerTime}</li>}
             {read.shifts.map((x, i) => <li key={i}>{shiftLine(x)}</li>)}
             {read.week_is_school_week !== null && <li>{read.week_is_school_week ? s.schoolWeekYes : s.schoolWeekNo}</li>}
             {read.week_hours !== null && <li>{s.weekHours(String(read.week_hours), read.week_hours_q === "more_than")}</li>}
-            {read.tasks.length > 0 && <li>{s.tasksLabel}: {read.tasks.map((k) => d.tasks[k]).join(", ")}</li>}
-            {read.other_tasks.length > 0 && <li>{s.otherLabel}: {read.other_tasks.join(", ")}</li>}
+            {work.tasks.length > 0 && <li>{s.tasksLabel}: {work.tasks.map((k) => d.tasks[k]).join(", ")}</li>}
+            {work.other.length > 0 && <li>{s.otherLabel}: {work.other.join(", ")}</li>}
           </ul>
         )}
         {phase.k === "confirm" && phase.demo && <p className="small muted">{d.camera.demo}</p>}
@@ -113,7 +137,7 @@ export function StoryView({ lang }: { lang: Lang }) {
           {head}
           {facts}
           <div className="btn-row row-lg">
-            {!empty && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(profile, read, text) })}>{s.confirm}</button>}
+            {!empty && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(checkedProfile, read, text) })}>{s.confirm}</button>}
             {typeLink}
             <button className="btn btn-ghost" onClick={restart}>{s.again}</button>
           </div>
@@ -125,11 +149,23 @@ export function StoryView({ lang }: { lang: Lang }) {
     const found = [...r.verified, ...r.codeFound];
     return (
       <div className="stack-20">
-        {head}
+        {phase.k === "sample" ? (
+          <>
+            <div className="page-head">
+              <p><span className="sample">{d.sampleTag}</span></p>
+              <h1 className="h1">{s.title}</h1>
+            </div>
+            <div className="tint stack">
+              <h2 className="h3">{s.sampleSaid}</h2>
+              <p className="read">“{phase.text}”</p>
+              <p className="small muted read">{s.sampleNote}</p>
+            </div>
+          </>
+        ) : head}
         {facts}
         <section className="stack-12" aria-labelledby="story-results">
           <h2 className="h2" id="story-results">{s.resultsTitle}</h2>
-          {r.ageMismatch !== null && <p className="tint read" role="note">{s.ageMismatch(r.ageMismatch, d.start.ages[profile.age_band])}</p>}
+          {r.ageMismatch !== null && <p className="tint read" role="note">{s.ageMismatch(r.ageMismatch, d.start.ages[checkedProfile.age_band])}</p>}
           {found.length === 0 && r.ask.length === 0 && <p className="read">{s.noneFound}</p>}
           {r.verified.map((f, i) => <FindingBlock key={`v-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
           {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
@@ -138,11 +174,11 @@ export function StoryView({ lang }: { lang: Lang }) {
         {r.ask.length > 0 && (
           <section className="stack-12" aria-labelledby="story-ask">
             <h2 className="h2" id="story-ask">{s.askTitle(r.ask.length)}</h2>
-            <p className="read">{s.askLead}</p>
+            <p className="read">{r.ask.every((a) => a.because_age) ? s.askLeadAge : s.askLead}</p>
             {r.ask.map((a) => (
               <div key={a.rule_id} className="finding fill-cant_tell stack">
                 <p className="what">{lang === "en" ? a.rule_words : a.rule_words_es}</p>
-                <p className="small">{s.askSettle} {lang === "en" ? a.question : a.question_es}</p>
+                <p className="small">{s.askSettle} {a.because_age ? s.askAge : lang === "en" ? a.question : a.question_es}</p>
                 {a.relied_on && <p className="small muted">{s.because} “{a.relied_on}”</p>}
                 <a className="small" href={a.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
               </div>
@@ -166,8 +202,8 @@ export function StoryView({ lang }: { lang: Lang }) {
         <p className="small muted read">{s.howItWorks}</p>
         <p className="small muted read">{d.disclaimer}</p>
         <div className="btn-row row-lg">
-          <Link className="btn btn-ink" href={href(lang, "/shifts")}>{s.addShifts}</Link>
-          <button className="btn btn-ghost" onClick={restart}>{s.again}</button>
+          <Link className={isSample ? "btn btn-white" : "btn btn-ink"} href={href(lang, "/shifts")}>{s.addShifts}</Link>
+          <button className={isSample ? "btn btn-ink" : "btn btn-ghost"} onClick={restart}>{isSample ? s.writeOwn : s.again}</button>
         </div>
       </div>
     );
@@ -186,7 +222,7 @@ export function StoryView({ lang }: { lang: Lang }) {
       </div>
       {phase.k === "error" && (
         <div className="tint stack" role="alert">
-          <p>{phase.error === "unreadable" ? s.unreadable : phase.error === "daily_cap" ? d.camera.dailyCap : phase.error === "offline" ? d.camera.offline : d.camera.error}</p>
+          <p>{readErrorText(phase.error, s)}</p>
         </div>
       )}
       <div className="btn-row row-lg">
@@ -195,6 +231,7 @@ export function StoryView({ lang }: { lang: Lang }) {
         </button>
         {typeLink}
       </div>
+      {phase.k !== "reading" && sampleButton}
       <p className="small muted read">{s.howItWorks}</p>
     </div>
   );

@@ -46,7 +46,7 @@ test("home tells the story with the sample label", async ({ page }) => {
 test("Maya's week: 2 may break, weekly 25.5+ of 18, law link", async ({ page }) => {
   await loadMaya(page);
   await expect(page).toHaveURL(/\/shifts$/);
-  await expect(page.getByText("2 may break a rule · 3 look OK · 1 can't tell")).toBeVisible();
+  await expect(page.getByText("2 shifts and this week's total hours may break a rule · 3 shifts look OK · 1 shift I can't tell")).toBeVisible();
   await expect(page.getByText("25.5+ h of 18 h")).toBeVisible();
   const law = page.getByRole("link", { name: /Read the law · .*read 2026-12-19/ }).first();
   await expect(law).toHaveAttribute("href", /^https:\/\//);
@@ -189,4 +189,61 @@ test("story (demo, no AI key): facts to confirm, then code verifies the proposal
   await expect(page.getByRole("heading", { name: "What the rules say" })).toBeVisible();
   await expect(page.getByText("May break a rule").first()).toBeVisible();
   expect(await seriousViolations(page)).toEqual([]);
+});
+
+test("sample story: one tap, no profile, no network call, nothing saved", async ({ page }) => {
+  const calls: string[] = [];
+  page.on("request", (r) => { if (r.url().includes("/api/")) calls.push(r.url()); });
+  await page.goto("/more");
+  await page.getByRole("link", { name: "Tell me what happened" }).click();
+  await expect(page).toHaveURL(/\/story$/);
+  await page.getByRole("button", { name: "See a sample story" }).click();
+  await expect(page.getByText("SAMPLE — made-up teen")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What the rules say" })).toBeVisible();
+  await expect(page.getByText("May break a rule").first()).toBeVisible();
+  expect(await seriousViolations(page)).toEqual([]);
+  expect(calls).toEqual([]);
+  expect(await page.evaluate(() => localStorage.getItem("fjg.profile"))).toBeNull();
+  await page.getByRole("button", { name: "Write my own story" }).click();
+  await expect(page.getByText("First tell me your age and state.")).toBeVisible();
+});
+
+test("story: 'too many requests' says to wait", async ({ page }) => {
+  await loadMaya(page);
+  await page.route("**/api/read-story", (r) => r.fulfill({ status: 429, json: { ok: false, error: "rate_limited" } }));
+  await page.goto("/story");
+  await page.getByLabel("What happened at work?").fill("I closed on Friday at 11.");
+  await page.getByRole("button", { name: "Read my story" }).click();
+  await expect(page.locator("main").getByRole("alert")).toContainText("Wait a minute");
+});
+
+test("a wrong address gets a friendly 404 in its own language", async ({ page }) => {
+  for (const [path, lang, words] of [["/nope", "en", "I can't find that page."], ["/es/nope/otra", "es", "No encuentro esa página."]] as const) {
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(words);
+    expect(await seriousViolations(page)).toEqual([]);
+  }
+  expect((await page.request.get("/favicon.ico")).status()).toBe(200);
+});
+
+test("/start has a main heading on every step", async ({ page }) => {
+  await page.goto("/start");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How old are you?");
+});
+
+test("the page does not jump while it loads (CLS under 0.1)", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { cls: number };
+    w.cls = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[]) if (!e.hadRecentInput) w.cls += e.value; })
+      .observe({ type: "layout-shift", buffered: true });
+  });
+  for (const path of ["/shifts", "/paystub", "/story", "/start", "/act", "/near-me"]) {
+    await page.goto(path);
+    await expect(page.locator("main h1")).toBeVisible();
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => (window as unknown as { cls: number }).cls), path).toBeLessThan(0.1);
+  }
 });

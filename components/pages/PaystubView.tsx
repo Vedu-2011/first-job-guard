@@ -8,6 +8,7 @@ import { fmtMoney } from "@/lib/rules/format";
 import { loadSample, savePaystub, useHydrated, useIsSample, usePaystub, useProfile, useShifts } from "@/lib/client/store";
 import { readPhoto } from "@/lib/client/photo";
 import { href, t, type Lang } from "@/lib/i18n";
+import { readErrorText } from "@/lib/i18n/readError";
 import { PaystubForm } from "../PaystubForm";
 import { VerdictChip } from "../VerdictChip";
 import { FindingBlock } from "../FindingBlock";
@@ -87,7 +88,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
             </div>
             {phase.k === "error" && (
               <div className="banner" role="alert" style={{ color: "var(--ink)" }}>
-                <p>{phase.error === "unreadable" ? c.unreadable : phase.error === "daily_cap" ? c.dailyCap : phase.error === "offline" ? c.offline : c.error}</p>
+                <p>{readErrorText(phase.error, c)}</p>
                 {phase.error === "unreadable" && <p className="small" style={{ fontWeight: 400 }}>{c.unreadableText}</p>}
               </div>
             )}

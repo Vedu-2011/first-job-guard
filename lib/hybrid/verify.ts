@@ -283,11 +283,12 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     return { built, proven, clear, tested: (r: Rule) => testedOn(r, profile, all, wk?.school ?? school) };
   });
   const proven = [...intersect(runs.map((r) => r.proven)).values()];
-  // "13 or younger" covers every age under 14, not only 13.
-  const fits = (age: number) => (profile.age_band === "under-14" ? age < 14 : agesFor(profile.age_band).includes(age));
+  // "13 or younger" covers every age under 14, and "18 or older" every age from 18 up, not only 13 and 18.
+  const fits = (age: number) =>
+    profile.age_band === "under-14" ? age < 14 : profile.age_band === "18+" ? age >= 18 : agesFor(profile.age_band).includes(age);
   const ageMismatch = read.age !== null && !fits(read.age) ? read.age : null;
   // A story age that doesn't fit the profile: the profile's rules may be the wrong ones, so nothing is cleared.
-  const clearAll = new Set(ageMismatch !== null ? [] : CLEARABLE.concat("weekly_hours").filter((k) => runs.every((r) => r.clear.has(k))));
+  const answered = new Set(CLEARABLE.concat("weekly_hours").filter((k) => runs.every((r) => r.clear.has(k))));
   const cleared: HybridResult["cleared"] = [];
 
   const rules = new Map(candidateRules(profile).map((r) => [r.id, r]));
@@ -316,7 +317,8 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
       continue;
     }
     // Only a rule the engine really tested in every scenario can be "checked, looks OK".
-    if (kind !== "task" && clearAll.has(kind as Kind) && runs.every((r) => r.tested(rule))) {
+    const wouldClear = kind !== "task" && answered.has(kind as Kind) && runs.every((r) => r.tested(rule));
+    if (wouldClear && ageMismatch === null) {
       cleared.push({ rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"), source_url: rule.url });
       continue;
     }
@@ -324,6 +326,7 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     ask.push({
       rule_id: rule.id, rule_words: ruleWords(rule, "en"), rule_words_es: ruleWords(rule, "es"),
       question: q.en, question_es: q.es, relied_on: quoteFrom(story, p.relied_on), source_url: rule.url,
+      ...(wouldClear ? { because_age: true as const } : {}),
     });
   }
   // At 13 or younger most jobs aren't allowed yet: the profile alone settles that note, so code always adds it.

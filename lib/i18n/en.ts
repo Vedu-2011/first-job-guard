@@ -3,7 +3,7 @@ export const en = {
   langPill: "ES",
   langPillLabel: "Ver en español",
   skip: "Skip to content",
-  nav: { home: "Home", shifts: "Shifts", paystub: "Paystub", near: "Near me", more: "More", how: "How it works", research: "Research", about: "About", credits: "Credits", start: "My info", act: "Act" },
+  nav: { home: "Home", shifts: "Shifts", paystub: "Paystub", near: "Near me", more: "More", how: "How it works", research: "Research", about: "About", credits: "Credits", start: "My info", act: "Act", story: "Tell me what happened" },
   disclaimer: "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   footer: "Rules from the U.S. Department of Labor and state labor offices. Built by a high school student for Cosmo Hacks 2026.",
   sampleTag: "SAMPLE — made-up teen",
@@ -82,8 +82,17 @@ export const en = {
     clear: "Clear my shifts",
     clearSample: "Remove the sample",
     actCta: "What can I do about this?",
-    summary: (b: number, o: number, c: number) => `${b} may break a rule · ${o} look OK · ${c} can't tell`,
-    weekBreak: (n: number) => (n === 1 ? "This week's total hours may break a rule too." : `${n} weeks' total hours may break a rule too.`),
+    summary: (b: number, o: number, c: number) => `${b} may break a rule · ${o} ${o === 1 ? "looks" : "look"} OK · ${c} can't tell`,
+    /** Headline when `w` of `weeks` weekly totals may break a rule: the weekly total is counted, not added as an afterthought. */
+    summaryWeek: (b: number, o: number, c: number, w: number, weeks: number) => {
+      const total = w > 1 ? `the total hours in ${w} weeks` : weeks > 1 ? "one week's total hours" : "this week's total hours";
+      const n = (k: number) => `${k} ${k === 1 ? "shift" : "shifts"}`;
+      return [
+        b ? `${n(b)} and ${total} may break a rule` : `${total[0].toUpperCase()}${total.slice(1)} may break a rule`,
+        ...(o ? [`${n(o)} ${o === 1 ? "looks" : "look"} OK`] : []),
+        ...(c ? [`${n(c)} I can't tell`] : []),
+      ].join(" · ");
+    },
     weekOf: (h: string, lim: string) => `${h} h of ${lim} h`,
     weekHours: "Hours this week",
     schoolDay: "school day",
@@ -129,6 +138,7 @@ export const en = {
     tryAgain: "Try again",
     error: "Something went wrong here. Nothing was saved. Try again.",
     offline: "Photo checks need internet. You can type it in instead.",
+    rateLimited: "That was a lot of photos in a short time. Wait a minute, then try again. Or type it in instead.",
     demo: "Demo read (no AI key set) — check every field.",
     thrownAway: "Your photo was read and thrown away.",
   },
@@ -171,6 +181,17 @@ export const en = {
     howItWorks: "How this works: the AI only suggests which rules to look at. Code checks each one against the facts you confirmed. If the facts can't prove it, you get a question, never a verdict.",
     needProfile: "First tell me your age and state.",
     unreadable: "I couldn't find a work story in that. Try again, or type your shifts.",
+    dailyCap: "Story reading is busy today and hit its daily limit. You can type your shifts instead. The check works the same.",
+    rateLimited: "That was a lot of stories in a short time. Wait a minute, then try again. Or type your shifts instead.",
+    offline: "Reading a story needs internet. You can type your shifts instead.",
+    error: "Something went wrong here. Nothing was saved. Try again.",
+    askLeadAge: "Your story and your profile have different ages, so I can't clear these rules. This is not a sign you broke a rule. Fix your age, then check again:",
+    askAge: "your right age. I don't know which rules fit you until the two ages match.",
+    sampleTry: "See a sample story",
+    sampleHint: "One tap. No age or state needed.",
+    sampleSaid: "Maya's story:",
+    sampleNote: "I wrote down the facts for this sample ahead of time, so no AI ran. The rule check is real.",
+    writeOwn: "Write my own story",
   },
   paystub: {
     title: "Check a paystub",
@@ -282,7 +303,6 @@ export const en = {
   about: {
     title: "Why I built this",
     text: "Built by Vedhanth, a high school student, for Cosmo Hacks 2026 (Middle/High School division).",
-    reasonPending: "My own reason goes here soon.",
     credits: "Credits",
     github: "Code on GitHub",
   },
