@@ -5,8 +5,8 @@ import { readFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
 /**
- * The real extension, loaded with --load-extension, on SAVED copies of three listings (made-up employers):
- * one fine, one with hazardous tasks for a 16-year-old, one too vague. Build first: EXT_TEST=1 node scripts/build-extension.mjs
+ * The real extension, loaded with --load-extension, on SAVED copies of listings (made-up employers):
+ * one fine, one with hazardous tasks for a 16-year-old, one too vague, three with a form on the page (job 620). Build first: EXT_TEST=1 node scripts/build-extension.mjs
  */
 const EXT = path.resolve("extension/dist-test");
 const LISTINGS = path.resolve("test-data/listings");
@@ -117,6 +117,40 @@ test("hazard listing: a 16-year-old in Texas → May break a rule, with rule, qu
   expect(facts.get("j")).toBeNull();
   expect(draftPage.url()).not.toMatch(/Brightway|Deli/i);
   await draftPage.close();
+  await listing.close();
+  await popup.close();
+});
+
+test("the apply form under a listing is left out, and the page isn't changed (job 620)", async () => {
+  const { listing, popup } = await openPopup("apply-form.html");
+  const before = await listing.locator("body").innerHTML();
+  await setProfile(popup, "14-15", "CA");
+  await popup.locator("#check").click();
+  await expect(popup.locator(".stamp")).toHaveText("Looks OK");
+  await expect(popup.locator(".facts")).toContainText("Cashier");
+  await expect(popup.locator(".facts")).not.toContainText(/driving|forklift/i);
+  expect(await listing.locator("body").innerHTML()).toBe(before);
+  await listing.close();
+  await popup.close();
+});
+
+test("a listing that sits inside a page-wide form is still read (job 620)", async () => {
+  const { listing, popup } = await openPopup("page-in-form.html");
+  await setProfile(popup, "16-17", "TX");
+  await popup.locator("#check").click();
+  await expect(popup.locator(".stamp")).toHaveText("May break a rule");
+  await expect(popup.locator(".item-may_break").first()).toContainText("food slicer");
+  await listing.close();
+  await popup.close();
+});
+
+test("duties inside the same form as the applicant fields are kept, the questions are left out (job 620)", async () => {
+  const { listing, popup } = await openPopup("form-with-duties.html");
+  await setProfile(popup, "16-17", "TX");
+  await popup.locator("#check").click();
+  await expect(popup.locator(".stamp")).toHaveText("May break a rule");
+  await expect(popup.locator(".item-may_break").first()).toContainText("food slicer");
+  await expect(popup.locator("body")).not.toContainText(/forklift/i);
   await listing.close();
   await popup.close();
 });

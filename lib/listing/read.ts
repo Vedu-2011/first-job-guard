@@ -33,6 +33,8 @@ export interface ListingFacts {
   min_age: number | null;
   /** Words that mean late or overnight work without a clear clock time ("closing shifts", "overnight", "until 11pm"). */
   late_words: string[];
+  /** The ad plainly calls THIS job full-time. Not set for "full-time or part-time", "benefits for full-time staff" or summer jobs. */
+  full_time: boolean;
   /** Clock ranges with no AM/PM at all ("7:00-9:30"): shown as "can't tell", never guessed. */
   unclear_times: string[];
 }
@@ -51,13 +53,61 @@ const NOT_TASKS: RegExp[] = [
   /\b(reliable|own)\s+transportation\b/gi,
   /\bregister(ed)?\s+(online|now|for|to|today|here)\b/gi,
   /\b(clean|cleanly)\s+(background|record|driving\s+record|criminal)\b/gi,
+  // An upload button on the apply form ("Attach, Dropbox, Google Drive").
+  /\bgoogle drives?\b/gi,
+  /\bwhat (?:really |truly )?drives (?:you|us|me)\b/gi,
+  /\bdriv(?:e|es|ing) (?:(?:store|company|team|sales|overall|long-term) )?profitability\b/gi,
 ];
+
+const PLAN_HAZARD = String.raw`(?:cranes?|hoists?|demolition|excavation|trench(?:es|ing)?|scaffold(?:s|ing)?)`;
+const PLAN_DOC = String.raw`(?:plans?|drawings?|submittals?|permits?|specifications?|calculations?|estimates?|maps?)`;
+/**
+ * The ONLY words allowed inside a desk-work phrase. Any other word ("review the plans and ERECT the crane") ends the phrase, so the
+ * task still counts. An allowed list is safer than a list of work verbs, which would always miss some.
+ */
+const PLAN_WORD = String.raw`(?:${PLAN_HAZARD}|the|all|any|our|other|and|or|of|for|such|as|large|construction|installation|alterations?|repairs?|buildings?|sites?|structures?|systems?|equipment|engineering|process|structural|mechanical|electrical|hvac|plumbing|shop|safety|contractor|submitted|proposed|valves|piping|pumps|fans|blowers|engines|tanks|conveyors)`;
+const PLAN_GAP = "[ ,/&]+";
+const PLAN_WORDS = String.raw`(?:${PLAN_GAP}${PLAN_WORD}\b)*`;
+const PLAN_ACT = String.raw`(?:${PLAN_HAZARD}|construction|installation|alterations?|repairs?)`;
+const PLAN_KIT = String.raw`(?:(?:large |heavy )?(?:cranes?|hoists?|valves|piping|pumps|fans|blowers|engines|tanks|conveyors))`;
+/**
+ * After "plans", only these shapes belong to them: "for cranes, hoists and demolition" (dangerous things only), "for the construction,
+ * demolition or alteration" (an "or" list), "for pumps, fans and hoists" (equipment only), "for building sites" (no commas), "for equipment such as pumps, hoists".
+ * Anything else ("Review plans, demolition, trenching" or "plans for the site, demolition, trenching") is a list of duties and counts.
+ */
+const PLAN_FOR = String.raw`(?: (?:for|of)(?: the| all| any)?(?: ${PLAN_HAZARD}\b(?:(?:, and |, or |, | and | or )${PLAN_HAZARD}\b)*(?! or\b)| ${PLAN_KIT}\b(?:(?:, and |, or |, | and | or )${PLAN_KIT}\b)+| ${PLAN_ACT}\b(?:, ${PLAN_ACT}\b)*,? or ${PLAN_ACT}\b|(?:(?: | and )(?!such\b)${PLAN_WORD}\b|, (?!such\b)(?:hvac|plumbing|electrical|mechanical|structural)\b|, and (?:hvac|plumbing|electrical|mechanical|structural)\b)*(?:,? such as(?:${PLAN_GAP}${PLAN_WORD}\b)*)?))?`;
+/** Desk work about dangerous equipment: an engineer who reviews crane or demolition plans doesn't run the crane. */
+const DESK_WORK: RegExp[] = [
+  new RegExp(String.raw`\breview(?:s|ing)?(?:${PLAN_GAP}(?:${PLAN_WORD}|${PLAN_DOC})\b)*${PLAN_GAP}${PLAN_DOC}\b${PLAN_FOR}`, "gi"),
+  // Only when the job is to write or check the design. "Follow / use / work from design drawings for demolition" is hands-on.
+  new RegExp(String.raw`(?<!\b(?:follow(?:s|ing)?|us(?:e|es|ing)|from|with|per|read(?:s|ing)?) (?:the )?)\bdesign (?:calculations|estimates)(?: and (?:calculations|estimates))?\b${PLAN_FOR}`, "gi"),
+  new RegExp(String.raw`\b(?:prepar|review|check|develop|complet|approv)(?:e|es|s|ing|ed|ation of)? (?:the |all )?design ${PLAN_DOC}(?:(?:, | and |, and )${PLAN_DOC})*\b${PLAN_FOR}`, "gi"),
+  new RegExp(String.raw`\binspection of\b${PLAN_WORDS} to comply with\b`, "gi"),
+];
+/** Blanks only the equipment words inside a desk-work phrase; the same words anywhere else in the ad still count. */
+const blankDeskWork = (m: string) => m.replace(new RegExp(String.raw`\b${PLAN_HAZARD}\b`, "gi"), " ");
+
+const FOOD = String.raw`(?:soups?|salads?|sandwich(?:es)?|coffees?|teas?|drinks?|beverages?|juices?|smoothies|ice cream|pastries|desserts?|snacks?|bagels?|pizza|lunch|breakfast|food|foods|comfort|gifts?|flowers?|groceries|produce)`;
+const MENU = new RegExp(String.raw`(?:\b(?:sell(?:s|ing)?|serv(?:e|es|ing)|offer(?:s|ing)?|known for|menu|featur(?:es|ing)|enjoy|selection of)|\b${FOOD})(?:[ ,&:]+(?:${FOOD}|our|the|a|an|and|or|of|with|fresh|freshly|hot|cold|homemade|local|delicious|tasty|great|other|made-from-scratch)\b)*[ ,&:]+$`, "i");
+const MAKING = /\b(?:mak(?:e|es|ing)|prepar\w*|prep(?:s|ping)?|produc(?:es|ing|tion)|creat(?:e|es|ing)|cook(?:s|ing)?|bak(?:e|es|er|ers|ing)|mix(?:es|ing)?|knead\w*|scoop\w*|proof\w*|glaz\w*|frost\w*|icing|decorat\w*|roll(?:ing)?|shap(?:e|es|ing)|finish(?:es|ing)?|assembl\w*|responsible|ovens?)\b/i;
+const MADE_AFTER = /^ (?:from scratch|production|prep|preparation|maker|assembly|(?:from|in|into) (?:the |hot )*(?:ovens?|racks?)|are (?:made|prepared|baked))\b/i;
+/**
+ * "Baked goods" is only food on the menu right after a selling word or other food ("serve coffee and baked goods", "soups, salads and
+ * baked goods"), with no making word anywhere in the sentence. Anything else keeps counting as baking work.
+ */
+function blankMenuFood(s: string): string {
+  return s.replace(/\bbaked goods\b/gi, (m, at: number) => {
+    const before = s.slice(0, at).split(/[.;!?](?=\s)/).pop() ?? "";
+    return MENU.test(before.slice(-120)) && !MAKING.test(before) && !MADE_AFTER.test(s.slice(at + m.length)) ? " " : m;
+  });
+}
 
 /** Keeps line breaks (they tell which day a shift time belongs to) and squeezes other spaces. */
 export function cleanListing(raw: string): string {
   let s = raw.slice(0, MAX_LISTING_CHARS).replace(/\r/g, "").replace(/[^\S\n]+/g, " ").replace(/\n\s*/g, "\n");
   for (const re of NOT_TASKS) s = s.replace(re, " ");
-  return s;
+  for (const re of DESK_WORK) s = s.replace(re, blankDeskWork);
+  return blankMenuFood(s);
 }
 
 // "4pm", "4 PM", "4:30 p.m.", "7a", "3p" ("7a"/"3p" only when stuck to the number, so "3-5 a week" stays out).
@@ -272,6 +322,39 @@ export function readLateWords(text: string): string[] {
   return [...new Set([...text.matchAll(LATE)].map((m) => m[0].toLowerCase().replace(/^[-–]\s*/, "until ").replace(/\s+/g, " ").trim()))].slice(0, 5);
 }
 
+/** Any mention of part-time, also "Part/Full Time", "part or full-time", "full/part time" and "Full-time, PT". */
+const PART_TIME = /\bpart[- ]time\b|\bpart\s*(?:[-\/&,]|or|and)[-\s]*full\b|\bfull\s*(?:[-\/&,]|or|and)[-\s]*part\b/i;
+const PT = /\bP\/?T\b|\b[Ff]ull[- ][Tt]ime\W{1,3}pt\b|\bpt\W{1,3}[Ff]ull[- ][Tt]ime\b/;
+const SUMMER_JOB = /\bseasonal\b|\bsummer\s+(?:jobs?|positions?|roles?|work|hires?|help|season|staff|employment|internships?|camps?)\b/i;
+/** What stands right before "full-time" when it describes the job: the start of the line, a mark, or "a / this is / hiring". "To a" and "with our" point at someone else. */
+const FT_BEFORE = /(?:^|[,:;()|\/–—•*·-]|\b(?:is|are|a|an|this|our|the|work|working|hiring|seeking|need|needed|permanent|regular|temporary|\d+ hours(?: (?:a|per) week)?))\s*$/i;
+const FT_NOT_BEFORE = /\bnot\b|n['’]t\b|\bno\b|\bnever\b|\bwithout\b|\bthan\b|\b(?:benefits?|insurance)\b|\b(?:to|with|alongside|by|from|under)\s+(?:an?|the|our)\s*$/i;
+/** What follows "full-time" when it is about something else: past experience, who gets benefits, school, summer. */
+const FT_OTHER = /^\s*(?:[a-z-]+\s+){0,3}(?:experience|employees?|associates?|team\s+members?|staff|workers?|students?|benefits?|equivalent|enrol\w+|school|college|opportunit\w+|options?)\b|^\s*(?:hours\s+)?(?:available|possible|optional|preferred|only)\b/i;
+/** The words right after "full-time" name the job itself, or a verb shows it is about a person ("Our full-time chef will train you"). */
+const FT_JOB = /^\s*(?:(?!will\b|is\b|are\b|who\b|has\b)[a-z-]+\s+){0,3}(?:job|position|role|shift|schedule|opening)s?\b/i;
+const FT_PERSON = /\b(?:not|will|who|is|are|was|has|train\w*|report\w*|gets?|receives?|earns?|helps?|leads?)\b/i;
+/** Other jobs listed under this one. */
+const OTHER_JOBS = /^\W*(?:(?:similar|related|other|more|recommended)\s+(?:open\s+)?(?:jobs|openings|positions|roles)|(?:jobs|roles)\s+(?:you|for\s+you|like|near)|(?:people|others|candidates)\s+also\s+(?:viewed|applied|searched)|you\s+(?:may|might)\s+also\s+like)\b/im;
+const HIRING = /\b(?:hiring|seeking|need|needed|looking\s+for)\s+(?:an?\s+)?$/i;
+/** Words in the same sentence that make it a "maybe" or a "later" ("can become full-time", "full-time after you turn 18"). */
+const FT_MAYBE = /\b(?:if|when|once|after|could|may|might|can|become|lead|leads|leading|grow|move|advance|eligible|vacations?|breaks?|summer|(?:over|under|turn|be|age|ages)\s+18|18\s*(?:\+|(?:or|and|years)\b))/i;
+
+/** True only when the ad plainly says this job is full-time. Anything looser stays a late word, shown as "can't tell". */
+export function readFullTime(text: string): boolean {
+  if (PART_TIME.test(text) || PT.test(text) || SUMMER_JOB.test(text)) return false;
+  const own = text.split(OTHER_JOBS)[0];
+  return own.split(/\n|(?<=[.;!?])\s/).some((line) => !/\?$/.test(line.trim()) && [...line.matchAll(/\bfull[- ]time\b/gi)].some((m) => {
+    const before = line.slice(0, m.index);
+    const after = line.slice(m.index + m[0].length);
+    if (!FT_BEFORE.test(before) || FT_NOT_BEFORE.test(before) || FT_MAYBE.test(line)) return false;
+    if (/^\s*(?:or|and|&|\/)\s*(?:weekends?|evenings?|flexible|temporary|temp|internships?|contract|casual|on-call)\b|^,\s*(?:internships?|temporary|temp|contract|casual)\b/i.test(after)) return false;
+    if (HIRING.test(before)) return true;
+    if (/^\s*(?:job|position|role)s?\b/i.test(after)) return true;
+    return !FT_OTHER.test(after) && (FT_JOB.test(after) || (!/\b(?:a|an|the|our)\s*$/i.test(before) && !/^\s*or\b/i.test(after) && !FT_PERSON.test(after)));
+  }));
+}
+
 /** Spanish job words, and small Spanish words. */
 const ES_JOB = /(?<![\p{L}])(montacargas|camionetas?|rebanadora|manejar|conducir|chofer(?:es)?|reparto|repartidor\w*|techos?|techado|techador\w*|demolici[oó]n|construcci[oó]n|andamios?|escaleras?|gr[uú]as?|m[aá]quinas?|limpiar|limpieza|cocinar|cociner[oa]s?|cajer[oa]s?|meser[oa]s?|ayudantes?|operador(?:es)?|operarios?|trabajador\w*|trabajar|trabajo|empleo|puesto|horario|horas|semana|s[aá]bados?|domingos?|entregas|cargar|descargar|sierra|compactadora|parrilla|freidora|albañil(?:es)?|soldador\w*|jardiner\w*|solicitan?)(?![\p{L}])/giu;
 const ES_SMALL = /(?<![\p{L}])(el|la|los|las|de|del|para|con|una?|que|por|y|en|se|su|tu|al|sin|eres|debes?|ser|más|años)(?![\p{L}])/gu;
@@ -304,6 +387,7 @@ export function readListing(raw: string): ListingFacts {
     weekly_school: week.school,
     min_age: readMinAge(neg.ageText),
     late_words: readLateWords(rest),
+    full_time: readFullTime(text),
     unclear_times: unclear,
   };
 }

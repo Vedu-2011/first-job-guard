@@ -46,6 +46,10 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
       return en ? `The listing says up to ${actual} hours a week. Could I work ${fmtHours(limit)} hours a week or less?${cite}`
         : `El anuncio dice hasta ${actual} horas por semana. ¿Podría trabajar ${fmtHours(limit)} horas por semana o menos?${cite}`;
     }
+    if (kind === "full_time" && limit !== null) {
+      return en ? `The listing says full-time. While school is in session, could I work ${fmtHours(limit)} hours a week or less?${cite}`
+        : `El anuncio dice tiempo completo. Mientras hay clases, ¿podría trabajar ${fmtHours(limit)} horas por semana o menos?${cite}`;
+    }
     if (day === "week") return null;
     const days = DAYS_PLURAL[day][lang];
     if (kind === "time_window" && actual !== null && limit !== null) {

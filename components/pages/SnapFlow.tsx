@@ -3,14 +3,16 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Shift, type ShiftInput } from "@/lib/schema";
 import type { ReadError, ReadShift, ScheduleRead } from "@/lib/schema/read";
+import { isYearless, monthDayText, withYear } from "@/lib/schema/readDate";
 import { addShift } from "@/lib/client/store";
 import { readPhoto } from "@/lib/client/photo";
 import { href, t, type Lang } from "@/lib/i18n";
 import { readErrorText } from "@/lib/i18n/readError";
 import { Camera, Upload } from "../Icons";
 import { ShiftForm } from "../ShiftForm";
+import { YearAsk } from "../YearAsk";
 
-type Phase = { k: "pick" } | { k: "reading" } | { k: "review"; rows: ReadShift[]; demo: boolean } | { k: "error"; error: ReadError } | { k: "type" };
+type Phase = { k: "pick" } | { k: "reading" } | { k: "review"; rows: ReadShift[]; readDates: (string | null)[]; demo: boolean } | { k: "error"; error: ReadError } | { k: "type" };
 
 const asStr = (v: string | number | null) => (v === null ? "" : String(v));
 
@@ -23,6 +25,7 @@ export function SnapFlow({ lang }: { lang: Lang }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [phase, setPhase] = useState<Phase>({ k: "pick" });
   const [problem, setProblem] = useState<string | null>(null);
+  const [year, setYear] = useState("");
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;
@@ -30,7 +33,9 @@ export function SnapFlow({ lang }: { lang: Lang }) {
     const res = await readPhoto<ScheduleRead>("/api/read-schedule", file);
     if (!res.ok) return setPhase({ k: "error", error: res.error });
     if (!res.data.readable || res.data.shifts.length === 0) return setPhase({ k: "error", error: "unreadable" });
-    setPhase({ k: "review", rows: res.data.shifts, demo: res.demo });
+    setYear("");
+    setProblem(null);
+    setPhase({ k: "review", rows: res.data.shifts, readDates: res.data.shifts.map((r) => r.date), demo: res.demo });
   };
 
   const goShifts = () => router.push(href(lang, "/shifts"));
@@ -46,6 +51,12 @@ export function SnapFlow({ lang }: { lang: Lang }) {
 
   if (phase.k === "review") {
     const rows = phase.rows;
+    // The dates as read, so fixing one row by hand doesn't change which year the others get.
+    const dates = phase.readDates;
+    const yearless = rows.some((r) => isYearless(r.date));
+    const yearOk = /^20\d{2}$/.test(year);
+    /** The full date to show and save: a date with no year stays empty until the person types the year. */
+    const dateOf = (r: ReadShift) => (isYearless(r.date) ? withYear(r.date, year, dates) : r.date);
     const update = (i: number, key: keyof ReadShift, value: string) => {
       const next = rows.map((r, j) => {
         if (j !== i) return r;
@@ -55,8 +66,9 @@ export function SnapFlow({ lang }: { lang: Lang }) {
       setPhase({ ...phase, rows: next });
     };
     const confirm = () => {
+      if (yearless && !yearOk) return setProblem(c.yearFirst);
       const shifts: ShiftInput[] = rows.map((r) => ({
-        date: r.date ?? "", start: r.start ?? "", end: r.end || null,
+        date: dateOf(r) ?? "", start: r.start ?? "", end: r.end || null,
         ...(r.break_min !== null ? { break_min: r.break_min } : {}), tasks: r.tasks,
       }));
       const bad = shifts.findIndex((s) => !Shift.safeParse(s).success);
@@ -75,20 +87,24 @@ export function SnapFlow({ lang }: { lang: Lang }) {
           <p className="small muted" role="status">{c.thrownAway}</p>
           {phase.demo && <p className="banner">{c.demo}</p>}
         </div>
+        {yearless && <YearAsk lang={lang} dates={dates} year={year} onYear={(y) => { setYear(y); setProblem(null); }} />}
         {rows.map((r, i) => (
           <fieldset key={i} className="card stack-12" style={{ border: 0, margin: 0 }}>
             <legend className="h3" style={{ float: "left", width: "100%" }}>{lang === "en" ? `Shift ${i + 1}` : `Turno ${i + 1}`}</legend>
             <div className="grid-2 stack-12" style={{ clear: "both" }}>
               {(["date", "start", "end", "break_min"] as const).map((k) => {
                 const id = `r${i}-${k}`;
-                const unsure = r.unsure.includes(k) || (k !== "break_min" && r[k] === null);
+                const value = k === "date" ? dateOf(r) : r[k];
+                const partial = k === "date" && isYearless(r.date) ? monthDayText(r.date, lang) : null;
+                const unsure = partial ? value === null : r.unsure.includes(k) || (k !== "break_min" && value === null);
+                const hint = partial ? (yearOk ? c.badYear(partial) : c.noYear(partial)) : c.unsure;
                 const label = k === "date" ? d.shifts.form.date : k === "start" ? d.shifts.form.start : k === "end" ? d.shifts.form.end : d.shifts.form.brk;
                 return (
                   <div className="field" key={k}>
                     <label htmlFor={id}>{label}</label>
                     <input id={id} className={`input${unsure ? " unsure" : ""}`} type={k === "date" ? "date" : k === "break_min" ? "number" : "time"}
-                      value={asStr(r[k])} aria-describedby={unsure ? `${id}-u` : undefined} onChange={(e) => update(i, k, e.target.value)} />
-                    {unsure && <p id={`${id}-u`} className="small" style={{ color: "var(--unsure)", fontWeight: 700 }}>? {c.unsure}</p>}
+                      value={asStr(value)} aria-describedby={unsure ? `${id}-u` : undefined} onChange={(e) => update(i, k, e.target.value)} />
+                    {unsure && <p id={`${id}-u`} className="small" style={{ color: "var(--unsure)", fontWeight: 700 }}>? {hint}</p>}
                   </div>
                 );
               })}

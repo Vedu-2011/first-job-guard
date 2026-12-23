@@ -13,6 +13,14 @@ All ranges are Wilson 95% ranges. "Can't tell" means the app said it wasn't sure
 **In short:** the photo reader did well on clean, computer-drawn pictures. The listing checker did badly on real pages. Only 7 of its
 22 "may break a rule" flags were real. One bug caused most of the false ones, and it is named below.
 
+**Fixed after the run; proof needs new ads and new photos (Dec 23 2026).** The scores on this page are from before these fixes. I did not
+score the same ads or pictures again, because I found the bugs by looking at them.
+- The apply form is left out when the extension reads a page, and "Google Drive" no longer counts as driving. The 4 other false phrases below are fixed too.
+- "Full-time" is now "may break a rule" for a 14- or 15-year-old in the school year, when the ad plainly says the job is full-time and gives no
+  weekly hours. Every other age, and summer, still gets "can't tell".
+- A photo date with no year keeps its month and day. The app asks for the year once. The new reader instructions have been tested only with
+  made-up answers, not with the live AI.
+
 ---
 
 ## 1. Photos (G9.3)

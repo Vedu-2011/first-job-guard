@@ -144,6 +144,26 @@ function checkWeek(profile: Profile, hours: number): ListingItem[] {
   });
 }
 
+/** Hours a week that "full-time" usually means at the least. The law doesn't define it, so the text says "usually". */
+const FULL_TIME_HOURS = 35;
+
+/**
+ * "Full-time" with no hours, at 14 or 15 in the school year: any usual full-time week is far over the school-week limit (federal: 18 hours),
+ * so it may break a rule. At other ages, and in summer (federal limit 40), it can fit the law, so it stays "can't tell" (planner, job 620).
+ */
+function fullTimeItems(profile: Profile): ListingItem[] {
+  return checkWeek(profile, FULL_TIME_HOURS).map((i) => ({
+    ...i,
+    fact: { kind: "full_time", day: "week" as const, actual: null, limit: i.fact?.limit ?? null },
+    text: {
+      en: `The listing says full-time. That usually means ${FULL_TIME_HOURS} hours a week or more. At 14 or 15, the limit is ${i.fact?.limit} hours in a school week.`,
+      es: `El anuncio dice tiempo completo (full-time). Eso suele ser ${FULL_TIME_HOURS} horas por semana o más. A los 14 o 15 años, el límite es ${i.fact?.limit} horas en una semana con escuela.`,
+    },
+  }));
+}
+
+const FULL_TIME_WORD = /^full[- ]time$/i;
+
 /** One example Saturday shift with every task the listing names; task findings and the profile notes come from it. */
 function checkTasks(profile: Profile, tasks: Task[]): { items: ListingItem[]; notes: ListingItem[] } {
   const days = profile.school_in_session ? DAYS.school : DAYS.summer;
@@ -332,9 +352,14 @@ export function checkListing(facts: ListingFacts, profile: Profile): ListingResu
   if (youth && facts.spanish) items.push(SPANISH);
   if (youth && weekly === null && (facts.weekly_summer ?? facts.weekly_school) !== null) items.push(seasonItem(profile.school_in_session));
   const unclear = facts.unclear_times ?? [];
-  if (youth && facts.late_words.length > 0) items.push(lateItem(profile, facts.late_words));
+  // Weekly hours in the ad say more than the word "full-time", so the word counts only when there are none.
+  const noWeekly = weekly === null && facts.weekly_summer === null && facts.weekly_school === null;
+  const fullTime = facts.full_time && noWeekly && profile.age_band === "14-15" && profile.school_in_session ? fullTimeItems(profile) : [];
+  items.push(...fullTime);
+  const late = fullTime.length ? facts.late_words.filter((w) => !FULL_TIME_WORD.test(w)) : facts.late_words;
+  if (youth && late.length > 0) items.push(lateItem(profile, late));
   if (youth && unclear.length > 0) items.push(unclearItem(unclear));
-  const noHours = facts.ranges.length === 0 && weekly === null && facts.late_words.length === 0 && unclear.length === 0;
+  const noHours = facts.ranges.length === 0 && weekly === null && facts.late_words.length === 0 && !fullTime.length && unclear.length === 0;
   if (noHours && tasks.length === 0 && adult.length === 0 && ruledOut.length === 0) items.push(VAGUE);
   else if (noHours && youth) items.push(NO_HOURS);
   const asks = facts.min_age !== null && facts.min_age > LOW_AGE[profile.age_band] ? facts.min_age : null;

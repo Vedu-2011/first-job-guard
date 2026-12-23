@@ -2,6 +2,8 @@
 import { useState } from "react";
 import { Paystub, type PaystubInput } from "@/lib/schema";
 import type { PaystubRead } from "@/lib/schema/read";
+import { isYearless, monthDayText, withYear } from "@/lib/schema/readDate";
+import { YearAsk } from "./YearAsk";
 import { t, type Lang } from "@/lib/i18n";
 
 type FieldKey = "period_start" | "period_end" | "rate" | "hours" | "ot_hours" | "gross" | "net" | "employer" | "days";
@@ -38,14 +40,22 @@ export function PaystubForm({ lang, initial, read, onSave, onCancel }: {
   const [deductions, setDeductions] = useState(start.deductions);
   const [unsure, setUnsure] = useState<string[]>(start.unsure);
   const [error, setError] = useState<string | null>(null);
+  const [year, setYear] = useState("");
+  // The dates as read, so fixing one by hand doesn't change which year the other gets.
+  const dates = [start.values.period_start, start.values.period_end];
+  const yearless = isYearless(values.period_start) || isYearless(values.period_end);
+  const yearOk = /^20\d{2}$/.test(year);
+  /** The full date to show and save: a date with no year stays empty until the person types the year. */
+  const shown = (k: FieldKey) => (DATE.includes(k) && isYearless(values[k]) ? withYear(values[k], year, dates) ?? "" : values[k]);
 
   const label = (k: FieldKey) => (k === "days" ? f.days : f[k]);
   const num = (v: string) => (v.trim() === "" ? undefined : Number(v));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (yearless && !yearOk) return setError(d.camera.yearFirst);
     const candidate: PaystubInput = {
-      period_start: values.period_start, period_end: values.period_end,
+      period_start: shown("period_start"), period_end: shown("period_end"),
       rate: num(values.rate) ?? NaN, hours: num(values.hours) ?? NaN, gross: num(values.gross) ?? NaN,
       ...(num(values.ot_hours) !== undefined ? { ot_hours: num(values.ot_hours) } : {}),
       ...(num(values.net) !== undefined ? { net: num(values.net) } : {}),
@@ -65,18 +75,21 @@ export function PaystubForm({ lang, initial, read, onSave, onCancel }: {
 
   return (
     <form className="card stack-12" onSubmit={submit} noValidate>
+      {yearless && <YearAsk lang={lang} dates={dates} year={year} onYear={(y) => { setYear(y); setError(null); }} />}
       <div className="grid-2 stack-12">
         {ORDER.map((k) => {
           const id = `pf-${k}`;
-          const isUnsure = unsure.includes(k);
+          const partial = DATE.includes(k) && isYearless(values[k]) ? monthDayText(values[k], lang) : null;
+          const isUnsure = partial ? shown(k) === "" : unsure.includes(k);
+          const hint = partial ? (yearOk ? d.camera.badYear(partial) : d.camera.noYear(partial)) : d.camera.unsure;
           return (
             <div className="field" key={k}>
               <label htmlFor={id}>{label(k)}</label>
-              <input id={id} className={`input${isUnsure ? " unsure" : ""}`} value={values[k]}
+              <input id={id} className={`input${isUnsure ? " unsure" : ""}`} value={shown(k)}
                 type={DATE.includes(k) ? "date" : NUMERIC.includes(k) ? "number" : "text"} step={NUMERIC.includes(k) ? "0.01" : undefined}
                 inputMode={NUMERIC.includes(k) ? "decimal" : undefined} aria-describedby={isUnsure ? `${id}-u` : undefined}
                 onChange={(e) => { setValues({ ...values, [k]: e.target.value }); setUnsure(unsure.filter((u) => u !== k)); }} />
-              {isUnsure && <p id={`${id}-u`} className="small" style={{ color: "var(--unsure)", fontWeight: 700 }}>? {d.camera.unsure}</p>}
+              {isUnsure && <p id={`${id}-u`} className="small" style={{ color: "var(--unsure)", fontWeight: 700 }}>? {hint}</p>}
             </div>
           );
         })}
