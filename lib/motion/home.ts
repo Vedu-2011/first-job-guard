@@ -7,6 +7,7 @@ import { heroIntro, heroParallax } from "@/lib/motion/intro";
 import { backgroundWord, darkNav, punchScene, reelScene, scrubStatement, sheetTops, stackedSteps } from "@/lib/motion/scenes";
 import { attachTilt } from "@/lib/motion/tilt";
 
+const REVEAL_LINE = 0.88; // same place as the "top 88%" trigger in splitLines
 const PIN_QUERY = "(min-width: 1024px)";
 
 /** Home page choreography: the load intro, hero parallax, the pinned punch scene (with the 3D clock as the bridge),
@@ -36,7 +37,11 @@ export function startHomeMotion(): () => void {
   const after = gsap.context(() => {
     backgroundWord();
     sheetTops();
-    document.querySelectorAll<HTMLElement>("[data-reveal='lines']").forEach((el) => splits.push(splitLines(el, { scroll: true })));
+    document.querySelectorAll<HTMLElement>("[data-reveal='lines']").forEach((el) => {
+      // this file can arrive after someone has scrolled: a heading they can already read stays as it is
+      if (el.getBoundingClientRect().top < window.innerHeight * REVEAL_LINE) return;
+      splits.push(splitLines(el, { scroll: true }));
+    });
   });
   const offTilt = attachTilt();
   const offDark = darkNav();

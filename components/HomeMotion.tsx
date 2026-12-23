@@ -3,12 +3,16 @@ import { useEffect } from "react";
 import { withMotion } from "@/lib/motion/load";
 import { endIntroWait, prefersReducedMotion } from "@/lib/motion/prefs";
 
+const loadHome = () => import("@/lib/motion/home");
+// wide screens wait for the load intro (class `mw`), so its download starts now instead of after React is ready
+if (typeof document !== "undefined" && document.documentElement.classList.contains("mw")) loadHome().catch(() => undefined);
+
 /** Home page choreography lives in lib/motion/home.ts and downloads separately (see withMotion).
  *  Reduced motion: nothing moves, everything shows its final state at once. */
 export function HomeMotion() {
   useEffect(() => {
     if (prefersReducedMotion()) { endIntroWait(); return; }
-    return withMotion(() => import("@/lib/motion/home"), (m) => m.startHomeMotion());
+    return withMotion(loadHome, (m) => m.startHomeMotion());
   }, []);
 
   // Tab key on the swipe version of the reel (phones, zoomed-in pages, reduced motion): bring the focused card to the middle.

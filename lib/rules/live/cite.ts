@@ -1,7 +1,7 @@
 import type { Jurisdiction, Rule } from "../data/rules";
 
 /** Names of the places and the "Read the law" chip text. Kept away from the rule data, so a page that only shows a
- *  finished result (the home page) does not download the whole rule book. adapt.ts re-exports all of it. */
+ *  finished result (the home page) does not need the whole rule book to show its first screen. adapt.ts re-exports all of it. */
 const JURIS_NAME: Record<string, { en: string; es: string }> = {
   US: { en: "U.S. rule", es: "Regla federal" },
   CA: { en: "California rule", es: "Regla de California" },
