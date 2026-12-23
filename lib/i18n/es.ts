@@ -305,6 +305,7 @@ export const es: typeof en = {
   },
   about: {
     title: "Por qué lo hice",
+    why: "Estudio la preparatoria en Fremont, California, y tengo justo la edad en que uno empieza su primer trabajo. Cuando supe que el Departamento de Trabajo de EE. UU. encontró a 5,272 menores trabajando en contra de las leyes de trabajo infantil en un solo año, casi el cuádruple que en 2013, quise que pudieras revisar tu propio horario y tu talón de pago en 30 segundos, antes de que haya un problema, no después.",
     text: "Hecho por Vedhanth, estudiante de preparatoria, para Cosmo Hacks 2026 (división Middle/High School).",
     credits: "Créditos",
     github: "Código en GitHub",

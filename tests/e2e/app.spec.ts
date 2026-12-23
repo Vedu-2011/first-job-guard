@@ -1,8 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { en } from "../../lib/i18n/en";
+import { es } from "../../lib/i18n/es";
 
 const PAGES = ["/", "/start", "/shifts", "/shifts/check", "/paystub", "/act", "/near-me", "/method", "/research", "/about", "/more",
-  "/story", "/es", "/es/shifts", "/es/paystub", "/es/act", "/es/research", "/es/story"];
+  "/story", "/es", "/es/shifts", "/es/paystub", "/es/act", "/es/research", "/es/story", "/es/about"];
 
 async function seriousViolations(page: Page) {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
@@ -249,3 +251,11 @@ test("the page does not jump while it loads (CLS under 0.1)", async ({ page }) =
     expect(await page.evaluate(() => (window as unknown as { cls: number }).cls), path).toBeLessThan(0.1);
   }
 });
+
+for (const [path, why] of [["/about", en.about.why], ["/es/about", es.about.why]] as const) {
+  test(`${path} says why I built this and links the number to the Labor Department chart`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByText(why, { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "5,272", exact: true })).toHaveAttribute("href", "https://www.dol.gov/agencies/whd/data/charts/child-labor");
+  });
+}

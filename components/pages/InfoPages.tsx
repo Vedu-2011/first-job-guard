@@ -100,8 +100,12 @@ export function ResearchPage({ lang }: { lang: Lang }) {
   );
 }
 
+/** The minors-in-violation count in the why line (FY2025); it links to the chart it comes from. */
+const DOL_FIGURE = "5,272";
+
 export function AboutPage({ lang }: { lang: Lang }) {
   const d = t(lang);
+  const [beforeFigure, afterFigure] = d.about.why.split(DOL_FIGURE);
   const en = lang === "en";
   const credits: [string, string, string][] = [
     ["U.S. Department of Labor, Wage and Hour Division", en ? "child labor rules, enforcement data and charts" : "reglas de trabajo infantil, datos de inspecciones y gráficas", DOL_CHART],
@@ -114,6 +118,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
     <PageBody lang={lang} path="/about">
       <div className="stack-20">
         <h1 className="h1">{d.about.title}</h1>
+        <p>{beforeFigure}<a className="link" href={DOL_CHART}>{DOL_FIGURE}</a>{afterFigure}</p>
         <p>{d.about.text}</p>
         <section id="credits" className="stack-12" aria-labelledby="cr">
           <h2 id="cr" className="h2">{d.about.credits}</h2>

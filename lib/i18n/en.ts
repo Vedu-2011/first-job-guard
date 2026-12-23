@@ -303,6 +303,7 @@ export const en = {
   },
   about: {
     title: "Why I built this",
+    why: "I'm a high school student in Fremont, California, right at the age when people start their first jobs. When I learned the U.S. Labor Department found 5,272 minors working against child labor law in one year, almost four times as many as in 2013, I wanted a teen to be able to check their own schedule and paystub in 30 seconds, before a problem, not after.",
     text: "Built by Vedhanth, a high school student, for Cosmo Hacks 2026 (Middle/High School division).",
     credits: "Credits",
     github: "Code on GitHub",
