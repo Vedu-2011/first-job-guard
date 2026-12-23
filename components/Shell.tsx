@@ -24,9 +24,11 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
   return (
     <>
       <a className="skip" href="#main">{d.skip}</a>
-      <header className="wrap top">
+      <div className="band">
+      <header className="wrap-wide top">
+        <div className="capsule">
         <Link className="brand" href={href(lang, "/")} aria-label={d.app}>
-          <Mark />
+          <span className="logo-chip"><Mark /></span>
           <span>{d.app}</span>
         </Link>
         <nav className="nav" aria-label="Main">
@@ -34,21 +36,18 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
           <Link href={href(lang, "/paystub")} aria-current={cur("/paystub")}>{d.nav.paystub}</Link>
           <Link href={href(lang, "/near-me")} aria-current={cur("/near-me")}>{d.nav.near}</Link>
           <Link href={href(lang, "/method")} aria-current={cur("/method")}>{d.nav.how}</Link>
-          <Link href={href(lang, "/research")} aria-current={cur("/research")}>{d.nav.research}</Link>
-          <Link href={href(lang, "/about")} aria-current={cur("/about")}>{d.nav.about}</Link>
         </nav>
-        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           <a className="pill" href={otherLangPath(lang, href(lang, path))} hrefLang={lang === "en" ? "es" : "en"} lang={lang === "en" ? "es" : "en"}>
             {d.langPill}
             <span className="sr-only"> — {d.langPillLabel}</span>
           </a>
-          <Link className="btn btn-ink btn-sm top-cta" href={href(lang, "/paystub")}>{d.home.ctaPaystub}</Link>
         </div>
       </header>
-      <ClientChrome lang={lang} />
+      </div>
       <main id="main" tabIndex={-1}>{children}</main>
+      <ClientChrome lang={lang} />
       <footer className="site">
-        <div className="wrap">
+        <div className="wrap-wide">
           <p>{d.disclaimer} {d.footer}</p>
           <nav aria-label="Footer">
             <Link href={href(lang, "/method")}>{d.nav.how}</Link>

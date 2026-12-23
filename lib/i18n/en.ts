@@ -36,6 +36,22 @@ export const en = {
     parents: "Parents:",
     parentsText: "this checks the same rules the U.S. Labor Department enforces and links to each one. It's information, not legal advice.",
     adults: "Not a teen? The paystub check works for any hourly job.",
+    r2: { sub: "See if your hours and pay follow the law for your age.", ofLimit: (lim: string) => `of ${lim} h allowed`, howTitle: "Three steps. About 30 seconds.", stepsLabel: "How it works", draftTitle: "The message it drafts" },
+    orPaystub: "or check a paystub",
+    fx: {
+      reelTitle: "This is the real app.",
+      reelSub: "Every clip is the app checking Maya's sample week.",
+      tiles: [
+        ["Shifts", "Each shift, checked against the rules for your age."],
+        ["Paystub", "Hours and pay, line by line."],
+        ["Message", "A calm note you can send yourself."],
+        ["Near me", "What the Labor Department found near you."],
+        ["Español", "All of it works in Spanish."],
+      ],
+      bgWord: "Yours",
+      clip: "Short silent clip of the app",
+    },
+    tc: { title: "Time card", name: "Name", age: "Age", job: "Job", week: "Week of", day: "Day", in: "In", out: "Out", hours: "Hours", off: "Off", total: "Total this week", how: "How I got this" },
   },
   start: {
     stepOf: (n: number) => `${n} of 3`,

@@ -18,7 +18,6 @@ export function ShiftCard({ sv, lang, open: startOpen = false, onDelete }: { sv:
   const list = shown.length ? shown : sv.findings.slice(0, 1);
   return (
     <article className="shift" aria-label={`${fmtDate(shift.date, lang)} ${fmtClock(span.startMin, lang)}–${end}`}>
-      <div className={`bar-${sv.verdict}`} />
       <div className="body">
         <button className="shift-toggle" aria-expanded={open} aria-controls={panel} onClick={() => setOpen(!open)}>
           <span className="day">

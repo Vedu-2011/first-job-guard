@@ -27,9 +27,20 @@ Next.js 16.5 · React 19.3 · TypeScript · Tailwind CSS 4.3 · zod 4.6 · Anthr
 Playwright 1.66 · axe-core / @axe-core/playwright 4.14 · ESLint · Vite 8 (builds the Chrome extension). Licenses are in each package in `node_modules`.
 The Chrome extension uses the Chrome Extensions API (Manifest V3: activeTab, scripting, storage); no other code.
 
+## Motion and 3D
+GSAP 3.15 with ScrollTrigger and SplitText (GreenSock, free "no charge" GSAP license) · Lenis 1.3 smooth scroll (MIT,
+darkroom.engineering) · three.js 0.187 (MIT) · React Three Fiber 9 and drei 10 (MIT, Poimandres). The 3D time clock is
+built in code from simple shapes in `components/three/ClockScene.tsx`; its still image is a render of that same scene.
+Its studio lighting uses drei's `Environment`, `Lightformer` and `ContactShadows`. CustomEase (GSAP) makes the three house eases.
+
+## Videos on the home page
+The short clips in `public/clips/` are my own screen recordings of this app checking Maya's made-up sample week. They are
+recorded frame by frame with Playwright (`scripts/record-clips.mjs`) and encoded with ffmpeg (LGPL/GPL tool, not shipped).
+No outside footage, images or music. The reference site I studied for motion ideas (juanmora.co) was inspiration only:
+none of its code, images, videos, fonts or text is used.
+
 ## Fonts
-Bricolage Grotesque (SIL Open Font License) and Atkinson Hyperlegible (SIL Open Font License, Braille Institute),
-both loaded through `next/font/google`.
+Archivo Black and Archivo (SIL Open Font License, Omnibus-Type), both loaded through `next/font/google`.
 
 ## AI tools
 - **In the app:** Claude (Anthropic), model `claude-opus-5-5`, reads photos of schedules and paystubs into fields.
