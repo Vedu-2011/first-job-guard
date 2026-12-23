@@ -1,10 +1,10 @@
 {
   "jurisdiction": "NC",
   "name": "North Carolina",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 9,
+  "rule_count": 12,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -13,6 +13,15 @@
       "read_on": "2026-12-19",
       "page_date": "November 5, 2026",
       "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nc_95_25_5",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_95/GS_95-25.5.html",
+      "title": "North Carolina G.S. 95-25.5 — Youth employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_nc-9525.txt",
       "quote_checkable_by_script": true
     },
     {
@@ -279,22 +288,91 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
+    },
+    {
+      "id": "NC.14-15.time.school",
+      "jurisdiction": "NC",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_95_25_5",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_95/GS_95-25.5.html",
+      "quote": "(3) Only between 7 A.M. and 7 P.M., except to 9 P.M. during the summer (when school is not in session);",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.14-15.time.no_school",
+      "jurisdiction": "NC",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "holiday_or_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nc_95_25_5",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_95/GS_95-25.5.html",
+      "quote": "(3) Only between 7 A.M. and 7 P.M., except to 9 P.M. during the summer (when school is not in session);",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "9 PM is for the summer when school is out. The federal 7 PM limit still counts outside June 1-Labor Day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NC.scope.flsa_employers",
+      "jurisdiction": "NC",
+      "category": "principle",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nc_95_25_5",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_95/GS_95-25.5.html",
+      "quote": "subject to regulation of child labor under the Fair Labor Standards Act are exempt from all provisions of this section",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "With exceptions: certificates, the night rule for 16-17 on school nights, and hazardous jobs still count. For those employers the federal hours rules do the work.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": [
     {
       "jurisdiction": "NC",
-      "topic": "14-15 time window",
+      "topic": "which employers the NC hours rules cover",
       "status": "cant_tell",
-      "why": "NC's page I saved gives no clock window for 14-15. The app uses the federal window (7 AM-7 PM, 9 PM June 1-Labor Day) and says so.",
-      "pointer_url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules/work-hour-limitations-youths"
-    },
-    {
-      "jurisdiction": "NC",
-      "topic": "NC coverage of the hours rules",
-      "status": "cant_tell",
-      "why": "NC DOL says FLSA-covered employers are exempt from most of G.S. 95-25.5 except certificates and the night school-term rule. I did not save that page, so I did not record it as a rule. The app cannot tell if an employer is FLSA-covered.",
-      "pointer_url": "https://www.labor.nc.gov/workplace-rights/youth-employment-rules"
+      "why": "G.S. 95-25.5(k), read 2026-12-23, leaves employers covered by the federal FLSA out of most of it. The app can't tell if an employer is FLSA-covered, so it checks both; the 14-15 numbers are the same as federal.",
+      "pointer_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_95/GS_95-25.5.html"
     }
   ]
 }

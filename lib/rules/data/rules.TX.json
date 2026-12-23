@@ -1,10 +1,10 @@
 {
   "jurisdiction": "TX",
   "name": "Texas",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 11,
+  "rule_count": 12,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -13,6 +13,15 @@
       "read_on": "2026-12-19",
       "page_date": "November 5, 2026",
       "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "tx_breaks",
+      "url": "https://efte.twc.texas.gov/d_breaks.html",
+      "title": "Texas Workforce Commission — Especially for Texas Employers: Breaks",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_tx-break2.txt",
       "quote_checkable_by_script": true
     },
     {
@@ -311,6 +320,31 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
+    },
+    {
+      "id": "TX.break.none",
+      "jurisdiction": "TX",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tx_breaks",
+      "url": "https://efte.twc.texas.gov/d_breaks.html",
+      "quote": "neither the FLSA nor Texas law requires employers to give breaks during the workday",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The page names one exception: break time for nursing mothers.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": [
@@ -318,14 +352,7 @@
       "jurisdiction": "TX",
       "topic": "work permit",
       "status": "cant_tell",
-      "why": "The Texas child labor page has no general work-permit rule (the fetch agent found none). The app says nothing about a permit for Texas.",
-      "pointer_url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law"
-    },
-    {
-      "jurisdiction": "TX",
-      "topic": "meal and rest breaks",
-      "status": "cant_tell",
-      "why": "No Texas break rule was found on the TWC pages. Not recorded; the app does not check breaks in Texas.",
+      "why": "Tried again on 2026-12-23: neither the Texas child labor page nor the Texas employer handbook says in words whether a permit is needed. The app says nothing about a permit for Texas.",
       "pointer_url": "https://www.twc.texas.gov/programs/wage-and-hour/texas-child-labor-law"
     }
   ]

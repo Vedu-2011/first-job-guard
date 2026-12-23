@@ -1,0 +1,763 @@
+{
+  "jurisdiction": "WA",
+  "name": "Washington",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 27,
+  "sources": [
+    {
+      "id": "wa_breaks",
+      "url": "https://lni.wa.gov/workers-rights/workplace-policies/rest-breaks-meal-periods-and-schedules",
+      "title": "Washington L&I — Rest breaks, meal periods and schedules",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wa-breaks.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wa_complaint",
+      "url": "https://lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints",
+      "title": "Washington L&I — Worker rights complaints",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wa-complaint.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wa_mw",
+      "url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/",
+      "title": "Washington L&I — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wa-mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wa_permit",
+      "url": "https://lni.wa.gov/workers-rights/youth-employment/how-to-hire-minors",
+      "title": "Washington L&I — How to hire minors",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wa-permit.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "title": "Washington WAC 296-125-101 — Hours of work for minors",
+      "read_on": "2026-12-23",
+      "page_date": "Filed 5/19/26, effective 7/1/26",
+      "read_via": "saved copy in src/text/r2_wa-wac101.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wa_wac111",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-111",
+      "title": "Washington WAC 296-125-111 — Meal and rest breaks, under 16",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wa-wac111.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wa_wac121",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-121",
+      "title": "Washington WAC 296-125-121 — Meal and rest breaks, 16 and 17",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wa-wac121.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "WA.14-15.hours.day.school_night",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day_not_before_non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of three hours per day on any school day preceding another school day or otherwise a maximum of eight hours per day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Looser than federal on Fridays (federal = 3 on every school day).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.hours.day.any",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of three hours per day on any school day preceding another school day or otherwise a maximum of eight hours per day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.hours.week.school_week",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 16,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of 16 hours per week;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal is 18. Washington counts its week Sunday-Saturday; the app counts Monday-Sunday.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.hours.week.non_school_week",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of 40 hours per week;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.time.before_school_day",
+      "jurisdiction": "WA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "(iv) No earlier than 7:00 a.m.; (v) No later than 7:00 p.m. on any day preceding a school day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.time.no_school_next_day",
+      "jurisdiction": "WA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "(vi) No later than 9:00 p.m. on Fridays, Saturdays, and the day preceding a school holiday or vacation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Past 8 PM in service jobs an adult must supervise. The federal 7 PM limit (9 PM June 1-Labor Day) still counts.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.outside_school",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "Not during school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.under18.days.max_6",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of six days per week;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.hours.day.school_night",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 4,
+        "day_type": "school_day_not_before_non_school_day"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of four hours per day on any school day preceding another school day or otherwise a maximum of eight hours per day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exceptions exist (for example a GED, college or approved career program, or a variance L&I gave the employer). The app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.hours.day.any",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of four hours per day on any school day preceding another school day or otherwise a maximum of eight hours per day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exceptions exist (for example a GED, college or approved career program, or a variance L&I gave the employer). The app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.school_week",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 20,
+        "week_type": "school_week",
+        "earliest": "07:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "A maximum of 20 hours per week; (iv) No earlier than 7:00 a.m.;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "In a school week. Exceptions exist (for example a GED, college or approved career program, or a variance L&I gave the employer). The app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.non_school_week",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 48,
+        "week_type": "non_school_week",
+        "earliest": "05:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "Maximum of 48 hours per week; (iv) No earlier than 5:00 a.m.; and",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "In a week with no school.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.time.before_school_day",
+      "jurisdiction": "WA",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "No later than 10:00 p.m. on any day preceding a school day;",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exceptions exist (for example a GED, college or approved career program, or a variance L&I gave the employer). The app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.time.no_school_next_day",
+      "jurisdiction": "WA",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "No later than midnight on Fridays, Saturdays, and the day preceding a school holiday or vacation",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Past 8 PM in service jobs an adult must supervise. House-to-house sales end at 9 PM.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.outside_school",
+      "jurisdiction": "WA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac101",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-101",
+      "quote": "Not during school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Exceptions exist (for example a GED, college or approved career program, or a variance L&I gave the employer). The app cannot see them.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.meal.30_after_4h",
+      "jurisdiction": "WA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 4,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac111",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-111",
+      "quote": "Minors under the age of 16 must not work more than four consecutive hours without being given a meal break.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The same rule says the meal break is at least 30 minutes.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.14-15.rest_break",
+      "jurisdiction": "WA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "every_hours": 2,
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac111",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-111",
+      "quote": "more than two consecutive hours without receiving either a meal break or a rest break.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Paid short breaks are not on a schedule or pay stub, so the app only reminds.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.meal.30_after_5h",
+      "jurisdiction": "WA",
+      "category": "breaks",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac121",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-121",
+      "quote": "Sixteen- and 17-year-old minors must not work more than five consecutive hours without receiving a meal break.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.16-17.rest_break",
+      "jurisdiction": "WA",
+      "category": "breaks",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "rest_break",
+        "minutes": 10,
+        "every_hours": 3,
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_wac121",
+      "url": "https://app.leg.wa.gov/wac/default.aspx?cite=296-125-121",
+      "quote": "Sixteen- and 17-year-old minors must not work more than three hours without receiving a rest break.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Paid short breaks are not on a schedule or pay stub, so the app only reminds.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.18.meal.30_after_5h",
+      "jurisdiction": "WA",
+      "category": "breaks",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_breaks",
+      "url": "https://lni.wa.gov/workers-rights/workplace-policies/rest-breaks-meal-periods-and-schedules",
+      "quote": "Employees must be allowed a meal period when they work more than five hours in a shift.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "At least 30 minutes, starting between the 2nd and 5th hour (same page).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.permit.employer_endorsement",
+      "jurisdiction": "WA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "employer_endorsement",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "wa_permit",
+      "url": "https://lni.wa.gov/workers-rights/youth-employment/how-to-hire-minors",
+      "quote": "Get a minor work permit endorsement on their business license",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "In Washington the BUSINESS gets the permit, not the teen. The app cannot see it.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.wage.min.2026",
+      "jurisdiction": "WA",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1713,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_mw",
+      "url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/",
+      "quote": "The 2026 minimum wage in the state of Washington is $17.13 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.wage.min.2027",
+      "jurisdiction": "WA",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1773,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_mw",
+      "url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/",
+      "quote": "The 2027 minimum wage in the state of Washington is $17.73 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.wage.under16",
+      "jurisdiction": "WA",
+      "category": "youth_min_wage",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "percent_of_general": 85,
+        "under_age": 16,
+        "amount_2026_cents": 1456,
+        "amount_2027_cents": 1507
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_mw",
+      "url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/",
+      "quote": "The minimum wage for 14-and 15-year-old workers will be $15.07 an hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "$15.07 for 2027 is on the page. 2026 = 85% of $17.13 = $14.56 is my math from 'no less than 85% of minimum wage' on the same page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.wage.tipped.full_min",
+      "jurisdiction": "WA",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": null,
+        "note": "tips cannot count toward the minimum wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "wa_mw",
+      "url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/",
+      "quote": "Businesses may not use tips and service charges paid to an employee as part of an employee's hourly minimum wage.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.wage.min.local_higher",
+      "jurisdiction": "WA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "wa_mw",
+      "url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/",
+      "quote": "Some local jurisdictions have higher minimum wage rates and different labor rules than Washington State.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "City rates are not in this table.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WA.complaint.worker_rights",
+      "jurisdiction": "WA",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Washington State Department of Labor & Industries",
+        "phone": "360-902-5316",
+        "url": "https://lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints"
+      },
+      "stricter_than_federal": null,
+      "source_id": "wa_complaint",
+      "url": "https://lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints",
+      "quote": "You can file a worker rights complaint with L&I in the following areas:",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "WA",
+      "topic": "city minimum wages",
+      "status": "cant_tell",
+      "why": "Some Washington cities have a higher minimum. No city page was read, so the app says 'can't tell the local rate'.",
+      "pointer_url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/"
+    },
+    {
+      "jurisdiction": "WA",
+      "topic": "tipped workers aged 14-15",
+      "status": "cant_tell",
+      "why": "The page says tips never count toward the minimum, and the minimum at 14-15 is $15.07. The tipped check can't use an age-based minimum, so the app does not check tipped pay under 16 in Washington.",
+      "pointer_url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/"
+    }
+  ]
+}

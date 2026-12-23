@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
- * The live rule engine: evaluates jg2's 206 rules (lib/rules/data/rules.*.json) against one week of shifts and,
+ * The live rule engine: evaluates jg2's 371 rules (lib/rules/data/rules.*.json) against one week of shifts and,
  * if given, one pay stub. A TypeScript port of jg2's reference checker (_data/cosmo/rules/_build/check_fixtures.py);
- * tests/rules/fixtures.test.ts runs all 85 fixtures through it.
+ * tests/rules/fixtures.test.ts runs all 141 fixtures through it.
  *
  * Counting choices (jg2's, written in LIMITS.md — the fixtures assume them):
  *  - hours are net of the unpaid break and counted on the day the shift STARTS;
@@ -314,6 +314,8 @@ function evalPayRules(input: EngineInput, allRules: Rule[], rules: Rule[], shift
         else if (st.rate_cents < adult) hit(r, C, "pay", st.rate_cents, adult);
       }
     } else if (t === "tipped" && p.tipped) {
+      if (c.effective && end < c.effective) continue;
+      if (c.until && end > c.until) continue;
       const tipsPerH = st.tips_cents / totalH;
       if (c.cash_wage_cents === null) {
         const prefix = rid.split(".")[0];

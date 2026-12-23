@@ -1,10 +1,10 @@
 {
   "jurisdiction": "PA",
   "name": "Pennsylvania",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 8,
+  "rule_count": 10,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -22,6 +22,15 @@
       "read_on": "2026-12-19",
       "page_date": "not shown on page",
       "read_via": "saved copy in src/text/st_pa.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "pa_press",
+      "url": "https://www.pa.gov/agencies/dli/newsroom/shapiro-administration-reminds-pennsylvanians-about-young-workers-rights",
+      "title": "Pennsylvania L&I — Young workers' rights (press release)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_pa-press2.txt",
       "quote_checkable_by_script": true
     }
   ],
@@ -240,15 +249,61 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
+    },
+    {
+      "id": "PA.14-15.school_in_session.press",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day",
+        "max_hours_week": 18,
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "pa_press",
+      "url": "https://www.pa.gov/agencies/dli/newsroom/shapiro-administration-reminds-pennsylvanians-about-young-workers-rights",
+      "quote": "14- and 15-year-olds may only work between 7 a.m. and 7 p.m. with a maximum of three hours a day on school days",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "A second Pennsylvania page with the same window. This closes the round-1 gap about an old page that said 8 PM.",
+      "quote_checked_by_script": true,
+      "duplicate_of": "PA.14-15.school_in_session"
+    },
+    {
+      "id": "PA.14-15.not_in_session.press",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week",
+        "max_hours_day": 8,
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "pa_press",
+      "url": "https://www.pa.gov/agencies/dli/newsroom/shapiro-administration-reminds-pennsylvanians-about-young-workers-rights",
+      "quote": "When school is not in session, 14- and 15-year-olds may only work between 7 a.m. and 9 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": "PA.14-15.not_in_session"
     }
   ],
-  "gaps": [
-    {
-      "jurisdiction": "PA",
-      "topic": "under-16 night limit",
-      "status": "cant_tell",
-      "why": "The PA Child Labor Act page gives 7 AM-9 PM / 7 AM-7 PM windows. I saw one other L&I page (compliance page) that mentioned 'before 5 a.m. or after 8 p.m.' for under 16, which does NOT match. Because two PA pages disagree, the app uses the stricter-of-federal-and-PA window and says 'can't tell' about PA's own under-16 window.",
-      "pointer_url": "https://www.pa.gov/agencies/dli/resources/compliance-laws-and-regulations/labor-management-relations/child-labor-act"
-    }
-  ]
+  "gaps": []
 }

@@ -1372,6 +1372,51 @@
   "es": "Para reportar sueldos no pagados en California, comunícate con el Comisionado del Trabajo de California (833-526-4636)."
  },
  {
+  "id": "CA.wage.min.local.oakland",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "local_minimum_may_apply",
+  "en": "If you work in Oakland, California, the minimum is $17.85 an hour from January 1, 2027.",
+  "es": "Si trabajas en Oakland, California, el mínimo es $17.85 por hora desde el 1 de enero de 2027."
+ },
+ {
+  "id": "CA.wage.min.local.san_francisco",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "local_minimum_may_apply",
+  "en": "If you work in San Francisco, California, the minimum is $19.61 an hour (since July 1, 2026).",
+  "es": "Si trabajas en San Francisco, California, el mínimo es $19.61 por hora (desde el 1 de julio de 2026)."
+ },
+ {
+  "id": "CA.wage.min.local.hayward",
+  "jurisdiction": "CA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "local_minimum_may_apply",
+  "en": "If you work in Hayward, California, the minimum from January 1, 2027 is $18.39 an hour at a business with 26 or more workers, and $17.40 at a smaller one.",
+  "es": "Si trabajas en Hayward, California, el mínimo desde el 1 de enero de 2027 es $18.39 por hora en un negocio con 26 empleados o más, y $17.40 en uno más pequeño."
+ },
+ {
   "id": "TX.scope.flsa",
   "jurisdiction": "TX",
   "ages": [
@@ -1517,6 +1562,21 @@
   "es": "Para reportar un problema de trabajo infantil en Texas, comunícate con la Comisión de la Fuerza Laboral de Texas, Salarios y Horas (800-832-9243)."
  },
  {
+  "id": "TX.break.none",
+  "jurisdiction": "TX",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "no_break_required",
+  "en": "Texas doesn't require meal or rest breaks. Your boss may still offer them.",
+  "es": "Texas no exige descansos para comer ni descansos cortos. Tu jefe puede ofrecerlos de todos modos."
+ },
+ {
   "id": "FL.14-15.time.school_next_day",
   "jurisdiction": "FL",
   "ages": [
@@ -1648,8 +1708,8 @@
   ],
   "duplicate_of": null,
   "check_type": "min_wage",
-  "en": "Florida's minimum wage is $15.00 an hour. I could only confirm the amount, not its start date.",
-  "es": "El salario mínimo de Florida es $15.00 por hora. Solo pude confirmar la cantidad, no su fecha de inicio."
+  "en": "Florida's minimum wage is $15.00 an hour (since September 30, 2026).",
+  "es": "El salario mínimo de Florida es $15.00 por hora (desde el 30 de septiembre de 2026)."
  },
  {
   "id": "FL.wage.tipped",
@@ -1665,6 +1725,34 @@
   "check_type": "tipped",
   "en": "In Florida, if you get tips, your boss can pay as little as $11.98 an hour in cash, but cash plus tips must reach $15.00. If tips fall short, your boss has to make up the difference.",
   "es": "En Florida, si recibes propinas, tu jefe puede pagarte solo $11.98 por hora en efectivo, pero el efectivo más las propinas deben llegar a $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "FL.permit.none",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "Florida doesn't ask teens for a work permit. Your boss must keep proof of your age.",
+  "es": "Florida no pide un permiso de trabajo a los jóvenes. Tu jefe debe guardar una prueba de tu edad."
+ },
+ {
+  "id": "FL.complaint.child_labor",
+  "jurisdiction": "FL",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "For questions about teen hours or dangerous jobs in Florida, call the state Child Labor Program (800-226-2536).",
+  "es": "Para preguntas sobre horas de jóvenes o trabajos peligrosos en Florida, llama al Programa de Trabajo Infantil del estado (800-226-2536)."
  },
  {
   "id": "NY.14-15.hours.day.school_day",
@@ -1840,6 +1928,36 @@
   "es": "Desde el 1 de enero de 2027 el mínimo es $17.00 por hora en la ciudad de Nueva York, Long Island y Westchester, y $16.00 por hora en el resto del estado."
  },
  {
+  "id": "NY.wage.no_youth_rate",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "no_youth_min_wage",
+  "en": "New York has no lower pay for teens or trainees: the full state minimum applies.",
+  "es": "Nueva York no tiene un pago más bajo para jóvenes ni aprendices: aplica el mínimo completo del estado."
+ },
+ {
+  "id": "NY.meal.30_after_6h",
+  "jurisdiction": "NY",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In New York, if you work more than 6 hours, you get a meal break of at least 30 minutes. If you're the only one on duty, you can agree to eat on the job.",
+  "es": "En Nueva York, si trabajas más de 6 horas, tienes un descanso para comer de al menos 30 minutos. Si eres la única persona en turno, puedes aceptar comer mientras trabajas."
+ },
+ {
   "id": "PA.14-15.not_in_session",
   "jurisdiction": "PA",
   "ages": [
@@ -1944,6 +2062,30 @@
   "check_type": "tipped",
   "en": "In Pennsylvania, if you get tips, your boss can pay as little as $2.83 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
   "es": "En Pensilvania, si recibes propinas, tu jefe puede pagarte solo $2.83 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "PA.14-15.school_in_session.press",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": "PA.14-15.school_in_session",
+  "check_type": "max_hours_day",
+  "en": "In Pennsylvania, when school is in session, 14- and 15-year-olds can work up to 3 hours a day and 18 a week, between 7 AM and 7 PM.",
+  "es": "En Pensilvania, cuando hay escuela, los de 14 y 15 años pueden trabajar hasta 3 horas al día y 18 a la semana, entre las 7 a. m. y las 7 p. m."
+ },
+ {
+  "id": "PA.14-15.not_in_session.press",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": "PA.14-15.not_in_session",
+  "check_type": "max_hours_week",
+  "en": "In Pennsylvania, when school isn't in session, 14- and 15-year-olds can work up to 8 hours a day and 40 hours a week, between 7 AM and 9 PM.",
+  "es": "En Pensilvania, cuando no hay escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, entre las 7 a. m. y las 9 p. m."
  },
  {
   "id": "IL.scope.under16_only",
@@ -2096,6 +2238,19 @@
   "es": "En Illinois, si recibes propinas, tu jefe puede pagarte solo $9.00 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
  },
  {
+  "id": "IL.16plus.meal.20_in_7_5h",
+  "jurisdiction": "IL",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Illinois, if your shift is 7.5 hours or longer, you get a meal break of at least 20 minutes that starts within the first 5 hours.",
+  "es": "En Illinois, si tu turno es de 7.5 horas o más, tienes un descanso para comer de al menos 20 minutos que empieza dentro de las primeras 5 horas."
+ },
+ {
   "id": "OH.under16.time.earliest",
   "jurisdiction": "OH",
   "ages": [
@@ -2244,7 +2399,71 @@
   "es": "En Ohio, los trabajadores en edad escolar pueden necesitar un permiso o papeles de trabajo de la escuela. No puedo ver tu permiso, así que no puedo saberlo."
  },
  {
-  "id": "OH.wage.tipped.large_employer",
+  "id": "OH.wage.min.2026",
+  "jurisdiction": "OH",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Ohio, in 2026, the minimum is $11.00 an hour at a business with $405,000 or more in yearly sales. Smaller ones can pay the federal $7.25. I can't see the size of your workplace.",
+  "es": "En Ohio, en 2026, el mínimo es $11.00 por hora en un negocio con $405,000 o más en ventas al año. Los más pequeños pueden pagar el federal, $7.25. No puedo ver el tamaño de tu trabajo."
+ },
+ {
+  "id": "OH.wage.min.2027",
+  "jurisdiction": "OH",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Ohio, from January 1, 2027, the minimum is $11.40 an hour at a business with $419,000 or more in yearly sales. Smaller ones can pay the federal $7.25. I can't see the size of your workplace.",
+  "es": "En Ohio, desde el 1 de enero de 2027, el mínimo es $11.40 por hora en un negocio con $419,000 o más en ventas al año. Los más pequeños pueden pagar el federal, $7.25. No puedo ver el tamaño de tu trabajo."
+ },
+ {
+  "id": "OH.wage.under16",
+  "jurisdiction": "OH",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "state_adopts_federal_minimum",
+  "en": "In Ohio, workers under 16 must get at least the federal minimum, $7.25 an hour.",
+  "es": "En Ohio, los menores de 16 años deben recibir al menos el mínimo federal, $7.25 por hora."
+ },
+ {
+  "id": "OH.wage.tipped.large_employer.2026",
+  "jurisdiction": "OH",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Ohio, in 2026, a business with $405,000 or more in yearly sales can pay tipped workers as little as $5.50 an hour in cash. Cash plus tips must reach $11.00.",
+  "es": "En Ohio, en 2026, un negocio con $405,000 o más en ventas al año puede pagar solo $5.50 por hora en efectivo a empleados con propinas. El efectivo más las propinas deben llegar a $11.00."
+ },
+ {
+  "id": "OH.wage.tipped.large_employer.2027",
+  "jurisdiction": "OH",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Ohio, from January 1, 2027, a business with $419,000 or more in yearly sales can pay tipped workers as little as $5.70 an hour in cash. Cash plus tips must reach $11.40.",
+  "es": "En Ohio, desde el 1 de enero de 2027, un negocio con $419,000 o más en ventas al año puede pagar solo $5.70 por hora en efectivo a empleados con propinas. El efectivo más las propinas deben llegar a $11.40."
+ },
+ {
+  "id": "OH.complaint.wage",
   "jurisdiction": "OH",
   "ages": [
    14,
@@ -2254,9 +2473,9 @@
    18
   ],
   "duplicate_of": null,
-  "check_type": "tipped",
-  "en": "In Ohio, at a business with $405,000 or more in yearly sales, tipped workers can be paid as little as $5.50 an hour in cash. Cash plus tips must reach $11.00.",
-  "es": "En Ohio, en un negocio con $405,000 o más en ventas al año, a los empleados con propinas se les puede pagar solo $5.50 por hora en efectivo. El efectivo más las propinas deben llegar a $11.00."
+  "check_type": "complaint_channel",
+  "en": "For pay questions in Ohio, contact the Ohio Department of Commerce, Division of Industrial Compliance (614-644-2239).",
+  "es": "Para preguntas sobre tu pago en Ohio, comunícate con el Departamento de Comercio de Ohio, División de Cumplimiento Industrial (614-644-2239)."
  },
  {
   "id": "GA.16-17.no_limits",
@@ -2335,6 +2554,21 @@
   "check_type": "tipped",
   "en": "In Georgia, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
   "es": "En Georgia, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "GA.break.none",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "no_break_required",
+  "en": "Georgia doesn't require meal or rest breaks. Your boss may still offer them.",
+  "es": "Georgia no exige descansos para comer ni descansos cortos. Tu jefe puede ofrecerlos de todos modos."
  },
  {
   "id": "NC.14-15.hours.day",
@@ -2452,6 +2686,44 @@
   "check_type": "tipped",
   "en": "In North Carolina, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
   "es": "En Carolina del Norte, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "NC.14-15.time.school",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In North Carolina, when school is in session, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Carolina del Norte, cuando hay escuela, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "NC.14-15.time.no_school",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In North Carolina, on summer days with no school, 14- and 15-year-olds can work between 7 AM and 9 PM. The federal 7 PM limit still counts outside June 1 to Labor Day.",
+  "es": "En Carolina del Norte, en días de verano sin escuela, los de 14 y 15 años pueden trabajar entre las 7 a. m. y las 9 p. m. El límite federal de las 7 p. m. sigue contando fuera del 1 de junio al Día del Trabajo."
+ },
+ {
+  "id": "NC.scope.flsa_employers",
+  "jurisdiction": "NC",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "In North Carolina, many of the state hours rules don't cover a business that already follows the federal rules. I can't see which kind yours is, so I check both.",
+  "es": "En Carolina del Norte, muchas reglas de horas del estado no cubren a un negocio que ya sigue las reglas federales. No puedo ver de qué tipo es el tuyo, así que reviso las dos."
  },
  {
   "id": "MI.under16.outside_school",
@@ -2654,7 +2926,7 @@
   "es": "En Míchigan, un jefe puede pagar un salario de capacitación de $4.25 por hora a trabajadores menores de 20 años en sus primeros 90 días, pero no está obligado."
  },
  {
-  "id": "MI.wage.tipped",
+  "id": "MI.wage.tipped.2026",
   "jurisdiction": "MI",
   "ages": [
    14,
@@ -2665,7 +2937,1856 @@
   ],
   "duplicate_of": null,
   "check_type": "tipped",
-  "en": "In Michigan, if you get tips, your boss can pay as little as $5.49 an hour in cash. Cash plus tips must reach the full minimum, $13.73. If tips fall short, your boss has to make up the difference.",
-  "es": "En Míchigan, si recibes propinas, tu jefe puede pagarte solo $5.49 por hora en efectivo. El efectivo más las propinas deben llegar al mínimo completo, $13.73. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+  "en": "In Michigan, in 2026, if you get tips, your boss can pay as little as $5.49 an hour in cash, but cash plus tips must reach the full minimum, $13.73. If tips fall short, your boss has to make up the difference.",
+  "es": "En Míchigan, en 2026, si recibes propinas, tu jefe puede pagarte solo $5.49 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $13.73. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "MI.wage.tipped.2027",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Michigan, from January 1, 2027, if you get tips, your boss can pay as little as $6.30 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
+  "es": "En Míchigan, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $6.30 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "MI.complaint.wage",
+  "jurisdiction": "MI",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Michigan, use the state's Online Wage and Benefit Complaint Form.",
+  "es": "Para reportar sueldos no pagados en Míchigan, usa el formulario en línea de quejas de sueldos y beneficios del estado."
+ },
+ {
+  "id": "NJ.14-15.hours.day.school_day",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New Jersey, on a school day you can work up to 3 hours.",
+  "es": "En Nueva Jersey, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "NJ.14-15.hours.day.non_school_day",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New Jersey, on a day with no school you can work up to 8 hours.",
+  "es": "En Nueva Jersey, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "NJ.14-15.school_week",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New Jersey, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Nueva Jersey, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "NJ.14-15.time.school_week",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In New Jersey, when school is in session, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Nueva Jersey, cuando hay escuela, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "NJ.14-15.non_school_week",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New Jersey, in a week with no school, 14- and 15-year-olds can work up to 8 hours a day and 40 a week, starting at 7 AM. The 9 PM end is only for the last day of school through Labor Day.",
+  "es": "En Nueva Jersey, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, desde las 7 a. m. El límite de las 9 p. m. es solo desde el último día de escuela hasta el Día del Trabajo."
+ },
+ {
+  "id": "NJ.14-15.outside_school",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In New Jersey: you can only work outside your school hours.",
+  "es": "En Nueva Jersey: solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "NJ.under18.days.max_6_consecutive",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In New Jersey, workers under 18 can't work more than 6 days in a row.",
+  "es": "En Nueva Jersey, los menores de 18 años no pueden trabajar más de 6 días seguidos."
+ },
+ {
+  "id": "NJ.16-17.school_week",
+  "jurisdiction": "NJ",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New Jersey, in a school week, 16- and 17-year-olds can work up to 8 hours a day and 40 a week, starting at 6 AM and never past midnight.",
+  "es": "En Nueva Jersey, en una semana de escuela, los de 16 y 17 años pueden trabajar hasta 8 horas al día y 40 a la semana, desde las 6 a. m. y nunca después de la medianoche."
+ },
+ {
+  "id": "NJ.16-17.time.before_school_day",
+  "jurisdiction": "NJ",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In New Jersey, when there's school the next day, you can't work past 11 PM.",
+  "es": "En Nueva Jersey, cuando hay escuela al día siguiente, no puedes trabajar después de las 11 p. m."
+ },
+ {
+  "id": "NJ.16-17.non_school_week",
+  "jurisdiction": "NJ",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In New Jersey, in a summer week with no school, 16- and 17-year-olds can work up to 10 hours a day and 50 a week, starting at 6 AM. Most jobs end by 11 PM; restaurants and seasonal amusements can go to 3 AM. I can't see which kind yours is.",
+  "es": "En Nueva Jersey, en una semana de verano sin escuela, los de 16 y 17 años pueden trabajar hasta 10 horas al día y 50 a la semana, desde las 6 a. m. La mayoría de los trabajos terminan a las 11 p. m.; los restaurantes y parques de temporada pueden llegar a las 3 a. m. No puedo ver de qué tipo es el tuyo."
+ },
+ {
+  "id": "NJ.16-17.hours.day.break_in_school_year",
+  "jurisdiction": "NJ",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In New Jersey, in a school break outside the summer, 16- and 17-year-olds can work up to 8 hours a day. The 10-hour day is only for the summer.",
+  "es": "En Nueva Jersey, en unas vacaciones fuera del verano, los de 16 y 17 años pueden trabajar hasta 8 horas al día. El día de 10 horas es solo para el verano."
+ },
+ {
+  "id": "NJ.meal.30_after_6h",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In New Jersey, if you work more than 6 hours, you get a 30-minute meal break.",
+  "es": "En Nueva Jersey, si trabajas más de 6 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "NJ.permit.working_papers",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In New Jersey, everyone under 18 needs working papers. I can't see yours, so I can't tell.",
+  "es": "En Nueva Jersey, todos los menores de 18 años necesitan papeles de trabajo. No puedo ver los tuyos, así que no puedo saberlo."
+ },
+ {
+  "id": "NJ.wage.min.2026",
+  "jurisdiction": "NJ",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In New Jersey: the minimum pay is $15.92 an hour (from 2026-01-01 to 2026-12-31) for workers 18 and older.",
+  "es": "En Nueva Jersey: el pago mínimo es $15.92 por hora (del 2026-01-01 al 2026-12-31) para trabajadores de 18 años o más."
+ },
+ {
+  "id": "NJ.wage.min.2027",
+  "jurisdiction": "NJ",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In New Jersey, from January 1, 2027, the minimum is $16.48 an hour for most workers 18 and older. Very small or seasonal employers ($16.25) and farms ($15.00) can pay less.",
+  "es": "En Nueva Jersey, desde el 1 de enero de 2027, el mínimo es $16.48 por hora para la mayoría de los trabajadores de 18 años o más. Los empleadores muy pequeños o de temporada ($16.25) y las granjas ($15.00) pueden pagar menos."
+ },
+ {
+  "id": "NJ.wage.under18",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "In New Jersey, the state minimum covers workers under 18 in some jobs, like stores, restaurants and hotels. I can't see your kind of job, so I check the federal minimum.",
+  "es": "En Nueva Jersey, el mínimo del estado cubre a menores de 18 años en algunos trabajos, como tiendas, restaurantes y hoteles. No puedo ver tu tipo de trabajo, así que reviso el mínimo federal."
+ },
+ {
+  "id": "NJ.wage.tipped.2026",
+  "jurisdiction": "NJ",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In New Jersey, in 2026, if you get tips, your boss can pay as little as $6.05 an hour in cash, but cash plus tips must reach the full minimum, $15.92. If tips fall short, your boss has to make up the difference.",
+  "es": "En Nueva Jersey, en 2026, si recibes propinas, tu jefe puede pagarte solo $6.05 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.92. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "NJ.wage.tipped.2027",
+  "jurisdiction": "NJ",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In New Jersey, from January 1, 2027, if you get tips, your boss can pay as little as $6.61 an hour in cash, but cash plus tips must reach the full minimum, $16.48. If tips fall short, your boss has to make up the difference.",
+  "es": "En Nueva Jersey, desde el 1 de enero de 2027, si recibes propinas, tu jefe puede pagarte solo $6.61 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $16.48. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "NJ.complaint.wage_hour",
+  "jurisdiction": "NJ",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in New Jersey, contact the New Jersey Department of Labor, Wage and Hour Compliance (609-292-2305).",
+  "es": "Para reportar sueldos no pagados en Nueva Jersey, comunícate con: Departamento de Trabajo de Nueva Jersey, Cumplimiento de Salarios y Horas (609-292-2305)."
+ },
+ {
+  "id": "VA.14-15.hours.day.school_day",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Virginia, on a school day you can work up to 3 hours.",
+  "es": "En Virginia, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "VA.14-15.hours.day.non_school_day",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Virginia, on a day with no school you can work up to 8 hours.",
+  "es": "En Virginia, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "VA.14-15.hours.week.school_week",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Virginia, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Virginia, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "VA.14-15.hours.week.non_school_week",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Virginia, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Virginia, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "VA.14-15.time.school_year",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Virginia, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Virginia, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "VA.14-15.time.summer",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Virginia, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Virginia, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "VA.14-15.outside_school",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Virginia, 14- and 15-year-olds can't work during school hours unless they're in a school work-training program.",
+  "es": "En Virginia, los de 14 y 15 años no pueden trabajar en horas de escuela, a menos que estén en un programa escolar de capacitación laboral."
+ },
+ {
+  "id": "VA.14-15.meal.30_after_5h",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Virginia, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Virginia, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "VA.14-15.permit",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Virginia, every 14- and 15-year-old needs an Employment Certificate before starting work. I can't see yours, so I can't tell.",
+  "es": "En Virginia, todos los de 14 y 15 años necesitan un Certificado de Empleo antes de empezar. No puedo ver el tuyo, así que no puedo saberlo."
+ },
+ {
+  "id": "VA.wage.min.2026",
+  "jurisdiction": "VA",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Virginia: the minimum pay is $12.77 an hour (from 2026-01-01 to 2026-12-31) for workers 18 and older.",
+  "es": "En Virginia: el pago mínimo es $12.77 por hora (del 2026-01-01 al 2026-12-31) para trabajadores de 18 años o más."
+ },
+ {
+  "id": "VA.wage.min.2027",
+  "jurisdiction": "VA",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Virginia: the minimum pay is $13.75 an hour (from 2027-01-01) for workers 18 and older.",
+  "es": "En Virginia: el pago mínimo es $13.75 por hora (desde el 2027-01-01) para trabajadores de 18 años o más."
+ },
+ {
+  "id": "VA.wage.under18_exempt",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "Virginia's minimum wage may not cover you if you're under 16, or a full-time student under 18 working 20 hours a week or less. I can't be sure, so I check the federal minimum.",
+  "es": "El mínimo de Virginia podría no cubrirte si tienes menos de 16 años, o si eres estudiante de tiempo completo menor de 18 y trabajas 20 horas a la semana o menos. No puedo estar seguro, así que reviso el mínimo federal."
+ },
+ {
+  "id": "VA.wage.tipped.2026",
+  "jurisdiction": "VA",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Virginia, in 2026, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $12.77. If tips fall short, your boss has to make up the difference.",
+  "es": "En Virginia, en 2026, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $12.77. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "VA.wage.tipped.2027",
+  "jurisdiction": "VA",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Virginia, from January 1, 2027, cash plus tips must reach $13.75 an hour. Your boss can pay as little as $2.13 of that in cash. If tips fall short, your boss has to make up the difference.",
+  "es": "En Virginia, desde el 1 de enero de 2027, el efectivo más las propinas deben llegar a $13.75 por hora. Tu jefe puede pagar solo $2.13 de eso en efectivo. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "VA.complaint.wage_claim",
+  "jurisdiction": "VA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Virginia, contact the Virginia Department of Labor and Industry (804-292-6104).",
+  "es": "Para reportar sueldos no pagados en Virginia, comunícate con: Departamento de Trabajo e Industria de Virginia (804-292-6104)."
+ },
+ {
+  "id": "WA.14-15.hours.day.school_night",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Washington, on a school day when there's also school the next day you can work up to 3 hours.",
+  "es": "En Washington, en un día de escuela cuando también hay escuela al día siguiente puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "WA.14-15.hours.day.any",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Washington, on any day you can work up to 8 hours.",
+  "es": "En Washington: cualquier día puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "WA.14-15.hours.week.school_week",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Washington, in a week when school is in session you can work up to 16 hours in total.",
+  "es": "En Washington, en una semana con escuela puedes trabajar hasta 16 horas en total."
+ },
+ {
+  "id": "WA.14-15.hours.week.non_school_week",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Washington, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Washington, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "WA.14-15.time.before_school_day",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Washington, when there's school the next day, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Washington, cuando hay escuela al día siguiente, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "WA.14-15.time.no_school_next_day",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Washington, when there's no school the next day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Washington, cuando no hay escuela al día siguiente, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "WA.14-15.outside_school",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Washington: you can only work outside your school hours.",
+  "es": "En Washington: solo puedes trabajar fuera de tu horario de escuela."
+ },
+ {
+  "id": "WA.under18.days.max_6",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In Washington: you can work no more than 6 days in one week.",
+  "es": "En Washington: no puedes trabajar más de 6 días en una semana."
+ },
+ {
+  "id": "WA.16-17.hours.day.school_night",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Washington, on a school day when there's also school the next day, 16- and 17-year-olds can work up to 4 hours. Some school programs and state permits allow more. I can't see those.",
+  "es": "En Washington, en un día de escuela cuando también hay escuela al día siguiente, los de 16 y 17 años pueden trabajar hasta 4 horas. Algunos programas escolares y permisos del estado permiten más. No los puedo ver."
+ },
+ {
+  "id": "WA.16-17.hours.day.any",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Washington, on any day you can work up to 8 hours.",
+  "es": "En Washington: cualquier día puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "WA.16-17.school_week",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Washington, in a school week, 16- and 17-year-olds can work up to 20 hours, starting at 7 AM or later. Some school programs and state permits allow more. I can't see those.",
+  "es": "En Washington, en una semana de escuela, los de 16 y 17 años pueden trabajar hasta 20 horas, desde las 7 a. m. o más tarde. Algunos programas escolares y permisos del estado permiten más. No los puedo ver."
+ },
+ {
+  "id": "WA.16-17.non_school_week",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Washington, in a week with no school, 16- and 17-year-olds can work up to 48 hours, starting at 5 AM or later.",
+  "es": "En Washington, en una semana sin escuela, los de 16 y 17 años pueden trabajar hasta 48 horas, desde las 5 a. m. o más tarde."
+ },
+ {
+  "id": "WA.16-17.time.before_school_day",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Washington, when there's school the next day, you can't work past 10 PM.",
+  "es": "En Washington, cuando hay escuela al día siguiente, no puedes trabajar después de las 10 p. m."
+ },
+ {
+  "id": "WA.16-17.time.no_school_next_day",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Washington, when there's no school the next day, you can't work past midnight.",
+  "es": "En Washington, cuando no hay escuela al día siguiente, no puedes trabajar después de la medianoche."
+ },
+ {
+  "id": "WA.16-17.outside_school",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Washington, 16- and 17-year-olds can't work during school hours, unless they're in an approved school or work program. I can't see that.",
+  "es": "En Washington, los de 16 y 17 años no pueden trabajar en horas de escuela, a menos que estén en un programa escolar o laboral aprobado. No lo puedo ver."
+ },
+ {
+  "id": "WA.14-15.meal.30_after_4h",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Washington, if you work more than 4 hours, you get a 30-minute meal break.",
+  "es": "En Washington, si trabajas más de 4 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "WA.14-15.rest_break",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "rest_break",
+  "en": "In Washington, under 16 you can't work more than 2 hours in a row without a rest break or a meal break.",
+  "es": "En Washington, con menos de 16 años no puedes trabajar más de 2 horas seguidas sin un descanso corto o un descanso para comer."
+ },
+ {
+  "id": "WA.16-17.meal.30_after_5h",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Washington, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Washington, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "WA.16-17.rest_break",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "rest_break",
+  "en": "In Washington, at 16 and 17 you can't work more than 3 hours without a rest break.",
+  "es": "En Washington, a los 16 y 17 años no puedes trabajar más de 3 horas sin un descanso corto."
+ },
+ {
+  "id": "WA.18.meal.30_after_5h",
+  "jurisdiction": "WA",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Washington, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Washington, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "WA.permit.employer_endorsement",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Washington, your boss needs a minor work permit on the business license before hiring anyone under 18. I can't see it, so I can't tell.",
+  "es": "En Washington, tu jefe necesita un permiso para emplear menores en la licencia del negocio antes de contratar a alguien menor de 18 años. No lo puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "WA.wage.min.2026",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Washington: the minimum pay is $17.13 an hour (from 2026-01-01 to 2026-12-31).",
+  "es": "En Washington: el pago mínimo es $17.13 por hora (del 2026-01-01 al 2026-12-31)."
+ },
+ {
+  "id": "WA.wage.min.2027",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Washington: the minimum pay is $17.73 an hour (from 2027-01-01).",
+  "es": "En Washington: el pago mínimo es $17.73 por hora (desde el 2027-01-01)."
+ },
+ {
+  "id": "WA.wage.under16",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "youth_min_wage",
+  "en": "In Washington, 14- and 15-year-olds must get at least 85% of the state minimum: $15.07 an hour in 2027 ($14.56 in 2026, my math).",
+  "es": "En Washington, los de 14 y 15 años deben recibir al menos el 85% del mínimo del estado: $15.07 por hora en 2027 ($14.56 en 2026, mi cálculo)."
+ },
+ {
+  "id": "WA.wage.tipped.full_min",
+  "jurisdiction": "WA",
+  "ages": [
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Washington: your boss must pay the full state minimum in cash. Tips come on top.",
+  "es": "En Washington: tu jefe debe pagarte el mínimo completo del estado en efectivo. Las propinas son aparte."
+ },
+ {
+  "id": "WA.wage.min.local_higher",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "local_minimum_may_apply",
+  "en": "Some cities in Washington have a higher minimum than the state. I can't tell your local rate, so check your city's page.",
+  "es": "Algunas ciudades de Washington tienen un mínimo más alto que el estado. No puedo saber tu tarifa local, así que revisa la página de tu ciudad."
+ },
+ {
+  "id": "WA.complaint.worker_rights",
+  "jurisdiction": "WA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Washington, contact the Washington State Department of Labor & Industries (360-902-5316).",
+  "es": "Para reportar sueldos no pagados en Washington, comunícate con: Departamento de Trabajo e Industrias del Estado de Washington (360-902-5316)."
+ },
+ {
+  "id": "AZ.under16.hours.day.school_day",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Arizona, on a school day you can work up to 3 hours.",
+  "es": "En Arizona, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "AZ.under16.hours.day.non_school_day",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Arizona, on a day with no school you can work up to 8 hours.",
+  "es": "En Arizona, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "AZ.under16.hours.week.school_week",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Arizona, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Arizona, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "AZ.under16.hours.week.non_school_week",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Arizona, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Arizona, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "AZ.under16.time.before_school_day",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Arizona, on a night before a school day, under-16s can't work past 9:30 PM or before 6 AM. The federal 7 PM limit (9 PM in summer) is stricter and still counts.",
+  "es": "En Arizona, en una noche antes de un día de escuela, los menores de 16 no pueden trabajar después de las 9:30 p. m. ni antes de las 6 a. m. El límite federal de las 7 p. m. (9 p. m. en verano) es más estricto y sigue contando."
+ },
+ {
+  "id": "AZ.under16.time.before_non_school_day",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Arizona, when there's no school the next day, under-16s can't work past 11 PM or before 6 AM. The federal 7 PM limit (9 PM in summer) is stricter and still counts.",
+  "es": "En Arizona, cuando no hay escuela al día siguiente, los menores de 16 no pueden trabajar después de las 11 p. m. ni antes de las 6 a. m. El límite federal de las 7 p. m. (9 p. m. en verano) es más estricto y sigue contando."
+ },
+ {
+  "id": "AZ.wage.min",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "Arizona's minimum was $15.15 an hour in 2026 and goes up every January 1. I couldn't confirm the 2027 number, so I check $15.15 as the lowest it can be.",
+  "es": "El mínimo de Arizona fue $15.15 por hora en 2026 y sube cada 1 de enero. No pude confirmar el número de 2027, así que reviso $15.15 como lo más bajo que puede ser."
+ },
+ {
+  "id": "AZ.wage.yearly_raise",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "Arizona raises its minimum wage every January 1 with the cost of living.",
+  "es": "Arizona sube su salario mínimo cada 1 de enero según el costo de vida."
+ },
+ {
+  "id": "AZ.wage.tipped",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Arizona, a boss can pay tipped workers up to $3.00 an hour less than the minimum. In 2026 that was $12.15 in cash, and cash plus tips had to reach $15.15. The 2027 numbers should be higher.",
+  "es": "En Arizona, un jefe puede pagar a los empleados con propinas hasta $3.00 por hora menos que el mínimo. En 2026 eso fue $12.15 en efectivo, y el efectivo más las propinas debía llegar a $15.15. Los números de 2027 deberían ser más altos."
+ },
+ {
+  "id": "AZ.complaint.commission",
+  "jurisdiction": "AZ",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Arizona, contact the Industrial Commission of Arizona, Labor Department.",
+  "es": "Para reportar sueldos no pagados en Arizona, comunícate con: Comisión Industrial de Arizona, Departamento de Trabajo."
+ },
+ {
+  "id": "TN.14-15.hours.day.school_day",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Tennessee, on a school day you can work up to 3 hours.",
+  "es": "En Tennessee, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "TN.14-15.time.school",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Tennessee, when school is in session, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Tennessee, cuando hay escuela, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "TN.14-15.hours.week.school_week",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Tennessee, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Tennessee, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "TN.14-15.non_school_week",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Tennessee, in a week with no school, 14- and 15-year-olds can work up to 8 hours a day and 40 a week, between 6 AM and 9 PM. Federal hours are stricter and still count.",
+  "es": "En Tennessee, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, entre las 6 a. m. y las 9 p. m. Las horas federales son más estrictas y siguen contando."
+ },
+ {
+  "id": "TN.16-17.outside_school",
+  "jurisdiction": "TN",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Tennessee, 16- and 17-year-olds can't work during the hours they have to be in class.",
+  "es": "En Tennessee, los de 16 y 17 años no pueden trabajar en las horas en que deben estar en clase."
+ },
+ {
+  "id": "TN.16-17.time.night",
+  "jurisdiction": "TN",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Tennessee, on a night before a school day, 16- and 17-year-olds can't work past 10 PM. With a signed parent form it's midnight, up to 3 nights a week. I can't see that form.",
+  "es": "En Tennessee, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar después de las 10 p. m. Con un formulario firmado por un padre es la medianoche, hasta 3 noches por semana. No puedo ver ese formulario."
+ },
+ {
+  "id": "TN.16-17.time.morning",
+  "jurisdiction": "TN",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Tennessee, 16- and 17-year-olds can't start work before 6 AM on a school day.",
+  "es": "En Tennessee, los de 16 y 17 años no pueden empezar a trabajar antes de las 6 a. m. en un día de escuela."
+ },
+ {
+  "id": "TN.meal.30_in_6h_shift",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Tennessee, if you're under 18 and your shift is 6 hours or longer, you get a 30-minute meal break.",
+  "es": "En Tennessee, si tienes menos de 18 años y tu turno es de 6 horas o más, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "TN.18.meal.may_apply",
+  "jurisdiction": "TN",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "In Tennessee, at 18 and older you usually get a 30-minute break in a 6-hour shift, but some workplaces and signed waivers are exceptions. I can't see those, so I can't tell.",
+  "es": "En Tennessee, a los 18 años o más normalmente tienes un descanso de 30 minutos en un turno de 6 horas, pero hay excepciones para algunos lugares y renuncias firmadas. No las puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "TN.wage.min",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Tennessee: the minimum pay is $7.25 an hour.",
+  "es": "En Tennessee: el pago mínimo es $7.25 por hora."
+ },
+ {
+  "id": "TN.wage.tipped",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Tennessee, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Tennessee, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "TN.complaint.labor_standards",
+  "jurisdiction": "TN",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Tennessee, contact the Tennessee Department of Labor & Workforce Development, Labor Standards Unit (844-224-5818).",
+  "es": "Para reportar sueldos no pagados en Tennessee, comunícate con: Departamento de Trabajo de Tennessee, Unidad de Normas Laborales (844-224-5818)."
+ },
+ {
+  "id": "MA.under16.limits",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Massachusetts, under-16s can work up to 8 hours a day, 48 hours and 6 days a week. The federal hours are lower and still count.",
+  "es": "En Massachusetts, los menores de 16 pueden trabajar hasta 8 horas al día, 48 horas y 6 días a la semana. Las horas federales son más bajas y siguen contando."
+ },
+ {
+  "id": "MA.under16.time.school_year",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Massachusetts, outside the summer months, you can't start before 6:30 AM or work past 7 PM.",
+  "es": "En Massachusetts, fuera del verano, no puedes empezar antes de las 6:30 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "MA.under16.time.summer",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Massachusetts, under-16s can work from 6:30 AM until 9 PM from July 1 through Labor Day. In June the state limit is still 7 PM.",
+  "es": "En Massachusetts, los menores de 16 pueden trabajar de las 6:30 a. m. a las 9 p. m. del 1 de julio al Día del Trabajo. En junio el límite del estado sigue siendo las 7 p. m."
+ },
+ {
+  "id": "MA.16-17.limits",
+  "jurisdiction": "MA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Massachusetts, 16- and 17-year-olds can work up to 9 hours a day, 48 hours and 6 days a week.",
+  "es": "En Massachusetts, los de 16 y 17 años pueden trabajar hasta 9 horas al día, 48 horas y 6 días a la semana."
+ },
+ {
+  "id": "MA.16-17.time.before_school_day",
+  "jurisdiction": "MA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Massachusetts, on a night before a school day, 16- and 17-year-olds can't work past 10 PM (10:15 if the place closes to customers at 10) or before 6 AM.",
+  "es": "En Massachusetts, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar después de las 10 p. m. (10:15 si el lugar deja de atender a las 10) ni antes de las 6 a. m."
+ },
+ {
+  "id": "MA.16-17.time.no_school_next_day",
+  "jurisdiction": "MA",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Massachusetts, when there's no school the next day, 16- and 17-year-olds can work until 11:30 PM in most jobs, and until midnight in restaurants. I can't see which kind yours is, so I only flag past midnight.",
+  "es": "En Massachusetts, cuando no hay escuela al día siguiente, los de 16 y 17 años pueden trabajar hasta las 11:30 p. m. en la mayoría de los trabajos, y hasta la medianoche en restaurantes. No puedo ver de qué tipo es el tuyo, así que solo marco después de la medianoche."
+ },
+ {
+  "id": "MA.meal.30_after_6h",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Massachusetts, if you work more than 6 hours, you get a 30-minute meal break.",
+  "es": "En Massachusetts, si trabajas más de 6 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "MA.permit.under18",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Massachusetts, your boss must have a work permit on file for you if you're under 18. I can't see it, so I can't tell.",
+  "es": "En Massachusetts, tu jefe debe tener guardado un permiso de trabajo para ti si tienes menos de 18 años. No lo puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "MA.wage.min",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Massachusetts: the minimum pay is $15.00 an hour.",
+  "es": "En Massachusetts: el pago mínimo es $15.00 por hora."
+ },
+ {
+  "id": "MA.wage.tipped",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Massachusetts, if you get tips, your boss can pay as little as $6.75 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
+  "es": "En Massachusetts, si recibes propinas, tu jefe puede pagarte solo $6.75 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "MA.complaint.attorney_general",
+  "jurisdiction": "MA",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "In Massachusetts, the Attorney General's office handles unpaid wage problems.",
+  "es": "En Massachusetts, la oficina del Fiscal General atiende los problemas de sueldos no pagados."
+ },
+ {
+  "id": "IN.16-17.no_limits",
+  "jurisdiction": "IN",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "no_state_hours_limit",
+  "en": "Indiana has no limits on hours for 16- and 17-year-olds. Federal law has none either.",
+  "es": "Indiana no limita las horas de jóvenes de 16 y 17 años. La ley federal tampoco."
+ },
+ {
+  "id": "IN.14-15.same_limits",
+  "jurisdiction": "IN",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "federal_hours_apply",
+  "en": "In Indiana, 14- and 15-year-olds still have hour limits, with work until 9 PM only from June 1 through Labor Day. I use the federal numbers.",
+  "es": "En Indiana, los de 14 y 15 años todavía tienen límites de horas, con trabajo hasta las 9 p. m. solo del 1 de junio al Día del Trabajo. Uso los números federales."
+ },
+ {
+  "id": "IN.break.none",
+  "jurisdiction": "IN",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "no_break_required",
+  "en": "Indiana doesn't require breaks for workers under 18. Your boss may still offer them.",
+  "es": "Indiana no exige descansos para menores de 18 años. Tu jefe puede ofrecerlos de todos modos."
+ },
+ {
+  "id": "IN.permit.none",
+  "jurisdiction": "IN",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "Indiana doesn't ask teens for a work permit anymore.",
+  "es": "Indiana ya no pide un permiso de trabajo a los jóvenes."
+ },
+ {
+  "id": "IN.wage.min",
+  "jurisdiction": "IN",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Indiana: the minimum pay is $7.25 an hour (from 2009-07-24).",
+  "es": "En Indiana: el pago mínimo es $7.25 por hora (desde el 2009-07-24)."
+ },
+ {
+  "id": "IN.wage.tipped",
+  "jurisdiction": "IN",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Indiana, if you get tips, your boss can pay as little as $2.13 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Indiana, si recibes propinas, tu jefe puede pagarte solo $2.13 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "IN.complaint.wage_hour",
+  "jurisdiction": "IN",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Indiana, contact the Indiana Department of Labor, Wage and Hour Division (317-232-2655).",
+  "es": "Para reportar sueldos no pagados en Indiana, comunícate con: Departamento de Trabajo de Indiana, División de Salarios y Horas (317-232-2655)."
+ },
+ {
+  "id": "MD.14-15.hours.day.school_day",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Maryland, on a school day you can work up to 3 hours.",
+  "es": "En Maryland, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "MD.14-15.hours.week.school_week",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Maryland, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Maryland, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "MD.14-15.non_school_week",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Maryland, in a week with no school, 14- and 15-year-olds can work up to 8 hours a day and 40 a week.",
+  "es": "En Maryland, en una semana sin escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana."
+ },
+ {
+  "id": "MD.14-15.time.school_year",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Maryland, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Maryland, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "MD.14-15.time.summer",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Maryland, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Maryland, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "MD.14-15.meal.30_after_5h",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Maryland, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Maryland, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "MD.16-17.school_plus_work_12h",
+  "jurisdiction": "MD",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Maryland, at 16 and 17, school hours plus work hours can't be more than 12 in one day.",
+  "es": "En Maryland, a los 16 y 17 años, las horas de escuela más las de trabajo no pueden pasar de 12 en un día."
+ },
+ {
+  "id": "MD.16-17.eight_hours_off",
+  "jurisdiction": "MD",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "In Maryland, at 16 and 17, you must get at least 8 hours in a row with no work and no school in every 24 hours.",
+  "es": "En Maryland, a los 16 y 17 años, debes tener al menos 8 horas seguidas sin trabajo ni escuela cada 24 horas."
+ },
+ {
+  "id": "MD.16-17.meal.30_after_5h",
+  "jurisdiction": "MD",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Maryland, if you work more than 5 hours, you get a 30-minute meal break.",
+  "es": "En Maryland, si trabajas más de 5 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "MD.permit.under18",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Maryland, everyone under 18 needs a work permit. I can't see yours, so I can't tell.",
+  "es": "En Maryland, todos los menores de 18 años necesitan un permiso de trabajo. No puedo ver el tuyo, así que no puedo saberlo."
+ },
+ {
+  "id": "MD.wage.min",
+  "jurisdiction": "MD",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Maryland, the minimum is $15.00 an hour for most workers 18 and older. Some small food places (under $400,000 in yearly sales) are left out, and I can't see that.",
+  "es": "En Maryland, el mínimo es $15.00 por hora para la mayoría de los trabajadores de 18 años o más. Algunos locales pequeños de comida (menos de $400,000 en ventas al año) quedan fuera, y no lo puedo ver."
+ },
+ {
+  "id": "MD.wage.under18",
+  "jurisdiction": "MD",
+  "ages": [
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "youth_min_wage",
+  "en": "In Maryland, 16- and 17-year-olds must get at least 85% of the state minimum: $12.75 an hour (my math). Some small food places are left out, and I can't see that.",
+  "es": "En Maryland, los de 16 y 17 años deben recibir al menos el 85% del mínimo del estado: $12.75 por hora (mi cálculo). Algunos locales pequeños de comida quedan fuera, y no lo puedo ver."
+ },
+ {
+  "id": "MD.wage.tipped",
+  "jurisdiction": "MD",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Maryland, if you get tips, your boss can pay as little as $3.63 an hour in cash, but cash plus tips must reach the full minimum, $15.00. If tips fall short, your boss has to make up the difference.",
+  "es": "En Maryland, si recibes propinas, tu jefe puede pagarte solo $3.63 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $15.00. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "MD.wage.min.local_higher",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "local_minimum_may_apply",
+  "en": "Some counties in Maryland have a higher minimum than the state. I can't tell your county, so check your county's page.",
+  "es": "Algunos condados de Maryland tienen un mínimo más alto que el estado. No puedo saber tu condado, así que revisa la página de tu condado."
+ },
+ {
+  "id": "MD.complaint.wage_claim",
+  "jurisdiction": "MD",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Maryland, contact the Maryland Employment Standards Service (410-767-2357).",
+  "es": "Para reportar sueldos no pagados en Maryland, comunícate con: Servicio de Normas de Empleo de Maryland (410-767-2357)."
+ },
+ {
+  "id": "MO.under16.hours.day.school_day",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Missouri, on a school day you can work up to 3 hours.",
+  "es": "En Missouri, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "MO.under16.hours.day.non_school_day",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Missouri, on a day with no school you can work up to 8 hours.",
+  "es": "En Missouri, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "MO.under16.hours.week",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Missouri, in one week you can work up to 40 hours in total.",
+  "es": "En Missouri, en una semana puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "MO.under16.days.max_6",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In Missouri: you can work no more than 6 days in one week.",
+  "es": "En Missouri: no puedes trabajar más de 6 días en una semana."
+ },
+ {
+  "id": "MO.under16.time.school_year",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Missouri, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Missouri, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "MO.under16.time.summer",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Missouri, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Missouri, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "MO.scope.under16_only",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "state_hours_law_covers",
+  "en": "Missouri's hours law covers workers under 16. At 16 and 17 the federal rules apply.",
+  "es": "La ley de horas de Missouri cubre a trabajadores menores de 16. A los 16 y 17 aplican las reglas federales."
+ },
+ {
+  "id": "MO.break.none",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "no_break_required",
+  "en": "Missouri doesn't require meal or rest breaks, even for teens. Your boss may still offer them.",
+  "es": "Missouri no exige descansos para comer ni descansos cortos, ni siquiera para jóvenes. Tu jefe puede ofrecerlos de todos modos."
+ },
+ {
+  "id": "MO.under16.permit",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Missouri, 14- and 15-year-olds need a work certificate, with a parent's OK, before starting. I can't see yours, so I can't tell.",
+  "es": "En Missouri, los de 14 y 15 años necesitan un certificado de trabajo, con permiso de un padre, antes de empezar. No puedo ver el tuyo, así que no puedo saberlo."
+ },
+ {
+  "id": "MO.wage.min.2026",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Missouri, in 2026, the minimum is $15.00 an hour. Shops and service businesses with under $500,000 in yearly sales can pay less, and I can't see the size of yours.",
+  "es": "En Missouri, en 2026, el mínimo es $15.00 por hora. Las tiendas y negocios de servicios con menos de $500,000 en ventas al año pueden pagar menos, y no puedo ver el tamaño del tuyo."
+ },
+ {
+  "id": "MO.wage.min.2027",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Missouri, in 2027, the minimum is $15.00 an hour. Shops and service businesses with under $500,000 in yearly sales can pay less, and I can't see the size of yours.",
+  "es": "En Missouri, en 2027, el mínimo es $15.00 por hora. Las tiendas y negocios de servicios con menos de $500,000 en ventas al año pueden pagar menos, y no puedo ver el tamaño del tuyo."
+ },
+ {
+  "id": "MO.wage.tipped",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Missouri, if you get tips, your boss can pay as little as $7.50 an hour in cash, but cash plus tips must reach $15.00. Small shops (under $500,000 in yearly sales) can differ, and I can't see that.",
+  "es": "En Missouri, si recibes propinas, tu jefe puede pagarte solo $7.50 por hora en efectivo, pero el efectivo más las propinas deben llegar a $15.00. Las tiendas pequeñas (menos de $500,000 en ventas al año) pueden ser diferentes, y no lo puedo ver."
+ },
+ {
+  "id": "MO.complaint.min_wage",
+  "jurisdiction": "MO",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Missouri, contact the Missouri Division of Labor Standards (573-751-3403).",
+  "es": "Para reportar sueldos no pagados en Missouri, comunícate con: División de Normas Laborales de Missouri (573-751-3403)."
+ },
+ {
+  "id": "WI.under16.hours.day.school_day",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Wisconsin, on a school day you can work up to 3 hours.",
+  "es": "En Wisconsin, en un día de escuela puedes trabajar hasta 3 horas."
+ },
+ {
+  "id": "WI.under16.hours.day.non_school_day",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Wisconsin, on a day with no school you can work up to 8 hours.",
+  "es": "En Wisconsin, en un día sin escuela puedes trabajar hasta 8 horas."
+ },
+ {
+  "id": "WI.under16.hours.week.school_week",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Wisconsin, in a week when school is in session you can work up to 18 hours in total.",
+  "es": "En Wisconsin, en una semana con escuela puedes trabajar hasta 18 horas en total."
+ },
+ {
+  "id": "WI.under16.hours.week.non_school_week",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "In Wisconsin, in a week with no school you can work up to 40 hours in total.",
+  "es": "En Wisconsin, en una semana sin escuela puedes trabajar hasta 40 horas en total."
+ },
+ {
+  "id": "WI.under16.days.max_6",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In Wisconsin: you can work no more than 6 days in one week.",
+  "es": "En Wisconsin: no puedes trabajar más de 6 días en una semana."
+ },
+ {
+  "id": "WI.under16.time.school_year",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Wisconsin, outside the summer months, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Wisconsin, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+ },
+ {
+  "id": "WI.under16.time.summer",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "In Wisconsin, from June 1 through Labor Day, you can't start before 7 AM or work past 9 PM.",
+  "es": "En Wisconsin, del 1 de junio al Día del Trabajo, no puedes empezar antes de las 7 a. m. ni trabajar después de las 9 p. m."
+ },
+ {
+  "id": "WI.under18.outside_school",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "outside_school_hours",
+  "en": "In Wisconsin, under 18 you can't work during the hours you have to be in school.",
+  "es": "En Wisconsin, con menos de 18 años no puedes trabajar en las horas en que debes estar en la escuela."
+ },
+ {
+  "id": "WI.under18.meal.30_after_6h",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "meal_break",
+  "en": "In Wisconsin, if you work more than 6 hours, you get a 30-minute meal break.",
+  "es": "En Wisconsin, si trabajas más de 6 horas, tienes un descanso para comer de 30 minutos."
+ },
+ {
+  "id": "WI.under16.permit",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "permit_required",
+  "en": "In Wisconsin, most workers under 16 need a work permit. I can't see yours, so I can't tell.",
+  "es": "En Wisconsin, la mayoría de los menores de 16 años necesitan un permiso de trabajo. No puedo ver el tuyo, así que no puedo saberlo."
+ },
+ {
+  "id": "WI.wage.min.under18",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Wisconsin, the minimum for workers under 18 is $7.25 an hour.",
+  "es": "En Wisconsin, el mínimo para menores de 18 años es $7.25 por hora."
+ },
+ {
+  "id": "WI.wage.min",
+  "jurisdiction": "WI",
+  "ages": [
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "min_wage",
+  "en": "In Wisconsin: the minimum pay is $7.25 an hour for workers 18 and older.",
+  "es": "En Wisconsin: el pago mínimo es $7.25 por hora para trabajadores de 18 años o más."
+ },
+ {
+  "id": "WI.wage.tipped",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "tipped",
+  "en": "In Wisconsin, if you get tips, your boss can pay as little as $2.33 an hour in cash, but cash plus tips must reach the full minimum, $7.25. If tips fall short, your boss has to make up the difference.",
+  "es": "En Wisconsin, si recibes propinas, tu jefe puede pagarte solo $2.33 por hora en efectivo, pero el efectivo más las propinas deben llegar al mínimo completo, $7.25. Si las propinas no alcanzan, tu jefe tiene que cubrir la diferencia."
+ },
+ {
+  "id": "WI.complaint.wage_claim",
+  "jurisdiction": "WI",
+  "ages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "duplicate_of": null,
+  "check_type": "complaint_channel",
+  "en": "To report unpaid wages in Wisconsin, contact the Wisconsin Department of Workforce Development, Equal Rights Division.",
+  "es": "Para reportar sueldos no pagados en Wisconsin, comunícate con: Departamento de Desarrollo Laboral de Wisconsin, División de Igualdad de Derechos."
  }
 ]

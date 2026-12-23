@@ -1,0 +1,441 @@
+{
+  "jurisdiction": "VA",
+  "name": "Virginia",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 15,
+  "sources": [
+    {
+      "id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (rows for the ten round-2 states)",
+      "read_on": "2026-12-23",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows-2.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "va_def",
+      "url": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.9/",
+      "title": "Code of Virginia 40.1-28.9 — Definitions (who the wage law leaves out)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_va-tip.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "title": "Virginia DOLI — Youth employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_va-doli.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "va_mw",
+      "url": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.10/",
+      "title": "Code of Virginia 40.1-28.10 — Minimum wages",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_va-mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "va_pay",
+      "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/",
+      "title": "Virginia DOLI — Payment of wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_va-pay.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "VA.14-15.hours.day.school_day",
+      "jurisdiction": "VA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work more than 3 hours a day on a school day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.hours.day.non_school_day",
+      "jurisdiction": "VA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work more than 8 hours a day on a non-school day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.hours.week.school_week",
+      "jurisdiction": "VA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work more than 18 hours a week in a school week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.hours.week.non_school_week",
+      "jurisdiction": "VA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work more than 40 hours a week in a non-school week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.time.school_year",
+      "jurisdiction": "VA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work before 7 a.m. or after 7 p.m., except between June 1st and Labor Day, they may work no later than 9 pm.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.time.summer",
+      "jurisdiction": "VA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work before 7 a.m. or after 7 p.m., except between June 1st and Labor Day, they may work no later than 9 pm.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.outside_school",
+      "jurisdiction": "VA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "May not work during school hours unless enrolled in a school work-training program.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.meal.30_after_5h",
+      "jurisdiction": "VA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "Must be given a 30-minute rest or meal period after 5 consecutive hours of work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.14-15.permit",
+      "jurisdiction": "VA",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "va_doli",
+      "url": "https://doli.virginia.gov/labor-law/youth-employment/",
+      "quote": "All 14 and 15 year old workers in Virginia are required to obtain an Employment Certificate prior to performing any work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.wage.min.2026",
+      "jurisdiction": "VA",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1277,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "va_mw",
+      "url": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.10/",
+      "quote": "a rate not less than the greater of (i) $12.77 per hour or (ii) the federal minimum wage.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.wage.min.2027",
+      "jurisdiction": "VA",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1375,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "va_pay",
+      "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/",
+      "quote": "Beginning January 1, 2027, the Virginia minimum wage rate shall increase to $13.75 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.wage.under18_exempt",
+      "jurisdiction": "VA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "va_def",
+      "url": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.9/",
+      "quote": "Any person who is less than 18 years of age and who is currently enrolled on a full-time basis in any secondary school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Listed among people the Virginia wage law leaves out, if they work 20 hours a week or less. Everyone under 16 is left out too. So the app checks under-18 pay only against federal $7.25.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.wage.tipped.2026",
+      "jurisdiction": "VA",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 1064,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Virginia | $12.77 | $10.64 | $2.13 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "U.S. DOL table, 2026 rate (page date Nov 5, 2026).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.wage.tipped.2027",
+      "jurisdiction": "VA",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 1162,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "va_pay",
+      "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/",
+      "quote": "Beginning January 1, 2027, the Virginia minimum wage rate shall increase to $13.75 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Cash plus tips must reach the $13.75 minimum. The $2.13 cash part is the federal floor; the credit $11.62 = $13.75 - $2.13 is my math, not a number on the page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "VA.complaint.wage_claim",
+      "jurisdiction": "VA",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Virginia Department of Labor and Industry",
+        "phone": "804-292-6104",
+        "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "va_pay",
+      "url": "https://doli.virginia.gov/programs/labor-law/payment-of-wage/",
+      "quote": "Claims for unpaid wages can be submitted electronically through the DOLI Portal.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The phone number is the Child Labor unit, from the state youth employment page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "VA",
+      "topic": "pay under 18",
+      "status": "cant_tell",
+      "why": "Virginia's wage law leaves out everyone under 16, and full-time students under 18 who work 20 hours a week or less. The app can't be sure who is left out, so it checks under-18 pay against federal $7.25 only.",
+      "pointer_url": "https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.9/"
+    },
+    {
+      "jurisdiction": "VA",
+      "topic": "16-17 hours",
+      "status": "cant_tell",
+      "why": "The Virginia page lists hour limits only for 14 and 15. It does not say in words that 16-17 has none, so the app records nothing and uses federal (no cap).",
+      "pointer_url": "https://doli.virginia.gov/labor-law/youth-employment/"
+    }
+  ]
+}

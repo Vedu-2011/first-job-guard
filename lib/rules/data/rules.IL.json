@@ -1,10 +1,10 @@
 {
   "jurisdiction": "IL",
   "name": "Illinois",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 12,
+  "rule_count": 13,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -40,6 +40,15 @@
       "read_on": "2026-12-19",
       "page_date": "not shown on page",
       "read_via": "saved copy in src/text/st_il-mw.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "il_odrisa",
+      "url": "https://labor.illinois.gov/laws-rules/fls/odrisa.html",
+      "title": "Illinois DOL — One Day Rest in Seven Act",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_il-odrisa.txt",
       "quote_checkable_by_script": true
     }
   ],
@@ -346,6 +355,32 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
+    },
+    {
+      "id": "IL.16plus.meal.20_in_7_5h",
+      "jurisdiction": "IL",
+      "category": "breaks",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 20,
+        "only_if_shift_hours_at_least": 7.5
+      },
+      "stricter_than_federal": true,
+      "source_id": "il_odrisa",
+      "url": "https://labor.illinois.gov/laws-rules/fls/odrisa.html",
+      "quote": "a meal period of at least 20 minutes for every 7.5-hour shift beginning no later than 5 hours after the start",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": [
@@ -353,15 +388,8 @@
       "jurisdiction": "IL",
       "topic": "16-17 hours",
       "status": "cant_tell",
-      "why": "Illinois law gives no hours limits for 16-17 and sends questions to U.S. DOL. Federal has no cap either. So no hours rule for 16-17 in Illinois.",
+      "why": "Checked again 2026-12-23: Illinois gives no hours limits for 16-17 and sends questions to U.S. DOL. Federal has no cap either. So no hours rule for 16-17 in Illinois.",
       "pointer_url": "https://labor.illinois.gov/faqs/child-labor-faq.html"
-    },
-    {
-      "jurisdiction": "IL",
-      "topic": "meal period for 16-17 and adults",
-      "status": "cant_tell",
-      "why": "I did not save a copy of the One Day Rest In Seven Act page, so the 20-minute-per-7.5-hour meal rule is NOT recorded.",
-      "pointer_url": "https://labor.illinois.gov/"
     }
   ]
 }

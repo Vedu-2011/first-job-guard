@@ -1,0 +1,98 @@
+{
+ "id": "fx89-nj-17-winter-break-9h",
+ "title": "NJ 17 y/o works 9 h on a winter-break day",
+ "rationale": "No school that week, but the 10-hour day is only for the summer. In winter break the limit is 8.",
+ "profile": {
+  "age": 17,
+  "state": "NJ",
+  "job_start_date": "2025-09-01",
+  "tipped": false,
+  "student": true,
+  "hours_worked_this_calendar_year": 0,
+  "flsa_covered": true
+ },
+ "calendar": {
+  "2027-12-27": {
+   "weekday": "Mon",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-28": {
+   "weekday": "Tue",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-29": {
+   "weekday": "Wed",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-30": {
+   "weekday": "Thu",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2027-12-31": {
+   "weekday": "Fri",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2028-01-01": {
+   "weekday": "Sat",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2028-01-02": {
+   "weekday": "Sun",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  },
+  "2028-01-03": {
+   "weekday": "Mon",
+   "school": false,
+   "school_minutes": 0,
+   "school_start": null,
+   "school_end": null,
+   "holiday": false
+  }
+ },
+ "shifts": [
+  {
+   "date": "2027-12-28",
+   "start": "10:00",
+   "end": "19:30",
+   "unpaid_break_minutes": 30,
+   "tasks": []
+  }
+ ],
+ "paystub": null,
+ "expected": [
+  {
+   "rule_id": "NJ.16-17.hours.day.break_in_school_year",
+   "severity": "may_break_rule",
+   "date": "2027-12-28"
+  }
+ ],
+ "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."
+}

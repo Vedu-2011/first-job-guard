@@ -1,0 +1,413 @@
+{
+  "jurisdiction": "MO",
+  "name": "Missouri",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 13,
+  "sources": [
+    {
+      "id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "title": "Missouri Revised Statutes 294.030 — Hours of work for minors",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mo-294.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mo_cert",
+      "url": "https://labor.mo.gov/dls/youth-employment/work-certificates-permits",
+      "title": "Missouri DOLIR — Work certificates and permits",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mo-cert.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mo_complaint",
+      "url": "https://labor.mo.gov/dls/minimum-wage/file-complaint",
+      "title": "Missouri DOLIR — File a minimum wage complaint",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mo-tipcomplaint.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mo_hours",
+      "url": "https://labor.mo.gov/dls/youth-employment/acceptable-work-hours",
+      "title": "Missouri DOLIR — Acceptable work and hours for youth",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mo-hours.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mo_mw",
+      "url": "https://labor.mo.gov/dls/minimum-wage",
+      "title": "Missouri DOLIR — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mo-mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mo_youth",
+      "url": "https://labor.mo.gov/dls/youth-employment",
+      "title": "Missouri DOLIR — Youth employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mo-youth.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MO.under16.hours.day.school_day",
+      "jurisdiction": "MO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "quote": "for more than three hours per day in any school day, more than eight hours in any nonschool day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.under16.hours.day.non_school_day",
+      "jurisdiction": "MO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "quote": "for more than three hours per day in any school day, more than eight hours in any nonschool day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.under16.hours.week",
+      "jurisdiction": "MO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "quote": "more than six days or forty hours in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is 18 in a school week and still counts.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.under16.days.max_6",
+      "jurisdiction": "MO",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "quote": "more than six days or forty hours in any week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.under16.time.school_year",
+      "jurisdiction": "MO",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "quote": "to work at any gainful employment after 7:00 p.m. nor after 9:00 p.m. from June first to Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Labor Day to June 1. The 7 AM start is in the same section.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.under16.time.summer",
+      "jurisdiction": "MO",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_294",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=294.030",
+      "quote": "to work at any gainful employment after 7:00 p.m. nor after 9:00 p.m. from June first to Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "At a regional fair in the summer, 10:30 PM can be allowed with a parent's OK.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.scope.under16_only",
+      "jurisdiction": "MO",
+      "category": "principle",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "state_hours_law_covers",
+        "ages_under": 16,
+        "ages_16_17": "federal_only"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_youth",
+      "url": "https://labor.mo.gov/dls/youth-employment",
+      "quote": "Missouri's Child Labor Law applies to youth under age 16.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.break.none",
+      "jurisdiction": "MO",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": false,
+      "source_id": "mo_hours",
+      "url": "https://labor.mo.gov/dls/youth-employment/acceptable-work-hours",
+      "quote": "Missouri law does not require employers to provide employees, including youth workers, a break of any kind, including a lunch hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Entertainment jobs do have break rules (same page).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.under16.permit",
+      "jurisdiction": "MO",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "mo_cert",
+      "url": "https://labor.mo.gov/dls/youth-employment/work-certificates-permits",
+      "quote": "Before employment begins, a parent/guardian and young person aged 14 or 15 must complete a form to obtain a work certificate.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.wage.min.2026",
+      "jurisdiction": "MO",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31",
+        "applies_unless": "retail_or_service_business_under_500000_a_year"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mo_mw",
+      "url": "https://labor.mo.gov/dls/minimum-wage",
+      "quote": "$15.00 MISSOURI MINIMUM WAGE IN EFFECT FOR 2026",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Shops and service businesses with under $500,000 a year in sales don't have to pay the state rate (same page). The app cannot see the size of the business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.wage.min.2027",
+      "jurisdiction": "MO",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "until": "2027-12-31",
+        "applies_unless": "retail_or_service_business_under_500000_a_year"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mo_mw",
+      "url": "https://labor.mo.gov/dls/minimum-wage",
+      "quote": "2027 $15.00",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Shops and service businesses with under $500,000 a year in sales don't have to pay the state rate (same page). The app cannot see the size of the business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.wage.tipped",
+      "jurisdiction": "MO",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 750,
+        "tip_credit_cents": 750,
+        "applies_unless": "retail_or_service_business_under_500000_a_year"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mo_mw",
+      "url": "https://labor.mo.gov/dls/minimum-wage",
+      "quote": "Employers are required to pay tipped employees at least 50 percent of the minimum wage, $7.50 per hour",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Shops and service businesses with under $500,000 a year in sales don't have to pay the state rate (same page). The app cannot see the size of the business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MO.complaint.min_wage",
+      "jurisdiction": "MO",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Missouri Division of Labor Standards",
+        "phone": "573-751-3403",
+        "url": "https://labor.mo.gov/dls/minimum-wage/file-complaint"
+      },
+      "stricter_than_federal": null,
+      "source_id": "mo_complaint",
+      "url": "https://labor.mo.gov/dls/minimum-wage/file-complaint",
+      "quote": "If someone believes they are not being paid correctly, they can contact the Division of Labor Standards at 573-751-3403",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "MO",
+      "topic": "small shops",
+      "status": "cant_tell",
+      "why": "Retail and service businesses under $500,000 a year don't have to pay Missouri's $15.00. The app can't see the size, so its flag says so.",
+      "pointer_url": "https://labor.mo.gov/dls/minimum-wage"
+    }
+  ]
+}

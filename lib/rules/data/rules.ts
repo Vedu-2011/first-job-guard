@@ -1,4 +1,4 @@
-// First Job Guard — typed loader for the rules JSON (read on 2026-12-19).
+// First Job Guard — typed loader for the rules JSON (read on 2026-12-19 and 2026-12-23; each rule has its own date).
 // Copy this file and the rules.*.json files into lib/rules/data (or lib/rules) in the app.
 // No dependencies. Needs "resolveJsonModule": true in tsconfig.
 // Meaning of each check type: see schema_note inside every JSON file and _build/check_fixtures.py.
@@ -13,8 +13,19 @@ import OH from "./rules.OH.json";
 import GA from "./rules.GA.json";
 import NC from "./rules.NC.json";
 import MI from "./rules.MI.json";
+import NJ from "./rules.NJ.json";
+import VA from "./rules.VA.json";
+import WA from "./rules.WA.json";
+import AZ from "./rules.AZ.json";
+import TN from "./rules.TN.json";
+import MA from "./rules.MA.json";
+import IN from "./rules.IN.json";
+import MD from "./rules.MD.json";
+import MO from "./rules.MO.json";
+import WI from "./rules.WI.json";
 
-export const STATE_CODES = ["CA", "TX", "FL", "NY", "PA", "IL", "OH", "GA", "NC", "MI"] as const;
+export const STATE_CODES = ["CA", "TX", "FL", "NY", "PA", "IL", "OH", "GA", "NC", "MI",
+  "NJ", "VA", "WA", "AZ", "TN", "MA", "IN", "MD", "MO", "WI"] as const;
 export type StateCode = (typeof STATE_CODES)[number];
 export type Jurisdiction = "US" | StateCode;
 
@@ -40,7 +51,7 @@ export interface Rule {
   /** <= 25 words copied from the official page */
   quote: string;
   quote_kind: QuoteKind;
-  /** ISO date I opened the page: 2026-12-19 */
+  /** ISO date I opened the page: 2026-12-19 or 2026-12-23 */
   read_on: string;
   note: string | null;
   quote_checked_by_script: boolean;
@@ -78,7 +89,8 @@ export interface RuleFile {
   gaps: Gap[];
 }
 
-const FILES: Record<Jurisdiction, unknown> = { US: federal, CA, TX, FL, NY, PA, IL, OH, GA, NC, MI };
+const FILES: Record<Jurisdiction, unknown> = { US: federal, CA, TX, FL, NY, PA, IL, OH, GA, NC, MI,
+  NJ, VA, WA, AZ, TN, MA, IN, MD, MO, WI };
 
 /** Light runtime check: throws a plain error if a file is not shaped the way the app expects. */
 export function validateRuleFile(raw: unknown, label: string): RuleFile {
@@ -141,4 +153,5 @@ export function isCoveredState(state: string): boolean {
 }
 
 export const DISCLAIMER: string = (federal as unknown as RuleFile).disclaimer;
-export const RULES_READ_ON = "2026-12-19";
+/** The newest read date. Show each rule's own read_on next to the rule. */
+export const RULES_READ_ON = "2026-12-23";

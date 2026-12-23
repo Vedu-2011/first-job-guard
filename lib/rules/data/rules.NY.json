@@ -1,11 +1,20 @@
 {
   "jurisdiction": "NY",
   "name": "New York",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 14,
+  "rule_count": 16,
   "sources": [
+    {
+      "id": "ny_meal",
+      "url": "https://dol.ny.gov/day-rest-and-meal-periods",
+      "title": "New York DOL — Day of rest and meal periods",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ny-meal.txt",
+      "quote_checkable_by_script": true
+    },
     {
       "id": "ny_mw",
       "url": "https://dol.ny.gov/minimum-wage-0",
@@ -13,6 +22,15 @@
       "read_on": "2026-12-19",
       "page_date": "not shown on page",
       "read_via": "saved copy in src/text/st_ny-minimum-wage-0.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ny_mwfaq",
+      "url": "https://dol.ny.gov/minimum-wage-frequently-asked-questions",
+      "title": "New York DOL — Minimum wage FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ny-mwfaq.txt",
       "quote_checkable_by_script": true
     },
     {
@@ -404,29 +422,67 @@
       "note": "The page says the 2027 rates stay the same as 2026. The app cannot know the region of the job from a shift or paystub unless the person says it.",
       "quote_checked_by_script": true,
       "duplicate_of": null
+    },
+    {
+      "id": "NY.wage.no_youth_rate",
+      "jurisdiction": "NY",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_youth_min_wage"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_mwfaq",
+      "url": "https://dol.ny.gov/minimum-wage-frequently-asked-questions",
+      "quote": "No. There is no lower wage rate established for trainees or youth.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "So the federal $4.25 youth wage does not lower New York's rate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NY.meal.30_after_6h",
+      "jurisdiction": "NY",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 6,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "ny_meal",
+      "url": "https://dol.ny.gov/day-rest-and-meal-periods",
+      "quote": "In general, employers must provide at least 30 minutes of unpaid time off if an employee works more than 6 hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "State guideline LS 443 adds: a second 20-minute meal for a day that starts before 11 AM and runs past 7 PM, and 45 minutes for long shifts starting 1 PM-6 AM (30 is allowed in practice). A worker alone on duty may agree to eat on the job. The app checks only the 30 minutes.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": [
     {
       "jurisdiction": "NY",
-      "topic": "youth minimum wage",
-      "status": "cant_tell",
-      "why": "I did not find a New York youth minimum-wage rate on the page I read. The app treats the regular state rate as the floor and does not claim there is or is not a youth rate.",
-      "pointer_url": "https://dol.ny.gov/minimum-wage-0"
-    },
-    {
-      "jurisdiction": "NY",
-      "topic": "meal period",
-      "status": "cant_tell",
-      "why": "The New York meal-period page was not read as a saved copy, so I did not record a New York meal rule. The app does not check New York meal breaks.",
-      "pointer_url": "https://dol.ny.gov/day-rest-and-meal-periods"
-    },
-    {
-      "jurisdiction": "NY",
       "topic": "tipped wage",
       "status": "cant_tell",
-      "why": "The DOL table says New York tipped pay varies by region and employer type. Not recorded as a single number.",
-      "pointer_url": "https://dol.ny.gov/minimum-wage-0"
+      "why": "New York's tipped rate depends on the kind of job (service or food service) and the region, and the app knows neither, so it is not checked.",
+      "pointer_url": "https://dol.ny.gov/minimum-wage-tipped-workers"
     }
   ]
 }

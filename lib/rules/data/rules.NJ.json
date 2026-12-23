@@ -1,0 +1,555 @@
+{
+  "jurisdiction": "NJ",
+  "name": "New Jersey",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 19,
+  "sources": [
+    {
+      "id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (rows for the ten round-2 states)",
+      "read_on": "2026-12-23",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows-2.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nj_file",
+      "url": "https://www.nj.gov/labor/wageandhour/claims-appeals-investigations/file/",
+      "title": "New Jersey DOL — File a wage complaint",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_nj-file.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "title": "New Jersey DOL — My Work Rights: Workers under 18",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_nj-hours.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "nj_tipped",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/tipped_workers/",
+      "title": "New Jersey DOL — Tipped workers",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_nj-tipped.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "NJ.14-15.hours.day.school_day",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "No more than 3 hours per day on school days",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.14-15.hours.day.non_school_day",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "Workers under 16 may not work more than 40 hours a week and 8 hours a day, with certain exceptions for agricultural work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.14-15.school_week",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "No more than 18 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.14-15.time.school_week",
+      "jurisdiction": "NJ",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "Not before 7am or after 7pm with limited exceptions",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "From the 'During school weeks' list. The page says 'with limited exceptions' and does not name them there. Checked on days with school; the federal 7 PM rule covers the other days.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.14-15.non_school_week",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week",
+        "max_hours_day": 8,
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "No more than 40 hours per week No more than 8 hours per day No more than 6 consecutive days in a work week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "From the 'During non-school weeks' list. The 9 PM end is only 'from the last day of school to Labor Day'; in other breaks the federal 7 PM limit still counts.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.14-15.outside_school",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": false,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "During the school year, minors under 16 may only work outside of scheduled school hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.under18.days.max_6_consecutive",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "Minors may not work more than 6 consecutive days in a week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.16-17.school_week",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "school_week",
+        "max_hours_day": 8,
+        "earliest": "06:00",
+        "latest": "24:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "No more than 40 hours per week No more than 8 hours per day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "From the 'During school weeks' list. Midnight is the latest end on Fridays, Saturdays and other nights with no school the next day; nights before school end at 11 PM (separate rule).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.16-17.time.before_school_day",
+      "jurisdiction": "NJ",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "Not before 6am or after 11pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.16-17.non_school_week",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 50,
+        "week_type": "non_school_week",
+        "max_hours_day": 10,
+        "earliest": "06:00",
+        "latest": "27:00",
+        "most_jobs_latest": "23:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "No more than 50 hours per week No more than 10 hours per day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "50 hours and 10 hours a day count only from the last day of school to Labor Day. Latest end: 11 PM in most jobs, 3 AM in restaurants and seasonal amusements. The app cannot see the kind of business, so it only flags work past 3 AM (27:00).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.16-17.hours.day.break_in_school_year",
+      "jurisdiction": "NJ",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "up to 50 hours in one week and up to 10 hours a day only between the last day of school and Labor Day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "So in a winter or spring break the normal 8 hours a day still counts. 'Summer' here is June 1 to Labor Day; a school year that ends before June 1 is not seen.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.meal.30_after_6h",
+      "jurisdiction": "NJ",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 6,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "All minors must be given a 30-minute meal break after 6 continuous hours of work.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.permit.working_papers",
+      "jurisdiction": "NJ",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "If you are under 18 and work in New Jersey, you must have working papers.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.wage.min.2026",
+      "jurisdiction": "NJ",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1592,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "New Jersey | $15.92 | $9.87 | $6.05 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Small and seasonal employers had a lower 2026 rate ($15.23, state notice).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.wage.min.2027",
+      "jurisdiction": "NJ",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1648,
+        "per": "hour",
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_file",
+      "url": "https://www.nj.gov/labor/wageandhour/claims-appeals-investigations/file/",
+      "quote": "Effective January 1, 2027, New Jersey's minimum wage is $16.48/hour for most workers.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "State notice: $16.25 for small employers and seasonal jobs, $15.00 on farms. The app cannot see the size of the business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.wage.under18",
+      "jurisdiction": "NJ",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "covered_jobs": [
+          "retail",
+          "food service",
+          "hotel/motel",
+          "beauty culture",
+          "laundry/cleaning/dyeing",
+          "light manufacturing (apparel)",
+          "first processing of farm products"
+        ]
+      },
+      "stricter_than_federal": null,
+      "source_id": "nj_hours",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours",
+      "quote": "Workers under 18 are entitled to minimum wage in the following jobs:",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The page then lists the job types in check.covered_jobs and says 'Certain types of employers are not required to pay minors minimum wage.' The app cannot see the job type, so it checks under-18 pay only against federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.wage.tipped.2026",
+      "jurisdiction": "NJ",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 605,
+        "tip_credit_cents": 987,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "New Jersey | $15.92 | $9.87 | $6.05 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.wage.tipped.2027",
+      "jurisdiction": "NJ",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 661,
+        "tip_credit_cents": 987,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "nj_tipped",
+      "url": "https://www.nj.gov/labor/myworkrights/worker-protections/tipped_workers/",
+      "quote": "Effective January 1, 2027, employers applying a tip credit must pay tipped employees a minimum of $6.61 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Credit $9.87 = $16.48 - $6.61.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "NJ.complaint.wage_hour",
+      "jurisdiction": "NJ",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "New Jersey Department of Labor, Wage and Hour Compliance",
+        "phone": "609-292-2305",
+        "url": "https://www.nj.gov/labor/wageandhour/claims-appeals-investigations/file/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "nj_file",
+      "url": "https://www.nj.gov/labor/wageandhour/claims-appeals-investigations/file/",
+      "quote": "If you believe your employer is violating NJ Wage and Hour Law, you can file a complaint with us.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The phone number is on the 'Workers under 18' page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "NJ",
+      "topic": "pay under 18",
+      "status": "cant_tell",
+      "why": "New Jersey's minimum covers workers under 18 only in listed job types (stores, restaurants, hotels and a few more). The app does not know the job type, so it checks under-18 pay against the federal minimum and says 'can't tell' about $16.48.",
+      "pointer_url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours"
+    },
+    {
+      "jurisdiction": "NJ",
+      "topic": "summer nights at 16-17",
+      "status": "cant_tell",
+      "why": "In a week with no school the limit is 11 PM in most jobs but 3 AM in restaurants and seasonal amusements. The app does not know which one it is, so between 11 PM and 3 AM it can't tell.",
+      "pointer_url": "https://www.nj.gov/labor/myworkrights/worker-protections/workers_under_18/?open=hours"
+    }
+  ]
+}

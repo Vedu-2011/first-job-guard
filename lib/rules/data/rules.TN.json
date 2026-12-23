@@ -1,0 +1,362 @@
+{
+  "jurisdiction": "TN",
+  "name": "Tennessee",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 12,
+  "sources": [
+    {
+      "id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (rows for the ten round-2 states)",
+      "read_on": "2026-12-23",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows-2.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "title": "Tennessee Dept. of Labor — Child labor",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_tn-cl.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "tn_lsu",
+      "url": "https://www.tn.gov/workforce/employers/safety---health/regulations-compliance/regulations---compliance-redirect/labor-standards-unit.html",
+      "title": "Tennessee Dept. of Labor — Labor Standards Unit",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_tn-lsu.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "tn_wage",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/wages-breaks.html",
+      "title": "Tennessee Dept. of Labor — Wages & breaks",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_tn-wage.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "TN.14-15.hours.day.school_day",
+      "jurisdiction": "TN",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "No more than 3 hours per day",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.14-15.time.school",
+      "jurisdiction": "TN",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "No earlier than 7:00 am and no later than 7:00 pm",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "When school is in session.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.14-15.hours.week.school_week",
+      "jurisdiction": "TN",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "No more than 18 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.14-15.non_school_week",
+      "jurisdiction": "TN",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week",
+        "max_hours_day": 8,
+        "earliest": "06:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "No more than 8 hours per day No earlier than 6:00 am and no later than 9:00 pm No more than 40 hours per week",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "When school is not in session. Federal still says no start before 7 AM, and 9 PM only June 1-Labor Day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.16-17.outside_school",
+      "jurisdiction": "TN",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": true,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "Minors 16 and 17 years of age may not be employed during those hours when the minor is required to attend class.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.16-17.time.night",
+      "jurisdiction": "TN",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": null,
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "Minors 16 and 17 years of age may not be employed between the hours of 10:00 pm and 6:00 am, Sunday through Thursday, preceding",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "'...preceding a school day.' With a signed Parental Consent Form a teen may work until midnight on up to 3 of those nights a week. The app cannot see the form.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.16-17.time.morning",
+      "jurisdiction": "TN",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "school": "in_session"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": null
+      },
+      "stricter_than_federal": true,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "Minors 16 and 17 years of age may not be employed between the hours of 10:00 pm and 6:00 am, Sunday through Thursday, preceding",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The same night rule, seen from the morning: before 6 AM on a school day.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.meal.30_in_6h_shift",
+      "jurisdiction": "TN",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30,
+        "only_if_shift_hours_at_least": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "tn_cl",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html",
+      "quote": "A minor must be provided a thirty (30) minute unpaid break or meal period if scheduled to work six (6) hours consecutive hours.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Counts from a 6-hour shift. It can't be in the first hour, and under-18s can't sign it away.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.18.meal.may_apply",
+      "jurisdiction": "TN",
+      "category": "breaks",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": true,
+      "source_id": "tn_wage",
+      "url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/wages-breaks.html",
+      "quote": "State law requires that employees must be provided a thirty (30) minute unpaid meal or rest period if scheduled six (6) consecutive hours",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "At 18 and over there is an exception for workplaces with 'ample opportunity' to rest (food and drink is the page's example), and a waiver. The app can't tell, so it only reminds.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.wage.min",
+      "jurisdiction": "TN",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Tennessee | $7.25 | $5.12 | $2.13 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.wage.tipped",
+      "jurisdiction": "TN",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Tennessee | $7.25 | $5.12 | $2.13 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "TN.complaint.labor_standards",
+      "jurisdiction": "TN",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Tennessee Department of Labor & Workforce Development, Labor Standards Unit",
+        "phone": "844-224-5818",
+        "url": "https://www.tn.gov/workforce/employers/safety---health/regulations-compliance/regulations---compliance-redirect/labor-standards-unit.html"
+      },
+      "stricter_than_federal": null,
+      "source_id": "tn_lsu",
+      "url": "https://www.tn.gov/workforce/employers/safety---health/regulations-compliance/regulations---compliance-redirect/labor-standards-unit.html",
+      "quote": "Investigate wage complaints from workers alleging incorrect payment by their employers.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The phone number is on the state child labor page.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "TN",
+      "topic": "work permit",
+      "status": "cant_tell",
+      "why": "The Tennessee help page that answers this (lwdsupport.tn.gov) refused automated reading (403) on 2026-12-23. The child labor page I read says nothing in words about a work permit. Can't tell.",
+      "pointer_url": "https://www.tn.gov/workforce/employees/labor-laws/labor-laws-redirect/child-labor.html"
+    }
+  ]
+}

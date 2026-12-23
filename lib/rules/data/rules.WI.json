@@ -1,0 +1,406 @@
+{
+  "jurisdiction": "WI",
+  "name": "Wisconsin",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 14,
+  "sources": [
+    {
+      "id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "title": "Wisconsin Statutes 103.68 — Hours of labor (minors)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wi-68.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wi_103_70",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/70",
+      "title": "Wisconsin Statutes 103.70 — Permits",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wi-70.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wi_104_035",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/104/035",
+      "title": "Wisconsin Statutes 104.035 — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wi-104.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "wi_109_09",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/109/09",
+      "title": "Wisconsin Statutes 109.09 — Wage claims",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_wi-0403.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "WI.under16.hours.day.school_day",
+      "jurisdiction": "WI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "For more than 3 hours on a school day or 8 hours on a nonschool day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.hours.day.non_school_day",
+      "jurisdiction": "WI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "For more than 3 hours on a school day or 8 hours on a nonschool day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.hours.week.school_week",
+      "jurisdiction": "WI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "For more than 18 hours in a school week or 40 hours in a nonschool week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.hours.week.non_school_week",
+      "jurisdiction": "WI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "For more than 18 hours in a school week or 40 hours in a nonschool week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.days.max_6",
+      "jurisdiction": "WI",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "For more than 6 days in a week.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Federal has no day-count limit.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.time.school_year",
+      "jurisdiction": "WI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "Before 7:00 a.m. or after 7:00 p.m. from the day after Labor Day to May 31.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.time.summer",
+      "jurisdiction": "WI",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "Before 7:00 a.m. or after 9:00 p.m. from June 1 to Labor Day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under18.outside_school",
+      "jurisdiction": "WI",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "outside_school_hours"
+      },
+      "stricter_than_federal": null,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "during such hours as the minor is required under s. 118.15 to attend school.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Stricter than federal at 16-17, where federal has no school-hours rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under18.meal.30_after_6h",
+      "jurisdiction": "WI",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 6,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "wi_103_68",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68",
+      "quote": "No minor under age 18 shall be employed or permitted to work more than 6 consecutive hours without a meal period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "At least 30 minutes (same subsection).",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.under16.permit",
+      "jurisdiction": "WI",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_16",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "wi_103_70",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/70",
+      "quote": "a minor under 16 years of age may not be employed or permitted to work at any gainful occupation or employment, unless",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Unless there is a permit, with a few exceptions. The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.wage.min.under18",
+      "jurisdiction": "WI",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_104_035",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/104/035",
+      "quote": "the minimum wage for a minor employee is $7.25 per hour.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.wage.min",
+      "jurisdiction": "WI",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour"
+      },
+      "stricter_than_federal": false,
+      "source_id": "wi_104_035",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/104/035",
+      "quote": "the minimum wage is $7.25 per hour.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.wage.tipped",
+      "jurisdiction": "WI",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 233,
+        "tip_credit_cents": 492
+      },
+      "stricter_than_federal": true,
+      "source_id": "wi_104_035",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/104/035",
+      "quote": "For wages earned by a tipped employee who is not an opportunity employee, $2.33 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Credit $4.92 = $7.25 - $2.33. An 'opportunity employee' (under 20, first 90 days) can be paid $2.13.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "WI.complaint.wage_claim",
+      "jurisdiction": "WI",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Wisconsin Department of Workforce Development, Equal Rights Division",
+        "phone": null,
+        "url": "https://docs.legis.wisconsin.gov/statutes/statutes/109/09"
+      },
+      "stricter_than_federal": null,
+      "source_id": "wi_109_09",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/109/09",
+      "quote": "The department shall investigate and attempt equitably to adjust controversies between employers and employees as to alleged wage claims.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "WI",
+      "topic": "16-17 daily and weekly hours",
+      "status": "cant_tell",
+      "why": "The hours law I read (103.68) sets hour limits only for under 16. The state labor site (dwd.wisconsin.gov) refused automated reading (403) on 2026-12-23, so I could not confirm in words that 16-17 has none. Federal has no cap.",
+      "pointer_url": "https://docs.legis.wisconsin.gov/statutes/statutes/103/68"
+    }
+  ]
+}

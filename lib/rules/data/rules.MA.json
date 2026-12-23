@@ -1,0 +1,399 @@
+{
+  "jurisdiction": "MA",
+  "name": "Massachusetts",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 11,
+  "sources": [
+    {
+      "id": "ma_149_100",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section100",
+      "title": "Massachusetts G.L. c.149 s.100 — Meal break",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-ch149-100.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_149_150",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section150",
+      "title": "Massachusetts G.L. c.149 s.150 — Complaints",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-150.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_149_65",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section65",
+      "title": "Massachusetts G.L. c.149 s.65 — Hours of minors under sixteen",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-ch149-65.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_149_66",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section66",
+      "title": "Massachusetts G.L. c.149 s.66 — Night work of children",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-ch149-66.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_149_67",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section67",
+      "title": "Massachusetts G.L. c.149 s.67 — Hours of minors under eighteen",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-ch149-67.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_149_86",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section86",
+      "title": "Massachusetts G.L. c.149 s.86 — Employment permits",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-86.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_151_1",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151/Section1",
+      "title": "Massachusetts G.L. c.151 s.1 — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-ch151-1.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ma_151_7",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151/Section7",
+      "title": "Massachusetts G.L. c.151 s.7 — Tipped employees",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ma-151-7.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MA.under16.limits",
+      "jurisdiction": "MA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "any",
+        "max_days_week": 6,
+        "max_hours_week": 48
+      },
+      "stricter_than_federal": null,
+      "source_id": "ma_149_65",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section65",
+      "quote": "more than six days in any one week, or more than forty-eight hours in any one week, or more than eight hours in any",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Federal is lower on hours (3 on a school day, 18 or 40 a week) and still counts. The 6-day limit is stricter than federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.under16.time.school_year",
+      "jurisdiction": "MA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:30",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ma_149_65",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section65",
+      "quote": "before half past six o'clock in the morning, or after seven o'clock in the evening, except from July first through Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.under16.time.summer",
+      "jurisdiction": "MA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:30",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ma_149_65",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section65",
+      "quote": "before half past six o'clock in the morning, or after seven o'clock in the evening, except from July first through Labor Day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Massachusetts allows 9 PM only from July 1 to Labor Day. June 1-30 is still 7 PM in Massachusetts, stricter than federal; the app's summer starts June 1, so June nights are a gap.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.16-17.limits",
+      "jurisdiction": "MA",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 9,
+        "day_type": "any",
+        "max_days_week": 6,
+        "max_hours_week": 48
+      },
+      "stricter_than_federal": true,
+      "source_id": "ma_149_67",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section67",
+      "quote": "for more than six days in a week, or more than forty-eight hours in a week, or more than nine hours in a day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.16-17.time.before_school_day",
+      "jurisdiction": "MA",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "22:00"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ma_149_66",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section66",
+      "quote": "before 6:00 a.m. or after 10:00 p.m.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "If the place stops serving customers at 10 PM, the end is 10:15 PM. The app cannot see that.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.16-17.time.no_school_next_day",
+      "jurisdiction": "MA",
+      "category": "time_window",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "24:00",
+        "most_jobs_latest": "23:30"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ma_149_66",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section66",
+      "quote": "until, but not after, 11:30 p.m. on any night other than a night preceding a regularly scheduled school day",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "11:30 PM in most jobs, midnight in restaurants and race tracks (same section). The app cannot see the kind of business, so it only flags work past midnight.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.meal.30_after_6h",
+      "jurisdiction": "MA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 6,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "ma_149_100",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section100",
+      "quote": "to work for more than six hours during a calendar day without an interval of at least thirty minutes for a meal.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.permit.under18",
+      "jurisdiction": "MA",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "14_to_17",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ma_149_86",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section86",
+      "quote": "A person employing a minor 14 years of age or older shall procure and keep on file",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.wage.min",
+      "jurisdiction": "MA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour"
+      },
+      "stricter_than_federal": true,
+      "source_id": "ma_151_1",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151/Section1",
+      "quote": "A wage of less than $15.00 per hour, in any occupation, as defined in this chapter, shall conclusively be presumed to be oppressive and unreasonable",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "State rules may set lower rates for a few cases; the wage regulation (mass.gov) could not be opened, so those are not recorded.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.wage.tipped",
+      "jurisdiction": "MA",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 675,
+        "tip_credit_cents": 825
+      },
+      "stricter_than_federal": true,
+      "source_id": "ma_151_7",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151/Section7",
+      "quote": "the cash wage paid such employee which for purposes of such determination shall be not less than $6.75",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Credit $8.25 = $15.00 - $6.75, also the U.S. DOL table row.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MA.complaint.attorney_general",
+      "jurisdiction": "MA",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Massachusetts Attorney General's Office",
+        "phone": null,
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section150"
+      },
+      "stricter_than_federal": null,
+      "source_id": "ma_149_150",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section150",
+      "quote": "The attorney general may make complaint or seek indictment against any person for a violation of section 148.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Section 148 is the law on paying wages on time.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "MA",
+      "topic": "June nights under 16",
+      "status": "cant_tell",
+      "why": "Massachusetts lets under-16s work until 9 PM only from July 1. In June the state limit is 7 PM. The shared 'summer' check starts June 1, so for June 1-30 after 7 PM the app can't tell.",
+      "pointer_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section65"
+    },
+    {
+      "jurisdiction": "MA",
+      "topic": "11:30 PM to midnight at 16-17",
+      "status": "cant_tell",
+      "why": "11:30 PM is the limit in most jobs, midnight in restaurants and race tracks. The app doesn't know the kind of business.",
+      "pointer_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section66"
+    },
+    {
+      "jurisdiction": "MA",
+      "topic": "state guide pages",
+      "status": "cant_tell",
+      "why": "mass.gov refused automated reading (403) on 2026-12-23, so I used the laws themselves. The Attorney General's phone number is not recorded.",
+      "pointer_url": "https://www.mass.gov/guides/massachusetts-law-about-child-labor"
+    }
+  ]
+}

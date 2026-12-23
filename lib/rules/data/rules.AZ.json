@@ -1,0 +1,320 @@
+{
+  "jurisdiction": "AZ",
+  "name": "Arizona",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 10,
+  "sources": [
+    {
+      "id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "title": "Arizona Revised Statutes 23-233 — Hours of labor, under 16",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_az-23-233.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "az_23_363",
+      "url": "https://www.azleg.gov/ars/23/00363.htm",
+      "title": "Arizona Revised Statutes 23-363 — Minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_az-363.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "az_23_364",
+      "url": "https://www.azleg.gov/ars/23/00364.htm",
+      "title": "Arizona Revised Statutes 23-364 — Enforcement",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_az-364.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "title": "U.S. DOL — Minimum wages for tipped employees, by state (rows for the ten round-2 states)",
+      "read_on": "2026-12-23",
+      "page_date": "November 5, 2026",
+      "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows-2.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "AZ.under16.hours.day.school_day",
+      "jurisdiction": "AZ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "quote": "Not more than three hours in any one day when the person is enrolled in any session of school on a day when school",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.under16.hours.day.non_school_day",
+      "jurisdiction": "AZ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "quote": "Not more than eight hours in any one day when the person is not enrolled in a session of school or on a day when",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.under16.hours.week.school_week",
+      "jurisdiction": "AZ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "quote": "Not more than eighteen hours in any one week when the person is enrolled in any session of school when school is in session.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.under16.hours.week.non_school_week",
+      "jurisdiction": "AZ",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "quote": "Not more than forty hours in any one week when the person is not enrolled in a session of school or when school is",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.under16.time.before_school_day",
+      "jurisdiction": "AZ",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "21:30"
+      },
+      "stricter_than_federal": false,
+      "source_id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "quote": "those hours beginning at 9:30 p.m. and continuing until 6:00 a.m. on the succeeding day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Night work is banned in these hours. Later than the federal 7 PM (9 PM in summer), which still counts.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.under16.time.before_non_school_day",
+      "jurisdiction": "AZ",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "next_day": "non_school_day"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "23:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "az_23_233",
+      "url": "https://www.azleg.gov/ars/23/00233.htm",
+      "quote": "those hours beginning at 11:00 p.m. and continuing until 6:00 a.m. on the succeeding day.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Night work is banned in these hours. Later than the federal 7 PM (9 PM in summer), which still counts.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.wage.min",
+      "jurisdiction": "AZ",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1515,
+        "per": "hour",
+        "effective": "2026-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows2",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Arizona | $15.15 | $3.00 | $12.15 | Not specified",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "$15.15 is the 2026 rate. State law raises it every January 1, so 2027 is at least this much. The exact 2027 number is a gap; the app uses $15.15 as the lowest it can be.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.wage.yearly_raise",
+      "jurisdiction": "AZ",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "info"
+      },
+      "stricter_than_federal": null,
+      "source_id": "az_23_363",
+      "url": "https://www.azleg.gov/ars/23/00363.htm",
+      "quote": "and on January 1 of successive years, by the increase in the cost of living.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.wage.tipped",
+      "jurisdiction": "AZ",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 1215,
+        "tip_credit_cents": 300
+      },
+      "stricter_than_federal": true,
+      "source_id": "az_23_363",
+      "url": "https://www.azleg.gov/ars/23/00363.htm",
+      "quote": "the employer may pay a wage up to $3.00 per hour less than the minimum wage",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "$12.15 = $15.15 - $3.00, also the U.S. DOL table row for 2026. The 2027 number will be higher.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "AZ.complaint.commission",
+      "jurisdiction": "AZ",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Industrial Commission of Arizona, Labor Department",
+        "phone": null,
+        "url": "https://www.azleg.gov/ars/23/00364.htm"
+      },
+      "stricter_than_federal": null,
+      "source_id": "az_23_364",
+      "url": "https://www.azleg.gov/ars/23/00364.htm",
+      "quote": "Any person or organization may file an administrative complaint with the commission charging that an employer has violated this article",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "AZ",
+      "topic": "minimum wage 2027",
+      "status": "cant_tell",
+      "why": "The state labor site (azica.gov) refused automated reading (403) on 2026-12-23, so I have no official page for the 2027 amount. The app uses $15.15 (2026) as a floor and says the 2027 number is higher but can't tell the exact amount.",
+      "pointer_url": "https://www.azica.gov/labor-minimum-wage-main-page"
+    },
+    {
+      "jurisdiction": "AZ",
+      "topic": "16-17 hours, breaks and work permits",
+      "status": "cant_tell",
+      "why": "The hours statute I read covers under 16 only. I found no official page I could open that says, in words, what applies at 16-17 or about breaks or permits. Federal only.",
+      "pointer_url": "https://www.azica.gov/"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "jurisdiction": "GA",
   "name": "Georgia",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 6,
+  "rule_count": 7,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -13,6 +13,15 @@
       "read_on": "2026-12-19",
       "page_date": "November 5, 2026",
       "read_via": "fetch agent copy of the table rows, saved in src/text/dol-tipped-rows.txt (dol.gov blocks automated downloads)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ga_breaks",
+      "url": "https://dol.georgia.gov/breaks-and-meals",
+      "title": "Georgia DOL — Breaks and meals",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_ga-dol.txt",
       "quote_checkable_by_script": true
     },
     {
@@ -189,16 +198,34 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
+    },
+    {
+      "id": "GA.break.none",
+      "jurisdiction": "GA",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_breaks",
+      "url": "https://dol.georgia.gov/breaks-and-meals",
+      "quote": "Neither the Fair Labor Standards Act (FLSA) nor Georgia law require breaks or meal periods be given to workers.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": [
-    {
-      "jurisdiction": "GA",
-      "topic": "meal and rest breaks",
-      "status": "cant_tell",
-      "why": "No Georgia break rule was found in the pages I saved. Not recorded.",
-      "pointer_url": "https://dol.georgia.gov/breaks-and-meals"
-    },
     {
       "jurisdiction": "GA",
       "topic": "wage complaints",

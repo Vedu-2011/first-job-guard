@@ -1,10 +1,10 @@
 {
   "jurisdiction": "FL",
   "name": "Florida",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 12,
+  "rule_count": 14,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -22,6 +22,24 @@
       "read_on": "2026-12-19",
       "page_date": "2026 statutes (page header date December 19, 2026)",
       "read_via": "saved copy in src/text/st_fl450081.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "fl_const",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?mode=constitution&submenu=3&tab=statutes",
+      "title": "Florida Constitution, Article X, section 24 — Florida minimum wage",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_fl-const.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "fl_dbpr_faq",
+      "url": "https://www2.myfloridalicense.com/child-labor/faqs/",
+      "title": "Florida DBPR — Child labor FAQs",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_fl-dbpr-faq2.txt",
       "quote_checkable_by_script": true
     }
   ],
@@ -294,15 +312,16 @@
       "check": {
         "type": "min_wage",
         "amount_cents": 1500,
-        "per": "hour"
+        "per": "hour",
+        "effective": "2026-09-30"
       },
       "stricter_than_federal": true,
-      "source_id": "dol_tipped_rows",
-      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
-      "quote": "Florida | $15.00 | $3.02 | $11.98 | More than $30",
-      "quote_kind": "table_row",
-      "read_on": "2026-12-19",
-      "note": "Source is the U.S. DOL state table (Nov 5, 2026). The Florida state page (floridajobs.org) blocks automated reading and no effective date is on the DOL page, so the app uses '$15.00 as of Nov 5, 2026' and says 'can't tell' about any later change.",
+      "source_id": "fl_const",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?mode=constitution&submenu=3&tab=statutes",
+      "quote": "until the Minimum Wage reaches $15.00 per hour on September 30th, 2026.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Also on the U.S. DOL state table (Nov 5, 2026). The same section says the next change is worked out on September 30, 2027 and starts the following January 1.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -332,22 +351,59 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
-    }
-  ],
-  "gaps": [
-    {
-      "jurisdiction": "FL",
-      "topic": "work permit",
-      "status": "cant_tell",
-      "why": "No Florida work-permit page was read. Florida statute 450.081 was read for hours only. Not recorded.",
-      "pointer_url": null
     },
     {
+      "id": "FL.permit.none",
       "jurisdiction": "FL",
-      "topic": "Florida minimum wage source",
-      "status": "cant_tell",
-      "why": "floridajobs.org returned 403 to my fetch agent, so the $15.00 comes from the U.S. DOL table only. Any change after Nov 5, 2026 is 'can't tell'.",
-      "pointer_url": "https://www.floridajobs.org/minimum-wage-program/"
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": false,
+      "source_id": "fl_dbpr_faq",
+      "url": "https://www2.myfloridalicense.com/child-labor/faqs/",
+      "quote": "No. Employers must obtain and keep proof of age on record during the employment of the minor.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Answer to 'Do minors need a work permit or working papers to work?'",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "FL.complaint.child_labor",
+      "jurisdiction": "FL",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Florida DBPR, Child Labor Program",
+        "phone": "800-226-2536",
+        "url": "https://www2.myfloridalicense.com/child-labor/faqs/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "fl_dbpr_faq",
+      "url": "https://www2.myfloridalicense.com/child-labor/faqs/",
+      "quote": "contact the Child Labor Program at 1.800.226.2536 or 850.488.3131",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "For hours and hazardous-job questions, not pay.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
-  ]
+  ],
+  "gaps": []
 }

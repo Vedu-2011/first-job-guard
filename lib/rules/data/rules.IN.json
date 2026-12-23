@@ -1,0 +1,224 @@
+{
+  "jurisdiction": "IN",
+  "name": "Indiana",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 7,
+  "sources": [
+    {
+      "id": "in_home",
+      "url": "https://www.in.gov/dol/youth-employment/youth-employment-home/",
+      "title": "Indiana DOL — Youth employment",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_in-home.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "in_poster",
+      "url": "https://www.in.gov/dol/files/updated-pdfs-4-7-2026/Indiana2009MinimumWage.pdf",
+      "title": "Indiana DOL — Minimum wage poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "PDF opened and the lines copied by hand, saved in src/text/r2_in-poster.txt (no PDF-to-text tool here)",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "in_yes",
+      "url": "https://www.in.gov/dol/youth-employment/youth-employment-system-yes/",
+      "title": "Indiana DOL — Youth Employment System (YES)",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_in-yes.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "IN.16-17.no_limits",
+      "jurisdiction": "IN",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_state_hours_limit"
+      },
+      "stricter_than_federal": false,
+      "source_id": "in_home",
+      "url": "https://www.in.gov/dol/youth-employment/youth-employment-home/",
+      "quote": "16- and 17-year-olds may now work the same hours and days as an adult.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IN.14-15.same_limits",
+      "jurisdiction": "IN",
+      "category": "principle",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "federal_hours_apply"
+      },
+      "stricter_than_federal": null,
+      "source_id": "in_home",
+      "url": "https://www.in.gov/dol/youth-employment/youth-employment-home/",
+      "quote": "14- and 15-year-olds are still bound by the same hour and day restrictions but may now work until 9:00 PM on any day between June",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "The sentence ends 'June 1st and Labor Day.' The page does not repeat the hour numbers, so the app uses the federal ones.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IN.break.none",
+      "jurisdiction": "IN",
+      "category": "breaks",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "no_break_required"
+      },
+      "stricter_than_federal": false,
+      "source_id": "in_home",
+      "url": "https://www.in.gov/dol/youth-employment/youth-employment-home/",
+      "quote": "Employers are no longer required to provide a minor with a break or lunch regardless of the number of hours worked in a day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IN.permit.none",
+      "jurisdiction": "IN",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "permit_required": false
+      },
+      "stricter_than_federal": false,
+      "source_id": "in_yes",
+      "url": "https://www.in.gov/dol/youth-employment/youth-employment-system-yes/",
+      "quote": "Indiana no longer requires work permits for 14- through 17-years-old employees.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Employers with five or more workers aged 14-17 must register them in the state's YES system.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IN.wage.min",
+      "jurisdiction": "IN",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 725,
+        "per": "hour",
+        "effective": "2009-07-24"
+      },
+      "stricter_than_federal": false,
+      "source_id": "in_poster",
+      "url": "https://www.in.gov/dol/files/updated-pdfs-4-7-2026/Indiana2009MinimumWage.pdf",
+      "quote": "Indiana Minimum Wage Law $7.25 per hour",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IN.wage.tipped",
+      "jurisdiction": "IN",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 213,
+        "tip_credit_cents": 512
+      },
+      "stricter_than_federal": false,
+      "source_id": "in_poster",
+      "url": "https://www.in.gov/dol/files/updated-pdfs-4-7-2026/Indiana2009MinimumWage.pdf",
+      "quote": "Generally, employers must pay tipped employees at least $2.13 per hour if the employer claims a tip credit.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IN.complaint.wage_hour",
+      "jurisdiction": "IN",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Indiana Department of Labor, Wage and Hour Division",
+        "phone": "317-232-2655",
+        "url": "https://www.in.gov/dol/youth-employment/youth-employment-home/"
+      },
+      "stricter_than_federal": null,
+      "source_id": "in_poster",
+      "url": "https://www.in.gov/dol/files/updated-pdfs-4-7-2026/Indiana2009MinimumWage.pdf",
+      "quote": "please contact the Indiana Department of Labor's Wage and Hour Division",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "IN",
+      "topic": "exact 14-15 hour numbers",
+      "status": "cant_tell",
+      "why": "The Indiana page says 14-15 is 'still bound by the same hour and day restrictions' but the page with the numbers did not open. The app uses the federal numbers and can't tell if Indiana's differ.",
+      "pointer_url": "https://www.in.gov/dol/youth-employment/youth-employment-home/"
+    }
+  ]
+}

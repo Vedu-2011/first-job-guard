@@ -1,0 +1,436 @@
+{
+  "jurisdiction": "MD",
+  "name": "Maryland",
+  "read_on": "2026-12-23",
+  "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
+  "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
+  "rule_count": 15,
+  "sources": [
+    {
+      "id": "md_claim",
+      "url": "https://labor.maryland.gov/labor/wagepay/wpwageissues.shtml",
+      "title": "Maryland Dept. of Labor — Wage issues",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_md-claim.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "title": "Maryland Dept. of Labor — Employment of minors",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_md-empm.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "md_mw",
+      "url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml",
+      "title": "Maryland Dept. of Labor — Minimum wage and overtime",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_md-mw.txt",
+      "quote_checkable_by_script": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "MD.14-15.hours.day.school_day",
+      "jurisdiction": "MD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 3,
+        "day_type": "school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "work more than 3 hours on any day or more than 18 hours in any week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.14-15.hours.week.school_week",
+      "jurisdiction": "MD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 18,
+        "week_type": "school_week"
+      },
+      "stricter_than_federal": false,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "work more than 3 hours on any day or more than 18 hours in any week when school is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.14-15.non_school_week",
+      "jurisdiction": "MD",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "non_school_week",
+        "max_hours_day": 8
+      },
+      "stricter_than_federal": false,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "work more than 8 hours a day on any day or more than 40 hours in any week when school is not in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.14-15.time.school_year",
+      "jurisdiction": "MD",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "not_summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "19:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "work before 7:00 a.m. or after 7:00 p.m. (minors may work until 9:00 p.m. from June 1 to Labor Day)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.14-15.time.summer",
+      "jurisdiction": "MD",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {
+        "season": "summer"
+      },
+      "check": {
+        "type": "time_window",
+        "earliest": "07:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "work before 7:00 a.m. or after 7:00 p.m. (minors may work until 9:00 p.m. from June 1 to Labor Day)",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.14-15.meal.30_after_5h",
+      "jurisdiction": "MD",
+      "category": "breaks",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "work more than 5 consecutive hours without a non-working period of at least 30 minutes.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.16-17.school_plus_work_12h",
+      "jurisdiction": "MD",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 12,
+        "day_type": "any",
+        "max_work_plus_school_hours": 12
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "May not spend more than 12 hours in a combination of school hours and work hours each day.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.16-17.eight_hours_off",
+      "jurisdiction": "MD",
+      "category": "hours",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "consecutive_hours_off": 8
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "Must be allowed at least 8 consecutive hours of non-work, non-school time in each 24 hour period.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Not checked from shifts; the app only reminds.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.16-17.meal.30_after_5h",
+      "jurisdiction": "MD",
+      "category": "breaks",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "meal_break",
+        "after_hours": 5,
+        "minutes": 30
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "May not be permitted to work more than 5 consecutive hours without a non-working period of at least 30 minutes.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.permit.under18",
+      "jurisdiction": "MD",
+      "category": "permit",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "permit_required",
+        "who": "under_18",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "md_empm",
+      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
+      "quote": "Work permits are required for all minors under the age of 18 to work in the State of Maryland.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The app cannot see a permit; it can only remind.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.wage.min",
+      "jurisdiction": "MD",
+      "category": "min_wage",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1500,
+        "per": "hour",
+        "applies_unless": "food_or_drink_business_under_400000_a_year"
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_mw",
+      "url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml",
+      "quote": "Most employees must be paid at least the Maryland State Minimum Wage Rate of $15 per hour, but there are some exemptions.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "One exemption: some places that sell food and drink with under $400,000 a year in sales. The app cannot see the size of the business.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.wage.under18",
+      "jurisdiction": "MD",
+      "category": "youth_min_wage",
+      "ages": [
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "youth_min_wage",
+        "percent_of_general": 85,
+        "under_age": 18,
+        "amount_2026_cents": 1275,
+        "amount_2027_cents": 1275
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_mw",
+      "url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml",
+      "quote": "Employees under 18 years of age must earn at least 85% of the State Minimum Wage Rate.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "85% of $15.00 = $12.75 is my math.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.wage.tipped",
+      "jurisdiction": "MD",
+      "category": "tipped",
+      "ages": [
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 363,
+        "tip_credit_cents": 1137
+      },
+      "stricter_than_federal": true,
+      "source_id": "md_mw",
+      "url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml",
+      "quote": "Employers must pay at least $3.63 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Credit $11.37 = $15.00 - $3.63, also the U.S. DOL table row.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.wage.min.local_higher",
+      "jurisdiction": "MD",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "md_mw",
+      "url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml",
+      "quote": "Some counties have higher minimum wage rates and additional rules and exemptions.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "The page names Howard, Montgomery and Prince George's counties.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MD.complaint.wage_claim",
+      "jurisdiction": "MD",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Maryland Employment Standards Service",
+        "phone": "410-767-2357",
+        "url": "https://labor.maryland.gov/labor/wagepay/wpwageissues.shtml"
+      },
+      "stricter_than_federal": null,
+      "source_id": "md_claim",
+      "url": "https://labor.maryland.gov/labor/wagepay/wpwageissues.shtml",
+      "quote": "To request a claim form be mailed, call 410-767-2357 or you may download the claim form below.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    }
+  ],
+  "gaps": [
+    {
+      "jurisdiction": "MD",
+      "topic": "pay at 14-15",
+      "status": "cant_tell",
+      "why": "Workers under 16 who work less than 20 hours a week are left out of Maryland's minimum wage. A shift list can't prove which side someone is on, so the app checks 14-15 pay against federal $7.25 only.",
+      "pointer_url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml"
+    },
+    {
+      "jurisdiction": "MD",
+      "topic": "county minimum wages",
+      "status": "cant_tell",
+      "why": "Howard, Montgomery and Prince George's counties have higher rates. The app doesn't know the county, so it can't tell the local rate.",
+      "pointer_url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml"
+    },
+    {
+      "jurisdiction": "MD",
+      "topic": "tipped pay under 18",
+      "status": "cant_tell",
+      "why": "The page gives the $3.63 tipped cash wage and the 85% rate for under 18 separately, not how they work together. Not checked under 18.",
+      "pointer_url": "https://www.labor.maryland.gov/labor/wages/wagehrfacts.shtml"
+    }
+  ]
+}

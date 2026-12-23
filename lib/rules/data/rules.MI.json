@@ -1,10 +1,10 @@
 {
   "jurisdiction": "MI",
   "name": "Michigan",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 17,
+  "rule_count": 19,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -67,6 +67,24 @@
       "read_on": "2026-12-19",
       "page_date": "not shown on page",
       "read_via": "saved copy in src/text/st_mi408-934b.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_934d",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934d",
+      "title": "Michigan MCL 408.934d — Tipped employees",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mi-act.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "mi_complaint",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/complaint",
+      "title": "Michigan LEO — File a wage complaint",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_mi-comp.txt",
       "quote_checkable_by_script": true
     }
   ],
@@ -486,7 +504,7 @@
       "duplicate_of": null
     },
     {
-      "id": "MI.wage.tipped",
+      "id": "MI.wage.tipped.2026",
       "jurisdiction": "MI",
       "category": "tipped",
       "ages": [
@@ -500,7 +518,9 @@
       "check": {
         "type": "tipped",
         "cash_wage_cents": 549,
-        "tip_credit_cents": 824
+        "tip_credit_cents": 824,
+        "effective": "2026-01-01",
+        "until": "2026-12-31"
       },
       "stricter_than_federal": true,
       "source_id": "dol_tipped_rows",
@@ -508,25 +528,66 @@
       "quote": "Michigan | $13.73 | $8.24 | $5.49 | Not specified",
       "quote_kind": "table_row",
       "read_on": "2026-12-19",
-      "note": "DOL footnote: Michigan's wage rises to $15.00 on Jan 1, 2027, so this tipped row is the 2026 value. The 2027 tipped cash wage is 'can't tell'.",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.wage.tipped.2027",
+      "jurisdiction": "MI",
+      "category": "tipped",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 630,
+        "tip_credit_cents": 870,
+        "effective": "2027-01-01"
+      },
+      "stricter_than_federal": true,
+      "source_id": "mi_934d",
+      "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-408-934d",
+      "quote": "(c) Beginning January 1, 2027, 42% of the minimum hourly wage rate established under section 4.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "42% of $15.00 = $6.30 and the credit $8.70 are my math; the 42% and the $15.00 are in the law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MI.complaint.wage",
+      "jurisdiction": "MI",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Michigan LEO, Wage and Hour Division",
+        "phone": null,
+        "url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/complaint"
+      },
+      "stricter_than_federal": null,
+      "source_id": "mi_complaint",
+      "url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/complaint",
+      "quote": "To file a complaint online you may file the Online Wage and Benefit Complaint Form.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
     }
   ],
-  "gaps": [
-    {
-      "jurisdiction": "MI",
-      "topic": "complaint page",
-      "status": "cant_tell",
-      "why": "The Michigan LEO complaint page returned 403. The app points to U.S. DOL Wage and Hour for complaints.",
-      "pointer_url": null
-    },
-    {
-      "jurisdiction": "MI",
-      "topic": "2027 tipped cash wage",
-      "status": "cant_tell",
-      "why": "Only the 2026 tipped row is on the DOL table. 2027 tipped rate: can't tell.",
-      "pointer_url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped"
-    }
-  ]
+  "gaps": []
 }

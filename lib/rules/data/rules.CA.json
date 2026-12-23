@@ -1,10 +1,10 @@
 {
   "jurisdiction": "CA",
   "name": "California",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 38,
+  "rule_count": 41,
   "sources": [
     {
       "id": "ca_chart",
@@ -95,6 +95,33 @@
       "page_date": "last revised November 5, 2026",
       "read_via": "fetch agent (no local copy)",
       "quote_checkable_by_script": false
+    },
+    {
+      "id": "hay_mw",
+      "url": "https://www.hayward-ca.gov/local-minimum-wage/frequently-asked-questions",
+      "title": "City of Hayward — Local minimum wage FAQ",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_hay-mw.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "oak_mw",
+      "url": "https://www.oaklandca.gov/Government/Departments/Workplace-Employment-Standards/Oakland-Minimum-Wage-Sick-Leave-and-Other-Labor-Laws",
+      "title": "City of Oakland — Minimum wage, sick leave and other labor laws",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "fetch agent copy of the sentence, saved in src/text/r2_oak-agent.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "sf_mw",
+      "url": "https://www.sf.gov/information--minimum-wage-ordinance",
+      "title": "San Francisco — Minimum wage ordinance",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/r2_sf-mw.txt",
+      "quote_checkable_by_script": true
     }
   ],
   "rules": [
@@ -816,7 +843,7 @@
       "quote": "if a local entity (city or county) has adopted a higher minimum wage, employees must be paid the local wage where it is higher",
       "quote_kind": "fragment",
       "read_on": "2026-12-19",
-      "note": "Local rates (Fremont, San Jose, etc.) are NOT in this table: those city pages block automated reading, so the app says 'can't tell the local rate' and links the city page. See STATES.md.",
+      "note": "Oakland, San Francisco and Hayward have their own reminder rules. Other cities (Fremont and San Jose pages block automated reading) are 'can't tell the local rate'. See STATES.md.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -1098,21 +1125,111 @@
       "note": null,
       "quote_checked_by_script": false,
       "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.local.oakland",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "city": "Oakland",
+        "amount_cents": 1785,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "oak_mw",
+      "url": "https://www.oaklandca.gov/Government/Departments/Workplace-Employment-Standards/Oakland-Minimum-Wage-Sick-Leave-and-Other-Labor-Laws",
+      "quote": "City Minimum Wage Effective January 1, 2027: $17.85 per hour.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Reminder only: the app does not know the city of the job.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.local.san_francisco",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "city": "San Francisco",
+        "amount_cents": 1961,
+        "per": "hour",
+        "effective": "2026-07-01",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "sf_mw",
+      "url": "https://www.sf.gov/information--minimum-wage-ordinance",
+      "quote": "must be paid no less than the San Francisco minimum wage, currently $19.61 as of July 1, 2026.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Reminder only: the app does not know the city of the job.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "CA.wage.min.local.hayward",
+      "jurisdiction": "CA",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "local_minimum_may_apply",
+        "city": "Hayward",
+        "amount_cents": 1839,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "cant_check": true
+      },
+      "stricter_than_federal": true,
+      "source_id": "hay_mw",
+      "url": "https://www.hayward-ca.gov/local-minimum-wage/frequently-asked-questions",
+      "quote": "for businesses that have 25 or fewer employees and $18.39 per hour for businesses with 26 or more employees.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Reminder only: the app does not know the city of the job. With 25 or fewer employees Hayward's rate is $17.40, the state rate.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": [
     {
       "jurisdiction": "CA",
-      "topic": "local minimum wage 2027 (Fremont, San Jose, Oakland, San Francisco, other cities and counties)",
+      "topic": "local minimum wage 2027 (Fremont, San Jose and other cities)",
       "status": "cant_tell",
-      "why": "California says a city or county rate applies where it is higher. The city pages (fremont.gov, sanjoseca.gov, oaklandca.gov and others) returned 403 to automated reading, so I could NOT confirm any 2027 local rate from an official page. I saw some numbers only in web-search snippets; I did not record them. The app must say 'can't tell the local rate' and show the state rate $17.40 as the lowest it can be, with a link to the city page.",
+      "why": "Read 2026-12-23: Oakland, San Francisco and Hayward have their own rate in this file. The Fremont and San Jose pages still refuse automated reading (403), and other cities were not read. The app must say 'can't tell the local rate' there and show the state rate $17.40 as the lowest it can be, with a link to the city page.",
       "pointer_url": "https://www.fremont.gov/business/minimum-wage"
     },
     {
       "jurisdiction": "CA",
       "topic": "California Labor Code 1391 (the hours law itself)",
       "status": "cant_tell",
-      "why": "leginfo.legislature.ca.gov returned 403. California hours rules come from the DIR/DLSE summary chart (official, PDF modified 2021-02-24), which cites LC 1391. If the law changed after that, the chart could be old.",
+      "why": "leginfo.legislature.ca.gov returned 403 again on 2026-12-23. The hours rules come from two official state papers that agree: the DIR/DLSE summary chart (2021) and the state Child Labor Laws booklet (2013). If the law changed after that, they could be old.",
       "pointer_url": "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf"
     }
   ]

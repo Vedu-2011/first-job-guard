@@ -1,7 +1,7 @@
 {
  "id": "fx66-ny-16-friday-8h",
  "title": "NY 16 y/o works 8 h on a Friday",
- "rationale": "Friday limit is 8 hours.",
+ "rationale": "Friday limit is 8 hours (net of a 30-minute meal break).",
  "profile": {
   "age": 16,
   "state": "NY",
@@ -81,8 +81,8 @@
   {
    "date": "2027-01-08",
    "start": "12:00",
-   "end": "20:00",
-   "unpaid_break_minutes": 0,
+   "end": "20:30",
+   "unpaid_break_minutes": 30,
    "tasks": []
   }
  ],

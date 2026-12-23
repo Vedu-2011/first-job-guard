@@ -1,10 +1,10 @@
 {
   "jurisdiction": "OH",
   "name": "Ohio",
-  "read_on": "2026-12-19",
+  "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 13,
+  "rule_count": 18,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -31,6 +31,15 @@
       "read_on": "2026-12-19",
       "page_date": "Last updated August 11, 2026",
       "read_via": "saved copy in src/text/st_oh4109.html.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "oh_poster",
+      "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+      "title": "Ohio Dept. of Commerce — 2027 minimum wage poster (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "REV. 9/30/26",
+      "read_via": "PDF opened and the lines copied by hand, saved in src/text/r2_oh-poster.txt (no PDF-to-text tool here)",
       "quote_checkable_by_script": true
     }
   ],
@@ -337,12 +346,87 @@
       "duplicate_of": null
     },
     {
-      "id": "OH.wage.tipped.large_employer",
+      "id": "OH.wage.min.2026",
+      "jurisdiction": "OH",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1100,
+        "per": "hour",
+        "effective": "2026-01-01",
+        "until": "2026-12-31",
+        "applies_if": "annual_gross_receipts_at_least_405000"
+      },
+      "stricter_than_federal": true,
+      "source_id": "dol_tipped_rows",
+      "url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+      "quote": "Ohio Employers with annual gross receipts of $405,000 or more | $11.00 | $5.50 | $5.50 | More than $30",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-19",
+      "note": "Only for employers over the yearly-sales line ($405,000 in 2026, $419,000 in 2027). Smaller ones owe the federal minimum. The app cannot see the size, so it says 'may break' and gives the condition.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.wage.min.2027",
+      "jurisdiction": "OH",
+      "category": "min_wage",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "min_wage",
+        "amount_cents": 1140,
+        "per": "hour",
+        "effective": "2027-01-01",
+        "applies_if": "annual_gross_receipts_at_least_419000"
+      },
+      "stricter_than_federal": true,
+      "source_id": "oh_poster",
+      "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+      "quote": "A Minimum Wage of $11.40 per hour",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Only for employers over the yearly-sales line ($405,000 in 2026, $419,000 in 2027). Smaller ones owe the federal minimum. The app cannot see the size, so it says 'may break' and gives the condition.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.wage.under16",
+      "jurisdiction": "OH",
+      "category": "min_wage",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "state_adopts_federal_minimum"
+      },
+      "stricter_than_federal": false,
+      "source_id": "oh_poster",
+      "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+      "quote": "\"Employees\" under the age of 16 shall be paid no less than the current federal minimum wage rate.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": null,
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.wage.tipped.large_employer.2026",
       "jurisdiction": "OH",
       "category": "tipped",
       "ages": [
-        14,
-        15,
         16,
         17,
         18
@@ -352,6 +436,8 @@
         "type": "tipped",
         "cash_wage_cents": 550,
         "tip_credit_cents": 550,
+        "effective": "2026-01-01",
+        "until": "2026-12-31",
         "applies_if": "annual_gross_receipts_at_least_405000"
       },
       "stricter_than_federal": true,
@@ -360,6 +446,61 @@
       "quote": "Ohio Employers with annual gross receipts of $405,000 or more | $11.00 | $5.50 | $5.50 | More than $30",
       "quote_kind": "table_row",
       "read_on": "2026-12-19",
+      "note": "Only for employers over the yearly-sales line ($405,000 in 2026, $419,000 in 2027). Smaller ones owe the federal minimum. The app cannot see the size, so it says 'may break' and gives the condition.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.wage.tipped.large_employer.2027",
+      "jurisdiction": "OH",
+      "category": "tipped",
+      "ages": [
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "tipped",
+        "cash_wage_cents": 570,
+        "tip_credit_cents": 570,
+        "effective": "2027-01-01",
+        "applies_if": "annual_gross_receipts_at_least_419000"
+      },
+      "stricter_than_federal": true,
+      "source_id": "oh_poster",
+      "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+      "quote": "A Minimum Wage of $5.70 per hour PLUS TIPS",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Only for employers over the yearly-sales line ($405,000 in 2026, $419,000 in 2027). Smaller ones owe the federal minimum. The app cannot see the size, so it says 'may break' and gives the condition. Credit $5.70 = $11.40 - $5.70.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "OH.complaint.wage",
+      "jurisdiction": "OH",
+      "category": "complaint",
+      "ages": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "when": {},
+      "check": {
+        "type": "complaint_channel",
+        "agency": "Ohio Department of Commerce, Division of Industrial Compliance",
+        "phone": "614-644-2239",
+        "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf"
+      },
+      "stricter_than_federal": null,
+      "source_id": "oh_poster",
+      "url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+      "quote": "For further information about minimum wage issues, please contact: The Ohio Department of Commerce, Division of Industrial Compliance",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": null
@@ -368,10 +509,10 @@
   "gaps": [
     {
       "jurisdiction": "OH",
-      "topic": "minimum wage",
+      "topic": "size of the employer",
       "status": "cant_tell",
-      "why": "The U.S. DOL table shows Ohio $11.00 for employers with $405,000 or more in yearly receipts, and the federal $7.25 applies to others and to workers under 16. I did not reach the Ohio page for 2027, and I do not know the employer's size. So the app says 'can't tell the exact Ohio minimum' and checks only against federal $7.25 (and $11.00 as a 'may be higher' hint).",
-      "pointer_url": "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped"
+      "why": "Ohio's $11.40 (2027) counts only for employers with $419,000 or more in yearly sales. The app can't see that, so its flag says so.",
+      "pointer_url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf"
     }
   ]
 }
