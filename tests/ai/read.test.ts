@@ -65,6 +65,23 @@ describe("photo readers", () => {
     expect(Buffer.from(img!.source!.data, "base64").toString()).toBe(SECRET_PIXELS);
   });
 
+  it("keeps the month and day when no year is printed, and marks the date for the person (job 620)", async () => {
+    const shift = { start: "16:00", end: "19:00", break_min: null, tasks: [], unsure: [] };
+    const client = fakeClient({ parsed_output: { readable: true, shifts: [
+      { ...shift, date: "03-05", unsure: ["date"] }, { ...shift, date: "--03-06" }, { ...shift, date: "2027-03-07" }, { ...shift, date: "soon" }, { ...shift, date: null },
+    ] } });
+    const body = await (await handleRead("schedule", photoRequest(), () => client)).json();
+    expect(body.data.shifts.map((s: { date: string | null }) => s.date)).toEqual(["03-05", "03-06", "2027-03-07", null, null]);
+    expect(body.data.shifts.map((s: { unsure: string[] }) => s.unsure)).toEqual([["date"], ["date"], [], ["date"], ["date"]]);
+    expect((client.calls[0] as { system: string }).system).toContain("copy the month and day as MM-DD, add no year");
+  });
+
+  it("does the same for the pay period on a paystub (job 620)", async () => {
+    const client = fakeClient({ parsed_output: { ...paystubFixture, period_start: "12-20", period_end: "01-02", unsure: [] } });
+    const body = await (await handleRead("paystub", photoRequest(), () => client)).json();
+    expect(body.data).toMatchObject({ period_start: "12-20", period_end: "01-02", unsure: ["period_start", "period_end"] });
+  });
+
   it("returns a checked paystub read", async () => {
     const client = fakeClient({ parsed_output: paystubFixture });
     const body = await (await handleRead("paystub", photoRequest(), () => client)).json();

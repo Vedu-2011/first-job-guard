@@ -159,6 +159,50 @@ test("photo read (demo, no AI key): review shows every field, flags the missing 
   expect(await seriousViolations(page)).toEqual([]);
 });
 
+test("photo with no year: month and day are kept, the year is asked for once, then the shifts save (job 620)", async ({ page }) => {
+  const shift = { start: "16:00", end: "19:00", break_min: null, tasks: [], unsure: ["date"] };
+  await page.route("**/api/read-schedule", (r) => r.fulfill({ json: { ok: true, demo: false, data: { readable: true,
+    shifts: [{ ...shift, date: "12-30" }, { ...shift, date: "01-02" }] } } }));
+  for (const [path, words, label, first] of [
+    ["/es/shifts/check", "Leí 30 de diciembre. Agrega el año arriba.", es.camera.yearLabel, es.camera.yearFirst],
+    ["/shifts/check", "I read December 30. Add the year above.", en.camera.yearLabel, en.camera.yearFirst],
+  ] as const) {
+    await page.goto(path);
+    await page.locator('input[type="file"]:not([capture])').setInputFiles({ name: "made-up.jpg", mimeType: "image/jpeg", buffer: Buffer.from("made-up image bytes") });
+    await expect(page.getByText(words)).toBeVisible();
+    await expect(page.locator("#r0-date")).toHaveValue("");
+    expect(await seriousViolations(page)).toEqual([]);
+    await page.locator("main .btn-ink").click();
+    await expect(page.locator("main").getByRole("alert")).toHaveText(first);
+    await page.getByLabel(label).fill("2026");
+    await expect(page.locator("#r0-date")).toHaveValue("2026-12-30");
+    await expect(page.locator("#r1-date")).toHaveValue("2027-01-02");
+    await expect(page.locator("main .unsure")).toHaveCount(0);
+  }
+  await page.locator("#r0-date").fill("2026-12-31");
+  await expect(page.locator("#r1-date")).toHaveValue("2027-01-02");
+  await page.locator("main .btn-ink").click();
+  await page.waitForURL(/\/shifts$/);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).toMatch(/2026-12-31[\s\S]*2027-01-02|2027-01-02[\s\S]*2026-12-31/);
+});
+
+test("paystub photo with no year asks for it once (job 620)", async ({ page }) => {
+  await page.route("**/api/read-paystub", (r) => r.fulfill({ json: { ok: true, demo: false, data: { readable: true, period_start: "03-01", period_end: "03-14",
+    rate: 10, hours: 20, ot_hours: null, gross: 200, net: null, employer: null, deductions: [], unsure: ["period_start", "period_end"] } } }));
+  await page.goto("/paystub");
+  await page.locator('input[type="file"]:not([capture])').first().setInputFiles({ name: "made-up.jpg", mimeType: "image/jpeg", buffer: Buffer.from("made-up image bytes") });
+  await expect(page.getByText("I read March 14. Add the year above.")).toBeVisible();
+  expect(await seriousViolations(page)).toEqual([]);
+  await page.locator('main button[type="submit"]').click();
+  await expect(page.locator("main form").getByRole("alert")).toHaveText(en.camera.yearFirst);
+  await page.getByLabel(en.camera.yearLabel).fill("2027");
+  await expect(page.locator("#pf-period_start")).toHaveValue("2027-03-01");
+  await expect(page.locator("#pf-period_end")).toHaveValue("2027-03-14");
+  await page.locator('main button[type="submit"]').click();
+  await expect(page.locator("#pf-period_start")).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).toContain("2027-03-14");
+});
+
 test("near me: a California ZIP finds its county, a state pick shows that state", async ({ page }) => {
   await page.goto("/near-me");
   await page.getByLabel(/California ZIP code/).fill("94601");
