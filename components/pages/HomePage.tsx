@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { checkShifts } from "@/lib/rules";
-import { fmtHours } from "@/lib/rules/format";
 import { buildDraft } from "@/lib/drafts";
 import { MAYA_NAME, MAYA_PROFILE, MAYA_SHIFTS } from "@/lib/sample/maya";
 import { href, otherLangPath, t, type Lang } from "@/lib/i18n";
@@ -35,10 +34,7 @@ export function HomePage({ lang }: { lang: Lang }) {
   const fx = d.home.fx;
   const result = checkShifts(MAYA_PROFILE, MAYA_SHIFTS);
   const featured = result.shifts.find((s) => s.shift.date === MAYA_FEATURED_DAY) ?? result.shifts[0];
-  const week = result.weeks[0];
-  const hours = fmtHours(week.hours);
   const draft = buildDraft("manager", "friendly", lang, { profile: MAYA_PROFILE, findings: result.findings, owed: 0 });
-  const verdictClass = week.verdict === "may_break" ? "flag" : week.verdict === "ok" ? "ok" : "unsure";
   const claimA = d.home.claimA.trim();
   const cut = claimA.lastIndexOf(" ");
   const [claimHead, claimTail] = [claimA.slice(0, cut), claimA.slice(cut + 1)];
@@ -60,7 +56,8 @@ export function HomePage({ lang }: { lang: Lang }) {
       <HomeMotion />
       <div className="preload" aria-hidden="true"><span className="logo-chip"><Mark /></span><span>{d.app}</span></div>
 
-      {/* 1. Hero: the claim runs edge to edge, with a live clip of the real app inside the first line */}
+      {/* 1. Hero: only the claim (edge to edge, a live clip of the real app inside the first line), one button and the clock.
+          Everything else waits one scroll down (DESIGN-GUIDE 4b). */}
       <section className="fx-hero" aria-labelledby="claim">
         <div className="fx-bleed fx-hero-in">
           <h1 id="claim" className="fx-claim">
@@ -76,27 +73,11 @@ export function HomePage({ lang }: { lang: Lang }) {
           </h1>
           <div className="fx-row">
             <div className="fx-copy">
-              <p className="fx-sub" data-intro="words">{d.home.r2.sub}</p>
               <div className="fx-cta" data-intro="rise">
                 <Magnetic>
                   <Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>
                 </Magnetic>
               </div>
-            </div>
-            <div className="hero-result" data-intro="rise">
-              <p className="hr-label"><span>{d.home.tc.total}</span><span className="sample">{d.sampleTag}</span></p>
-              <p className="hr-num tnum">
-                <span className="sr-only">{week.limit === null ? `${hours}${week.unknown ? "+" : ""} h` : d.shifts.weekOf(`${hours}${week.unknown ? "+" : ""}`, String(week.limit))}</span>
-                <span aria-hidden="true">
-                  <span data-count={week.hours} data-decimals={Number.isInteger(week.hours) ? 0 : 1}>{hours}</span>
-                  {week.unknown ? <span className="hr-plus">+</span> : ""}<small> h</small>
-                </span>
-              </p>
-              {week.limit !== null && <p className="hr-of" aria-hidden="true">{d.home.r2.ofLimit(String(week.limit))}</p>}
-              <p className="holes" aria-hidden="true" data-intro="holes">
-                {result.shifts.map((sv) => <span key={sv.shift.date} className={`hole hole-${sv.verdict}`} />)}
-              </p>
-              <span className={`verdict-hero verdict-${verdictClass}`} data-intro="verdict">{d.verdict[week.verdict]}</span>
             </div>
             <div className="clock-slot" data-intro="clock"><ClockStage /></div>
           </div>

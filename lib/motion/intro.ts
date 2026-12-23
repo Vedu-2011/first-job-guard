@@ -1,6 +1,6 @@
 "use client";
 import { SplitText } from "gsap/SplitText";
-import { EASE, countUp, endIntroWait, setupGsap, splitWords } from "./gsap";
+import { EASE, endIntroWait, setupGsap } from "./gsap";
 
 /** When the preloader runs, everything else starts after its wipe has begun to clear. */
 const BASE_WITH_PRELOADER = 0.4;
@@ -10,8 +10,9 @@ const CHAR_STAGGER = 0.022;
 /**
  * The first 2.5 s of the home page, as ONE master timeline:
  * preloader closes to a slot → headline letters rise and un-blur → the clip tile opens inside the first line and
- * pushes the last word to the edge → the 3D clock drops in with a soft bounce → 25.5 h counts up →
- * one hole is punched per shift → the verdict chip snaps on. Everything is still by ~2.45 s.
+ * pushes the last word to the edge → the 3D clock drops in with a soft bounce → the one button rises.
+ * Everything is still by ~1.9 s. The first screen is only the claim, the button and the clock (DESIGN-GUIDE 4b):
+ * the numbers and the result wait one scroll down.
  * Never animates opacity on text (axe reads mid-states): transform, blur, clip-path and flex only.
  */
 export function heroIntro(splits: SplitText[]) {
@@ -54,29 +55,9 @@ export function heroIntro(splits: SplitText[]) {
         { y: 0, rotate: 0, scale: 1, duration: 1.15, ease: "back.out(1.5)", clearProps: "transform" }, base + 0.45);
   }
 
-  const sub = q(".fx-hero .fx-sub");
-  if (sub) splits.push(splitWords(sub, { delay: base + 0.5, stagger: 0.022 }));
-
   const rise = gsap.utils.toArray<HTMLElement>(".fx-hero [data-intro='rise']");
   tl.set(rise, { visibility: "visible" }, base + 0.55)
     .from(rise, { y: 46, duration: 0.8, stagger: 0.08, clearProps: "transform" }, base + 0.55);
-
-  const num = q(".fx-hero [data-count]");
-  const count = num ? countUp(num, { duration: 1.0, locale: "en-US" }) : null;
-  if (count) tl.add(count, base + 0.55); // counts from the moment it appears, never sits at 0
-
-  const holes = q(".fx-hero [data-intro='holes']");
-  if (holes) {
-    tl.set(holes, { visibility: "visible" }, base + 1.2)
-      .from(holes.children, { scale: 0, duration: 0.3, stagger: 0.06, ease: EASE.stamp }, base + 1.2);
-  }
-
-  const verdict = q(".fx-hero [data-intro='verdict']");
-  if (verdict) {
-    tl.set(verdict, { visibility: "visible" }, base + 1.65)
-      .fromTo(verdict, { scale: 0.7, clipPath: "inset(0% 100% 0% 0% round 999px)" },
-        { scale: 1, clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 0.4, ease: EASE.stamp, clearProps: "transform,clipPath" }, base + 1.65);
-  }
   return tl;
 }
 
@@ -88,5 +69,5 @@ export function heroParallax() {
   const scrub = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.4 };
   gsap.to(".fx-hero .fx-l1", { xPercent: -5, yPercent: -30, ease: "none", scrollTrigger: { ...scrub } });
   gsap.to(".fx-hero .fx-l2", { xPercent: 4, yPercent: -16, ease: "none", scrollTrigger: { ...scrub } });
-  gsap.to(".fx-hero .fx-copy, .fx-hero .hero-result", { y: -80, ease: "none", scrollTrigger: { ...scrub } });
+  gsap.to(".fx-hero .fx-copy", { y: -80, ease: "none", scrollTrigger: { ...scrub } });
 }
