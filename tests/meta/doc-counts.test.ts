@@ -68,6 +68,16 @@ describe("fixture count: docs = data", () => {
   });
 });
 
+describe("test counts", () => {
+  test("README and CLAIMS name the same last full run", () => {
+    const [, unit, browser, ext] = README.match(/Last full run, [^:]+: (\d+) unit tests, (\d+) browser tests and (\d+) extension tests, all passing/)!;
+    const rows = read("docs/CLAIMS.md").split("\n").filter((l) => /unit.*browser.*extension tests/.test(l));
+    expect(rows).toHaveLength(2); // the README row and the Devpost row
+    expect(rows[0]).toContain(`**${unit}** unit, **${browser}** browser, **${ext}** extension tests`);
+    expect(rows[1]).toContain(`${unit}, ${browser} and ${ext}, all passing`);
+  });
+});
+
 describe("README scores = docs/proof", () => {
   /** "label | k = **x%** (lo–hi%) | k of n = **y%** (lo–hi%)" from a README table row, as plain numbers. */
   const readmeRow = (label: string) => {

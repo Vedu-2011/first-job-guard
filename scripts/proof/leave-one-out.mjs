@@ -38,7 +38,7 @@ export function leaveOneOut() {
     all: score(rows),
     noRelease: score(rows.filter((r) => releaseOf(r.case_id) !== release)),
     noState: score(rows.filter((r) => r.state !== state)),
-    counts: { releases: byRelease.length, states: byState.length },
+    counts: { releases: byRelease.length, federal: groups(rows, (r) => releaseOf(r.case_id)).filter(([g]) => /^whd\d{8}$/.test(g)).length, states: byState.length },
     spans: Object.fromEntries(["ai", "rules", "hybrid"].map((n) => [n, { release: span(byRelease, n, "recall"), state: span(byState, n, "recall") }])),
   };
 }
@@ -71,9 +71,9 @@ export function leaveOneOutDoc() {
     "",
     "## Taking out each one in turn",
     "",
-    `Lowest and highest share of violations found when any one of the ${r.counts.releases} releases, or any one of the ${r.counts.states} states, is taken out.`,
+    `Lowest and highest share of violations found when any one of the ${r.counts.releases} sources (${r.counts.federal} federal releases and ${r.counts.releases - r.counts.federal} Minnesota cases), or any one of the ${r.counts.states} states, is taken out.`,
     "",
-    "| System | One release out | One state out |",
+    "| System | One source out | One state out |",
     "|---|---|---|",
     ...Object.keys(NAMES).map((k) => `| ${NAMES[k]} | ${range(r.spans[k].release)} | ${range(r.spans[k].state)} |`),
     "",

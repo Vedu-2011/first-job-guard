@@ -1,4 +1,7 @@
 import type { Lang } from "@/lib/i18n";
+import pl from "@/lib/photoListingResults.json";
+
+const { unclear, unclearFlagged } = pl.listings;
 
 /** Words for the /extension page and the extension's draft page. Kept here so the shared i18n files stay untouched. */
 export const EXT_COPY = {
@@ -22,7 +25,7 @@ export const EXT_COPY = {
     how: [
       "It reads the listing text only when you click. It finds the tasks (like a meat slicer or a fryer), the shift times and the weekly hours.",
       "The same rule engine as this website checks them against federal and state child labor rules for your age.",
-      "If the listing doesn't say enough, it tells you \"Can't tell\" instead of guessing.",
+      `If the listing doesn't say enough, it should tell you "Can't tell". In my first test it still flagged ${unclearFlagged} of ${unclear} ads like that.`,
       "\"Draft my questions for the employer\" opens this site with a polite message to the employer. You edit it and send it yourself.",
     ],
     testedTitle: "How well it works so far",
@@ -50,7 +53,7 @@ export const EXT_COPY = {
     how: [
       "Lee el texto del anuncio solo cuando haces clic. Busca las tareas (como una rebanadora o una freidora), los horarios y las horas por semana.",
       "El mismo motor de reglas de este sitio las compara con las reglas federales y estatales de trabajo infantil para tu edad.",
-      "Si el anuncio no dice lo suficiente, te dice \"No puedo saberlo\" en vez de adivinar.",
+      `Si el anuncio no dice lo suficiente, debería decirte "No puedo saberlo". En mi primera prueba, aun así marcó ${unclearFlagged} de ${unclear} anuncios así.`,
       "\"Escribir mis preguntas para el empleador\" abre este sitio con un mensaje amable para la empresa. Tú lo editas y lo envías.",
     ],
     testedTitle: "Qué tan bien funciona hasta ahora",

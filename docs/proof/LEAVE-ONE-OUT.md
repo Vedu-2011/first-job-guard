@@ -22,9 +22,9 @@ I took out the press release with the most labelled violations (whd20230208, 9 o
 
 ## Taking out each one in turn
 
-Lowest and highest share of violations found when any one of the 47 releases, or any one of the 27 states, is taken out.
+Lowest and highest share of violations found when any one of the 47 sources (45 federal releases and 2 Minnesota cases), or any one of the 27 states, is taken out.
 
-| System | One release out | One state out |
+| System | One source out | One state out |
 |---|---|---|
 | Plain AI model | 98.4% to 99.2% | 98.2% to 99.2% |
 | App: rule checker | 53.2% to 56.7% | 53.2% to 56.9% |

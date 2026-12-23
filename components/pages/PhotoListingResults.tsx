@@ -25,10 +25,10 @@ export function ListingResult({ lang }: { lang: Lang }) {
       <p>
         {en
           ? "Most false alarms came from one bug: it read a \"Google Drive\" button as a driving job. I fixed that and the other false alarms I found, though other uses of the word \"drive\" may still fool it. I have not tested the fixes on new ads yet, so I have no new score. Use a flag as a question to ask, not an answer."
-          : "La mayoría de las falsas alarmas vino de un solo error: leyó un botón de \"Google Drive\" como un trabajo de manejar. Corregí eso y las otras falsas alarmas que encontré, aunque otros usos de la palabra \"drive\" todavía pueden engañarla. Todavía no probé los arreglos con anuncios nuevos, así que no tengo un puntaje nuevo. Usa una alerta como una pregunta, no como una respuesta."}
+          : "La mayoría de las falsas alarmas vino de un solo error: leyó un botón de \"Google Drive\" como un trabajo de manejar. Corregí eso y las otras falsas alarmas que encontré, aunque otros usos de la palabra \"drive\" todavía pueden engañarla. Todavía no he probado los arreglos con anuncios nuevos, así que no tengo un puntaje nuevo. Usa una alerta como una pregunta, no como una respuesta."}
       </p>
       <p className="small muted">
-        {en ? "An AI wrote the answer key, not a labor lawyer, and at least one of its answers was wrong. Every result is in " : "Una IA escribió la clave de respuestas, no un abogado laboral, y al menos una respuesta estaba mal. Todos los resultados están en "}
+        {en ? "An AI wrote the answer key, not a labor lawyer, and at least one of its answers was wrong. The full write-up is in " : "Una IA escribió la clave de respuestas, no un abogado laboral, y al menos una respuesta estaba mal. El informe completo está en "}
         <a className="link" href={DOC}>docs/proof/PHOTO-AND-LISTINGS.md</a>.
       </p>
     </>
@@ -39,6 +39,7 @@ export function ListingResult({ lang }: { lang: Lang }) {
 export function PhotoListingResults({ lang }: { lang: Lang }) {
   const en = lang === "en";
   const { pictures, right, wrong, cantTell, dutiesRight } = pl.photo;
+  const dutiesWrong = dutiesRight.n - dutiesRight.k;
   return (
     <>
       <section className="stack-12" aria-labelledby="proof-photos">
@@ -67,8 +68,13 @@ export function PhotoListingResults({ lang }: { lang: Lang }) {
         </div>
         <p className="read">
           {en
-            ? `It also read the job duty on each shift: ${withRange(dutiesRight, lang)} were right. These pictures were drawn by code to look like phone photos. I have not scored real camera photos yet, and those may be harder to read.`
-            : `También leyó la tarea de cada turno: ${withRange(dutiesRight, lang)} salieron bien. Un programa dibujó estas imágenes para que parecieran fotos de teléfono. Todavía no califiqué fotos de cámara reales, y esas pueden ser más difíciles de leer.`}
+            ? `It also read the job duty on each shift: ${withRange(dutiesRight, lang)} were right and ${dutiesWrong} were wrong. These pictures were drawn by code to look like phone photos. I have not scored real camera photos yet, and those may be harder to read.`
+            : `También leyó la tarea de cada turno: ${withRange(dutiesRight, lang)} salieron bien y ${dutiesWrong} salieron mal. Un programa dibujó estas imágenes para que parecieran fotos de teléfono. Todavía no he calificado fotos de cámara reales, y esas pueden ser más difíciles de leer.`}
+        </p>
+        <p className="read">
+          {en
+            ? `All ${cantTell.k} "can't tell" answers were dates with no year. I changed how the reader handles those after this test, and I have not scored the new version.`
+            : `Las ${cantTell.k} respuestas de "No puedo saberlo" eran fechas sin año. Después de esta prueba cambié cómo el lector maneja esas fechas, y todavía no he calificado la nueva versión.`}
         </p>
       </section>
       <section className="stack read" aria-labelledby="proof-listings">

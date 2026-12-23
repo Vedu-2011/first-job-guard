@@ -43,6 +43,8 @@
    "hi": 0.5268177721716065
   },
   "falseAlarms": 15,
+  "unclear": 27,
+  "unclearFlagged": 12,
   "saidOk": 0
  }
 }
