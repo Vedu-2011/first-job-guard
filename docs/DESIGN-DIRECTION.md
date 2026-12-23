@@ -101,3 +101,12 @@ Cut from the first screen: the "Free · No sign-up · Photos never saved" row (t
 - [x] Hero shows real data (Maya's 25.5 h of 18 h from the rules engine, stamp from the real verdict) and one action ("Check my shifts").
 - [x] Small text on the first screen: subline 12 + "Total this week" 3 + sample tag 4 + "of 18 h allowed" 4 = 23 words (< 25).
 - [ ] Screenshots + gate: see the handoff (depend on `next build`).
+
+---
+
+# First screen, job 645 (Dec 23 2026, DESIGN-GUIDE 4b)
+
+Screen one is now: headline (unchanged), one plain sentence (`home.sub`: what the app does and for whom), "Check my shifts",
+"Try Maya's sample week" (the same button as in "How it works"), and the time clock. On phones the clock is smaller so everything
+fits above the tab bar at 375x812. The sample asks first if it would replace shifts, a paystub or details the person saved.
+Test: `tests/e2e/app.spec.ts`, "first screen". Pictures: `docs/screenshots/job-645/`.
