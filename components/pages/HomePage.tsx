@@ -148,12 +148,14 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       {/* 5. Closing: privacy + the one action, over a giant pale word that drifts at its own speed */}
       <section className="fx-close" aria-labelledby="close-title" data-close>
-        <p className="fx-bgword" aria-hidden="true" data-bgword>{fx.bgWord}</p>
+        <p className="fx-bgword" aria-hidden="true" data-bgword data-word={fx.bgWord} />
         <div className="fx-bleed fx-close-in">
           <h2 id="close-title" className="fx-close-h" data-reveal="lines">{d.home.yoursTitle}</h2>
           <div className="fx-close-side">
-            <p className="fx-close-p">{d.home.yoursText}</p>
-            <p><Link className="text-link" href={`${href(lang, "/about")}#privacy`}>{d.home.yoursLink}</Link></p>
+            <div>
+              <p className="fx-close-p">{d.home.yoursText}</p>
+              <p><Link className="text-link" href={`${href(lang, "/about")}#privacy`}>{d.home.yoursLink}</Link></p>
+            </div>
             <p className="fx-close-cta">
               <Magnetic>
                 <Link className="btn btn-ink btn-xl" href={href(lang, "/shifts")}><Calendar />{d.home.ctaShifts}</Link>

@@ -10,7 +10,7 @@ import type { DayKey, ListingItem, ListingResult } from "./check";
  */
 
 const AGE_WORDS: Record<Lang, Record<Profile["age_band"], string>> = {
-  en: { "under-14": "13", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
+  en: { "under-14": "13 or younger", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
   es: { "under-14": "13 años o menos", "14-15": "14 o 15 años", "16-17": "16 o 17 años", "18+": "18 años o más" },
 };
 
@@ -41,7 +41,8 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
   }
   if ((i.topic === "time" || i.topic === "week") && i.fact) {
     const { kind, day, actual, limit } = i.fact;
-    const range = (i.range ?? "").replace(/\.$/, ""); // the listing's own words may end in "p.m."
+    const range = i.range ?? "";
+    const rangeEs = range.replace(/\.$/, ""); // "p.m." ends the Spanish sentence, so the period would double
     if (kind === "weekly_hours" && limit !== null) {
       return en ? `The listing says up to ${actual} hours a week. Could I work ${fmtHours(limit)} hours a week or less?${cite}`
         : `El anuncio dice hasta ${actual} horas por semana. ¿Podría trabajar ${fmtHours(limit)} horas por semana o menos?${cite}`;
@@ -55,14 +56,14 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
     if (kind === "time_window" && actual !== null && limit !== null) {
       const late = actual > limit;
       if (en) return `The listing shows ${range} shifts. On ${days}, could my shift ${late ? "end by" : "start at"} ${fmtClock(limit, lang)} ${late ? "" : "or later"}?${cite}`.replace(" ?", "?");
-      return `El anuncio muestra turnos de ${range}. En ${days}, ¿mi turno podría ${late ? "terminar a más tardar a" : "empezar a"} ${clockEs(limit)}${late ? "" : " o más tarde"}?${cite}`;
+      return `El anuncio muestra turnos de ${rangeEs}. En ${days}, ¿mi turno podría ${late ? "terminar a más tardar a" : "empezar a"} ${clockEs(limit)}${late ? "" : " o más tarde"}?${cite}`;
     }
     if (kind === "daily_hours" && limit !== null) {
       return en ? `The listing shows ${range} shifts. On ${days}, could I work ${fmtHours(limit)} hours or less?${cite}`
-        : `El anuncio muestra turnos de ${range}. En ${days}, ¿podría trabajar ${fmtHours(limit)} horas o menos?${cite}`;
+        : `El anuncio muestra turnos de ${rangeEs}. En ${days}, ¿podría trabajar ${fmtHours(limit)} horas o menos?${cite}`;
     }
     return en ? `The listing shows ${range} shifts. On ${days}, would my hours fit around school and the limits for my age?${cite}`
-      : `El anuncio muestra turnos de ${range}. En ${days}, ¿mi horario respetaría la escuela y los límites para mi edad?${cite}`;
+      : `El anuncio muestra turnos de ${rangeEs}. En ${days}, ¿mi horario respetaría la escuela y los límites para mi edad?${cite}`;
   }
   if (i.topic === "adult") {
     const what = taskWords(i, lang);

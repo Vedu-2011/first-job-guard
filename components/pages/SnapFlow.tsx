@@ -125,7 +125,7 @@ export function SnapFlow({ lang }: { lang: Lang }) {
       <div className="camera">
         <h1 className="h2">{d.shifts.snap}</h1>
         <p className="h3" style={{ color: "var(--vest)" }}>{c.promise}</p>
-        <p className="small">{c.promiseSub}</p>
+        <p className="small">{c.notSaved} {c.promiseSub}</p>
         <div className="frame" aria-hidden={phase.k !== "reading"}>
           <i /><i /><i /><i />
           {phase.k === "reading" ? <p role="status" className="h3">{c.reading}</p> : <p>{c.frameHint}</p>}

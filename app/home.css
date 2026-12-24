@@ -129,6 +129,8 @@
 
 /* ===== 5. closing ===== */
 .fx-close { position: relative; background: var(--vest); padding: clamp(96px, 15vw, 250px) 0 clamp(64px, 8vw, 130px); overflow: clip; isolation: isolate; }
+/* pure decoration, so the word is drawn by CSS and is not page text */
+.fx-bgword::before { content: attr(data-word); }
 .fx-bgword { position: absolute; z-index: -1; left: 12vw; top: 50%; translate: 0 -50%; margin: 0; white-space: nowrap; pointer-events: none; user-select: none;
   font: 900 34vw/0.76 var(--body); font-stretch: 62.5%; letter-spacing: -0.04em; text-transform: uppercase; color: rgb(255 248 214 / 0.5); }
 .fx-close-h { font: 400 clamp(54px, 13.2cqw, 280px)/0.84 var(--display); letter-spacing: -0.055em; }

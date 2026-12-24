@@ -9,7 +9,7 @@ export const EXT_COPY = {
     title: "Check a job listing before you apply",
     sub: "A free Chrome extension. Open a job listing, click the yellow checkmark icon, pick your age and state, and it tells you if the job looks OK for your age.",
     download: "Download the extension (.zip)",
-    size: "About 145 KB. Works in Chrome and Edge on a computer.",
+    size: "About 260 KB. Works in Chrome and Edge on a computer.",
     stepsTitle: "How to install it",
     steps: [
       ["Download the zip", "Use the button above, then unzip the file. You get a folder called first-job-guard-extension."],
@@ -37,7 +37,7 @@ export const EXT_COPY = {
     title: "Revisa un anuncio de trabajo antes de solicitarlo",
     sub: "Una extensión gratis para Chrome. Abre un anuncio, haz clic en el ícono amarillo de la palomita, elige tu edad y estado, y te dice si el trabajo parece bien para tu edad.",
     download: "Descargar la extensión (.zip)",
-    size: "Unos 145 KB. Funciona en Chrome y Edge en una computadora.",
+    size: "Unos 260 KB. Funciona en Chrome y Edge en una computadora.",
     stepsTitle: "Cómo instalarla",
     steps: [
       ["Descarga el zip", "Usa el botón de arriba y descomprime el archivo. Te queda una carpeta llamada first-job-guard-extension."],

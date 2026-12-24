@@ -1,5 +1,5 @@
 "use client";
-// Device-only storage. Profile, shifts and the last paystub live in localStorage and never leave the phone.
+// Device-only storage. Profile, shifts and the last paystub are saved in localStorage only. (A photo or a story does go to the AI reader: see /about#privacy.)
 import { useMemo, useSyncExternalStore } from "react";
 import { Profile, type ShiftInput, type PaystubInput } from "@/lib/schema";
 import { MAYA_PROFILE, MAYA_SHIFTS, MAYA_PAYSTUB } from "@/lib/sample/maya";

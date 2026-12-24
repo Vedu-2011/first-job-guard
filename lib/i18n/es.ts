@@ -60,7 +60,7 @@ export const es: typeof en = {
   start: {
     stepOf: (n: number) => `${n} de 3`,
     ageQ: "¿Cuántos años tienes?",
-    ageHint: "Las reglas cambian con la edad. Esto se queda en tu teléfono.",
+    ageHint: "Las reglas cambian con la edad. Solo se guarda en este teléfono.",
     ages: { "under-14": "13 años o menos", "14-15": "14 o 15 años", "16-17": "16 o 17 años", "18+": "18 años o más" },
     whereQ: "¿Dónde trabajas?",
     stateLabel: "Estado",
@@ -141,7 +141,7 @@ export const es: typeof en = {
   },
   camera: {
     promise: "Esta app nunca guarda tu foto.",
-    promiseSub: "Tus turnos y tu edad se quedan en este teléfono.",
+    promiseSub: "Los turnos que guardas se quedan en este teléfono.",
     take: "Tomar una foto",
     upload: "Subir una foto",
     type: "Mejor escribirlo",
@@ -334,10 +334,10 @@ export const es: typeof en = {
   },
   about: {
     title: "Por qué lo hice",
-    why: "Estudio la preparatoria en Fremont, California, y tengo justo la edad en que uno empieza su primer trabajo. Cuando supe que el Departamento de Trabajo de EE. UU. encontró a 5,272 menores en empleos que violaban las leyes de trabajo de menores en un solo año, frente a 1,393 en 2013, quise que pudieras revisar tu propio horario y tu talón de pago antes de que haya un problema, no después.",
+    why: "Estudio la preparatoria en Fremont, California, y tengo justo la edad en que uno empieza su primer trabajo. Cuando supe que el Departamento de Trabajo de EE. UU. encontró a 5,272 menores en empleos que violaban las leyes de trabajo de menores en un solo año, frente a 1,393 en 2013, quise que pudieras revisar tu propio horario y tu talón de pago en 30 segundos, antes de que haya un problema, no después.",
     text: "Hecho por Vedhanth, estudiante de preparatoria, para Cosmo Hacks 2026 (división Middle/High School).",
     privacyTitle: "Privacidad",
-    privacyAi: "Cuando usas una foto o cuentas una historia, Anthropic, la empresa de IA, la lee para la app. Normalmente borra lo que recibe en 30 días o menos. En casos raros lo guarda más tiempo, por revisiones de seguridad o por ley.",
+    privacyAi: "Cuando usas una foto o cuentas una historia, Anthropic, la empresa de IA, la lee para la app. Con una historia también se envían tu grupo de edad, tu estado y si hay clases. Anthropic normalmente borra lo que recibe en 30 días o menos. En casos raros lo guarda más tiempo, por revisiones de seguridad o por ley.",
     privacyLink: "Leer la política de Anthropic (en inglés)",
     credits: "Créditos",
     github: "Código en GitHub",

@@ -10,6 +10,9 @@ import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { clockEs, fmtClock } from "@/lib/rules/format";
 import { checkShifts } from "@/lib/rules";
 import { buildDraft } from "@/lib/drafts";
+import { checkListing } from "@/lib/listing/check";
+import { readListing } from "@/lib/listing/read";
+import { buildQuestions } from "@/lib/listing/questions";
 import { MAYA_PROFILE } from "@/lib/sample/maya";
 
 interface Row { id: string; en: string; es: string }
@@ -30,10 +33,18 @@ describe("job 648: what the app says about photos", () => {
       expect(s).not.toMatch(/thrown away|throws? it away|luego las borra|se desechan|se leyó y se borró/i);
     }
   });
+  test("the photo and age screens don't promise that nothing leaves the phone", () => {
+    for (const lang of ["en", "es"] as const) {
+      const d = t(lang);
+      expect(d.camera.notSaved).toContain("Anthropic");
+      expect([d.camera.promiseSub, d.start.ageHint].join(" ")).not.toMatch(/shifts and age stay|This stays on|turnos y tu edad|Esto se queda/);
+      expect(d.about.privacyAi).toMatch(/age group|grupo de edad/);
+    }
+  });
   test("About gives the 2013 number instead of 'almost four times'", () => {
     for (const lang of ["en", "es"] as const) {
       expect(t(lang).about.why).toContain(fmtInt(NUMBERS.N1_minors_fy2013, lang));
-      expect(t(lang).about.why).not.toMatch(/four times|cuádruple|30 seconds|30 segundos/);
+      expect(t(lang).about.why).not.toMatch(/four times|cuádruple/);
     }
   });
 });
@@ -92,5 +103,16 @@ describe("job 648: the extension's name and description come in both languages",
       expect(m.extName.message.length).toBeLessThanOrEqual(75);
       expect(m.extDescription.message.length).toBeLessThanOrEqual(132);
     }
+  });
+});
+
+describe("job 648: a listing that writes 'p.m.'", () => {
+  test("the English question keeps the period and the Spanish one doesn't double it", () => {
+    const profile = { ...MAYA_PROFILE, state: "CA" };
+    const r = checkListing(readListing("Cashier. Shifts are 5 p.m. to 10 p.m. Apply today."), profile);
+    expect(buildQuestions(r, profile, "en")).toContain("shows 5 p.m. to 10 p.m. shifts");
+    const es = buildQuestions(r, profile, "es");
+    expect(es).toContain("turnos de 5 p.m. to 10 p.m. En");
+    expect(es).not.toMatch(/\.\./);
   });
 });

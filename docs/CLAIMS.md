@@ -13,7 +13,6 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 |---|---|---|---|
 | 11 | Cosmo Hacks **2026** | https://cosmohacks.com/rules.html section 2 (Dec 19, 2026 to Jan 18, 2027) | OK |
 | 20 | Wrongly flagged **12 of 27** unclear ads | `docs/proof/PHOTO-AND-LISTINGS.md:11` | OK |
-| 23 | Extension install takes "about **a minute**" | no source | Estimate, not timed |
 | 40 | **949** rules, federal + **50** states and Washington, D.C. | `tests/meta/doc-counts.test.ts:24` counts the data; states: `lib/rules/data/rules.ts:58` | OK |
 | 42 | **949** on the method page, **955** entries | `tests/meta/doc-counts.test.ts:24`, `tests/meta/doc-counts.test.ts:22` | OK |
 | 42 | **952** in `lib/rules/data`, **3** in `lib/rules/extra` | `tests/meta/doc-counts.test.ts:21`; the 3: `lib/rules/extra/rules.federal.extra.json:39` | OK |
