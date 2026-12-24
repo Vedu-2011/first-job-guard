@@ -117,3 +117,35 @@ describe("FJG-3: 'fit' and 'tax' inside an everyday word are not a tax", () => {
     expect(took(label)?.finding).toBeNull();
   });
 });
+
+describe("review of job 710: nothing that was caught before is hidden", () => {
+  const day = (period_start: string, period_end: string) => ({ period_start, period_end });
+  const DEC26 = day("2026-12-07", "2026-12-20"), DEC25 = day("2025-12-01", "2025-12-14"), JAN28 = day("2028-01-10", "2028-01-23"), OVER28 = day("2027-12-27", "2028-01-09");
+  test.each([["NY", "18+", DEC26], ["NY", "16-17", DEC26], ["DC", "18+", day("2027-07-05", "2027-07-18")], ["DC", "18+", day("2026-06-08", "2026-06-21")], ["CT", "18+", JAN28], ["CO", "18+", JAN28], ["HI", "18+", JAN28],
+    ["NJ", "18+", DEC25], ["WA", "14-15", DEC25], ["WA", "14-15", JAN28]] as const)("%s %s at $2.13 on dates the state table doesn't cover still may break a rule", (state, age, dates) => {
+    const r = run(P(age, state), stub(2.13, dates));
+    expect(line(r, "rate")?.verdict).toBe("may_break");
+    expect(r.owed).toBeGreaterThan(0);
+  });
+  test.each([["CT", 6.38, "$17.48"], ["NE", 2.13, "$15.26"]] as const)("%s at $%d over New Year 2028: the total with tips is the state's number, not $7.25", (state, rate, total) => {
+    const f = line(run(P("18+", state), stub(rate, OVER28)), "rate")?.finding;
+    expect(f?.verdict).toBe("cant_tell");
+    expect(f?.plain_words).toContain(`at least ${total}.`);
+    expect(f?.plain_words_es).toContain(`al menos a ${total}.`);
+  });
+  test("Nebraska and Connecticut had one cash wage every year in the table: after it ends that wage is still can't tell, and an adult gets the adult rule", () => {
+    const ne = line(run(P("18+", "NE"), stub(2.13, JAN28)), "rate")?.finding;
+    expect(ne?.verdict).toBe("cant_tell");
+    expect(ne?.rule_id).toBe("NE.wage.tipped.2027");
+    expect(ne?.plain_words).toContain("at least $15.26.");
+    expect(line(run(P("18+", "CT"), stub(6.38, JAN28)), "rate")?.finding?.plain_words).toContain("at least $17.48.");
+  });
+  test("Hawaii: the law already sets $18.00 for 2028, so $17.75 is not OK then", () => {
+    expect(line(run(P("18+", "HI"), stub(17.75, JAN28)), "rate")?.verdict).toBe("cant_tell");
+    expect(line(run(P("18+", "HI"), stub(18, JAN28)), "rate")?.verdict).toBe("ok");
+    expect(line(run(P("18+", "HI"), stub(17.75)), "rate")?.verdict).toBe("ok");
+  });
+  const took = (label: string) => line(run(P("16-17", "TX"), stub(10, { deductions: [{ label, amount: 12 }] })), "deduction")?.verdict;
+  test.each(["US FIT", "FIT Addl", "SIT Resident", "FIT Withhold", "FIT MFJ", "FIT Deduction", "Estimated FIT", "NJ SIT/SUI", "EE FICA", "FICA-EE"])("%s is a tax", (l) => expect(took(l)).toBe("ok"));
+  test.each(["Food handler certificate", "Food handler certification", "Identification badge", "ID verification fee"])("%s is not FICA", (l) => expect(took(l)).toBe("cant_tell"));
+});

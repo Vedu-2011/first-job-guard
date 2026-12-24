@@ -551,6 +551,9 @@ const highestAmount = (c: Chk): number => (c.by_region ? Math.max(...(Object.val
  * Arizona's $15.15 is the 2026 number, and Florida's $15.00 is indexed from September 30, 2027, for the January after (Fla. Const. art. X, s. 24(c)).
  */
 const YEARLY_UNTIL: Record<string, string> = { "AZ.wage.min": "2026-12-31", "FL.wage.min": "2027-12-31" };
+/** A later number that a row's own source already sets, but the table has no row for: Hawaii's quote says "$18.00 per hour beginning January 1, 2028". */
+const NEXT_STEP: Record<string, { from: string; cents: number }> = { "HI.wage.min.2026_27": { from: "2028-01-01", cents: 1800 } };
+const FEDERAL_MIN_CENTS = 725;
 /** Job 710: the last day a wage number surely holds, or null when the law sets a fixed amount (TX, MA). A row named for a year ("WA.wage.min.2027") is that year's number. */
 function holdsUntil(r: Rule): string | null {
   const c = r.check as Chk;
@@ -577,20 +580,27 @@ export function minWageFor(state: string, age: number, date: string): { rule: Ru
  * Job 710: the rule that sets exactly this rate as a tipped worker's lowest cash pay, or null. The stub has no tips line, so such a rate is "can't tell".
  *  - the state's own cash wage for this age wins; one set only for older workers is still a maybe;
  *  - a state that counts no tips (CA, WA) has no such rate;
- *  - the federal $2.13 only answers for a broken FEDERAL minimum, and only where no state cash wage surely covers this person.
+ *  - past the table's last year, a cash wage that was the same every year in it (CT $6.38, NE $2.13) still answers;
+ *  - the federal $2.13 only answers for a broken FEDERAL minimum, and only where the state has no higher number of its own for this person on ANY
+ *    date: New York's table starts in 2027, but $2.13 was never its cash wage in 2026 either.
  */
 export function tippedWageRule(state: string, ages: number[], rateCents: number, dates: string[], broken: Rule): Rule | null {
   const isFederal = (r: Rule) => r.id.startsWith("US.");
   const all = allRulesFor(state);
-  const live = all.filter((r) => {
+  const tipped = all.filter((r) => r.check.type === "tipped");
+  const live = tipped.filter((r) => {
     const c = r.check as Chk;
-    return c.type === "tipped" && dates.some((d) => (!c.effective || c.effective <= d) && (!c.until || d <= c.until));
+    return dates.some((d) => (!c.effective || c.effective <= d) && (!c.until || d <= c.until));
   });
+  const higher = (r: Rule) => (r.check.type === "min_wage" && highestAmount(r.check as Chk) > FEDERAL_MIN_CENTS) || (r.check.type === "youth_min_wage" && "percent_of_general" in r.check);
   const pays = (r: Rule) => (r.check as Chk).cash_wage_cents === rateCents;
   for (const age of ages) {
-    const own = live.filter((r) => !isFederal(r) && r.ages.includes(age));
-    const sure = own.length > 0 && !all.some((r) => studentsLeftOut(r, age));
-    const use = sure ? own : live.filter((r) => !isFederal(r) || isFederal(broken));
+    const left = all.some((r) => studentsLeftOut(r, age));
+    const mine = tipped.filter((r) => !isFederal(r) && r.ages.includes(age));
+    const now = mine.filter((r) => live.includes(r));
+    const fixed = mine.length > 1 && mine.every((r) => (r.check as Chk).cash_wage_cents === (mine[0].check as Chk).cash_wage_cents) ? mine.slice(-1) : [];
+    const stateOnly = !left && (mine.length > 0 || all.some((r) => !isFederal(r) && r.ages.includes(age) && higher(r)));
+    const use = !left && mine.length > 0 ? (now.length ? now : fixed) : live.filter((r) => !isFederal(r) || (isFederal(broken) && !stateOnly));
     const found = use.find((r) => pays(r) && !isFederal(r)) ?? use.find(pays);
     if (found) return found;
   }
@@ -648,12 +658,12 @@ export function wageMaybeFor(state: string, age: number, date: string): WageMayb
     // The closest number the table does have: the next one, or else the last one that ran out.
     const known = rules.flatMap((r) => {
       const c = r.check as Chk;
-      if (c.type === "min_wage") return [{ rule: r, from: (c.effective ?? "") as string, cents: highestAmount(c) }];
+      if (c.type === "min_wage") return [{ rule: r, from: (c.effective ?? "") as string, cents: highestAmount(c) }, ...(NEXT_STEP[r.id] ? [{ rule: r, ...NEXT_STEP[r.id] }] : [])];
       return Object.entries(c).flatMap(([k, v]) => { const y = /^amount_(\d{4})_cents$/.exec(k)?.[1]; return y ? [{ rule: r, from: `${y}-01-01`, cents: v as number }] : []; });
     }).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : b.cents - a.cents));
     const next = known.find((k) => k.from > date);
     const near = next ?? known.at(-1);
-    return near ? { rule: near.rule, cents: near.cents, until: next ? null : holdsUntil(near.rule), why: "dates" } : null;
+    return near ? { rule: near.rule, cents: near.cents, until: next || near.from === NEXT_STEP[near.rule.id]?.from ? null : holdsUntil(near.rule), why: "dates" } : null;
   }
   if ((now.rule.check as Chk).by_region) return { rule: now.rule, cents: highestAmount(now.rule.check as Chk), until: holdsUntil(now.rule), why: "region" };
   if (own.length) return null;

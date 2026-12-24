@@ -121,11 +121,12 @@ const DAY_WORD = /\b(sat(?:urday)?s?|sun(?:day)?s?|weekends?)\b|\b(weekdays?|wee
 const NOT_SHIFT = /\b(interviews?|open\s+house|hiring\s+(event|fair)|job\s+fair|orientation|webinar|info(rmation)?\s+session|call\s+(us|between)|office\s+hours|store\s+hours|we('| a)re\s+open|open\s+(daily|from))\b[^.\n]{0,25}$/i;
 
 /**
- * Job 710: "Store open 8am-9pm", "Open Monday through Saturday 8am-9pm" say when the store is open, not when you work. Between "open" and the
- * time only day words may stand, and "open" needs a store before it or must start the line: "Must be open 4pm-9pm", "Open shifts 4pm-9pm" still count.
+ * Job 710: "Store open 8am-9pm", "Restaurant is open Mon-Sat 8am-9pm" say when the store is open, not when you work. "Open" needs a store (or
+ * "Hours:") before it, and only day words may stand between it and the time. A bare "Open 5am-1pm" can be the opening shift, so it still counts,
+ * and so does work tied to those hours: "keep the store open 4pm-9pm", "work when the store is open 4pm-9pm".
  */
-const STORE_OPEN = new RegExp(String.raw`(?:^\s*(?:hours\s*:?\s*)?|(?<!\bkeep(?:ing)?\s+(?:the|our)\s+)\b(?:stores?|shops?|restaurants?|caf[eé]s?|malls?|locations?|doors?)\s+(?:(?:is|are)\s+)?|\b(?:tiendas?|restaurantes?)\s+(?:est[aá]n?\s+)?)(?:now\s+)?(?:open|abiert[oa]s?)\b`
-  + String.raw`(?:[\s:,(&–-]|\b(?:from|daily|every|days?|7|seven|a|week|and|through|thru|to|weekdays?|weekends?|(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:days?)?|de|diario|todos los d[ií]as|lunes|viernes|domingo)\b)*$`, "i");
+const STORE_OPEN = new RegExp(String.raw`(?:^\W*(?:hours|horario)\s*:?\s*|(?<!\b(?:keep(?:ing)?|get(?:ting)?|when|while|mantener|cuando)\s+(?:(?:the|our|la|el|nuestra|nuestro)\s+)?)\b(?:(?:stores?|shops?|restaurants?|pizzerias?|caf[eé]s?|malls?|locations?|doors?)\s+(?:(?:is|are)\s+)?|(?:tiendas?|restaurantes?|pizzer[ií]as?)\s+(?:est[aá]n?\s+)?))(?:now\s+)?(?:opens?|abiert[oa]s?|abren?)\b`
+  + String.raw`(?:[\s:,(&–-]|\b(?:from|daily|every|days?|\d|seven|six|a|week|and|through|thru|to|weekdays?|weekends?|(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:days?)?|de|diario|todos los d[ií]as|d[ií]as|semana|por|la|y|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bados?|domingos?)\b)*$`, "i");
 /** The whole line or sentence before a time (STORE_OPEN needs its real start, not the text since the previous time). */
 const lineBefore = (text: string, at: number): string => (at > 400 ? `x${text.slice(at - 400, at)}` : text.slice(0, at)).split(/\n|[.;!?•](?=\s)/).pop() ?? "";
 
@@ -204,7 +205,9 @@ export function readRangesFull(text: string): RangeRead {
     prevEnd = at + whole.length;
     if (!a || !b) continue;
     if (!(ap1 || ap2 || w1 || w2 || m1 || m2)) continue;
-    if (NOT_SHIFT.test(before) || STORE_OPEN.test(lineBefore(text, at))) continue;
+    // "Store open: 4pm-9pm shift" is a shift; in "Store open 8am-9pm. Shifts 4pm-10pm." the time itself ends the sentence.
+    const saysShift = !/(?<![ap]\.\s?m)\.$/i.test(whole.trim()) && /^\s*(shifts?|turnos?)\b/i.test(after);
+    if (NOT_SHIFT.test(before) || (STORE_OPEN.test(lineBefore(text, at)) && !saysShift)) continue;
     spans.push([at, at + whole.length]);
     const label = whole.trim().replace(/(?<![ap]\.\s?m)[.,;]$/i, "");
     let start = a.min;

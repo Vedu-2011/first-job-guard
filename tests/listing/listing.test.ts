@@ -4,6 +4,7 @@ import type { Profile } from "@/lib/schema";
 import { readListing, readRanges, readWeeklyHours, readMinAge, cleanListing } from "@/lib/listing/read";
 import { checkListing, undate } from "@/lib/listing/check";
 import { decodeCheck, encodeCheck } from "@/lib/listing/share";
+import { fmtDate } from "@/lib/rules/format";
 import { buildQuestions } from "@/lib/listing/questions";
 
 /** The saved test listings as text, with block tags turned into line breaks (like a browser's innerText). */
@@ -102,6 +103,9 @@ describe("checkListing on the three saved listings", () => {
   test("dates in the engine's words become 'a school day' / 'a Saturday'", () => {
     expect(undate("Your shift on Tue, Jan 12 ends at 9:00 PM.", "2027-01-12", { en: "a school day", es: "un día de escuela" }, "en"))
       .toBe("Your shift on a school day ends at 9:00 PM.");
+    // Job 710: "del mar, 12 ene" used to turn into "den un día de escuela".
+    const es = undate(`Tu turno del ${fmtDate("2027-01-12", "es")} termina a las 21:00.`, "2027-01-12", { en: "a school day", es: "un día de escuela" }, "es");
+    expect(es).toBe("Tu turno de un día de escuela termina a las 21:00.");
   });
 });
 

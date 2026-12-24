@@ -148,8 +148,9 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     ? tippedWageRule(profile.state, ages, cents(stub.rate), [stub.period_start, stub.period_end], worstWage.rule) : null;
   let payRate = stub.rate;
   if (tipRule) {
-    // Hawaii's lower cash pay needs a set total with tips; everywhere else the total is the plain minimum.
-    const total = ((tipRule.check as { min_total_cents?: number }).min_total_cents ?? Math.max(bestMw?.cents ?? 0, worstWage.limit ?? 0)) / 100;
+    // Hawaii's lower cash pay needs a set total with tips; everywhere else the total is the plain minimum: the highest one I know up to the last day.
+    const late = maybeMw?.why === "dates" && ages.every((a) => maybeMw.rule.ages.includes(a)) ? maybeMw : null;
+    const total = ((tipRule.check as { min_total_cents?: number }).min_total_cents ?? Math.max(bestMw?.cents ?? 0, oldMw?.cents ?? 0, worstWage.limit ?? 0, late?.until ? late.cents : 0)) / 100;
     const f = fromRule(tipRule, "cant_tell",
       `${fmtMoney(stub.rate)} an hour is the lowest cash pay for someone who gets tips. Pay plus tips must reach at least ${fmtMoney(total)}. I can't see tips on this stub, so I can't tell.`,
       `${fmtMoney(stub.rate)} la hora es el pago en efectivo más bajo para quien recibe propinas. El pago más las propinas debe llegar al menos a ${fmtMoney(total)}. No veo propinas en este talón, así que no puedo saberlo.`,

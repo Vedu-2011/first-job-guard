@@ -63,7 +63,7 @@ const DAY_WORDS: Record<DayKey, Record<Lang, string>> = {
 export function undate(s: string, date: string, label: Record<Lang, string>, lang: Lang): string {
   const d = fmtDate(date, lang);
   if (lang === "es") {
-    return s.replaceAll(`El ${d}`, `En ${label.es}`).replaceAll(`el ${d}`, `en ${label.es}`).replaceAll(`del ${d}`, `de ${label.es}`).replaceAll(d, label.es);
+    return s.replaceAll(`del ${d}`, `de ${label.es}`).replaceAll(`El ${d}`, `En ${label.es}`).replaceAll(`el ${d}`, `en ${label.es}`).replaceAll(d, label.es);
   }
   return s.replaceAll(d, label.en);
 }

@@ -1,10 +1,11 @@
 import { STATE_NAMES } from "@/lib/states";
 
-/** Words that name a payroll tax wherever they stand. "Taxi" and "taxidermy" are not "tax". */
-const TAX = /(federal|fed\b|fica|social security|soc\.? ?sec|oasdi|medicare|state tax|income tax|withholding|\bsdi\b|\btax(?!i))/i;
+/** Words that name a payroll tax wherever they stand. "Taxi" and "taxidermy" are not "tax", and "certificate" is not "FICA". */
+const TAX = /(federal|fed\b|(?<![a-z])fica|social security|soc\.? ?sec|oasdi|medicare|state tax|income tax|withholding|\bsdi\b|\btax(?!i))/i;
 /** What payroll writes around FIT (federal income tax) and SIT (state income tax). */
 const PAYROLL = new Set(["fit", "sit", "fed", "federal", "state", "st", "w", "h", "wh", "withheld", "withholding", "ee", "er", "employee", "employer",
-  "ytd", "current", "single", "married", "s", "m"]);
+  "ytd", "current", "single", "married", "s", "m", "mfj", "mfs", "hoh", "us", "addl", "additional", "resident", "nonresident", "withhold", "deduction", "ded",
+  "estimated", "est", "sui", "sdi"]);
 /** State codes that are also everyday words, so they only count in capitals ("SIT IN" is Indiana, "sit in" is not). */
 const WORD_CODES = new Set(["IN", "ME", "OR", "HI", "OK"]);
 const STATE_NAME = new RegExp(`\\b(?:${Object.values(STATE_NAMES).join("|")})\\b`, "gi");
