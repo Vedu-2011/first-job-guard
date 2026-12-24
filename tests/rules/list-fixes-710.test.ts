@@ -15,8 +15,11 @@ describe("FJG-1: a tipped worker's cash wage is 'can't tell', never 'you are owe
     const l = line(r, "rate");
     expect(l?.verdict).toBe("cant_tell");
     expect(l?.finding?.rule_id).toBe("TX.wage.tipped");
-    expect(l?.finding?.plain_words).toBe("$2.13 an hour is the lowest cash pay for someone who gets tips. Pay plus tips must reach at least $7.25. I can't see tips on this stub, so I can't tell.");
-    expect(l?.finding?.plain_words_es).toBe("$2.13 la hora es el pago en efectivo más bajo para quien recibe propinas. El pago más las propinas debe llegar al menos a $7.25. No veo propinas en este talón, así que no puedo saberlo.");
+    // Job 730: up to 90 days on the job (or not known), the lower wage for workers under 20 is named too.
+    const first90 = days_employed === undefined || days_employed <= 90;
+    const [en, es] = first90 ? [" ($4.25 can be enough in the first 90 days of a job if you are under 20)", " ($4.25 puede bastar en los primeros 90 días de un trabajo si tienes menos de 20 años)"] : ["", ""];
+    expect(l?.finding?.plain_words).toBe("$2.13 an hour is the lowest cash pay for someone who gets tips. Pay plus tips must reach at least $7.25" + en + ". I can't see tips on this stub, so I can't tell.");
+    expect(l?.finding?.plain_words_es).toBe("$2.13 la hora es lo menos que un jefe puede pagar de su parte a quien recibe propinas. El pago más las propinas debe llegar al menos a $7.25" + es + ". No veo propinas en este talón, así que no puedo saberlo.");
     expect(line(r, "gross")?.verdict).toBe("ok");
     expect(line(r, "effective")).toBeUndefined();
     expect(r.owed).toBe(0);

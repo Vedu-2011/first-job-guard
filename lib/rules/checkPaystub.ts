@@ -7,7 +7,7 @@ import { isTaxLabel } from "./taxLabel";
 import { shiftSpan, tzForState } from "./time";
 import { agesFor, groupByWeek, toEngineShift } from "./live/adapt";
 import { engineInput } from "./live/adapt";
-import { evaluate, minWageFor, overtimeGapFor, overtimeRulesFor, studentsLeftOut, tippedWageRule, wageMaybeFor, youthRateHours, type EnginePay, type Hit, type WageMaybe } from "./live/engine";
+import { AK_YOUTH_HOURS, evaluate, minWageFor, overtimeGapFor, overtimeRulesFor, studentsLeftOut, tippedWageRule, wageMaybeFor, youthRateHours, type EnginePay, type Hit, type WageMaybe } from "./live/engine";
 import { overtimeGapFinding, ruleFinding, stateNote } from "./live/findings";
 
 export type LineKey = "hours" | "rate" | "effective" | "overtime" | "gross" | "deduction" | "net";
@@ -149,27 +149,34 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   // So the app asks, and only says "you may be owed" when the person says they get no tips.
   // Paid at least the minimum of the first day: that is "can't tell" with or without tips (below), so there is nothing to ask.
   const newYearOnly = wentUp && (worstWage?.limit ?? 0) > oldMw.cents && cents(stub.rate) >= oldMw.cents;
-  const tipRule = worstWage?.severity === "may_break_rule" && !newYearOnly
+  // Alaska counts no tips, but leaves out workers under 18 up to 30 hours a week. Over that in every week, tips don't change the answer.
+  const noTipCredit = profile.state === "AK" && ages.every((a) => a < 18)
+    && ((stubDays <= 7 && stub.hours > AK_YOUTH_HOURS) || (logFull && weeksInPeriod.every((w) => weekHours(w.known) > AK_YOUTH_HOURS)));
+  const tipRule = worstWage?.severity === "may_break_rule" && !newYearOnly && !noTipCredit
     ? tippedWageRule(profile.state, ages, cents(stub.rate), [stub.period_start, stub.period_end], worstWage.rule) : null;
   let payRate = stub.rate;
   if (tipRule && stub.tips !== "no") {
     const tc = tipRule.check as unknown as { cash_wage_cents: number; min_total_cents?: number; total_open?: boolean };
     // Hawaii's lower cash pay needs a set total with tips; everywhere else the total is the plain minimum: the highest one I know up to the last day.
     const late = maybeMw?.why === "dates" && ages.every((a) => maybeMw.rule.ages.includes(a)) ? maybeMw : null;
-    const total = (tc.min_total_cents ?? Math.max(bestMw?.cents ?? 0, oldMw?.cents ?? 0, worstWage.limit ?? 0, late?.until ? late.cents : 0)) / 100;
+    const total = (tc.min_total_cents ?? Math.max(bestMw?.cents ?? 0, oldMw?.cents ?? 0, worstWage.limit ?? 0, late?.until ? late.cents : 0, overYouthHours && seenOver ? youthHours.maybe.cents : 0)) / 100;
+    // Under 20 in the first 90 days, the "no tips" answer uses the lower federal youth wage, so both answers name it.
+    const youth = !tc.min_total_cents && (worstWage.limit ?? 0) < total * 100 && ages.some((a) => a < 20) && (stub.days_employed === undefined || stub.days_employed <= 90) ? fmtMoney((worstWage.limit ?? 0) / 100) : null;
     const region = maybeMw?.why === "region" && maybeMw.cents > total * 100 ? fmtMoney(maybeMw.cents / 100) : null;
-    const goal = `${fmtMoney(total)}${region ? ` (${region} in some parts of the state)` : ""}`;
-    const goalEs = `${fmtMoney(total)}${region ? ` (${region} en algunas partes del estado)` : ""}`;
+    const goal = `${fmtMoney(total)}${region ? ` (${region} in some parts of the state)` : youth ? ` (${youth} can be enough in the first 90 days of a job if you are under 20)` : ""}`;
+    const goalEs = `${fmtMoney(total)}${region ? ` (${region} en algunas partes del estado)` : youth ? ` (${youth} puede bastar en los primeros 90 días de un trabajo si tienes menos de 20 años)` : ""}`;
     const pay = fmtMoney(stub.rate);
     // The dollars the tips must add are only named when that total holds for every hour on the stub.
-    const sure = !tc.min_total_cents && !tc.total_open && !wentUp && !maybeMw && yearsPast === 0 && stub.hours > 0;
+    // Overtime needs more than the plain minimum, so no amount is named for a stub that has it or may need it.
+    const sure = !tc.min_total_cents && !tc.total_open && !wentUp && !maybeMw && yearsPast === 0 && stub.hours > 0
+      && !overYouthHours && !youth && otGiven === 0 && otExpectedLogged === 0 && stub.hours <= 40;
     const need = fmtMoney(round2((total - stub.rate) * stub.hours));
     const [en, es] = stub.tips === "yes"
       ? [`${pay} an hour can be OK if you get tips, but pay plus tips must reach at least ${goal}. ${sure ? `For ${fmtHours(stub.hours)} hours that takes ${need} in tips. If you got less, your boss should make up the difference.` : "I can't see your tips, so I can't tell."}`,
         `${pay} la hora puede estar bien si recibes propinas, pero el pago más las propinas debe llegar al menos a ${goalEs}. ${sure ? `Para ${fmtHours(stub.hours)} horas eso son ${need} en propinas. Si recibiste menos, tu jefe debería cubrir la diferencia.` : "No veo tus propinas, así que no puedo saberlo."}`]
       : tc.cash_wage_cents === cents(stub.rate) && !tc.total_open
       ? [`${pay} an hour is the lowest cash pay for someone who gets tips. Pay plus tips must reach at least ${goal}. I can't see tips on this stub, so I can't tell.`,
-        `${pay} la hora es el pago en efectivo más bajo para quien recibe propinas. El pago más las propinas debe llegar al menos a ${goalEs}. No veo propinas en este talón, así que no puedo saberlo.`]
+        `${pay} la hora es lo menos que un jefe puede pagar de su parte a quien recibe propinas. El pago más las propinas debe llegar al menos a ${goalEs}. No veo propinas en este talón, así que no puedo saberlo.`]
       : [`${pay} an hour is below the full minimum, but it can be OK for someone who gets tips. Pay plus tips must reach at least ${goal}. I can't see tips on this stub, so I can't tell.`,
         `${pay} la hora está por debajo del mínimo completo, pero puede estar bien para quien recibe propinas. El pago más las propinas debe llegar al menos a ${goalEs}. No veo propinas en este talón, así que no puedo saberlo.`];
     const f = fromRule(tipRule, "cant_tell", en, es, ev("rate", stub.rate, total));
@@ -348,6 +355,11 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       const packed = gapAfter !== null && hoursTotal > gapAfter * stubDays;
       onlyDailyOpen = !(seventhOpen || longDays || packed);
       f = overtimeGapFinding(gap, longDays || packed ? "long_day" : seventhOpen ? "seventh" : dayOpen ? "no_log" : "seventh_no_log", ev("overtime", otGiven, "per day"));
+    } else if (tipRule && stub.tips !== "no" && otGiven > 0) {
+      // 1.5 times the low cash wage is not enough for someone who gets tips, and the app doesn't have that math: never "OK".
+      otExpected = Math.max(otGiven, expected);
+      f = fromRule(otRule, "cant_tell", `${fmtHours(otGiven)} overtime hours are on the stub. Overtime for someone who gets tips is worked out in a different way, so I can't tell if it was paid right.`,
+        `El talón muestra ${fmtHours(otGiven)} horas extra. Para quien recibe propinas se calculan de otra manera, así que no puedo saber si se pagaron bien.`, ev("overtime", otGiven, round2(expected)));
     } else {
       otExpected = Math.max(otGiven, expected);
       f = fromRule(otRule, "ok", expected === 0 && otGiven === 0 ? `No week went over ${weeklyOver} hours, so no overtime was due.` : `${fmtHours(otGiven)} overtime hours are on the stub.`,

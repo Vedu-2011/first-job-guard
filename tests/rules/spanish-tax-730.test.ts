@@ -23,3 +23,9 @@ describe("Spanish tax labels", () => {
     expect(u.lines.find((l) => l.key === "deduction")?.verdict).toBe("cant_tell");
   });
 });
+
+describe("review of job 730: tax labels", () => {
+  test.each(["Withholding for Social Security", "Withholding for Medicare", "Withholding for FICA", "Withheld for OASDI", "Withheld for income tax", "Withholding for local tax", "Withholding for PA tax", "Withholding for state", "State tax withheld for period 12",
+    "Retención por Medicare", "Retención por FICA", "Retención por Seguro Social", "Retención de ISR", "ISR", "Ret. estatal", "Imp. ciudad", "Imp. est. CA", "Imp. sobre la renta", "Federal", "Federal withholding"])("%s is a tax", (l) => expect(isTaxLabel(l)).toBe(true));
+  test.each(["Imp. locker", "Imp. local uniforme", "Imp. sobre uniforme", "Imp. estuche", "Imp. rentada", "Impuesto uniforme", "Federal Savings", "Caja de ahorro federal", "Withholding for cash shortage", "Withholding for a loan", "Retención por daños"])("%s is a charge to ask about", (l) => expect(isTaxLabel(l)).toBe(false));
+});

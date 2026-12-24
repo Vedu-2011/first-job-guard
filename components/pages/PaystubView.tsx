@@ -14,7 +14,7 @@ import { VerdictChip } from "../VerdictChip";
 import { FindingBlock } from "../FindingBlock";
 import { Camera, Upload } from "../Icons";
 
-type Phase = { k: "auto" } | { k: "pick" } | { k: "reading" } | { k: "review"; read: PaystubRead; demo: boolean } | { k: "edit" } | { k: "error"; error: ReadError };
+type Phase = { k: "auto" } | { k: "pick" } | { k: "reading" } | { k: "review"; read: PaystubRead; demo: boolean } | { k: "edit"; /** typing a new stub: the tips answer of the old one does not carry over */ fresh?: boolean } | { k: "error"; error: ReadError };
 
 /** Adults (no profile yet) get federal rules only; the adult wage rules are the same. */
 const ADULT_FALLBACK: Profile = { age_band: "18+", state: "", school_in_session: false };
@@ -76,7 +76,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
           <PaystubForm lang={lang} read={phase.read} onSave={saved} onCancel={() => setPhase({ k: "pick" })} />
         </div>
       )}
-      {phase.k === "edit" && <PaystubForm lang={lang} initial={stub} onSave={saved} onCancel={() => setPhase({ k: "auto" })} />}
+      {phase.k === "edit" && <PaystubForm lang={lang} initial={phase.fresh && stub ? { ...stub, tips: undefined } : stub} onSave={saved} onCancel={() => setPhase({ k: "auto" })} />}
 
       {showPick && (
         <div className="split">
@@ -101,7 +101,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
             <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
           </div>
           <div className="side">
-            <button className="btn btn-white" onClick={() => setPhase({ k: "edit" })}>{c.type}</button>
+            <button className="btn btn-white" onClick={() => setPhase({ k: "edit", fresh: true })}>{c.type}</button>
             <button className="btn btn-ghost" onClick={() => { if (loadSampleAsking(d.home.sampleReplaces)) setPhase({ k: "auto" }); }}>{d.paystub.trySample}</button>
             {!profile && <Link className="btn btn-ghost" href={href(lang, "/start")}>{d.shifts.setProfile}</Link>}
           </div>

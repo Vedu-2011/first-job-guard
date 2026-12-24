@@ -579,6 +579,8 @@ export function minWageFor(state: string, age: number, date: string): { rule: Ru
 
 /** Not a legal number: for dates before a state's first row, a cash wage may have been up to 30% lower for each year back (job 730). */
 const EARLIER_CASH = 0.7;
+/** ...but not under the federal cash wage, which has been $2.13 the whole time. */
+const FEDERAL_CASH = 213;
 
 /**
  * Jobs 710 and 730: the tipped rule under which this rate can be lawful cash pay (the cash wage is at or under it), or null. The stub has no
@@ -614,7 +616,7 @@ export function tippedWageRule(state: string, ages: number[], rateCents: number,
     const start = from(first);
     if (start === undefined || date > start) return [{ rule: last, cents: cash(last) }];
     const years = Math.max(1, Number(start.slice(0, 4)) - Number(date.slice(0, 4)));
-    return [{ rule: first, cents: cash(first) * EARLIER_CASH ** years }];
+    return [{ rule: first, cents: Math.min(cash(first), Math.max(FEDERAL_CASH, cash(first) * EARLIER_CASH ** years)) }];
   };
   for (const age of ages) {
     const left = all.some((r) => studentsLeftOut(r, age));
@@ -649,7 +651,7 @@ export function youthRateHours(state: string, age: number, date: string): { mayb
 const DAILY_GAP: Record<string, { after: number; underRate?: number }> = { AK: { after: 8 }, CO: { after: 12 }, NV: { after: 8, underRate: 1.5 } };
 const SEVENTH_GAP: Record<string, { over: number; sameWeek: boolean }> = { KY: { over: 40, sameWeek: true }, CT: { over: 0, sameWeek: false } };
 /** Alaska leaves out workers under 18 at 30 hours a week or less. */
-const AK_YOUTH_HOURS = 30;
+export const AK_YOUTH_HOURS = 30;
 export interface OvertimeGap { state: string; name: string; url: string; read_on: string; daily: number | null; seventhOver: number | null; sameWeek: boolean }
 export function overtimeGapFor(state: string, rateCents: number, date: string, ages: number[], weekHours: number): OvertimeGap | null {
   const daily = DAILY_GAP[state];

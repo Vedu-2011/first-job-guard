@@ -122,3 +122,42 @@ describe("the added tipped wages: New York and Illinois under 18", () => {
     expect(words("18+", "NY", 11.35)?.why).toContain("hotels and restaurants");
   });
 });
+
+describe("review of job 730: what the tips answer says", () => {
+  const WEEK = day("2027-01-11", "2027-01-17");
+  const words = (r: ReturnType<typeof run>) => `${rate(r)?.finding?.plain_words} | ${rate(r)?.finding?.plain_words_es}`;
+
+  test("Rhode Island at 14-15 over 24 hours: the full $17.00, and no amount in tips", () => {
+    const w = words(run(P("14-15", "RI"), stub(5, { ...WEEK, tips: "yes" })));
+    expect(w).toContain("$17.00");
+    expect(w).not.toMatch(/\$12\.75|\$232\.50/);
+  });
+  test("no amount in tips is named when there is overtime, or more than 40 hours", () => {
+    for (const o of [{ hours: 45, ot_hours: 5, gross: 101.18 }, { hours: 45, gross: 95.85 }]) {
+      const r = run(P("18+", "TX"), stub(2.13, { ...WEEK, ...o, tips: "yes" }));
+      expect(rate(r)?.verdict).toBe("cant_tell");
+      expect(words(r)).not.toMatch(/in tips\.|en propinas\./);
+    }
+    expect(words(run(P("18+", "TX"), stub(5, { ...WEEK, tips: "yes" })))).toContain("$67.50 in tips");
+  });
+  test("overtime paid at 1.5 times the low cash wage is not 'OK' for someone who may get tips", () => {
+    const r = run(P("18+", "TX"), stub(2.13, { ...WEEK, hours: 45, ot_hours: 5, gross: 101.18 }));
+    expect(r.lines.find((l) => l.key === "overtime")?.verdict).toBe("cant_tell");
+    expect(r.owed).toBe(0);
+  });
+  test("Alaska under 18 over 30 hours in a week: no question; at 30 or less it asks", () => {
+    const over = run(P("16-17", "AK"), stub(5, { ...WEEK, hours: 31, gross: 155 }));
+    expect([rate(over)?.verdict, over.tips]).toEqual(["may_break", null]);
+    expect(run(P("16-17", "AK"), stub(5, WEEK)).tips).toBe("ask");
+  });
+  test("Nebraska at 14-15: under the federal $2.13 is never lawful, on any date", () => {
+    for (const d of [DEC25, day("2026-07-06", "2026-07-19"), WEEK]) for (const pay of [1.5, 2, 2.12]) expect([rate(run(P("14-15", "NE"), stub(pay, d)))?.verdict, d, pay]).toEqual(["may_break", d, pay]);
+    expect(rate(run(P("14-15", "NE"), stub(2.13, DEC25)))?.verdict).toBe("cant_tell");
+  });
+  test("under 20 in the first 90 days: 'yes' and 'no' name the same lower wage", () => {
+    const yes = words(run(P("16-17", "TX"), stub(2.13, { ...WEEK, days_employed: 20, tips: "yes" })));
+    expect(yes).toContain("$4.25");
+    expect(yes).not.toContain("$153.60");
+    expect(words(run(P("16-17", "TX"), stub(2.13, { ...WEEK, days_employed: 20, tips: "no" })))).toContain("$4.25");
+  });
+});

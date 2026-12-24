@@ -82,3 +82,44 @@ describe("work times next to those words are still shifts", () => {
     ["Work schedule:\nMon-Fri 4pm-9pm\nSat 9am-5pm", ["4pm-9pm", "9am-5pm"]],
   ] as const)("%s", (ad, want) => expect(texts(ad)).toEqual(want));
 });
+
+describe("review of job 730: a real shift after store hours is never dropped", () => {
+  test.each([
+    ["Cashier. Store hours: Mon-Sun 8am-9pm\nFri-Sat 3pm-11pm", ["3pm-11pm"]],
+    ["Cashier. Our store is open Mon-Sun 8am-9pm. Mon-Fri 4pm-10pm.", ["4pm-10pm"]],
+    ["Cashier. Store open 8am-9pm, weekdays 4pm-10pm.", ["4pm-10pm"]],
+    ["Store open Mon-Sat 8am-9pm, Sat 4pm-9pm", ["4pm-9pm"]],
+    ["Store open 8am-9pm and Mon-Fri 3pm-11pm", ["3pm-11pm"]],
+    ["Schedule\nStore open Mon-Sat 8am-9pm\nMon 4pm-10pm\nTue 4pm-10pm\nWed 4pm-10pm", ["4pm-10pm"]],
+    ["Tienda abierta de lunes a sábado 8am-9pm. Lunes a viernes 4pm-10pm", ["4pm-10pm"]],
+    ["Store open Mon-Fri 8am-9pm\nSat 4pm-10pm", ["4pm-10pm"]],
+    ["Store open Mon-Fri 8am-9pm. Sat 9am-5pm.", ["9am-5pm"]],
+    ["Store open Mon-Fri 8am-9pm, Sat 5am-1pm", ["5am-1pm"]],
+    ["Store open weekdays 8am-9pm, Mon 9am-5pm", ["9am-5pm"]],
+    ["Schedule: 9am-5pm business hours.", ["9am-5pm"]],
+    ["4pm-9pm business hours", ["4pm-9pm"]],
+    ["2 jobs at our bakery open: 5am-1pm", ["5am-1pm"]],
+    ["Spots at our gym open weekends 9am-5pm", ["9am-5pm"]],
+    ["Job openings: Park open 4pm-9pm", ["4pm-9pm"]],
+    ["Open every day 4pm-10pm", ["4pm-10pm"]],
+    ["Abierto todos los días 4pm-10pm", ["4pm-10pm"]],
+    ["Must be available any time the store is open 4pm-9pm", ["4pm-9pm"]],
+    ["You will work the hours the store is open, 4pm-9pm", ["4pm-9pm"]],
+    ["Shifts at our store open Mon-Fri 4pm-9pm", ["4pm-9pm"]],
+    ["Work whenever our downtown Main Street store is open 4pm-9pm", ["4pm-9pm"]],
+    ["Mantén la tienda abierta 4pm-9pm", ["4pm-9pm"]],
+    ["Trabajas las horas que la tienda está abierta, 4pm-9pm", ["4pm-9pm"]],
+  ] as const)("%s", (ad, want) => expect(texts(ad).map((x) => x.replace(/\.$/, ""))).toEqual(want));
+
+  test.each([
+    "Store hours: Mon-Thu 11am-9pm, Fri-Sat 11am-11pm, Sun 12pm-8pm",
+    "Now hiring cashiers, our store is open 8am-9pm daily",
+    "Abierto todos los días 8am-9pm",
+    "Horario de la tienda:\nlunes a viernes 8am-9pm\nsábado 9am-6pm\ndomingo 10am-5pm",
+  ])("still store hours: %s", (ad) => expect(texts(ad)).toEqual([]));
+
+  test("a 14-year-old's late shift after store hours may break a rule", () => {
+    for (const ad of ["Cashier. Store hours: Mon-Sun 8am-9pm\nFri-Sat 3pm-11pm", "Cashier. Our store is open Mon-Sun 8am-9pm. Mon-Fri 4pm-10pm."])
+      expect(checkListing(readListing(ad), { age_band: "14-15", state: "TX", school_in_session: true }).items.some((i) => i.verdict === "may_break")).toBe(true);
+  });
+});

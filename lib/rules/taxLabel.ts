@@ -5,17 +5,21 @@ const TAX = /(federal|fed\b|(?<![a-z])fica|social security|soc\.? ?sec|oasdi|med
 /** Job 730: the Spanish names, on a label with its accents taken off. "Seguro médico" is a health plan and "Retención por uniforme" a charge, so neither is here. */
 const TAX_ES = new RegExp([
   String.raw`\b(?:impuestos?|impto)\b`,
-  String.raw`\bimp\b\.?\s*(?:est|fed|loc|s\/|sobre|(?:de |a )?la renta|renta)`,
+  // "Imp." can also be short for "importe" (an amount), so nothing but a state code may come after.
+  String.raw`\bimp\b\.?\s*(?:est(?:atal|ado)?|fed(?:eral)?|loc(?:al)?|(?:de la )?ciudad|(?:s\/|sobre|de|a)?\s*(?:la\s+)?(?:renta|ingresos?))\b\W*(?:[a-z]{2}\W*)?$`,
+  String.raw`\bisr\b`,
   String.raw`\bseg(?:uro)?\b\.?\s*soc(?:ial)?\b`,
-  String.raw`\bretencion(?:es)?\s+(?:estatal(?:es)?|fiscal(?:es)?|local(?:es)?|del estado|de(?:l)? impuestos?|de la renta)\b`,
+  String.raw`\bret(?:encion(?:es)?)?\b\.?\s+(?:estatal(?:es)?|fiscal(?:es)?|local(?:es)?|del estado|de(?:l)? impuestos?|de la renta)\b`,
   String.raw`^\W*retencion(?:es)?\W*$`,
   String.raw`\bcontribucion(?:es)?\s+sobre\s+(?:los\s+)?ingresos?\b`,
   // The state's own disability insurance (SDI). Without "state" it can be a private plan.
   String.raw`\b(?:in|dis)capacidad\s+(?:estatal|del estado)\b`,
   String.raw`\bseguro\s+(?:estatal|del estado)\s+(?:de|por)\s+(?:in|dis)capacidad\b`,
 ].join("|"), "i");
-/** A tax word is on the label, but the money goes somewhere else: a credit union, a loan, tax help, a uniform. */
-const NOT_TAX = /\b(?:credit union|(?:cooperativa|union) de (?:ahorro y )?credito|loans?|prestamos?|(?:tax|taxes) prep(?:aration)?|preparacion de (?:los )?impuestos|(?:withh(?:e|o)ld(?:ing)?|retencion) (?:for|por) (?:(?:the|a|el|la|un|una) )?(?!tax|fed|state|impuest|est))/i;
+/** A tax word is on the label, but the money goes somewhere else: a credit union, savings, a loan, tax help, a uniform. */
+const NOT_TAX = /\b(?:credit union|(?:cooperativa|union) de (?:ahorro y )?credito|federal savings|cajas? de ahorros?|loans?|prestamos?|(?:tax|taxes) prep(?:aration)?|preparacion de (?:los )?impuestos|uniforme?s?|lockers?|gafetes?)\b/i;
+/** "Withholding for ...": what comes after says if it is a tax ("Social Security") or a charge ("cash shortage"). */
+const HELD_FOR = /^(.*?)\b(?:withh(?:e|o)ld(?:ing)?|retencion(?:es)?)\s+(?:for|por)\s+(.*)$/i;
 const plain = (label: string) => label.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 /** What payroll writes around FIT (federal income tax) and SIT (state income tax). */
@@ -36,5 +40,8 @@ function isTaxCode(label: string): boolean {
 /** Is this deduction a normal payroll tax? If not, it is a charge the worker should ask about. */
 export function isTaxLabel(label: string): boolean {
   const s = plain(label);
-  return !NOT_TAX.test(s) && (TAX.test(s) || TAX_ES.test(s) || isTaxCode(label));
+  if (NOT_TAX.test(s)) return false;
+  const held = HELD_FOR.exec(s);
+  if (held) return isTaxLabel(held[1]) || isTaxLabel(held[2]) || /^(?:the |el )?(?:state|estado)\b/i.test(held[2]);
+  return TAX.test(s) || TAX_ES.test(s) || isTaxCode(label);
 }
