@@ -194,7 +194,7 @@ describe("pay in the new states", () => {
     expect(l?.verdict).toBe("cant_tell");
     expect(l?.finding?.rule_id).toBe(`${st}.wage.under18_students`);
     expect(checkPaystub(P("18+", st), stub(8), undefined).owed).toBe(0);
-    expect(line(P("18+", st), stub(7), "rate")?.verdict).toBe("may_break");
+    expect(line(P("18+", st), { ...stub(7), tips: "no" }, "rate")?.verdict).toBe("may_break");
     expect(line(P("18+", st), stub(20), "rate")?.verdict).toBe("ok");
   });
   test("Rhode Island 14-15: the youth pay is only sure up to 24 hours in a week", () => {

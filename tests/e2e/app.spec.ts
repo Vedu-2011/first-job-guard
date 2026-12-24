@@ -60,6 +60,38 @@ test("Maya's paystub: may be owed $25.38", async ({ page }) => {
   await expect(page.getByText("You may be owed $25.38")).toBeVisible();
 });
 
+// Job 730: $5 in Texas is lawful for a tipped worker, so the app asks before it says anything about money owed.
+for (const lang of ["en", "es"] as const) {
+  test(`tips question on a paystub (${lang}): asks first, then "no tips" shows what may be owed`, async ({ page }) => {
+    const d = (lang === "en" ? en : es).paystub;
+    const base = lang === "en" ? "" : "/es";
+    await page.goto(`${base}/paystub`);
+    await page.evaluate(() => {
+      localStorage.setItem("fjg.profile", JSON.stringify({ age_band: "18+", state: "TX", school_in_session: false }));
+      localStorage.setItem("fjg.paystub", JSON.stringify({ period_start: "2027-01-11", period_end: "2027-01-17", rate: 5, hours: 30, gross: 150, deductions: [], days_employed: 200 }));
+    });
+    await page.reload();
+    await expect(page.getByRole("heading", { name: d.tipsAsk })).toBeVisible();
+    await expect(page.getByText(d.owed("$67.50"))).toHaveCount(0);
+    expect(await seriousViolations(page)).toEqual([]);
+    const yes = page.getByRole("button", { name: d.tipsYes, exact: true });
+    const no = page.getByRole("button", { name: d.tipsNo, exact: true });
+    for (const b of [yes, no]) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await yes.click();
+    await expect(page.getByText(lang === "en" ? /that takes \$67\.50 in tips/ : /eso son \$67\.50 en propinas/).first()).toBeVisible();
+    await expect(page.getByText(d.owed("$67.50"))).toHaveCount(0);
+    await no.click();
+    await expect(page.getByText(d.owed("$67.50"))).toBeVisible();
+    await expect(no).toHaveAttribute("aria-pressed", "true");
+    // Still there after a reload, and still changeable.
+    await page.reload();
+    await expect(page.getByText(d.owed("$67.50"))).toBeVisible();
+    await yes.click();
+    await expect(page.getByText(d.owed("$67.50"))).toHaveCount(0);
+  });
+}
+
 test("act drafts a message the person sends", async ({ page }) => {
   await loadMaya(page);
   await page.goto("/act");

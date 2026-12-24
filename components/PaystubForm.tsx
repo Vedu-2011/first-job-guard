@@ -61,6 +61,8 @@ export function PaystubForm({ lang, initial, read, onSave, onCancel }: {
       ...(num(values.net) !== undefined ? { net: num(values.net) } : {}),
       ...(values.employer.trim() ? { employer: values.employer.trim() } : {}),
       ...(num(values.days) !== undefined ? { days_employed: num(values.days) } : {}),
+      // The tips answer belongs to this stub's own page, not to a field here: keep it while fixing a number. A newly read stub starts without one.
+      ...(!read && initial?.tips ? { tips: initial.tips } : {}),
       deductions: deductions.filter((x) => x.label.trim() && x.amount.trim()).map((x) => ({ label: x.label.trim(), amount: Number(x.amount) })),
     };
     const parsed = Paystub.safeParse(candidate);

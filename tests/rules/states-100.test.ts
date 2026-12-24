@@ -39,7 +39,7 @@ describe("one state rule fires in each new state, and stops at its limit", () =>
   });
   test.each([["AZ", "AZ.wage.min", 15.14, 17], ["IN", "IN.wage.min", 7.24, 7.25], ["MD", "MD.wage.under18", 12.74, 12.75]] as const)(
     "%s pay: %s", (state, id, low, fine) => {
-      const bad = rateLine(P("16-17", state), stub(low));
+      const bad = rateLine(P("16-17", state), stub(low, { tips: "no" }));
       expect(bad?.finding?.rule_id).toBe(id);
       expect(bad?.verdict).toBe("may_break");
       expect(rateLine(P("16-17", state), stub(fine))?.verdict).toBe("ok");
@@ -88,7 +88,7 @@ describe("what the new tables can't settle is 'can't tell', never a silent OK", 
   test("at or above the state's own number it is OK; under $7.25 it still may break", () => {
     expect(rateLine(P("16-17", "NJ"), stub(16.48))?.verdict).toBe("ok");
     expect(rateLine(P("16-17", "NJ"), stub(16.47))?.verdict).toBe("cant_tell");
-    expect(rateLine(P("16-17", "NJ"), stub(7))?.verdict).toBe("may_break");
+    expect(rateLine(P("16-17", "NJ"), stub(7, { tips: "no" }))?.verdict).toBe("may_break");
   });
   test("gross pay under the federal floor is still caught when the rate line is can't tell", () => {
     const r = checkPaystub(P("16-17", "NJ"), stub(10, { gross: 60 }), undefined);
@@ -139,7 +139,7 @@ describe("review fixes (job 100)", () => {
   });
 
   test.each([[15.99, "may_break"], [16, "cant_tell"], [16.99, "cant_tell"], [17, "ok"]] as const)("NY at $%d in 2027 → %s", (rate, want) => {
-    const r = checkPaystub(P("16-17", "NY"), stub(rate), undefined);
+    const r = checkPaystub(P("16-17", "NY"), stub(rate, { tips: "no" }), undefined);
     expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe(want);
     expect(r.adds_up).toBe(want === "ok");
   });
@@ -149,7 +149,7 @@ describe("review fixes (job 100)", () => {
 
   test.each([["OH", 7.25, "ok"], ["OH", 7.24, "may_break"], ["VA", 7.25, "ok"], ["VA", 7.24, "may_break"]] as const)(
     "%s 14-15 at $%d → %s (the state uses the federal number at that age)", (state, rate, want) => {
-      expect(rateLine(P("14-15", state), stub(rate))?.verdict).toBe(want);
+      expect(rateLine(P("14-15", state), stub(rate, { tips: "no" }))?.verdict).toBe(want);
     });
 
   const ACROSS = { period_start: "2026-12-21", period_end: "2027-01-03", hours: 20 };
@@ -160,7 +160,7 @@ describe("review fixes (job 100)", () => {
     expect(line(P("18+", "NJ"), stub(16.48, { ...ACROSS, gross: 329.6 }), "rate")?.verdict).toBe("ok");
   });
   test("a stub across New Year, under the old minimum too: owed is counted from the old number", () => {
-    const r = checkPaystub(P("18+", "NJ"), stub(15, { ...ACROSS, gross: 300 }), undefined);
+    const r = checkPaystub(P("18+", "NJ"), stub(15, { ...ACROSS, gross: 300, tips: "no" }), undefined);
     expect(r.lines.find((l) => l.key === "rate")?.verdict).toBe("may_break");
     expect(r.owed).toBeCloseTo(0.92 * 20, 2);
   });
@@ -171,8 +171,8 @@ describe("review fixes (job 100)", () => {
 
   test.each([["WA", "14-15", 14], ["MD", "16-17", 12], ["MI", "16-17", 12]] as const)("%s %s at $%d: can't tell in the first 90 days, may break after", (state, age, rate) => {
     expect(rateLine(P(age, state), stub(rate, { days_employed: 30 }))?.verdict).toBe("cant_tell");
-    expect(rateLine(P(age, state), stub(rate, { days_employed: 91 }))?.verdict).toBe("may_break");
-    expect(rateLine(P(age, state), stub(4.24, { days_employed: 30 }))?.verdict).toBe("may_break");
+    expect(rateLine(P(age, state), stub(rate, { days_employed: 91, tips: "no" }))?.verdict).toBe("may_break");
+    expect(rateLine(P(age, state), stub(4.24, { days_employed: 30, tips: "no" }))?.verdict).toBe("may_break");
   });
 
   test.each(["NJ", "VA", "WA", "AZ", "MO", "OH", "MI", "NY"])("%s pay in December 2025: no state number for that date, so $10 is can't tell", (state) => {
@@ -185,7 +185,7 @@ describe("review fixes (job 100)", () => {
     expect(rateLine(P("18+", "NY"), stub(16.5, { period_start: "2026-12-07", period_end: "2026-12-13" }))?.verdict).toBe("cant_tell");
   });
   test("'started during this pay period' is only said when the earlier state number is known", () => {
-    const words = (st: string, rate: number) => rateLine(P("18+", st), stub(rate, { ...ACROSS, gross: rate * 20 }))?.finding;
+    const words = (st: string, rate: number) => rateLine(P("18+", st), stub(rate, { ...ACROSS, gross: rate * 20, tips: "no" }))?.finding;
     expect(words("NJ", 16)?.plain_words).toContain("started during this pay period");
     expect(words("NY", 10)?.verdict).toBe("cant_tell");
     expect(words("NY", 10)?.plain_words).not.toContain("started");

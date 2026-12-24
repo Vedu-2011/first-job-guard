@@ -65,7 +65,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
 
       {result === "error" && phase.k === "auto" && <p className="banner" role="alert">{d.errors.generic}</p>}
 
-      {showResult && <ResultView lang={lang} r={result} onEdit={() => setPhase({ k: "edit" })} onNew={() => setPhase({ k: "pick" })} />}
+      {showResult && <ResultView lang={lang} r={result} onTips={(tips) => stub && savePaystub({ ...stub, tips })} onEdit={() => setPhase({ k: "edit" })} onNew={() => setPhase({ k: "pick" })} />}
 
       {phase.k === "review" && (
         <div className="stack-12">
@@ -111,7 +111,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
   );
 }
 
-function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; onEdit: () => void; onNew: () => void }) {
+function ResultView({ lang, r, onTips, onEdit, onNew }: { lang: Lang; r: PaystubResult; onTips: (a: "yes" | "no") => void; onEdit: () => void; onNew: () => void }) {
   const d = t(lang);
   const headline = r.owed > 0 ? d.paystub.owed(fmtMoney(r.owed)) : r.adds_up ? d.paystub.adds : d.paystub.unsure;
   const flagged = r.findings.filter((f) => f.verdict !== "ok");
@@ -122,6 +122,16 @@ function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; 
           <p className={r.owed > 0 ? "num tnum" : "h1"} style={r.owed > 0 ? { fontSize: "clamp(36px, 9vw, 64px)" } : undefined} aria-live="polite">{headline}</p>
           {r.adds_up && r.verdict !== "ok" ? <p>{d.paystub.addsNote}</p> : <VerdictChip v={r.verdict} lang={lang} />}
         </div>
+        {r.tips && (
+          <div className="stack">
+            <h2 className="h3" id="tips-q">{d.paystub.tipsAsk}</h2>
+            <p>{d.paystub.tipsWhy}</p>
+            <div className="seg" role="group" aria-labelledby="tips-q" style={{ justifySelf: "start" }}>
+              <button type="button" aria-pressed={r.tips === "yes"} onClick={() => onTips("yes")}>{d.paystub.tipsYes}</button>
+              <button type="button" aria-pressed={r.tips === "no"} onClick={() => onTips("no")}>{d.paystub.tipsNo}</button>
+            </div>
+          </div>
+        )}
         <p className="small muted read">{d.disclaimer}</p>
         <div className="tbl-wrap"><table className="tbl tbl-pay">
           <caption className="label" style={{ textAlign: "left" }}>{d.paystub.period}</caption>

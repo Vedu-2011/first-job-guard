@@ -166,6 +166,8 @@ export const Paystub = z
     employer: z.string().max(120).optional(),
     /** Days since the person started this job, if they told us (for the federal youth wage). */
     days_employed: z.number().int().min(0).optional(),
+    /** The person's own answer to "Do you get tips?". Only asked when tips could make the pay lawful. */
+    tips: z.enum(["yes", "no"]).optional(),
   })
   .refine((p) => p.period_end >= p.period_start, { message: "The pay period ends before it starts", path: ["period_end"] });
 export type Paystub = z.infer<typeof Paystub>;

@@ -13,5 +13,15 @@
   "id": "US.under18.HO13.brick_tile_clay_products",
   "en": "You can't work in a brick, tile or clay products plant until you're 18 (office, storage and shipping are allowed).",
   "es": "No puedes trabajar en una fábrica de ladrillos, tejas o productos de arcilla hasta los 18 años (se permite oficina, almacén y envíos)."
+ },
+ {
+  "id": "NY.wage.tipped.2026_27",
+  "en": "In New York, only hotels and restaurants can count your tips. The lowest cash pay there is $11.35 for food service and $14.15 for other tipped jobs in New York City, Long Island and Westchester. In the rest of the state it's $10.70 and $13.30. Pay plus tips must reach the full minimum, $17.00 or $16.00.",
+  "es": "En Nueva York, solo los hoteles y restaurantes pueden contar tus propinas. Ahí tu jefe puede pagarte de su parte desde $11.35 si sirves comida y $14.15 en otros trabajos con propinas, en la ciudad de Nueva York, Long Island y Westchester. En el resto del estado son $10.70 y $13.30. El pago más las propinas debe llegar al mínimo completo, $17.00 o $16.00."
+ },
+ {
+  "id": "IL.wage.tipped.under18",
+  "en": "Illinois law lets a boss count tips for up to 40% of the minimum wage. Under 18, with 650 hours or less in a year, the minimum is $13.00, so by my math the lowest cash pay is $7.80. The state's own page only lists $9.00, so ask the state labor office about pay under that. Over 650 hours, the adult minimum of $15.00 counts.",
+  "es": "La ley de Illinois permite que un jefe cuente las propinas hasta por el 40% del sueldo mínimo. Con menos de 18 años y hasta 650 horas al año, el mínimo es $13.00, así que según mi cálculo lo menos que puede pagarte de su parte es $7.80. La página del estado solo muestra $9.00, así que pregunta en la oficina laboral del estado si te pagan menos. Con más de 650 horas cuenta el mínimo de adultos, $15.00."
  }
 ]

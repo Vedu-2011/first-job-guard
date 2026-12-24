@@ -152,8 +152,8 @@ describe("task words: everyday phrases that are not the hazardous task (review f
 describe("13 or younger: review fixes", () => {
   const stub = { period_start: "2027-01-04", period_end: "2027-01-10", rate: 5, hours: 20, gross: 100, deductions: [], days_employed: 200 };
   test("a paystub still gets the minimum wage check (no age floor), same as at 14", () => {
-    const young = checkPaystub(profile("under-14"), stub, undefined);
-    const fourteen = checkPaystub(profile("14-15"), stub, undefined);
+    const young = checkPaystub(profile("under-14"), { ...stub, tips: "no" }, undefined);
+    const fourteen = checkPaystub(profile("14-15"), { ...stub, tips: "no" }, undefined);
     expect(young.findings.some((f) => f.verdict === "may_break")).toBe(true);
     expect(young.findings.map((f) => [f.rule_id, f.verdict])).toEqual(fourteen.findings.map((f) => [f.rule_id, f.verdict]));
   });

@@ -15,7 +15,7 @@ describe("review fixes", () => {
   });
 
   test("a $5 rate after 90 days is not called ok", () => {
-    const p = checkPaystub({ ...teen17, state: "TX" }, stub({ days_employed: 200 }), undefined);
+    const p = checkPaystub({ ...teen17, state: "TX" }, stub({ days_employed: 200, tips: "no" }), undefined);
     expect(p.lines.find((l) => l.key === "rate")?.verdict).toBe("may_break");
   });
 

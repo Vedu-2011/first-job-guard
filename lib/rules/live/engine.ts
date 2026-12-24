@@ -13,6 +13,7 @@
  */
 import { loadRuleFile, isStateCode, type Rule } from "../data/rules";
 import { federalRules } from "../federal";
+import { extraTippedRules } from "../extra";
 
 export type Severity = "may_break_rule" | "cant_tell";
 const M: Severity = "may_break_rule";
@@ -576,33 +577,56 @@ export function minWageFor(state: string, age: number, date: string): { rule: Ru
   return best;
 }
 
+/** Not a legal number: for dates before a state's first row, a cash wage may have been up to 30% lower for each year back (job 730). */
+const EARLIER_CASH = 0.7;
+
 /**
- * Job 710: the rule that sets exactly this rate as a tipped worker's lowest cash pay, or null. The stub has no tips line, so such a rate is "can't tell".
+ * Jobs 710 and 730: the tipped rule under which this rate can be lawful cash pay (the cash wage is at or under it), or null. The stub has no
+ * tips line, so such a rate is a question, never "may break".
  *  - the state's own cash wage for this age wins; one set only for older workers is still a maybe;
  *  - a state that counts no tips (CA, WA) has no such rate;
- *  - past the table's last year, a cash wage that was the same every year in it (CT $6.38, NE $2.13) still answers;
+ *  - the first and last day of the pay period are looked up on their own, so last year's cash wage still counts in a New Year period;
+ *  - past a state's last row, its last cash wage answers; before its first row, EARLIER_CASH of the first one does;
  *  - the federal $2.13 only answers for a broken FEDERAL minimum, and only where the state has no higher number of its own for this person on ANY
  *    date: New York's table starts in 2027, but $2.13 was never its cash wage in 2026 either.
  */
 export function tippedWageRule(state: string, ages: number[], rateCents: number, dates: string[], broken: Rule): Rule | null {
   const isFederal = (r: Rule) => r.id.startsWith("US.");
   const all = allRulesFor(state);
-  const tipped = all.filter((r) => r.check.type === "tipped");
-  const live = tipped.filter((r) => {
-    const c = r.check as Chk;
-    return dates.some((d) => (!c.effective || c.effective <= d) && (!c.until || d <= c.until));
-  });
+  const extra = extraTippedRules(state);
+  // An added row is about the same workers as the synced one, only closer to the law: it replaces it for its ages.
+  const tipped = [...extra, ...all.filter((r) => r.check.type === "tipped")].filter((r) => (r.check as Chk).cash_wage_cents !== null);
   const higher = (r: Rule) => (r.check.type === "min_wage" && highestAmount(r.check as Chk) > FEDERAL_MIN_CENTS) || (r.check.type === "youth_min_wage" && "percent_of_general" in r.check);
-  const pays = (r: Rule) => (r.check as Chk).cash_wage_cents === rateCents;
+  // A tipped row with no dates belongs to the state minimum it comes with (Missouri's $7.50 is the 2026 number).
+  const wageStarts = (age: number) => all.filter((r) => !isFederal(r) && r.check.type === "min_wage" && r.ages.includes(age)).map((r) => (r.check as Chk).effective as string | undefined);
+  /** The rows of one group that can answer on a date, each with its lowest lawful cash pay in cents. */
+  const cashOn = (rows: Rule[], age: number, date: string): { rule: Rule; cents: number }[] => {
+    const starts = wageStarts(age);
+    const inherited = starts.length && starts.every(Boolean) ? (starts as string[]).sort()[0] : undefined;
+    const from = (r: Rule): string | undefined => (r.check as Chk).effective ?? inherited;
+    const cash = (r: Rule): number => (r.check as Chk).cash_wage_cents;
+    const now = rows.filter((r) => (from(r) ?? date) <= date && date <= ((r.check as Chk).until ?? date));
+    if (now.length || !rows.length) return now.map((rule) => ({ rule, cents: cash(rule) }));
+    // One cash wage in every row the table has (CT $6.38, NE $2.13): it didn't move, so it answers on other dates too.
+    if (rows.length > 1 && rows.every((r) => cash(r) === cash(rows[0]))) return [{ rule: rows[rows.length - 1], cents: cash(rows[0]) }];
+    const sorted = [...rows].sort((x, y) => (from(x) ?? "").localeCompare(from(y) ?? ""));
+    const [first, last] = [sorted[0], sorted[sorted.length - 1]];
+    const start = from(first);
+    if (start === undefined || date > start) return [{ rule: last, cents: cash(last) }];
+    const years = Math.max(1, Number(start.slice(0, 4)) - Number(date.slice(0, 4)));
+    return [{ rule: first, cents: cash(first) * EARLIER_CASH ** years }];
+  };
   for (const age of ages) {
     const left = all.some((r) => studentsLeftOut(r, age));
-    const mine = tipped.filter((r) => !isFederal(r) && r.ages.includes(age));
-    const now = mine.filter((r) => live.includes(r));
-    const fixed = mine.length > 1 && mine.every((r) => (r.check as Chk).cash_wage_cents === (mine[0].check as Chk).cash_wage_cents) ? mine.slice(-1) : [];
+    const replaced = extra.some((r) => r.ages.includes(age));
+    const mine = tipped.filter((r) => !isFederal(r) && r.ages.includes(age) && (!replaced || extra.includes(r)));
     const stateOnly = !left && (mine.length > 0 || all.some((r) => !isFederal(r) && r.ages.includes(age) && higher(r)));
-    const use = !left && mine.length > 0 ? (now.length ? now : fixed) : live.filter((r) => !isFederal(r) || (isFederal(broken) && !stateOnly));
-    const found = use.find((r) => pays(r) && !isFederal(r)) ?? use.find(pays);
-    if (found) return found;
+    const own = !left && mine.length > 0;
+    const group = own ? mine : tipped.filter((r) => !isFederal(r));
+    const use = dates.flatMap((d) => cashOn(group, own ? age : 18, d));
+    if (!own && !stateOnly && isFederal(broken)) use.push(...tipped.filter(isFederal).map((rule) => ({ rule, cents: (rule.check as Chk).cash_wage_cents as number })));
+    const found = use.filter((x) => x.cents <= rateCents).sort((x, y) => Number(isFederal(x.rule)) - Number(isFederal(y.rule)) || y.cents - x.cents)[0];
+    if (found) return found.rule;
   }
   return null;
 }

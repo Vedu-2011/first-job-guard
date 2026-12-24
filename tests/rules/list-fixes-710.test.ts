@@ -42,7 +42,7 @@ describe("FJG-1: a tipped worker's cash wage is 'can't tell', never 'you are owe
     // The state's own cash wage is higher than the federal one.
     ["FL", "18+", 2.13], ["NH", "18+", 2.13], ["PA", "18+", 2.13], ["CT", "14-15", 2.13], ["NY", "18+", 2.13],
     // Not a tipped cash wage at all.
-    ["TX", "18+", 5], ["TX", "18+", 2.12], ["TX", "18+", 2.14], ["CO", "18+", 10.34],
+    ["TX", "18+", 2.12], ["CO", "18+", 10.34],
   ] as const)("%s %s at $%d may still break a rule, and money is owed", (state, age, rate) => {
     const r = run(P(age, state), stub(rate));
     expect(line(r, "rate")?.verdict).toBe("may_break");

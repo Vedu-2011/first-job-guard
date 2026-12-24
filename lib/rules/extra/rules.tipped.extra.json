@@ -1,0 +1,74 @@
+{
+ "jurisdiction": "US",
+ "name": "Tipped cash wages the synced table doesn't have (job 730)",
+ "read_on": "2026-12-23",
+ "disclaimer": "Information, not legal advice.",
+ "schema_note": "Only the tips question reads these rows. They are not in the public rule count and not on the rules page. When jg2's table gets New York and Illinois under 18, empty this file.",
+ "rule_count": 2,
+ "sources": [
+  {
+   "id": "ny_minimum_wage",
+   "url": "https://dol.ny.gov/minimum-wage-0",
+   "title": "New York State Department of Labor: Minimum Wage (rates as of 01/01/2027)",
+   "read_on": "2026-12-23",
+   "page_date": null,
+   "read_via": "direct download",
+   "quote_checkable_by_script": true
+  },
+  {
+   "id": "ny_p717",
+   "url": "https://dol.ny.gov/fact-sheet-tipped-worker-minimum-wage-p717",
+   "title": "New York State Department of Labor: fact sheet P717 (12/25), the same numbers for January 1 to December 31, 2026",
+   "read_on": "2026-12-23",
+   "page_date": "2025-12",
+   "read_via": "PDF, read by eye",
+   "quote_checkable_by_script": false
+  },
+  {
+   "id": "il_820_ilcs_105_4",
+   "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/082001050K4.htm",
+   "title": "820 ILCS 105/4 (Illinois Minimum Wage Law, Section 4)",
+   "read_on": "2026-12-23",
+   "page_date": null,
+   "read_via": "direct download",
+   "quote_checkable_by_script": true
+  }
+ ],
+ "rules": [
+  {
+   "id": "NY.wage.tipped.2026_27",
+   "jurisdiction": "NY",
+   "category": "tipped",
+   "ages": [14, 15, 16, 17, 18],
+   "when": {},
+   "check": { "type": "tipped", "cash_wage_cents": 1070, "effective": "2026-01-01", "until": "2027-12-31", "total_open": true },
+   "stricter_than_federal": true,
+   "source_id": "ny_minimum_wage",
+   "url": "https://dol.ny.gov/minimum-wage-0",
+   "quote": "Remainder of New York State $16.00 $13.30 Cash Wage $2.70 Tip Credit $10.70 Cash Wage $5.30 Tip Credit",
+   "quote_kind": "table_row",
+   "read_on": "2026-12-23",
+   "note": "cash_wage_cents is the lowest one in the state: food service outside New York City, Long Island and Westchester. The app doesn't know the place or the kind of job.",
+   "quote_checked_by_script": true,
+   "duplicate_of": null
+  },
+  {
+   "id": "IL.wage.tipped.under18",
+   "jurisdiction": "IL",
+   "category": "tipped",
+   "ages": [14, 15, 16, 17],
+   "when": {},
+   "check": { "type": "tipped", "cash_wage_cents": 780, "effective": "2025-01-01", "total_open": true },
+   "stricter_than_federal": true,
+   "source_id": "il_820_ilcs_105_4",
+   "url": "https://www.ilga.gov/documents/legislation/ilcs/documents/082001050K4.htm",
+   "quote": "in an amount not to exceed 40% of the applicable minimum wage rate",
+   "quote_kind": "fragment",
+   "read_on": "2026-12-23",
+   "note": "780 is my own math: 60% of the $13 youth minimum in (a)(3)(6). The state's labor pages print only $9.00, which is 60% of the adult $15.00. So pay from $7.80 up is never cleared, only asked about.",
+   "quote_checked_by_script": true,
+   "duplicate_of": null
+  }
+ ],
+ "gaps": []
+}

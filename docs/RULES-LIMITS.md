@@ -20,7 +20,7 @@ Wording the app must use: "may break the rule", "can't tell". Never "your boss b
 
 These need facts the app never sees. Each one should show as "can't tell", never as a finding.
 
-1. **Tip pooling and who keeps tips.** The app sees tip totals at most. It cannot tell if a boss took tips or shared them with managers. A pay stub here has no tips line, so when the hourly pay is exactly a tipped worker's lowest cash wage ($2.13 in Texas), the app says "can't tell", with nothing owed. That works only for cash wages in my table on those dates: New York, Illinois under 18, and most states before 2026 or after 2027 are not in it, so a lawful tipped wage there can still show "may break the rule". Pay between that number and the full minimum still shows "may break the rule", because the app doesn't ask if you get tips.
+1. **Tip pooling and who keeps tips.** The app sees tip totals at most. It cannot tell if a boss took tips or shared them with managers. A pay stub here has no tips line. So when the hourly pay is under the full minimum but at or above the lowest cash pay for tipped workers ($2.13 in Texas), the app asks "Do you get tips at this job?". No answer, or "yes", is "can't tell" with nothing owed. Only "no" can show "may break the rule". It never adds up the tips itself. For dates before a state's first tipped number, the app asks from 30% under that number, for each year back. After the last number, it asks from that number up. The 30% is my own margin, not a legal number.
 2. **Piece-rate pay.** Pay per item or per job is not an hourly rate, so I do not test it against the minimum.
 3. **Farm and agricultural work.** The federal and state rules I recorded are the non-farm ones. Farm work has different age and hour rules that I did not record.
 4. **Family businesses.** Work for a parent's business may be treated differently. I did not record any family-business rule, and the app cannot see who owns the business.
@@ -53,7 +53,8 @@ Full list with reasons is in each `rules.*.json` under `gaps`, and in `STATES.md
 
 - **California:** the hours law itself (Labor Code 1391) is still blocked, so hours rules come from two state labor agency papers that agree. Local minimum wages: Fremont, San Jose and other cities not read.
 - **Texas:** work permits, nothing clear found.
-- **New York:** tipped wage varies by region and kind of job, so it is not checked.
+- **New York:** tipped cash pay depends on the place and the kind of job, and only hotels and restaurants may count tips (`dol.ny.gov`, read 2026-12-23). The app doesn't know either, so from $10.70 (the lowest one) up to the full minimum it asks about tips and then says "can't tell".
+- **Illinois under 18:** the law lets a boss count tips for up to 40% of the minimum (820 ILCS 105/4, read 2026-12-23). With the $13.00 youth minimum that makes $7.80. That is my own math: the state's labor pages print only $9.00. So pay from $7.80 up is "can't tell", never "OK".
 - **Illinois:** the state gives no hours limits for 16–17 (federal has none either).
 - **Ohio, Missouri:** the size of the employer (see 15).
 - **Georgia:** the state does not take wage complaints; the app points to the U.S. Department of Labor. Georgia's own hours limits at 14–15 are looser than the federal ones, so the federal ones usually decide.
