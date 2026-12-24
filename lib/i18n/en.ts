@@ -39,19 +39,15 @@ export const en = {
     adults: "Not a teen? The paystub check works for any hourly job.",
     r2: { stepsLabel: "How it works", draftTitle: "The message it drafts" },
     noSchedule: "No schedule?",
-    fx: {
-      reelTitle: "This is the real app.",
-      reelSub: "Every clip was recorded in the app. Maya is made up.",
-      tiles: [
-        ["Shifts", "Each shift, checked against the rules for your age."],
-        ["Paystub", "Hours and pay, line by line."],
-        ["Your story", "No schedule? Tell me what happened at work."],
-        ["Message", "A calm note you can send yourself."],
-        ["Near me", "What the Labor Department found near you."],
-        ["Español", "All of it works in Spanish."],
-      ],
-      bgWord: "Yours",
-    },
+    moreTitle: "What else is in the app",
+    more: [
+      ["Shifts", "Each shift, checked against the rules for your age."],
+      ["Paystub", "Hours and pay, line by line."],
+      ["Your story", "No schedule? Tell me what happened at work."],
+      ["Message", "A calm note you can send yourself."],
+      ["Near me", "What the Labor Department found near you."],
+      ["Español", "All of it works in Spanish."],
+    ],
     tc: { title: "Time card", name: "Name", age: "Age", job: "Job", week: "Week of", day: "Day", in: "In", out: "Out", hours: "Hours", off: "Off", total: "Total this week", how: "How I got this" },
   },
   start: {

@@ -42,19 +42,15 @@ export const es: typeof en = {
     adults: "¿No eres adolescente? La revisión del talón sirve para cualquier trabajo por hora.",
     r2: { stepsLabel: "Cómo funciona", draftTitle: "El mensaje que escribe" },
     noSchedule: "¿No tienes horario?",
-    fx: {
-      reelTitle: "Esta es la app real.",
-      reelSub: "Cada clip se grabó en la app. Maya es inventada.",
-      tiles: [
-        ["Turnos", "Cada turno, revisado con las reglas para tu edad."],
-        ["Talón de pago", "Horas y pago, línea por línea."],
-        ["Tu historia", "¿No tienes horario? Cuéntame qué pasó en el trabajo."],
-        ["Mensaje", "Una nota tranquila que tú puedes enviar."],
-        ["Cerca de mí", "Lo que el Departamento de Trabajo encontró cerca de ti."],
-        ["English", "Todo funciona también en inglés."],
-      ],
-      bgWord: "Tuyo",
-    },
+    moreTitle: "Qué más hay en la app",
+    more: [
+      ["Turnos", "Cada turno, revisado con las reglas para tu edad."],
+      ["Talón de pago", "Horas y pago, línea por línea."],
+      ["Tu historia", "¿No tienes horario? Cuéntame qué pasó en el trabajo."],
+      ["Mensaje", "Una nota tranquila que tú puedes enviar."],
+      ["Cerca de mí", "Lo que el Departamento de Trabajo encontró cerca de ti."],
+      ["English", "Todo funciona también en inglés."],
+    ],
     tc: { title: "Tarjeta de horas", name: "Nombre", age: "Edad", job: "Trabajo", week: "Semana del", day: "Día", in: "Entrada", out: "Salida", hours: "Horas", off: "Libre", total: "Total de la semana", how: "Cómo lo calculé" },
   },
   start: {

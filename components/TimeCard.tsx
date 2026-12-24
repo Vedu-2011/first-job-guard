@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import type { ShiftResult } from "@/lib/rules";
 import { addDays } from "@/lib/rules/time";
 import { fmtClock, fmtDate, fmtHours } from "@/lib/rules/format";
@@ -8,7 +7,7 @@ import { VerdictIcon } from "./Icons";
 
 const DAY_SHORT = { en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], es: ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"] };
 
-/** A punch-clock time card for one week, printed from the real rules result. Late punches print red and get stamped. */
+/** A punch-clock time card for one week, printed from the real rules result. Late punches print red. */
 export function TimeCard({ result, lang, name, age, job }: { result: ShiftResult; lang: Lang; name: string; age: string; job: string }) {
   const d = t(lang);
   const tc = d.home.tc;
@@ -19,7 +18,6 @@ export function TimeCard({ result, lang, name, age, job }: { result: ShiftResult
     return { i, date, sv: result.shifts.find((x) => x.shift.date === date) };
   });
   const total = `${fmtHours(week.hours)}${week.unknown ? "+" : ""}`;
-  let stampN = 0;
   return (
     <figure className="tc" aria-labelledby="tc-title">
       <div className="tc-top">
@@ -44,10 +42,9 @@ export function TimeCard({ result, lang, name, age, job }: { result: ShiftResult
         </thead>
         <tbody>
           {rows.map(({ i, date, sv }) => {
-            const style = { "--i": i } as CSSProperties;
             if (!sv) {
               return (
-                <tr key={date} className="off" style={style}>
+                <tr key={date} className="off">
                   <td className="day">{DAY_SHORT[lang][i]}</td>
                   <td className="punch" colSpan={3}>{tc.off}</td>
                   <td className="mark" />
@@ -57,15 +54,14 @@ export function TimeCard({ result, lang, name, age, job }: { result: ShiftResult
             const end = sv.span.endMin === null ? "?" : fmtClock(sv.span.endMin, lang);
             const hrs = sv.span.workedMin === null ? "?" : fmtHours(sv.span.workedMin / 60);
             const late = sv.verdict === "may_break";
-            const markStyle = late ? ({ "--i": stampN++ } as CSSProperties) : undefined;
             return (
-              <tr key={date} style={style}>
+              <tr key={date}>
                 <td className="day">{DAY_SHORT[lang][i]}</td>
                 <td className="punch">{fmtClock(sv.span.startMin, lang)}</td>
                 <td className={`punch ${late ? "late" : sv.span.endMin === null ? "unk" : ""}`}>{end}</td>
                 <td className="punch hrs">{hrs}</td>
                 <td className="mark">
-                  <span className={`stamp stamp-${late ? "flag" : sv.verdict === "ok" ? "ok" : "unsure"}`} style={markStyle} title={d.verdict[sv.verdict]}>
+                  <span className={`stamp stamp-${late ? "flag" : sv.verdict === "ok" ? "ok" : "unsure"}`} title={d.verdict[sv.verdict]}>
                     <VerdictIcon v={sv.verdict} />
                     <span className="sr-only">{d.verdict[sv.verdict]}</span>
                   </span>
@@ -80,7 +76,7 @@ export function TimeCard({ result, lang, name, age, job }: { result: ShiftResult
           <small className="label-caps muted">{tc.total}</small>
           <b className="tnum">{week.limit === null ? `${total} h` : d.shifts.weekOf(total, String(week.limit))}</b>
         </p>
-        <span className={`stamp stamp-big stamp-${week.verdict === "may_break" ? "flag" : week.verdict === "ok" ? "ok" : "unsure"}`} style={{ "--i": stampN } as CSSProperties}>
+        <span className={`stamp stamp-big stamp-${week.verdict === "may_break" ? "flag" : week.verdict === "ok" ? "ok" : "unsure"}`}>
           {d.verdict[week.verdict]}
         </span>
       </div>

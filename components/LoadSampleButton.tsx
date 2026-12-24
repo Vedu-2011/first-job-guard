@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { href, t, type Lang } from "@/lib/i18n";
-import { afterPageLoad } from "@/lib/motion/load";
+import { afterPageLoad } from "@/lib/client/afterPageLoad";
 
 /** The store brings the whole rule book with it, so it comes after the page load instead of holding up the first screen. */
 const loadStore = () => import("@/lib/client/store");
