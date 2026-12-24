@@ -71,7 +71,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
         <div className="stack-12">
           <h2 className="h2">{c.readTitle}</h2>
           <p>{c.readHint}</p>
-          <p className="small muted" role="status">{c.thrownAway}</p>
+          <p className="small muted" role="status">{c.notSaved}</p>
           {phase.demo && <p className="banner">{c.demo}</p>}
           <PaystubForm lang={lang} read={phase.read} onSave={saved} onCancel={() => setPhase({ k: "pick" })} />
         </div>

@@ -1,5 +1,5 @@
 import type { Profile } from "@/lib/schema";
-import { fmtClock, fmtHours, type Lang } from "@/lib/rules/format";
+import { clockEs, fmtClock, fmtHours, type Lang } from "@/lib/rules/format";
 import { translateCite } from "@/lib/rules/live/adapt";
 import { t } from "@/lib/i18n";
 import type { DayKey, ListingItem, ListingResult } from "./check";
@@ -11,7 +11,7 @@ import type { DayKey, ListingItem, ListingResult } from "./check";
 
 const AGE_WORDS: Record<Lang, Record<Profile["age_band"], string>> = {
   en: { "under-14": "13", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
-  es: { "under-14": "13", "14-15": "14 o 15", "16-17": "16 o 17", "18+": "18 o más" },
+  es: { "under-14": "13 años o menos", "14-15": "14 o 15 años", "16-17": "16 o 17 años", "18+": "18 años o más" },
 };
 
 const DAYS_PLURAL: Record<DayKey, Record<Lang, string>> = {
@@ -41,7 +41,7 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
   }
   if ((i.topic === "time" || i.topic === "week") && i.fact) {
     const { kind, day, actual, limit } = i.fact;
-    const range = i.range ?? "";
+    const range = (i.range ?? "").replace(/\.$/, ""); // the listing's own words may end in "p.m."
     if (kind === "weekly_hours" && limit !== null) {
       return en ? `The listing says up to ${actual} hours a week. Could I work ${fmtHours(limit)} hours a week or less?${cite}`
         : `El anuncio dice hasta ${actual} horas por semana. ¿Podría trabajar ${fmtHours(limit)} horas por semana o menos?${cite}`;
@@ -55,7 +55,7 @@ export function questionFor(i: ListingItem, lang: Lang): string | null {
     if (kind === "time_window" && actual !== null && limit !== null) {
       const late = actual > limit;
       if (en) return `The listing shows ${range} shifts. On ${days}, could my shift ${late ? "end by" : "start at"} ${fmtClock(limit, lang)} ${late ? "" : "or later"}?${cite}`.replace(" ?", "?");
-      return `El anuncio muestra turnos de ${range}. En ${days}, ¿mi turno podría ${late ? "terminar a más tardar a las" : "empezar a las"} ${fmtClock(limit, lang)}${late ? "" : " o más tarde"}?${cite}`;
+      return `El anuncio muestra turnos de ${range}. En ${days}, ¿mi turno podría ${late ? "terminar a más tardar a" : "empezar a"} ${clockEs(limit)}${late ? "" : " o más tarde"}?${cite}`;
     }
     if (kind === "daily_hours" && limit !== null) {
       return en ? `The listing shows ${range} shifts. On ${days}, could I work ${fmtHours(limit)} hours or less?${cite}`
@@ -89,10 +89,10 @@ export function buildQuestions(result: ListingResult, profile: Profile, lang: La
   const hello = en ? `Hi! I saw your listing${jobName ? ` for ${jobName}` : ""} and I'm interested.` : `¡Hola! Vi su anuncio${jobName ? ` de ${jobName}` : ""} y me interesa.`;
   if (!qs.length) {
     return en ? [hello, `I'm ${age}. Is this job open to someone my age? Thanks!`, "— [your name]"].join("\n\n")
-      : [hello, `Tengo ${age} años. ¿Este trabajo está abierto para alguien de mi edad? ¡Gracias!`, "— [tu nombre]"].join("\n\n");
+      : [hello, `Tengo ${age}. ¿Este trabajo está abierto para alguien de mi edad? ¡Gracias!`, "— [tu nombre]"].join("\n\n");
   }
   const bullets = qs.map((q) => `• ${q}`).join("\n");
   return en
     ? [hello, `I'm ${age}, so before I apply I'd like to ask a few things:`, bullets, "Thank you!", "— [your name]"].join("\n\n")
-    : [hello, `Tengo ${age} años, así que antes de aplicar quiero preguntar algunas cosas:`, bullets, "¡Gracias!", "— [tu nombre]"].join("\n\n");
+    : [hello, `Tengo ${age}, así que antes de solicitar el trabajo quiero preguntar algunas cosas:`, bullets, "¡Gracias!", "— [tu nombre]"].join("\n\n");
 }

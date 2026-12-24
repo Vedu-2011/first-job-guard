@@ -84,7 +84,7 @@ export function SnapFlow({ lang }: { lang: Lang }) {
         <div className="page-head">
           <h1 className="h1">{c.readTitle}</h1>
           <p>{c.readHint}</p>
-          <p className="small muted" role="status">{c.thrownAway}</p>
+          <p className="small muted" role="status">{c.notSaved}</p>
           {phase.demo && <p className="banner">{c.demo}</p>}
         </div>
         {yearless && <YearAsk lang={lang} dates={dates} year={year} onYear={(y) => { setYear(y); setProblem(null); }} />}

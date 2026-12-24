@@ -147,8 +147,8 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     const f = fromRule(worstWage.rule, "cant_tell",
       oldUnknown ? `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}. I don't have the state's number for the start of this pay period, so I can't tell.`
         : `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}, which started during this pay period. The stub doesn't show which hours came after, so I can't tell.`,
-      oldUnknown ? `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. No tengo el número del estado para el inicio de este periodo de pago, así que no puedo saber.`
-        : `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}, que empezó durante este periodo de pago. El talón no muestra qué horas fueron después, así que no puedo saber.`,
+      oldUnknown ? `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. No tengo el número del estado para el inicio de este periodo de pago, así que no puedo saberlo.`
+        : `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}, que empezó durante este periodo de pago. El talón no muestra qué horas fueron después, así que no puedo saberlo.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
   } else if (worstWage) {
@@ -167,14 +167,14 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     const need = bestMw.cents / 100;
     const f = fromRule(bestMw.rule, "cant_tell",
       `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}. A lower wage is allowed for under-20s in the first 90 days of a job, so I can't tell.`,
-      `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`,
+      `${fmtMoney(stub.rate)} la hora está por debajo de ${fmtMoney(need)}. Se permite pagar menos a quienes tienen menos de 20 años en los primeros 90 días de un trabajo, así que no puedo saberlo.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
   } else if (openMw && stub.rate < openMw.cents / 100) {
     const need = openMw.cents / 100;
     const f = fromRule(openMw.rule, "cant_tell",
       `${fmtMoney(stub.rate)} an hour ${MAYBE_WORDS[openMw.why].en(fmtMoney(need))}, so I can't tell.`,
-      `${fmtMoney(stub.rate)} la hora ${MAYBE_WORDS[openMw.why].es(fmtMoney(need))}, así que no puedo saber.`,
+      `${fmtMoney(stub.rate)} la hora ${MAYBE_WORDS[openMw.why].es(fmtMoney(need))}, así que no puedo saberlo.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: null, verdict: "cant_tell", finding: f });
   } else if (bestMw && raised && stub.rate * 100 < bestMw.cents * AZ_RAISE_MARGIN) {
@@ -209,7 +209,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       f = mathFinding("paystub.hours_vs_log", "cant_tell",
         `The stub shows ${fmtHours(stub.hours - logged)} more hours than your log (${fmtHours(logged)}).`,
         `El talón muestra ${fmtHours(stub.hours - logged)} horas más que tu registro (${fmtHours(logged)}).`,
-        "Your log may be missing a shift. Add it and I'll compare again.", "Tu registro puede no tener un turno. Agrégalo y comparo otra vez.",
+        "Your log may be missing a shift. Add it and I'll compare again.", "Puede que falte un turno en tu registro. Agrégalo y comparo otra vez.",
         ev("hours", stub.hours, round2(logged)));
     } else if (loggedUnknown) {
       f = mathFinding("paystub.hours_vs_log", "cant_tell", "A shift in your log has no end time, so I can't compare hours.",
@@ -299,13 +299,13 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       const owed = (otExpected - Math.min(otGiven, otExpected)) * payRate * (multiplier - 1) + (lowRate ? otGiven * (1.5 * stub.rate - (otRateCents as number) / 100) : 0);
       f = fromRule(otRule, "may_break",
         lowRate && expected <= otGiven + 0.01 ? `The overtime hours on the stub are paid at less than time and a half.` : byDay ? `${fmtHours(expected - otGiven)} hours over ${Math.min(...dailyAfter)} in a day weren't paid as overtime.` : `${fmtHours(expected - otGiven)} hours over ${weeklyOver} in a week weren't paid as overtime.`,
-        lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de una vez y media.` : byDay ? `${fmtHours(expected - otGiven)} horas de más de ${Math.min(...dailyAfter)} en un día no se pagaron como extra.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
+        lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de tiempo y medio.` : byDay ? `${fmtHours(expected - otGiven)} horas de más de ${Math.min(...dailyAfter)} en un día no se pagaron como extra.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
         ev("overtime", otGiven, round2(expected), owed));
     } else if (overDaily > otGiven + 0.01 && !logFull) {
       const perDay = Math.min(...dailyAfter);
       f = fromRule(otRule, "cant_tell",
         `${fmtHours(hoursTotal)} hours in ${stubDays} ${stubDays === 1 ? "day" : "days"} is more than ${perDay} a day. This state pays overtime after ${perDay} hours in a day, so some overtime may be missing.`,
-        `${fmtHours(hoursTotal)} horas en ${stubDays} ${stubDays === 1 ? "día" : "días"} son más de ${perDay} al día. Este estado paga horas extra después de ${perDay} horas en un día, así que puede faltar pago extra.`,
+        `${fmtHours(hoursTotal)} horas en ${stubDays} ${stubDays === 1 ? "día" : "días"} son más de ${perDay} al día. Este estado exige pagar horas extra después de ${perDay} horas en un día, así que puede faltar pago extra.`,
         ev("overtime", otGiven, round2(overDaily)));
     } else if (expected === 0 && otGiven === 0 && otRules.some((r) => (r.check as { type: string }).type === "overtime_daily") && !logFull) {
       onlyDailyOpen = true;
@@ -319,7 +319,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     } else {
       otExpected = Math.max(otGiven, expected);
       f = fromRule(otRule, "ok", expected === 0 && otGiven === 0 ? `No week went over ${weeklyOver} hours, so no overtime was due.` : `${fmtHours(otGiven)} overtime hours are on the stub.`,
-        expected === 0 && otGiven === 0 ? `Ninguna semana pasó de ${weeklyOver} horas, así que no tocaban horas extra.` : `El talón muestra ${fmtHours(otGiven)} horas extra.`,
+        expected === 0 && otGiven === 0 ? `Ninguna semana pasó de ${weeklyOver} horas, así que no te debían horas extra.` : `El talón muestra ${fmtHours(otGiven)} horas extra.`,
         ev("overtime", otGiven, round2(expected)));
     }
     lines.push({ key: "overtime", label: "Overtime", label_es: "Horas extra", stub: fmtHours(otGiven), should: expected === null ? null : fmtHours(expected), verdict: f.verdict, finding: f });
@@ -360,8 +360,8 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
           : maybeOld ? `Your gross pay works out to ${fmtMoney(effective)} an hour, below ${fmtMoney(need)}. That minimum may not count for the whole pay period, so I can't tell.`
           : `Your gross pay works out to ${fmtMoney(effective)} an hour, below the ${fmtMoney(need)} minimum.`,
         maybeYouth
-          ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}. Se permite un sueldo menor a menores de 20 en los primeros 90 días de un trabajo, así que no puedo saber.`
-          : maybeOld ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo de ${fmtMoney(need)}. Puede que ese mínimo no cuente para todo el periodo de pago, así que no puedo saber.`
+          ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}. Se permite pagar menos a quienes tienen menos de 20 años en los primeros 90 días de un trabajo, así que no puedo saberlo.`
+          : maybeOld ? `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo de ${fmtMoney(need)}. Puede que ese mínimo no cuente para todo el periodo de pago, así que no puedo saberlo.`
           : `Tu pago bruto sale a ${fmtMoney(effective)} la hora, por debajo del mínimo de ${fmtMoney(need)}.`,
         ev("effective", effective, need));
       const at = lines.findIndex((l) => l.key === "rate") + 1;
@@ -377,7 +377,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       continue;
     }
     const f = mathFinding("paystub.deduction", "cant_tell", `"${d.label}" took ${fmtMoney(d.amount)} from your pay.`,
-      `"${d.label}" te quitó ${fmtMoney(d.amount)} del pago.`,
+      `Te descontaron ${fmtMoney(d.amount)} por "${d.label}".`,
       "Some states limit charges like uniforms, cash shortages or broken items. Ask your state labor office.",
       "Algunos estados limitan cobros como uniformes, faltantes de caja o cosas rotas. Pregunta en la oficina laboral de tu estado.",
       ev(`deduction:${d.label}`, d.amount));

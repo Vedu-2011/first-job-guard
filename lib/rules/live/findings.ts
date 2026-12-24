@@ -1,7 +1,10 @@
 import type { Finding, Profile, Shift, Verdict } from "@/lib/schema";
 import type { Jurisdiction, Rule } from "../data/rules";
 import { FEDERAL_PAGE } from "../common";
-import { fmtClock, fmtDate, fmtHours } from "../format";
+import { clockEs, fmtClock, fmtDate, fmtHours } from "../format";
+
+/** "termina a las 11:30 p. m." with its closing period, which "p. m." already brings. */
+const endsEs = (min: number): string => `termina a ${clockEs(min)}${min >= 1440 ? " del día siguiente." : ""}`;
 import { toMin } from "../time";
 import { citeFor, ruleWords, sevToVerdict } from "./adapt";
 import type { Hit, OvertimeGap } from "./engine";
@@ -110,30 +113,30 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
         // Only unsureLateHits and unsureLimitHits get here: the earlier limit may be the one that counts.
         if (h.at18) return ruleFinding(r, v,
           `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. If you're 18 and still in high school, the latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
-          `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Si tienes 18 y sigues en la preparatoria, lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
+          `Tu turno del ${dEs} ${endsEs(a)} Si tienes 18 y sigues en la preparatoria, puede que solo se permita hasta ${clockEs(l)}, así que no puedo saber si está bien.`,
           ev("shift", { actual: a, limit: l }));
         return ruleFinding(r, v,
           `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
-          `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde puede ser las ${fmtClock(l, "es")}, así que no puedo saber si está bien.`,
+          `Tu turno del ${dEs} ${endsEs(a)} Puede que solo se permita hasta ${clockEs(l)}, así que no puedo saber si está bien.`,
           ev("shift", { actual: a, limit: l }));
       }
       return ruleFinding(r, v,
         `Your shift on ${d} ends at ${fmtClock(a)}${a >= 1440 ? " the next day" : ""}. The latest allowed is ${fmtClock(l)}.`,
-        `Tu turno del ${dEs} termina a las ${fmtClock(a, "es")}${a >= 1440 ? " del día siguiente" : ""}. Lo más tarde permitido es ${fmtClock(l, "es")}.`,
+        `Tu turno del ${dEs} ${endsEs(a)} Se permite hasta ${clockEs(l)}`,
         ev("shift", { actual: a, limit: l }));
     }
     if (v === "cant_tell" && h.limit !== undefined) {
       const a = h.actual ?? 0;
       return ruleFinding(r, v,
         `Your shift on ${d} starts at ${fmtClock(a)}. ${h.at18 ? "If you're 18 and still in high school, the" : "The"} earliest may be ${fmtClock(h.limit)}, so I can't tell if this is OK.`,
-        `Tu turno del ${dEs} empieza a las ${fmtClock(a, "es")}. ${h.at18 ? "Si tienes 18 y sigues en la preparatoria, lo" : "Lo"} más temprano puede ser las ${fmtClock(h.limit, "es")}, así que no puedo saber si está bien.`,
+        `Tu turno del ${dEs} empieza a ${clockEs(a)} ${h.at18 ? "Si tienes 18 y sigues en la preparatoria, puede" : "Puede"} que solo se permita desde ${clockEs(h.limit)}, así que no puedo saber si está bien.`,
         ev("shift", { actual: a, limit: h.limit }));
     }
     const earliest = toMin((r.check as { earliest?: string }).earliest ?? "00:00");
     const start = shift ? toMin(shift.start) : 0;
     return ruleFinding(r, v,
       `Your shift on ${d} starts at ${fmtClock(start)}. The earliest allowed is ${fmtClock(earliest)}.`,
-      `Tu turno del ${dEs} empieza a las ${fmtClock(start, "es")}. Lo más temprano permitido es ${fmtClock(earliest, "es")}.`,
+      `Tu turno del ${dEs} empieza a ${clockEs(start)} Se permite desde ${clockEs(earliest)}`,
       ev("shift", { actual: start, limit: earliest }));
   }
   if (h.kind === "school_hours") {
@@ -150,7 +153,7 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
     const brk = shift?.break_min ?? 0;
     return ruleFinding(r, v,
       `Your ${hours}-hour shift on ${d} has ${brk === 0 ? "no break" : `a ${brk}-minute break`}. This rule asks for a longer one.`,
-      `Tu turno de ${hours} horas del ${dEs} tiene ${brk === 0 ? "ningún descanso" : `un descanso de ${brk} minutos`}. Esta regla pide uno más largo.`,
+      `Tu turno de ${hours} horas del ${dEs} ${brk === 0 ? "no tiene descanso" : `tiene un descanso de ${brk} minutos`}. Esta regla pide ${brk === 0 ? "uno" : "uno más largo"}.`,
       ev("shift", { actual: brk }));
   }
   // task
@@ -200,7 +203,7 @@ export function stateNote(profile: Profile, covered: boolean, topic: "hours" | "
 export function mostJobsAt16Note(rule: Rule): Finding {
   return ruleFinding(rule, "cant_tell",
     "In Connecticut, most jobs are for 16 and up. Under 16, many of the others are only OK in a school vacation. I can't see your kind of job, so I can't tell.",
-    "En Connecticut, la mayoría de los trabajos son para personas de 16 años o más. Con menos de 16, muchos de los otros solo se permiten en vacaciones escolares. No veo qué trabajo tienes, así que no puedo saber.",
+    "En Connecticut, la mayoría de los trabajos son para personas de 16 años o más. Con menos de 16, muchos de los otros solo se permiten en vacaciones escolares. No veo qué trabajo tienes, así que no puedo saberlo.",
     { scope: "profile" });
 }
 
@@ -216,8 +219,8 @@ export function overtimeGapFinding(gap: OvertimeGap, why: "long_day" | "no_log" 
       : `${gap.name} also pays many workers overtime after ${gap.daily} hours in a day. I can't check that without a full shift log.`,
     plain_words_es: seventh ? `Trabajaste 7 días seguidos. ${gap.name} pide pago extra por el séptimo día en algunos trabajos, así que puede faltar pago.`
       : why === "seventh_no_log" ? `${gap.name} pide pago extra en algunos trabajos cuando trabajas 7 días seguidos. No puedo revisarlo sin un registro completo de turnos.`
-      : why === "long_day" ? `${gap.name} también paga horas extra a muchos trabajadores después de ${gap.daily} horas en un día, así que puede faltar pago extra.`
-      : `${gap.name} también paga horas extra a muchos trabajadores después de ${gap.daily} horas en un día. No puedo revisarlo sin un registro completo de turnos.`,
+      : why === "long_day" ? `${gap.name} también exige pagar horas extra a muchos trabajadores después de ${gap.daily} horas en un día, así que puede faltar pago extra.`
+      : `${gap.name} también exige pagar horas extra a muchos trabajadores después de ${gap.daily} horas en un día. No puedo revisarlo sin un registro completo de turnos.`,
     why: "Some jobs are left out of this rule, and I can't see which kind yours is. The state page explains who it covers.",
     why_es: "Algunos trabajos quedan fuera de esta regla, y no veo de qué tipo es el tuyo. La página del estado explica a quién cubre.",
     cite, source_url: gap.url, evidence,
@@ -234,7 +237,7 @@ export function restFinding(rule: Rule, need: number, gap: number, s: { id?: str
       : `After your late shift on ${d} you have about ${fmtHours(gap)} hours before school. You may need ${fmtHours(need)}. I guessed school starts at 8 AM, so I can't tell.`,
     before === "shift"
       ? `Tienes ${fmtHours(gap)} horas libres antes de tu turno del ${dEs}. Puede que necesites ${fmtHours(need)}, así que no puedo saber si está bien.`
-      : `Después de tu turno del ${dEs}, que termina tarde, tienes unas ${fmtHours(gap)} horas antes de la escuela. Puede que necesites ${fmtHours(need)}. Supuse que la escuela empieza a las 8 AM, así que no puedo saber.`,
+      : `Después de tu turno del ${dEs}, que termina tarde, tienes unas ${fmtHours(gap)} horas antes de la escuela. Puede que necesites ${fmtHours(need)}. Supuse que la escuela empieza a las 8 a. m., así que no puedo saberlo.`,
     { scope: "shift", kind: "rest", date: s.date, shift_id: s.id, actual: gap, limit: need });
 }
 
@@ -249,7 +252,7 @@ export function underFourteenNote(rule: Rule): Finding {
     plain_words: "At 13 or younger, most jobs aren't allowed yet. This job may break that rule unless it's one of the exceptions.",
     plain_words_es: "A los 13 años o menos, la mayoría de los trabajos todavía no están permitidos. Este trabajo puede romper esa regla, a menos que sea una de las excepciones.",
     why: "Federal law usually starts most jobs at 14. Exceptions: delivering newspapers, acting, babysitting, some farm work, and working in your parents' own business.",
-    why_es: "La ley federal casi siempre empieza la mayoría de los trabajos a los 14. Excepciones: repartir periódicos, actuar, cuidar niños, algunos trabajos de campo y trabajar en el negocio de tus padres.",
+    why_es: "Por ley federal, la edad mínima para la mayoría de los trabajos es 14 años. Excepciones: repartir periódicos, actuar, cuidar niños, algunos trabajos de campo y trabajar en el negocio de tus padres.",
     cite: citeFor(rule), source_url: rule.url, evidence: { scope: "profile" },
   };
 }

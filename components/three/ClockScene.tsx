@@ -223,7 +223,9 @@ export default function ClockScene({ onReady }: { onReady: () => void }) {
 
   return (
     <div ref={wrap} className="clock-canvas">
+      {/* the clock is only decoration: clicks go through it to the buttons it flies over */}
       <Canvas
+        style={{ pointerEvents: "none" }}
         frameloop={visible ? "always" : "never"}
         // the scroll scene enlarges the clock up to 1.5x with a CSS scale: draw it sharp enough for that, and measure its
         // unscaled size (offsetSize), or the canvas grows a second time and its right side is cut off

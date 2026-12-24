@@ -232,7 +232,7 @@ function ruledOutItem(tasks: Task[]): ListingItem {
     },
     why: {
       en: "Read that line yourself, then ask to be sure. The rules for your age may not allow it.",
-      es: "Lee esa línea y pregunta para estar seguro. Puede que las reglas para tu edad no lo permitan.",
+      es: "Lee esa línea y pregunta para confirmar. Puede que las reglas para tu edad no lo permitan.",
     },
     cite: "", url: DOL_CHILD_LABOR, quote: null, tasks,
   };

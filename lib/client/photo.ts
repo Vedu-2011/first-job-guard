@@ -20,7 +20,7 @@ async function shrink(file: File): Promise<Blob> {
   }
 }
 
-/** Sends the photo to a reader route. The server reads it and throws it away. */
+/** Sends the photo to a reader route. The server passes it to the AI reader and saves nothing. */
 export async function readPhoto<T>(endpoint: string, file: File): Promise<ReadResponse<T>> {
   if (!navigator.onLine) return { ok: false, error: "offline" };
   const body = new FormData();

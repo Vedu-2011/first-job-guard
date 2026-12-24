@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getRules } from "@/lib/rules";
 import { translateCite } from "@/lib/rules/live/adapt";
 import { href, t, type Lang } from "@/lib/i18n";
+import { AI_RETENTION_URL } from "@/lib/links";
 import { NUMBERS, fmtInt } from "@/lib/numbers";
 import { PICKABLE_STATES, stateName } from "@/lib/states";
 import { PageBody } from "./simple";
@@ -72,7 +73,7 @@ export function ResearchPage({ lang }: { lang: Lang }) {
     [fmtInt(N.N1_minors_fy2025, lang), en ? `minors found in jobs that broke child labor law in FY2025 (${fmtInt(N.N1_minors_fy2013, lang)} in FY2013)` : `menores en empleos que violaban las leyes de trabajo de menores en el año fiscal 2025 (${fmtInt(N.N1_minors_fy2013, lang)} en 2013)`, chart],
     [fmtInt(N.N4_haz_minors_fy2025, lang), en ? "of them in jobs the law calls hazardous for teens (FY2025)" : "de ellos en trabajos que la ley llama peligrosos para jóvenes (año fiscal 2025)", chart],
     [`${N.N6_food_minors_pct}%`, en ? "of minors in the case file worked in restaurants and food service" : "de los menores en el archivo trabajaban en restaurantes y comida", casefile],
-    [`$${fmtInt(N.N3_penalties_fy2025 / 1e6, lang)}M`, en ? "in child labor penalties in FY2025" : "en multas por trabajo infantil en el año fiscal 2025", chart],
+    [`$${fmtInt(N.N3_penalties_fy2025 / 1e6, lang)}M`, en ? "in child labor penalties in FY2025" : "en multas por trabajo de menores en el año fiscal 2025", chart],
   ];
   return (
     <PageBody lang={lang} path="/research" wide>
@@ -113,8 +114,8 @@ export function AboutPage({ lang }: { lang: Lang }) {
   const [beforeFigure, afterFigure] = d.about.why.split(DOL_FIGURE);
   const en = lang === "en";
   const credits: [string, string, string][] = [
-    ["U.S. Department of Labor, Wage and Hour Division", en ? "child labor rules, enforcement data and charts" : "reglas de trabajo infantil, datos de inspecciones y gráficas", DOL_CHART],
-    ["eCFR — 29 CFR Part 570", en ? "the federal child labor rules" : "las reglas federales de trabajo infantil", "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-570"],
+    [en ? "U.S. Department of Labor, Wage and Hour Division" : "Departamento de Trabajo de EE. UU., División de Horas y Salarios", en ? "child labor rules, enforcement data and charts" : "reglas de trabajo de menores, datos de inspecciones y gráficas", DOL_CHART],
+    ["eCFR — 29 CFR Part 570", en ? "the federal child labor rules" : "las reglas federales de trabajo de menores", "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-570"],
     ["California DLSE", en ? "California rules for working minors" : "reglas de California para menores que trabajan", "https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf"],
     ["Claude (Anthropic)", en ? "reads photos into fields; helped write the code" : "lee fotos y llena campos; ayudó a escribir el código", "https://www.anthropic.com"],
     ["Next.js, React, zod, Tailwind", en ? "app framework and tools" : "herramientas de la app", REPO_URL],
@@ -125,6 +126,11 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <h1 className="h1">{d.about.title}</h1>
         <p>{beforeFigure}<a className="link" href={DOL_CHART}>{DOL_FIGURE}</a>{afterFigure}</p>
         <p>{d.about.text}</p>
+        <section id="privacy" className="stack-12" aria-labelledby="pr">
+          <h2 id="pr" className="h2">{d.about.privacyTitle}</h2>
+          <p>{d.home.yoursText}</p>
+          <p>{d.about.privacyAi} <a className="link" href={AI_RETENTION_URL}>{d.about.privacyLink}</a></p>
+        </section>
         <section id="credits" className="stack-12" aria-labelledby="cr">
           <h2 id="cr" className="h2">{d.about.credits}</h2>
           <ul className="stack-12" style={{ listStyle: "none", padding: 0 }}>

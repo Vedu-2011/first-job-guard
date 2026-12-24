@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "First Job Guard: Is this job OK for my age?"
+  },
+  "extShortName": {
+    "message": "First Job Guard"
+  },
+  "extDescription": {
+    "message": "Checks a job listing against U.S. and state child labor rules for your age. Runs in your browser. No AI, no tracking."
+  },
+  "extTitle": {
+    "message": "Is this job OK for my age?"
+  }
+}

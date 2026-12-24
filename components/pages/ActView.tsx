@@ -99,12 +99,12 @@ export function ActView({ lang }: { lang: Lang }) {
           ))}
         </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <div className="seg" role="group" aria-label="Tone">
+          <div className="seg" role="group" aria-label={a.toneLabel}>
             {(["friendly", "facts"] as const).map((x) => (
               <button key={x} aria-pressed={tone === x} onClick={() => { setTone(x); reset(); }}>{x === "friendly" ? a.friendly : a.facts}</button>
             ))}
           </div>
-          <div className="seg" role="group" aria-label="Language">
+          <div className="seg" role="group" aria-label={a.langLabel}>
             {(["en", "es"] as const).map((x) => (
               <button key={x} lang={x} aria-pressed={draftLang === x} onClick={() => { setDraftLang(x); reset(); }}>{x === "en" ? "English" : "Español"}</button>
             ))}
@@ -124,7 +124,7 @@ export function ActView({ lang }: { lang: Lang }) {
             <>
               <a className="btn btn-white" href={LINKS.whdComplaint} target="_blank" rel="noopener noreferrer">{a.openForm} ↗</a>
               <a className="btn btn-ghost" href={LINKS.stateOffices} target="_blank" rel="noopener noreferrer">{a.findOffice} ↗</a>
-              <p className="small muted">U.S. DOL Wage and Hour Division: {LINKS.whdPhone}</p>
+              <p className="small muted">{a.whdName}: {LINKS.whdPhone}</p>
             </>
           )}
           {canShare && <button className="btn btn-ghost" onClick={share}><Share />{a.share}</button>}
@@ -134,7 +134,7 @@ export function ActView({ lang }: { lang: Lang }) {
           <p className="small">{a.notAdvice} {a.parent}.</p>
         </div>
       </div>
-      <aside className="side" aria-label="Findings">
+      <aside className="side" aria-label={a.findingsLabel}>
         {items.map((f, i) => <FindingBlock key={`${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
       </aside>
     </div>

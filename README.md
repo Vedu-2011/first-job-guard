@@ -20,7 +20,7 @@ Built for Cosmo Hacks 2026 (Middle/High School division, theme: Tech for Student
   If the listing leaves hours, days or tasks unclear, it should say "Can't tell", never "Looks OK". In its first test it wrongly flagged 12 of 27 unclear ads.
 - **Spanish:** every page and the extension, in English and Spanish.
 
-## Install the Chrome extension (about a minute)
+## Install the Chrome extension
 
 It is not on the Chrome Web Store, so you load it yourself:
 
@@ -42,7 +42,7 @@ and never sends the listing, job title or employer anywhere. The draft link carr
   The method page lists the same 949. **Why you may see other numbers in the code:** the data files hold 955 entries (952 in `lib/rules/data`,
   3 in `lib/rules/extra`), but 6 only repeat a rule from a second official page, so the app counts those once. `npm run sync:rules`
   copies in the 952 from the rules lane's files.
-- **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
+- **Private by design:** I don't save your photos. Your shifts stay on this phone. No account. Anthropic, the AI company that reads the photos, [usually deletes them within 30 days](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
 - **Honest results:** plain AI found more violations than my app. See the next section.
 

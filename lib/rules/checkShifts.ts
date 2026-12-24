@@ -4,7 +4,7 @@ import { isCoveredState } from "./data/rules";
 import { FEDERAL_PAGE, parseOrThrow, worstOf } from "./common";
 import { addDays, isWeekday, shiftSpan, tzForState, type Span } from "./time";
 import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type TimeProblem } from "./sanity";
-import { fmtClock, fmtDate, fmtHours } from "./format";
+import { clockEs, fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
 import { allRulesFor, evaluateShifts, hitKey, restRuleFor, studentLimitsAt18, unsureLateHits, unsureLimitHits, weeklyLimit, type Hit } from "./live/engine";
 import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
@@ -155,7 +155,7 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
     const list = own.length ? own : [stateMissing
       ? noteFinding("shift.state_missing", "cant_tell",
         "This shift is inside the federal rules I checked. Most of your state's own rules are missing here, so I can't tell.",
-        "Este turno cumple las reglas federales que revisé. Aquí faltan casi todas las reglas de tu estado, así que no puedo saber.",
+        "Este turno cumple las reglas federales que revisé. Aquí faltan casi todas las reglas de tu estado, así que no puedo saberlo.",
         "I checked federal daily and weekly hours, the clock and tasks.", "Revisé las horas federales por día y por semana, el horario y las tareas.",
         { scope: "shift", date: s.date, shift_id: s.id }, federalHoursUrl)
       : youthRulesApply
@@ -248,7 +248,7 @@ function oddTimesFinding(s: Shift, problem: TimeProblem): Finding {
     ? `Your shift on ${fmtDate(s.date)} starts and ends at ${fmtClock(toMinOf(s.start), "en")}. I did not count it.`
     : `Your shift on ${fmtDate(s.date)} (${clockRange(s, "en")}) would be ${hours} hours long. I did not count it.`;
   const es = problem === "same_time"
-    ? `Tu turno del ${fmtDate(s.date, "es")} empieza y termina a las ${fmtClock(toMinOf(s.start), "es")}. No lo conté.`
+    ? `Tu turno del ${fmtDate(s.date, "es")} empieza y termina a ${clockEs(toMinOf(s.start))} No lo conté.`
     : `Tu turno del ${fmtDate(s.date, "es")} (${clockRange(s, "es")}) duraría ${hours} horas. No lo conté.`;
   return noteFinding("shift.odd_times", "cant_tell", en, es,
     `A shift can't be longer than ${MAX_SHIFT_HOURS} hours here. Check the start and end times, and AM and PM, then fix the shift.`,

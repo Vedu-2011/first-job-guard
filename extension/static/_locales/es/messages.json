@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "First Job Guard: ¿Este trabajo está bien para mi edad?"
+  },
+  "extShortName": {
+    "message": "First Job Guard"
+  },
+  "extDescription": {
+    "message": "Revisa un anuncio con las reglas federales y estatales de trabajo de menores para tu edad. En tu navegador. Sin IA ni rastreo."
+  },
+  "extTitle": {
+    "message": "¿Este trabajo está bien para mi edad?"
+  }
+}

@@ -72,8 +72,8 @@ describe("hybrid: code verifies every AI proposal", () => {
     const r = verifyStory(teen, CACHED.sawmill);
     expect(r.verified).toEqual([]);
     expect(r.ask[0].rule_id).toBe("US.under18.HO4.forestry_logging_sawmill");
-    expect(r.ask[0].question).toMatch(/^Did you do this yourself/);
-    expect(r.ask[0].question_es).toMatch(/^¿Hiciste esto tú/);
+    expect(r.ask[0].question).toMatch(/^The rule says: ".+" Did you do something like that\?/);
+    expect(r.ask[0].question_es).toMatch(/^La regla dice: ".+" ¿Hiciste algo así\?/);
   });
 
   test("hours with no clock times prove the daily limit but never a time window", () => {

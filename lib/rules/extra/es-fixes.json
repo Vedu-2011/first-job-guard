@@ -677,11 +677,12 @@
  {
   "id": "AK.under18.hazardous",
   "fixes": [
-   "A4"
+   "A4",
+   "B9"
   ],
   "en": "Alaska keeps everyone under 18 out of dangerous work, like roofing, demolition, power saws, bakery machines, most driving and door-to-door selling.",
   "was": "Alaska no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, sierras eléctricas, máquinas de panadería, casi todo manejo y ventas de puerta en puerta.",
-  "es": "Alaska no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, sierras con motor, máquinas de panadería, casi todo manejo y ventas de puerta en puerta."
+  "es": "Alaska no deja que los menores de 18 años hagan trabajo peligroso, como techos, demolición, sierras con motor, máquinas de panadería, la mayoría de los trabajos de manejar y ventas de puerta en puerta."
  },
  {
   "id": "AK.under16.hazardous",
@@ -714,11 +715,12 @@
   "id": "AR.under16.hazardous",
   "fixes": [
    "A4",
-   "A5"
+   "A5",
+   "B8"
   ],
   "en": "In Arkansas, under 16 you can't do dangerous work, like using power machines, driving, building work, warehouse work, ladders, baking and most cooking.",
   "was": "En Arkansas, con menos de 16 años no puedes hacer trabajo peligroso, como usar máquinas eléctricas, manejar, construcción, almacenes, escaleras, hornear y casi todo cocinar.",
-  "es": "En Arkansas, con menos de 16 años no puedes hacer trabajo peligroso, como usar máquinas con motor, manejar, construcción, almacenes, escaleras de mano, hornear y casi todo cocinar."
+  "es": "En Arkansas, con menos de 16 años no puedes hacer trabajo peligroso, como usar máquinas con motor, manejar, trabajar en construcción, en almacenes o en escaleras de mano, hornear y cocinar en la mayoría de los casos."
  },
  {
   "id": "AR.wage.tipped",
@@ -1115,11 +1117,12 @@
   "id": "ME.under18.hazardous",
   "fixes": [
    "A4",
-   "A5"
+   "A5",
+   "B34"
   ],
   "en": "Maine keeps everyone under 18 out of dangerous work, like meat slicers, roofing, demolition, power saws, ladders over 20 feet, tight closed spaces and marijuana shops.",
   "was": "Maine no deja que los menores de 18 años hagan trabajo peligroso, como rebanadoras de carne, techos, demolición, sierras eléctricas, escaleras de más de 20 pies, espacios cerrados y tiendas de marihuana.",
-  "es": "Maine no deja que los menores de 18 años hagan trabajo peligroso, como rebanadoras de carne, techos, demolición, sierras con motor, escaleras de mano de más de 20 pies, espacios cerrados y tiendas de marihuana."
+  "es": "Maine no deja que los menores de 18 años hagan trabajo peligroso, como rebanadoras de carne, techos, demolición, sierras con motor, escaleras de mano de más de 20 pies, espacios cerrados y muy estrechos y tiendas de marihuana."
  },
  {
   "id": "ME.wage.tipped.2026",
@@ -1169,11 +1172,12 @@
  {
   "id": "MS.under18.hazardous",
   "fixes": [
-   "A4"
+   "A4",
+   "C17"
   ],
   "en": "In Mississippi, teens can only do work that isn't dangerous. The U.S. list says which jobs those are, like no roofing, no power saws and no meat slicers under 18.",
   "was": "En Mississippi, los jóvenes solo pueden hacer trabajo que no sea peligroso. La lista de EE. UU. dice cuáles: por ejemplo, nada de techos, sierras eléctricas ni rebanadoras de carne antes de los 18.",
-  "es": "En Mississippi, los jóvenes solo pueden hacer trabajo que no sea peligroso. La lista de EE. UU. dice cuáles: por ejemplo, nada de techos, sierras con motor ni rebanadoras de carne antes de los 18."
+  "es": "En Misisipi, los jóvenes solo pueden hacer trabajo que no sea peligroso. La lista de EE. UU. dice cuáles: por ejemplo, nada de techos, sierras con motor ni rebanadoras de carne antes de los 18."
  },
  {
   "id": "MT.14-15.time.summer",
@@ -1445,5 +1449,386 @@
   "en": "In Wyoming, if you get tips, your boss can pay $2.13 an hour in cash. In most jobs, cash plus tips must reach the federal $7.25, or your boss pays the rest.",
   "was": "En Wyoming, si recibes propinas, tu jefe puede pagarte $2.13 por hora en efectivo. En la mayoría de los trabajos, con propinas debe llegar a los $7.25 federales, o tu jefe paga lo que falta.",
   "es": "En Wyoming, si recibes propinas, tu jefe puede pagarte de su parte $2.13 por hora. En la mayoría de los trabajos, ese pago más las propinas debe llegar a los $7.25 federales, o tu jefe paga lo que falta."
+ },
+ {
+  "id": "MS.complaint.us_whd",
+  "fixes": [
+   "B1",
+   "C17"
+  ],
+  "en": "In Mississippi, I found no state office for pay or teen-work problems. Call the U.S. Wage and Hour Division, 866-487-9243. It's free.",
+  "was": "En Mississippi, no encontré una oficina estatal para problemas de pago o trabajo de jóvenes. Llama a la División de Salarios y Horas de EE. UU., 866-487-9243. Es gratis.",
+  "es": "En Misisipi, no encontré una oficina estatal para problemas de pago o trabajo de jóvenes. Llama a la División de Horas y Salarios de EE. UU., 866-487-9243. Es gratis."
+ },
+ {
+  "id": "AL.complaint.child_labor",
+  "fixes": [
+   "B1"
+  ],
+  "en": "For problems with teen hours, breaks or dangerous jobs in Alabama, contact the state's Child Labor Enforcement office (334-956-7390). For unpaid wages, call the U.S. Wage and Hour Division (866-487-9243).",
+  "was": "Para problemas con horas de jóvenes, descansos o trabajos peligrosos en Alabama, comunícate con la oficina estatal de Trabajo de Menores (334-956-7390). Para sueldos no pagados, llama a la División de Salarios y Horas de EE. UU. (866-487-9243).",
+  "es": "Para problemas con horas de jóvenes, descansos o trabajos peligrosos en Alabama, comunícate con la oficina estatal de Trabajo de Menores (334-956-7390). Para sueldos no pagados, llama a la División de Horas y Salarios de EE. UU. (866-487-9243)."
+ },
+ {
+  "id": "SC.complaint.child_labor",
+  "fixes": [
+   "B1"
+  ],
+  "en": "For teen hours, dangerous jobs or unpaid wages in South Carolina, contact the state Office of Wages and Child Labor (803-896-7756). For pay under $7.25 an hour, contact the U.S. Wage and Hour Division.",
+  "was": "Para horas de jóvenes, trabajos peligrosos o sueldos no pagados en Carolina del Sur, comunícate con la Oficina de Salarios y Trabajo de Menores (803-896-7756). Si te pagan menos de $7.25 por hora, comunícate con la División de Salarios y Horas de EE. UU.",
+  "es": "Para horas de jóvenes, trabajos peligrosos o sueldos no pagados en Carolina del Sur, comunícate con la Oficina de Salarios y Trabajo de Menores (803-896-7756). Si te pagan menos de $7.25 por hora, comunícate con la División de Horas y Salarios de EE. UU."
+ },
+ {
+  "id": "TX.complaint.child_labor",
+  "fixes": [
+   "B2"
+  ],
+  "en": "To report a child labor problem in Texas, contact the Texas Workforce Commission, Wage and Hour (800-832-9243).",
+  "was": "Para reportar un problema de trabajo infantil en Texas, comunícate con la Comisión de la Fuerza Laboral de Texas, Salarios y Horas (800-832-9243).",
+  "es": "Para reportar un problema de trabajo de menores en Texas, comunícate con la Comisión de la Fuerza Laboral de Texas, Salarios y Horas (800-832-9243)."
+ },
+ {
+  "id": "FL.16-17.hours.school_week",
+  "fixes": [
+   "B3"
+  ],
+  "en": "In Florida, in a school week, 16- and 17-year-olds can work up to 30 hours. A parent or the school can waive this, and I can't see a waiver.",
+  "was": "En Florida, en una semana de escuela, los de 16 y 17 años pueden trabajar hasta 30 horas. Un padre o la escuela pueden renunciar a este límite, y yo no puedo ver una renuncia.",
+  "es": "En Florida, en una semana de escuela, los de 16 y 17 años pueden trabajar hasta 30 horas. Tu padre, madre o tutor, o la escuela, puede autorizar más horas, y yo no puedo ver si lo hicieron."
+ },
+ {
+  "id": "TN.18.meal.may_apply",
+  "fixes": [
+   "B3"
+  ],
+  "en": "In Tennessee, at 18 and older you usually get a 30-minute break in a 6-hour shift, but some workplaces and signed waivers are exceptions. I can't see those, so I can't tell.",
+  "was": "En Tennessee, a los 18 años o más normalmente tienes un descanso de 30 minutos en un turno de 6 horas, pero hay excepciones para algunos lugares y renuncias firmadas. No las puedo ver, así que no puedo saberlo.",
+  "es": "En Tennessee, a los 18 años o más normalmente tienes un descanso de 30 minutos en un turno de 6 horas, pero hay excepciones para algunos lugares y para quienes firmaron un acuerdo para no tomar ese descanso. No las puedo ver, así que no puedo saberlo."
+ },
+ {
+  "id": "OH.under16.time.other",
+  "fixes": [
+   "B4"
+  ],
+  "en": "In Ohio, 14- and 15-year-olds can't work past 7 PM, except up to 9 PM with a parent's OK when there's no school the next day. I can't see a parent's OK.",
+  "was": "En Ohio, los de 14 y 15 años no pueden trabajar después de las 7 p. m., excepto hasta las 9 p. m. con permiso de un padre cuando no hay escuela al día siguiente. No puedo ver ese permiso.",
+  "es": "En Ohio, los de 14 y 15 años no pueden trabajar después de las 7 p. m., excepto hasta las 9 p. m. con permiso de tu padre, madre o tutor cuando no hay escuela al día siguiente. No puedo ver ese permiso."
+ },
+ {
+  "id": "MO.under16.permit",
+  "fixes": [
+   "B4"
+  ],
+  "en": "In Missouri, 14- and 15-year-olds need a work certificate, with a parent's OK, before starting. I can't see yours, so I can't tell.",
+  "was": "En Missouri, los de 14 y 15 años necesitan un certificado de trabajo, con permiso de un padre, antes de empezar. No puedo ver el tuyo, así que no puedo saberlo.",
+  "es": "En Missouri, los de 14 y 15 años necesitan un certificado de trabajo, con permiso de tu padre, madre o tutor, antes de empezar. No puedo ver el tuyo, así que no puedo saberlo."
+ },
+ {
+  "id": "NY.16-17.time.school",
+  "fixes": [
+   "B4"
+  ],
+  "en": "In New York, on school days, 16- and 17-year-olds can't work before 6 AM or after 10 PM. With written OK from a parent (and from your school, if there's school the next day) it's midnight. I can't see that OK.",
+  "was": "En Nueva York, en días de escuela, los de 16 y 17 años no pueden trabajar antes de las 6 a. m. ni después de las 10 p. m. Con permiso escrito de un padre (y de tu escuela, si hay escuela al día siguiente) es la medianoche. No puedo ver ese permiso.",
+  "es": "En Nueva York, en días de escuela, los de 16 y 17 años no pueden trabajar antes de las 6 a. m. ni después de las 10 p. m. Con permiso escrito de tu padre, madre o tutor (y de tu escuela, si hay escuela al día siguiente) es la medianoche. No puedo ver ese permiso."
+ },
+ {
+  "id": "NC.16-17.night",
+  "fixes": [
+   "B4"
+  ],
+  "en": "In North Carolina, on a night before a school day, 16- and 17-year-olds can't work between 11 PM and 5 AM unless a parent and the principal gave written OK. I can't see that.",
+  "was": "En Carolina del Norte, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar entre las 11 p. m. y las 5 a. m., a menos que un padre y el director hayan dado permiso por escrito. No puedo ver eso.",
+  "es": "En Carolina del Norte, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar entre las 11 p. m. y las 5 a. m., a menos que tu padre, madre o tutor y el director hayan dado permiso por escrito. No puedo ver eso."
+ },
+ {
+  "id": "TN.16-17.time.night",
+  "fixes": [
+   "B4"
+  ],
+  "en": "In Tennessee, on a night before a school day, 16- and 17-year-olds can't work past 10 PM. With a signed parent form it's midnight, up to 3 nights a week. I can't see that form.",
+  "was": "En Tennessee, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar después de las 10 p. m. Con un formulario firmado por un padre es la medianoche, hasta 3 noches por semana. No puedo ver ese formulario.",
+  "es": "En Tennessee, en una noche antes de un día de escuela, los de 16 y 17 años no pueden trabajar después de las 10 p. m. Con un formulario firmado por tu padre, madre o tutor es la medianoche, hasta 3 noches por semana. No puedo ver ese formulario."
+ },
+ {
+  "id": "US.wage.youth_90_days",
+  "fixes": [
+   "B5"
+  ],
+  "en": "If you're under 20, in your first 90 days at a job the federal minimum can be as low as $4.25 an hour. A higher state minimum still wins.",
+  "was": "Si tienes menos de 20 años, en tus primeros 90 días en un trabajo el mínimo federal puede ser tan bajo como $4.25 por hora. Un mínimo estatal más alto sigue ganando.",
+  "es": "Si tienes menos de 20 años, en tus primeros 90 días en un trabajo el mínimo federal puede ser tan bajo como $4.25 por hora. Si el mínimo de tu estado es más alto, vale el del estado."
+ },
+ {
+  "id": "US.wage.youth_90_days.fs32",
+  "fixes": [
+   "B5"
+  ],
+  "en": "If you're under 20, in your first 90 days at a job the federal minimum can be as low as $4.25 an hour. A higher state minimum still wins.",
+  "was": "Si tienes menos de 20 años, en tus primeros 90 días en un trabajo el mínimo federal puede ser tan bajo como $4.25 por hora. Un mínimo estatal más alto sigue ganando.",
+  "es": "Si tienes menos de 20 años, en tus primeros 90 días en un trabajo el mínimo federal puede ser tan bajo como $4.25 por hora. Si el mínimo de tu estado es más alto, vale el del estado."
+ },
+ {
+  "id": "US.14-15.allowed.kitchen_prep_serve",
+  "fixes": [
+   "B6"
+  ],
+  "en": "This is allowed for your age: kitchen prep and serving food and drinks.",
+  "was": "Esto está permitido para tu edad: preparar y servir comida y bebidas en la cocina.",
+  "es": "Esto está permitido para tu edad: ayudar a preparar comida en la cocina y servir comida y bebidas."
+ },
+ {
+  "id": "US.14-15.banned.baking_and_most_cooking",
+  "fixes": [
+   "B7"
+  ],
+  "en": "You can't bake or do most cooking.",
+  "was": "No puedes hornear ni hacer la mayor parte de la cocina.",
+  "es": "No puedes hornear, ni cocinar en la mayoría de los casos."
+ },
+ {
+  "id": "DE.under18.driving",
+  "fixes": [
+   "B10"
+  ],
+  "en": "Delaware's teen guide says no driving people or things for work under 18. The US rule lets some 17-year-olds drive a little. Ask the state office first.",
+  "was": "La guía para jóvenes de Delaware dice que con menos de 18 años no se manejan personas ni cosas por trabajo. La regla federal deja a algunos de 17 manejar un poco. Pregunta primero a la oficina del estado.",
+  "es": "La guía para jóvenes de Delaware dice que, con menos de 18 años, no puedes transportar personas ni cosas en vehículo como parte del trabajo. La regla federal deja a algunos de 17 manejar un poco. Pregunta primero a la oficina del estado."
+ },
+ {
+  "id": "CT.14-15.vacation_only",
+  "fixes": [
+   "B11"
+  ],
+  "en": "In Connecticut, under 16, most jobs are only OK in a school vacation of 5 days or more. At 15, a food store can also have you on Saturdays. I can't see your job type.",
+  "was": "En Connecticut, con menos de 16 años, la mayoría de los trabajos solo se permiten en vacaciones escolares de 5 días o más. A los 15, una tienda de comida también puede darte los sábados. No puedo ver tu tipo de trabajo.",
+  "es": "En Connecticut, con menos de 16 años, la mayoría de los trabajos solo se permiten en vacaciones escolares de 5 días o más. A los 15, una tienda de comida también puede ponerte a trabajar los sábados. No puedo ver tu tipo de trabajo."
+ },
+ {
+  "id": "US.min_age.16",
+  "fixes": [
+   "B12"
+  ],
+  "en": "Most jobs outside farms need you to be at least 16, with limited jobs allowed at 14 and 15.",
+  "was": "Para la mayoría de los trabajos fuera del campo debes tener al menos 16 años, con trabajos limitados desde los 14 y 15.",
+  "es": "Para la mayoría de los trabajos fuera del campo debes tener al menos 16 años. A los 14 y 15 solo se permiten ciertos trabajos."
+ },
+ {
+  "id": "CT.16-17.hours.school_day",
+  "fixes": [
+   "B13"
+  ],
+  "en": "In Connecticut stores, restaurants and most teen jobs, you can work up to 6 hours on a school day if there's school the next day. If you finished high school, this rule doesn't cover you.",
+  "was": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 6 horas en un día de escuela si hay escuela al día siguiente. Si ya terminaste la high school, esta regla no te cubre.",
+  "es": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 6 horas en un día de escuela si hay escuela al día siguiente. Si ya terminaste la preparatoria (high school), esta regla no te cubre."
+ },
+ {
+  "id": "CT.16-17.hours.day",
+  "fixes": [
+   "B13"
+  ],
+  "en": "In Connecticut stores, restaurants and most teen jobs, you can work up to 8 hours on a day with no school or on a Friday. If you finished high school, this rule doesn't cover you.",
+  "was": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 8 horas en un día sin escuela o en viernes. Si ya terminaste la high school, esta regla no te cubre.",
+  "es": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 8 horas en un día sin escuela o en viernes. Si ya terminaste la preparatoria (high school), esta regla no te cubre."
+ },
+ {
+  "id": "CT.16-17.hours.week.school",
+  "fixes": [
+   "B13"
+  ],
+  "en": "In Connecticut stores, restaurants and most teen jobs, you can work up to 32 hours in a school week. If you finished high school, this rule doesn't cover you.",
+  "was": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 32 horas en una semana de escuela. Si ya terminaste la high school, esta regla no te cubre.",
+  "es": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 32 horas en una semana de escuela. Si ya terminaste la preparatoria (high school), esta regla no te cubre."
+ },
+ {
+  "id": "CT.16-17.hours.week.vacation",
+  "fixes": [
+   "B13"
+  ],
+  "en": "In Connecticut stores, restaurants and most teen jobs, you can work up to 48 hours and 6 days in a week with no school. If you finished high school, this rule doesn't cover you.",
+  "was": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 48 horas y 6 días en una semana sin escuela. Si ya terminaste la high school, esta regla no te cubre.",
+  "es": "En Connecticut, en tiendas, restaurantes y la mayoría de los trabajos para jóvenes, puedes trabajar hasta 48 horas y 6 días en una semana sin escuela. Si ya terminaste la preparatoria (high school), esta regla no te cubre."
+ },
+ {
+  "id": "MN.16-17.time.before_school_day",
+  "fixes": [
+   "B13"
+  ],
+  "en": "In Minnesota, high school students who are 16 or 17 can't work past 11 PM on a night before school. With a parent's signed note it's 11:30 PM. I can't see your note.",
+  "was": "En Minnesota, los estudiantes de high school de 16 o 17 años no pueden trabajar después de las 11 p. m. la noche antes de un día de escuela. Con una nota firmada por tus padres es 11:30 p. m. No puedo ver tu nota.",
+  "es": "En Minnesota, los estudiantes de preparatoria (high school) de 16 o 17 años no pueden trabajar después de las 11 p. m. la noche antes de un día de escuela. Con una nota firmada por tus padres es 11:30 p. m. No puedo ver tu nota."
+ },
+ {
+  "id": "MN.16-17.time.school_morning",
+  "fixes": [
+   "B13"
+  ],
+  "en": "In Minnesota, high school students who are 16 or 17 can't start before 5 AM on a school day. With a parent's signed note it's 4:30 AM. I can't see your note.",
+  "was": "En Minnesota, los estudiantes de high school de 16 o 17 años no pueden empezar antes de las 5 a. m. en un día de escuela. Con una nota firmada por tus padres es 4:30 a. m. No puedo ver tu nota.",
+  "es": "En Minnesota, los estudiantes de preparatoria (high school) de 16 o 17 años no pueden empezar antes de las 5 a. m. en un día de escuela. Con una nota firmada por tus padres es 4:30 a. m. No puedo ver tu nota."
+ },
+ {
+  "id": "CA.rest.10_per_4h",
+  "fixes": [
+   "B14"
+  ],
+  "en": "In California: you get a paid 10-minute rest break for every 4 hours you work (or a big part of 4 hours).",
+  "was": "En California: tienes un descanso pagado de 10 minutos por cada 4 horas que trabajes (o una parte grande de 4 horas).",
+  "es": "En California: tienes un descanso pagado de 10 minutos por cada 4 horas que trabajes (o la mayor parte de 4 horas)."
+ },
+ {
+  "id": "OR.under18.rest.15_per_4h",
+  "fixes": [
+   "B14"
+  ],
+  "en": "In Oregon, under 18 you get a paid 15-minute rest break for every 4 hours you work (or a big part of 4 hours).",
+  "was": "En Oregón, con menos de 18 años tienes un descanso pagado de 15 minutos por cada 4 horas que trabajes (o una parte grande de 4 horas).",
+  "es": "En Oregón, con menos de 18 años tienes un descanso pagado de 15 minutos por cada 4 horas que trabajes (o la mayor parte de 4 horas)."
+ },
+ {
+  "id": "NV.rest.10_per_4h",
+  "fixes": [
+   "B14"
+  ],
+  "en": "In Nevada, you get a paid 10-minute rest break for every 4 hours you work (or a big part of 4 hours). Not if you work less than 3.5 hours that day.",
+  "was": "En Nevada, tienes un descanso pagado de 10 minutos por cada 4 horas que trabajes (o una parte grande de 4 horas). No si trabajas menos de 3.5 horas ese día.",
+  "es": "En Nevada, tienes un descanso pagado de 10 minutos por cada 4 horas que trabajes (o la mayor parte de 4 horas). No si trabajas menos de 3.5 horas ese día."
+ },
+ {
+  "id": "US.14-15.def.week",
+  "fixes": [
+   "B15"
+  ],
+  "en": "A \"week\" is your boss's regular 7-day work week (168 hours).",
+  "was": "Una \"semana\" es la semana de trabajo regular de 7 días de tu jefe (168 horas).",
+  "es": "Una «semana» es la semana laboral fija de 7 días que usa tu jefe (168 horas)."
+ },
+ {
+  "id": "NE.14-15.time.free_night",
+  "fixes": [
+   "B17"
+  ],
+  "en": "In Nebraska, at 14 and 15 you can't work before 6 AM or after 10 PM. If there's no school the next day, your boss can ask the state for a special permit. I can't see that.",
+  "was": "En Nebraska, a los 14 y 15 años no puedes trabajar antes de las 6 AM ni después de las 10 PM. Si al día siguiente no hay clases, tu jefe puede pedir un permiso especial al estado. Yo no puedo ver eso.",
+  "es": "En Nebraska, a los 14 y 15 años no puedes trabajar antes de las 6 a. m. ni después de las 10 p. m. Si al día siguiente no hay clases, tu jefe puede pedir un permiso especial al estado. Yo no puedo ver eso."
+ },
+ {
+  "id": "MS.14-15.factory_hours",
+  "fixes": [
+   "B35",
+   "C17"
+  ],
+  "en": "Mississippi's teen hours law is only about mills, canneries and factories: under 16, up to 8 hours a day, 44 a week, and not from 7 PM to 6 AM. U.S. rules are stricter.",
+  "was": "La ley de horas para jóvenes de Mississippi solo trata de molinos, enlatadoras y fábricas: con menos de 16 años, hasta 8 horas al día, 44 por semana, y no de 7 p. m. a 6 a. m. Las reglas de EE. UU. son más estrictas.",
+  "es": "La ley de horas para jóvenes de Misisipi solo trata de fábricas textiles o de procesamiento (mills), enlatadoras y fábricas: con menos de 16 años, hasta 8 horas al día, 44 por semana, y no de 7 p. m. a 6 a. m. Las reglas de EE. UU. son más estrictas."
+ },
+ {
+  "id": "MS.under16.factory_papers",
+  "fixes": [
+   "B35",
+   "C17"
+  ],
+  "en": "A U.S. Labor Department list says Mississippi asks for school papers under 16 in mills, canneries, workshops and factories. I found nothing about other jobs, so I can't tell.",
+  "was": "Una lista del Departamento de Trabajo de EE. UU. dice que Mississippi pide papeles de la escuela con menos de 16 años en molinos, enlatadoras, talleres y fábricas. No encontré nada sobre otros trabajos, así que no puedo saberlo.",
+  "es": "Una lista del Departamento de Trabajo de EE. UU. dice que Misisipi pide papeles de la escuela con menos de 16 años en fábricas textiles o de procesamiento (mills), enlatadoras, talleres y fábricas. No encontré nada sobre otros trabajos, así que no puedo saberlo."
+ },
+ {
+  "id": "NY.16-17.hours.day.mon_thu",
+  "fixes": [
+   "C7"
+  ],
+  "en": "In New York, on Mondays, Tuesdays, Wednesdays, Thursdays, in a week when school is in session you can work up to 4 hours.",
+  "was": "En Nueva York: los lunes, martes, miércoles, jueves, en una semana con escuela puedes trabajar hasta 4 horas.",
+  "es": "En Nueva York: los lunes, martes, miércoles y jueves, en una semana con escuela puedes trabajar hasta 4 horas."
+ },
+ {
+  "id": "OH.under16.time.summer",
+  "fixes": [
+   "C8"
+  ],
+  "en": "In Ohio, in the summer or a long school break, 14- and 15-year-olds can't work past 9 PM.",
+  "was": "En Ohio, en el verano o en una pausa larga de la escuela, los de 14 y 15 años no pueden trabajar después de las 9 p. m.",
+  "es": "En Ohio, en el verano o en vacaciones escolares largas, los de 14 y 15 años no pueden trabajar después de las 9 p. m."
+ },
+ {
+  "id": "OH.wage.min.2026",
+  "fixes": [
+   "C9"
+  ],
+  "en": "In Ohio, in 2026, the minimum is $11.00 an hour at a business with $405,000 or more in yearly sales. Smaller ones can pay the federal $7.25. I can't see the size of your workplace.",
+  "was": "En Ohio, en 2026, el mínimo es $11.00 por hora en un negocio con $405,000 o más en ventas al año. Los más pequeños pueden pagar el federal, $7.25. No puedo ver el tamaño de tu trabajo.",
+  "es": "En Ohio, en 2026, el mínimo es $11.00 por hora en un negocio con $405,000 o más en ventas al año. Los más pequeños pueden pagar el federal, $7.25. No puedo ver el tamaño del negocio."
+ },
+ {
+  "id": "OH.wage.min.2027",
+  "fixes": [
+   "C9"
+  ],
+  "en": "In Ohio, from January 1, 2027, the minimum is $11.40 an hour at a business with $419,000 or more in yearly sales. Smaller ones can pay the federal $7.25. I can't see the size of your workplace.",
+  "was": "En Ohio, desde el 1 de enero de 2027, el mínimo es $11.40 por hora en un negocio con $419,000 o más en ventas al año. Los más pequeños pueden pagar el federal, $7.25. No puedo ver el tamaño de tu trabajo.",
+  "es": "En Ohio, desde el 1 de enero de 2027, el mínimo es $11.40 por hora en un negocio con $419,000 o más en ventas al año. Los más pequeños pueden pagar el federal, $7.25. No puedo ver el tamaño del negocio."
+ },
+ {
+  "id": "AZ.wage.min",
+  "fixes": [
+   "C10"
+  ],
+  "en": "Arizona's minimum was $15.15 an hour in 2026 and goes up every January 1. I couldn't confirm the 2027 number, so I check $15.15 as the lowest it can be.",
+  "was": "El mínimo de Arizona fue $15.15 por hora en 2026 y sube cada 1 de enero. No pude confirmar el número de 2027, así que reviso $15.15 como lo más bajo que puede ser.",
+  "es": "El mínimo de Arizona fue $15.15 por hora en 2026 y sube cada 1 de enero. No pude confirmar el número de 2027, así que uso $15.15 como lo más bajo que puede ser."
+ },
+ {
+  "id": "IA.wage.first_90_days",
+  "fixes": [
+   "C11"
+  ],
+  "en": "In Iowa, your boss can pay $6.35 an hour for your first 90 calendar days. After that it must be at least $7.25. It can only happen once with the same boss.",
+  "was": "En Iowa, tu jefe puede pagarte $6.35 por hora durante tus primeros 90 días de calendario. Después debe ser al menos $7.25. Solo puede pasar una vez con el mismo jefe.",
+  "es": "En Iowa, tu jefe puede pagarte $6.35 por hora durante tus primeros 90 días calendario. Después debe ser al menos $7.25. Solo puede pasar una vez con el mismo jefe."
+ },
+ {
+  "id": "MN.14-15.time",
+  "fixes": [
+   "C12"
+  ],
+  "en": "In Minnesota, under 16 you can work from 7 AM to 9 PM. Outside of summer the U.S. rule stops you earlier, at 7 PM.",
+  "was": "En Minnesota, con menos de 16 años puedes trabajar de 7 a. m. a 9 p. m. Fuera del verano, la regla de EE. UU. te para antes, a las 7 p. m.",
+  "es": "En Minnesota, con menos de 16 años puedes trabajar de 7 a. m. a 9 p. m. Fuera del verano, la regla de EE. UU. no te deja pasar de las 7 p. m."
+ },
+ {
+  "id": "OK.16up.no_break",
+  "fixes": [
+   "C13"
+  ],
+  "en": "Oklahoma doesn't make your boss give you a break once you're 16.",
+  "was": "Oklahoma no obliga a tu jefe a darte un descanso desde los 16 años.",
+  "es": "Desde los 16 años, Oklahoma no obliga a tu jefe a darte un descanso."
+ },
+ {
+  "id": "NE.wage.training_90_days",
+  "fixes": [
+   "C14"
+  ],
+  "en": "In Nebraska, if you're 16 to 19 and new, your boss can pay a training wage for your first 90 days: $13.50 an hour in 2026, $13.70 in 2027. A training program approved by the state can add 90 more days. Not for seasonal jobs.",
+  "was": "En Nebraska, si tienes de 16 a 19 años y eres nuevo, tu jefe puede pagarte un salario de entrenamiento los primeros 90 días: $13.50 por hora en 2026, $13.70 en 2027. Un programa de entrenamiento aprobado por el estado puede sumar 90 días más. No cuenta en trabajos de temporada.",
+  "es": "En Nebraska, si tienes de 16 a 19 años y acabas de empezar, tu jefe puede pagarte un salario de entrenamiento los primeros 90 días: $13.50 por hora en 2026, $13.70 en 2027. Un programa de entrenamiento aprobado por el estado puede sumar 90 días más. No cuenta en trabajos de temporada."
+ },
+ {
+  "id": "MS.min_age.14",
+  "fixes": [
+   "C17"
+  ],
+  "en": "In Mississippi, you must be at least 14 for most jobs.",
+  "was": "En Mississippi, debes tener al menos 14 años para la mayoría de los trabajos.",
+  "es": "En Misisipi, debes tener al menos 14 años para la mayoría de los trabajos."
+ },
+ {
+  "id": "MS.wage.adopts_federal",
+  "fixes": [
+   "C17"
+  ],
+  "en": "Mississippi has no minimum wage of its own, so the federal minimum, $7.25 an hour, is the one that counts.",
+  "was": "Mississippi no tiene un salario mínimo propio, así que cuenta el mínimo federal, $7.25 por hora.",
+  "es": "Misisipi no tiene un salario mínimo propio, así que cuenta el mínimo federal, $7.25 por hora."
  }
 ]

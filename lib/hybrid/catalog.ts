@@ -61,8 +61,8 @@ export function questionFor(rule: Rule): { en: string; es: string } {
   if (q) return { en: q[0], es: q[1] };
   if (rule.check.type === "banned_task" || rule.check.type === "hazardous_task") {
     return {
-      en: `Did you do this yourself: "${ruleWords(rule, "en")}"? Which machine or tool was it?`,
-      es: `¿Hiciste esto tú: "${ruleWords(rule, "es")}"? ¿Qué máquina o herramienta era?`,
+      en: `The rule says: "${ruleWords(rule, "en")}" Did you do something like that? Which machine or tool was it?`,
+      es: `La regla dice: "${ruleWords(rule, "es")}" ¿Hiciste algo así? ¿Qué máquina o herramienta era?`,
     };
   }
   return {

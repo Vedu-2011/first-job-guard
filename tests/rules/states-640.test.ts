@@ -111,7 +111,7 @@ describe("review fixes: starts after midnight, 18 in high school, Mississippi ca
       const f = night(P("16-17", st), SAT, start, "09:00");
       expect([f?.verdict, f?.evidence.limit], start).toEqual(["cant_tell", 360]);
       expect(f?.plain_words).toContain("The earliest may be 6:00 AM");
-      expect(f?.plain_words_es).toContain("Lo más temprano puede ser");
+      expect(f?.plain_words_es).toContain("Puede que solo se permita desde las 6:00 a. m., así que");
     }
     expect(night(P("16-17", st), SAT, "06:00", "09:00")).toBeUndefined();
     expect(night(P("16-17", st), TUE, "00:30", "04:00")?.verdict).toBe("may_break");
