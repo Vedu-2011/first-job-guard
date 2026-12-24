@@ -28,15 +28,14 @@ Playwright 1.66 · axe-core / @axe-core/playwright 4.14 · ESLint · Vite 8 (bui
 The Chrome extension uses the Chrome Extensions API (Manifest V3: activeTab, scripting, storage); no other code.
 
 ## Motion and 3D
-GSAP 3.15 with ScrollTrigger and SplitText (GreenSock, free "no charge" GSAP license) · Lenis 1.3 smooth scroll (MIT,
-darkroom.engineering) · three.js 0.187 (MIT) · React Three Fiber 9 and drei 10 (MIT, Poimandres). The 3D time clock is
-built in code from simple shapes in `components/three/ClockScene.tsx`; its still image is a render of that same scene.
-Its studio lighting uses drei's `Environment`, `Lightformer` and `ContactShadows`. CustomEase (GSAP) makes the three house eases.
+None. Until Dec 24 2026 the home page used GSAP, Lenis, three.js, React Three Fiber and drei; I took all five out, and the
+home page now shows Maya's real time card, made of plain HTML and CSS.
 
-## Videos on the home page
-The short clips in `public/clips/` are my own screen recordings of this app showing Maya's made-up week and story, plus the public labor data page. They are
+## Screen recordings (kept in the repo, not on the site's pages)
+The short clips in `public/clips/` are my own screen recordings of this app showing Maya's made-up week and story, plus the public labor data page. They were
 recorded frame by frame with Playwright (`scripts/record-clips.mjs`) and encoded with ffmpeg (LGPL/GPL tool, not shipped).
-No outside footage, images or music. The reference site I studied for motion ideas (juanmora.co) was inspiration only:
+`public/3d/` holds still pictures of the old 3D time clock, which I built in code. No page uses either folder now.
+No outside footage, images or music. The reference site I studied for ideas (juanmora.co) was inspiration only:
 none of its code, images, videos, fonts or text is used.
 
 ## Fonts

@@ -14,7 +14,7 @@ const fit = await page.evaluate(() => {
   if (!box) return null;
   const inner = box.getBoundingClientRect().width;
   const measure = (sel) => { const el = document.querySelector(sel); if (!el) return null; const r = document.createRange(); r.selectNodeContents(el); return Math.round(r.getBoundingClientRect().width); };
-  return { inner: Math.round(inner), l2: measure(".fx-l2"), tile: Math.round(document.querySelector(".fx-tile")?.getBoundingClientRect().width ?? 0), docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - window.innerWidth };
+  return { inner: Math.round(inner), l2: measure(".fx-l2"), card: Math.round(document.querySelector(".fx-hero .tc")?.getBoundingClientRect().width ?? 0), docH: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth - window.innerWidth };
 });
 console.log(path, w, JSON.stringify(fit));
 for (const y of ys.split(",")) {

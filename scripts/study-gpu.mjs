@@ -23,7 +23,7 @@ await page.goto(url, { waitUntil: "load", timeout: 60000 });
 const loadMs = Date.now() - t0;
 await page.mouse.move(W * 0.3, H * 0.6);
 await page.waitForTimeout(INTRO_MS / 2);
-await page.mouse.move(W * 0.72, H * 0.7, { steps: 30 }); // the clock leans toward the cursor
+await page.mouse.move(W * 0.72, H * 0.7, { steps: 30 });
 await page.waitForTimeout(INTRO_MS / 2 - 500);
 
 const total = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);

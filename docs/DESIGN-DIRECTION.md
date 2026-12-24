@@ -110,3 +110,18 @@ Screen one is now: headline (unchanged), one plain sentence (`home.sub`: what th
 "Try Maya's sample week" (the same button as in "How it works"), and the time clock. On phones the clock is smaller so everything
 fits above the tab bar at 375x812. The sample asks first if it would replace shifts, a paystub or details the person saved.
 Test: `tests/e2e/app.spec.ts`, "first screen". Pictures: `docs/screenshots/job-645/`.
+
+---
+
+# Round 5 — the winners' pattern (Dec 24 2026, job 200)
+
+This section wins over rounds 2 to 4 above. Vedhanth said the effects had gone "way too overboard".
+- **First screen**: the claim, one sentence, "Try Maya's sample week" (the one button), and Maya's real time card from the rules
+  engine as the picture. "Check my shifts" is a quiet text link. On phones the card starts with the week's total and what it means.
+- **Below**: how it works (three steps beside the real shift card and the real drafted message), the one Labor Department number, a
+  plain list of what else is in the app, and the privacy promise.
+- **Taken out**: the 3D time clock, the load intro, pinned and sideways scrolling, video clips, smooth scroll, magnetic buttons,
+  tilt, glow, grain and blur, and the packages behind them (gsap, lenis, three, @react-three/fiber, @react-three/drei).
+- **Kept**: yellow, ink and paper, Archivo Black with the tall second line, the time card, the capsule menu (now solid ink), every fact and link.
+- **Motion rule**: nothing on the home page moves. Hover and focus changes are 0.18 s or less.
+- Test: `tests/e2e/app.spec.ts`, "home keeps still" and "first screen".

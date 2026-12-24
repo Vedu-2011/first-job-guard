@@ -31,7 +31,9 @@
   --r: 4px;                /* card stock corners */
 }
 * { box-sizing: border-box; }
-html { font-synthesis: none; }
+html { font-synthesis: none; scroll-padding-block: 80px 24px; }
+/* phones and tablets: a link reached with the keyboard stops above the tab bar, not under it */
+@media (max-width: 1023px) { html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); } }
 body { margin: 0; background: var(--page); color: var(--ink); font: 400 18px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 a { color: inherit; }

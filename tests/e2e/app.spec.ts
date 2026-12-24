@@ -315,26 +315,21 @@ for (const [path, why] of [["/about", en.about.why], ["/es/about", es.about.why]
   });
 }
 
-test("home flagship: app clips link to the real pages, nothing overflows sideways, and the page passes axe after scrolling", async ({ page }) => {
-  await page.goto("/");
-  const reel = page.locator("[data-reel]");
-  await expect(reel.getByRole("link")).toHaveCount(6);
-  await expect(reel.getByRole("link", { name: /Paystub/ })).toHaveAttribute("href", "/paystub");
-  await expect(page.locator(".fx-tile video")).toHaveAttribute("poster", "/clips/check.jpg");
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < height; y += 600) { await page.mouse.wheel(0, 600); await page.waitForTimeout(60); }
-  await page.waitForTimeout(700);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-  expect(await seriousViolations(page)).toEqual([]);
+test("home: the 'what else' list links to the real pages, nothing overflows sideways, and the page passes axe after scrolling", async ({ page }) => {
+  for (const [path, paths] of [["/", ["/shifts", "/paystub", "/story", "/act", "/near-me", "/es"]], ["/es", ["/es/shifts", "/es/paystub", "/es/story", "/es/act", "/es/near-me", "/"]]] as const) {
+    await page.goto(path);
+    const links = page.locator(".fx-more-list").getByRole("link");
+    expect(await links.evaluateAll((all) => all.map((a) => a.getAttribute("href")))).toEqual(paths);
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 600) { await page.mouse.wheel(0, 600); await page.waitForTimeout(40); }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    expect(await seriousViolations(page)).toEqual([]);
+  }
 });
 
-test("home: a real click on the middle of 'Try Maya's sample week' works, even where the 3D clock flies over it (job 648)", async ({ page }) => {
+test("home: a real click on the middle of 'Try Maya's sample week' works, nothing sits on top of it (job 648)", async ({ page }) => {
   await page.goto("/");
-  // Wide screens load the live clock after the intro. Wait for it, so the click is tested with the clock in place.
-  if (page.viewportSize()!.width >= 1024) await expect(page.locator(".clock-fly canvas")).toBeAttached({ timeout: 20_000 });
-  const cta = page.locator(".fx-punch-cta").getByRole("button");
-  await cta.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
+  const cta = page.locator(".fx-hero").getByRole("button", { name: en.home.tryMaya });
   const box = (await cta.boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page).toHaveURL(/\/shifts$/);
@@ -344,7 +339,7 @@ test("home: a real click on the middle of 'Try Maya's sample week' works, even w
 test("about: the privacy lines link the AI company's policy, in both languages (job 648)", async ({ page }) => {
   for (const [path, line] of [["/", "I don't save your photos."], ["/es", "No guardo tus fotos."]] as const) {
     await page.goto(path);
-    await page.locator(".fx-close-side a[href$='/about#privacy']").click();
+    await page.locator(".fx-close a[href$='/about#privacy']").click();
     const privacy = page.locator("#privacy");
     await expect(privacy).toBeInViewport();
     await expect(privacy).toContainText(line);
@@ -352,26 +347,27 @@ test("about: the privacy lines link the AI company's policy, in both languages (
   }
 });
 
-test("home, keyboard: a clip card that gets focus is on screen, and all three steps are readable without scrolling", async ({ page }) => {
+test("home, keyboard: every link in the 'what else' list is on screen when it gets focus, and all three steps are readable", async ({ page }) => {
   await page.goto("/");
-  await page.waitForTimeout(1200);
-  if (page.viewportSize()!.width >= 1024) await expect(page.locator("[data-reel]")).toHaveClass(/is-pinned/);
-  for (const step of await page.locator("[data-punch] .fx-step-h").all()) {
-    expect(await step.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
-  }
-  const cards = page.locator("[data-reel] .fx-card-a");
-  await page.locator("[data-punch]").getByRole("button", { name: "Try Maya's sample week" }).focus();
-  for (let i = 0; i < 12 && !(await cards.last().evaluate((el) => el === document.activeElement)); i++) {
+  const steps = page.locator(".fx-how .fx-step-h");
+  await expect(steps).toHaveCount(3);
+  for (const step of await steps.all()) await expect(step).toBeVisible();
+  const links = page.locator(".fx-more-list a");
+  await page.locator(".fx-hero").getByRole("button", { name: en.home.tryMaya }).focus();
+  let seen = 0;
+  for (let i = 0; i < 30 && !(await links.last().evaluate((el) => el === document.activeElement)); i++) {
     await page.keyboard.press("Tab");
-    const inReel = await page.evaluate(() => !!document.activeElement?.closest(".fx-card"));
-    if (!inReel) continue;
+    if (!(await page.evaluate(() => !!document.activeElement?.closest(".fx-more-list")))) continue;
+    seen++;
+    // the middle of the focused link is on screen and is what you would tap there (not hidden under the bar)
     await expect.poll(() => page.evaluate(() => {
-      const r = document.activeElement!.getBoundingClientRect();
-      const x = r.left + r.width / 2, y = r.top + r.height / 2;
-      return x > 0 && x < innerWidth && y > 0 && y < innerHeight;
+      const el = document.activeElement!, r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !!top && (el === top || el.contains(top));
     }), { timeout: 8000 }).toBe(true);
   }
-  await expect(cards.last()).toBeFocused();
+  await expect(links.last()).toBeFocused();
+  expect(seen).toBe(await links.count());
 });
 
 test("the wheel scrolls a long text box, not the page behind it, and the next page opens at its top", async ({ page }) => {
@@ -398,65 +394,89 @@ test("the wheel scrolls a long text box, not the page behind it, and the next pa
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test("home, wide screen: after a jump the step text matches the card, and the 3D clock is not cut off", async ({ page }) => {
-  test.skip(page.viewportSize()!.width < 1024, "the pinned scene is for wide screens");
-  await page.goto("/");
-  await expect(page.locator(".clock-stage")).toHaveClass(/is-live/, { timeout: 15000 });
-  await page.evaluate(() => {
-    const scene = document.querySelector<HTMLElement>("[data-punch]")!, spacer = scene.parentElement!;
-    window.scrollTo(0, spacer.getBoundingClientRect().top + window.scrollY + (spacer.offsetHeight - scene.offsetHeight) * 0.55);
-  });
-  await expect(page.locator('[data-step="1"]')).toHaveClass(/is-on/);
-  // small wheel steps make the 3D library measure the clock again while it is enlarged
-  for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 30); await page.waitForTimeout(150); }
-  await page.waitForTimeout(500);
-  const [box, canvas] = await page.evaluate(() => [".clock-fly", ".clock-fly canvas"].map((q) => document.querySelector(q)!.getBoundingClientRect().width));
-  expect(Math.abs(canvas - box)).toBeLessThan(2);
+test("home: Maya's time card holds its rows at every width, in both languages", async ({ page }) => {
+  const widths = page.viewportSize()!.width < 768 ? [320, 375, 430, 640] : [768, 820, 1023, 1024, 1180, 1440, 1920];
+  for (const path of ["/", "/es"]) {
+    await page.goto(path);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const over = await page.locator(".fx-hero .tc").evaluate((card) => {
+        const edge = card.getBoundingClientRect().right;
+        return Math.max(...[...card.querySelectorAll("*")].map((el) => el.getBoundingClientRect().right)) - edge;
+      });
+      expect(over, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  }
 });
 
-test("home with reduced motion: everything is shown at once, nothing is pinned, clips stay still", async ({ page }) => {
+test("home keeps still: no canvas or video, nothing animates, sticks or blurs, with and without reduced motion", async ({ page }) => {
+  for (const reducedMotion of ["no-preference", "reduce"] as const) {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/");
+    await expect(page.locator(".fx-claim")).toBeVisible();
+    await expect(page.locator("canvas, video")).toHaveCount(0);
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 600) {
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(40);
+      // looping or slow animations only: a plain fade under 0.2 s (a button on hover) is fine
+      const moving = await page.evaluate(() => document.getAnimations()
+        .filter((a) => Number(a.effect?.getComputedTiming().endTime) > 200)
+        .map((a) => (a.effect as KeyframeEffect).target?.className));
+      expect(moving).toEqual([]);
+    }
+    const effects = await page.evaluate(() => [...document.querySelectorAll("*")].flatMap((el) => ["", "::before", "::after"].flatMap((pseudo) => {
+      const c = getComputedStyle(el, pseudo || undefined), name = `${el.tagName}.${el.getAttribute("class") ?? ""}${pseudo}`;
+      const stuck = c.position === "sticky" && !!el.closest("main");
+      return (c.backdropFilter && c.backdropFilter !== "none") || c.filter.includes("blur") || stuck ? [name] : [];
+    })));
+    expect(effects).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(height);
+  }
+});
+
+test("home with reduced motion: the claim, the result and all three steps are shown at once", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".fx-claim-show")).toBeVisible();
-  await expect(page.getByText("May break a rule").first()).toBeVisible();
-  await expect(page.locator("[data-punch]")).not.toHaveClass(/is-pinned/);
-  for (const step of await page.locator("[data-punch] .fx-step-h").all()) await expect(step).toBeVisible();
-  expect(await page.locator(".fx-tile video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expect(page.locator(".fx-claim")).toBeVisible();
+  await expect(page.locator(".fx-hero").getByText("May break a rule").first()).toBeVisible();
+  for (const step of await page.locator(".fx-how .fx-step-h").all()) await expect(step).toBeVisible();
 });
 
-test("home, first screen: the small clock picture is preloaded, and the animation code and rule book are not in the first scripts", async ({ page, request }) => {
+test("home, first screen: no animation code and no rule book in the first scripts, and the sample button works", async ({ page, request }) => {
   for (const path of ["/", "/es"]) {
     const html = await (await request.get(path)).text();
-    expect(html).toMatch(/<link rel="preload"[^>]*clock-r4[^>]*\.avif"[^>]*fetchPriority="high"/i);
     const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
     expect(scripts.length).toBeGreaterThan(3);
     for (const src of scripts) {
       const code = await (await request.get(src)).text();
-      expect(code.includes("ScrollTrigger"), `${src} has GSAP in it`).toBe(false);
+      for (const lib of ["ScrollTrigger", "WebGLRenderer", "lenis"]) expect(code.includes(lib), `${src} has ${lib} in it`).toBe(false);
       expect(code.includes("source_id"), `${src} has the rule book in it`).toBe(false);
     }
   }
-  // the clips further down still get their still pictures, and the sample button still works
   await page.goto("/");
-  await expect(page.locator("[data-reel] video").last()).toHaveAttribute("poster", "/clips/es.jpg");
   await page.getByRole("button", { name: "Try Maya's sample week" }).first().click();
   await expect(page).toHaveURL(/\/shifts/);
   await expect(page.getByText(/may break/i).first()).toBeVisible();
 });
 
 for (const [path, copy] of [["/", en], ["/es", es]] as const) {
-  test(`${path} first screen: headline, one sentence, both buttons and the clock show without scrolling, and the sample gives a result in 10 s`, async ({ page }) => {
+  test(`${path} first screen: headline, one sentence, both buttons and Maya's result show without scrolling, and the sample gives a result in 10 s`, async ({ page }) => {
     await page.goto(path);
     const hero = page.locator(".fx-hero");
     const sample = hero.getByRole("button", { name: copy.home.tryMaya });
-    const parts = [hero.locator(".fx-claim-show"), hero.getByText(copy.home.sub), hero.getByRole("link", { name: copy.home.ctaShifts }), sample, hero.locator(".clock-slot")];
+    // phones show the top of the time card: the week's total and what it means; wide screens show the whole card
+    const result = page.viewportSize()!.width < 768 ? hero.locator(".tc-total") : hero.locator(".tc");
+    await expect(result).toContainText(copy.verdict.may_break);
+    const parts = [hero.locator(".fx-claim"), hero.getByText(copy.home.sub), hero.getByRole("link", { name: copy.home.ctaShifts }), sample, result];
     // 1366x650 is a small laptop's window once the browser's own bars are taken off
     const sizes = page.viewportSize()!.width < 768 ? [page.viewportSize()!] : [page.viewportSize()!, { width: 1366, height: 650 }];
     for (const size of sizes) {
       await page.setViewportSize(size);
       for (const part of parts) {
         await expect(part).toBeVisible();
-        // the whole thing is on screen, above the phone tab bar (polled: the wide-screen intro may still be settling)
+        // the whole thing is on screen, above the phone tab bar (polled: the size may still be settling)
         await expect.poll(() => part.evaluate((el) => {
           const r = el.getBoundingClientRect(), tabs = document.querySelector(".tabs")?.getBoundingClientRect();
           return r.top >= 0 && r.left >= 0 && r.right <= innerWidth && r.bottom <= (tabs?.height ? tabs.top : innerHeight);
