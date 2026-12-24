@@ -5,8 +5,6 @@ Each row has the line where the number is said, and the file and line that prove
 planning folder on my computer, not in this repo. Line numbers move when a file changes, so if a line looks wrong, search the file for the number.
 `tests/meta/doc-counts.test.ts` fails if the README's rule counts, fixture count or test scores stop matching the data.
 
-"Estimate, not timed" means nobody has measured it yet.
-
 ## README.md
 
 | Line | Number | Source | Status |
