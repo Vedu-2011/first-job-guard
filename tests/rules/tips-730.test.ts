@@ -182,6 +182,8 @@ describe("second review of job 730: tips", () => {
       const ot = r.lines.find((l) => l.key === "overtime"), gross = r.lines.find((l) => l.key === "gross");
       expect([ot?.verdict, gross?.verdict, r.owed]).toEqual(["may_break", "cant_tell", 0]);
       expect(JSON.stringify(r)).not.toMatch(/101\.1|5\.32/);
+      expect(gross?.finding?.plain_words).toContain("You may have worked overtime");
+      expect(gross?.finding?.plain_words).not.toContain("This stub has overtime");
     }
   });
   test("45 hours and the gross is enough to hold overtime: can't tell", () => {

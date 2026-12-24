@@ -162,3 +162,35 @@ describe("second review of job 730: store hours that were read as a shift", () =
     "Interviews Mon. 2pm-4pm",
   ])("%s", (ad) => expect(texts(ad)).toEqual([]));
 });
+
+describe("third review of job 730", () => {
+  test.each([
+    // The next sentence, or words after a comma, dash or bar, are not about the last time in the list.
+    ["Store hours: Mon-Fri 8am-9pm, Sat 9am-8pm. Crew members needed.", []],
+    ["Store open Mon-Fri 6am-10pm, Sat-Sun 7am-10pm. Shifts 4pm-6pm.", ["4pm-6pm"]],
+    ["Now hiring cashiers! Store hours: Mon-Sat 8am-9pm, Sun 10am-6pm. Help wanted, apply inside.", []],
+    ["Tienda abierta lunes a sábado 8am-9pm, domingo 10am-9pm. Se busca cajero.", []],
+    ["Store hours: Mon-Fri 8am-9pm, Sat-Sun 9am-7pm, now hiring!", []],
+    ["Store hours: Mon-Fri 8am-9pm, Sat 9am-6pm - Now hiring cashiers", []],
+    ["Store hours: Mon-Sat 8am-9pm, Sun 10am-6pm, flexible shifts available", []],
+    ["Store hours: Mon-Sat 8am-9pm, Sun 10am-6pm | Jobs available now", []],
+    // Dotted day names before an afternoon opening.
+    ["Restaurant open Tues. - Sat. 4pm - 11pm. Hosts wanted.", []],
+    ["Restaurant open Mon.-Fri. 4pm-11pm. Dishwashers needed", []],
+    ["Pizzeria open Wed., Thu., Fri. 4pm-11pm", []],
+    ["We're open Wed. - Sun. 5pm-10pm", []],
+    ["Horario de atención: mar. a dom. 5pm-11pm", []],
+    // Store words in brackets with hours short enough to be a shift: it could be either, so it stays.
+    ["Cashier shifts (store open 4pm-11pm)", ["4pm-11pm"]],
+    ["Lifeguard shifts (pool open 6am-2pm)", ["6am-2pm"]],
+    ["Work hours: the store is open 4pm-9pm", ["4pm-9pm"]],
+    // Long shifts that start before the store does.
+    ["Store open Mon-Fri 9am-9pm\nSat-Sun 5am-3pm, $15/hr", ["5am-3pm"]],
+    ["Store open Mon-Fri 8am-9pm, Sat 12am-10am", ["12am-10am"]],
+    ["Store open Mon-Fri 9am-9pm, Sat 6am-4pm", ["6am-4pm"]],
+    // An event on two days.
+    ["Hiring event: Fri 10am-4pm, Sat 9am-8pm", []],
+    ["Interviews Sat 10am-2pm, Sun 11am-8pm", []],
+    ["Open house Saturday 10am-2pm and Sunday 12pm-3pm", []],
+  ] as const)("%s", (ad, want) => expect(texts(ad).map((x) => x.replace(/\.$/, ""))).toEqual(want));
+});

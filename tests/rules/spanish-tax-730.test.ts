@@ -35,3 +35,8 @@ describe("second review of job 730: tax labels", () => {
     "Withholding for PA", "Withholding for New York", "Withholding for city", "Withholding for SUI", "Withholding for single", "Tax withheld for December"])("%s is a tax", (l) => expect(isTaxLabel(l)).toBe(true));
   test.each(["Tax withheld for tools", "Withholding for tools", "Withholding for cash drawer", "Withholding for meals", "Imp. estatal uniforme", "Imp. local comedor", "Retención por herramientas"])("%s is a charge to ask about", (l) => expect(isTaxLabel(l)).toBe(false));
 });
+
+describe("third review of job 730: tax labels", () => {
+  test.each(["FICA withheld for cash tips", "Tax withheld for cash tips", "Social Security withheld for meals", "Tax withheld for training pay", "Imp. estatal sobre la renta"])("%s is a tax", (l) => expect(isTaxLabel(l)).toBe(true));
+  test.each(["Tax withheld for tools", "Withholding for training", "Withholding for meals", "Withholding for cash advance", "Imp. estatal sobre uniforme"])("%s is a charge to ask about", (l) => expect(isTaxLabel(l)).toBe(false));
+});

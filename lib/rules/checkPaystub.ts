@@ -391,8 +391,8 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
         "Gross pay = regular hours × rate + overtime hours × 1.5 × rate.", "Pago bruto = horas normales × tarifa + horas extra × 1.5 × tarifa.",
         ev("gross", stub.gross, shouldGross, shouldGross - stub.gross))
       : tippedOt
-      ? mathFinding("paystub.gross", "cant_tell", `Gross pay is ${fmtMoney(stub.gross)}. This stub has overtime and you may get tips, so I can't tell what it should add up to.`,
-        `El pago bruto es ${fmtMoney(stub.gross)}. Este talón tiene horas extra y puede que recibas propinas, así que no puedo saber cuánto debería sumar.`,
+      ? mathFinding("paystub.gross", "cant_tell", `Gross pay is ${fmtMoney(stub.gross)}. ${otGiven > 0 ? "This stub has overtime" : "You may have worked overtime"} and you may get tips, so I can't tell what it should add up to.`,
+        `El pago bruto es ${fmtMoney(stub.gross)}. ${otGiven > 0 ? "Este talón tiene horas extra" : "Puede que hayas trabajado horas extra"} y puede que recibas propinas, así que no puedo saber cuánto debería sumar.`,
         "Ask how your overtime was worked out.", "Pregunta cómo calcularon tus horas extra.", ev("gross", stub.gross, "with overtime"))
       : cents(stub.gross) > cents(shouldGross) + PENNY + Math.ceil(otExpected / 2)
       ? mathFinding("paystub.gross", "cant_tell", `Gross pay is ${fmtMoney(stub.gross)}, more than the ${fmtMoney(shouldGross)} your hours and rate add up to.`,
