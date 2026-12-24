@@ -123,3 +123,42 @@ describe("review of job 730: a real shift after store hours is never dropped", (
       expect(checkListing(readListing(ad), { age_band: "14-15", state: "TX", school_in_session: true }).items.some((i) => i.verdict === "may_break")).toBe(true);
   });
 });
+
+describe("second review of job 730: real shifts that were dropped", () => {
+  test.each([
+    // The job words come after the time.
+    ["Store open Mon-Fri 8am-9pm\nSat-Sun 10am-8pm cashier shifts", ["10am-8pm"]],
+    ["Store open 8am-9pm Mon-Fri\n9am-8pm Saturday shift", ["9am-8pm"]],
+    ["Store open Mon-Fri 8am-9pm, Sat 9am-5pm cashier shift", ["9am-5pm"]],
+    ["Tienda abierta lunes a viernes 8am-9pm\nsábado 10am-8pm cajero", ["10am-8pm"]],
+    // An interview is not the start of a list of store hours.
+    ["Orientation Monday 9am-1pm, Tue-Fri 10am-8pm", ["10am-8pm"]],
+    ["Hiring event Sat 10am-2pm\nMon-Fri 11am-8pm", ["11am-8pm"]],
+    ["Walk-in interviews Mon 9am-12pm\nTue-Fri 9am-5pm", ["9am-5pm"]],
+    // The full stop after a day ends the sentence when an afternoon time follows.
+    ["Our shop is open Mon-Sun. 4pm-10pm cashier needed.", ["4pm-10pm"]],
+    ["Our store is open Mon-Sat. 4pm-9pm, $15/hr.", ["4pm-9pm"]],
+    ["We're open Mon-Sun. 4-10pm cashier needed.", ["4-10pm"]],
+    // Still shifts after the fixes for the lists below.
+    ["Store open Mon-Fri 8am-9pm, Sat 5am-1pm", ["5am-1pm"]],
+    ["Store hours: Sun 10am-6pm, Mon-Fri 5am-1pm", ["5am-1pm"]],
+    ["Availability: any time the store is open 4pm-9pm", ["4pm-9pm"]],
+  ] as const)("%s", (ad, want) => expect(texts(ad)).toEqual(want));
+
+  test("a shift after 'Mon.' keeps its day", () => expect(readRanges("Mon. 4pm-9pm, Sat. 2pm-10pm").map((r) => r.days)).toEqual(["weekday", "weekend"]));
+});
+
+describe("second review of job 730: store hours that were read as a shift", () => {
+  test.each([
+    "Shifts vary (store is open 8am-9pm)",
+    "Cashier position (store open 8am-9pm)",
+    "Cashier jobs: our store is open 8am-9pm daily",
+    "Se busca cajero, turnos flexibles (tienda abierta 8am-9pm)",
+    "Store hours: Sun 10am-6pm, Mon-Sat 8am-9pm",
+    "Store hours: Sun 12pm-5pm, Mon-Sat 10am-6pm",
+    "Store hours: Sun 10am-6pm, Mon-Sat 6am-10pm",
+    "Store hours: Mon-Fri 8am-9pm, Sat 9-6pm, Sun 11-5pm",
+    "Horario de la tienda: lunes a viernes 8:00-21:00, sábado 9:00-19:00",
+    "Interviews Mon. 2pm-4pm",
+  ])("%s", (ad) => expect(texts(ad)).toEqual([]));
+});

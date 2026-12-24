@@ -118,7 +118,9 @@ const RANGE = new RegExp(String.raw`(?<![\d$:.,])${ONE}[^\S\n]*(?:-|–|—|to|u
 
 const DAY_WORD = /\b(sat(?:urday)?s?|sun(?:day)?s?|weekends?)\b|\b(weekdays?|week\s*nights?|mon(?:day)?s?|tue(?:s|sday)?s?|wed(?:nesday)?s?|thu(?:rs?|rsday)?s?|fri(?:day)?s?|after[- ]school|school\s+(?:days?|nights?)|afternoons?|evenings?)\b/gi;
 /** A time RIGHT AFTER these words is not a shift ("Walk-in interviews 1-2 pm"). Only words before the time count. */
-const NOT_SHIFT = /\b(interviews?|open\s+house|hiring\s+(event|fair)|job\s+fair|orientation|webinar|info(rmation)?\s+session|call\s+(us|between)|office\s+hours|store\s+hours|we('| a)re\s+open|open\s+(daily|from))\b[^.\n]{0,25}$/i;
+const NOT_SHIFT = /\b(interviews?|open\s+house|hiring\s+(event|fair)|job\s+fair|orientation|webinar|info(rmation)?\s+session)\b[^.\n]{0,25}$/i;
+/** The same for the place's own hours. Only these can start a list of hours: the time after an interview time is a shift. */
+const NOT_SHIFT_HOURS = /\b(call\s+(us|between)|office\s+hours|store\s+hours|we('| a)re\s+open|open\s+(daily|from))\b[^.\n]{0,25}$/i;
 
 /** Places that open to the public. A kitchen, a bar or a warehouse is left out: "Kitchen open 4pm-9pm" can be a free job. */
 const PLACE = String.raw`(?:stores?|shops?|restaurants?|pizzerias?|caf[eé]s?|coffee\s*houses?|malls?|locations?|doors?|gyms?|baker(?:y|ies)|supermarkets?|markets?|pharmac(?:y|ies)|salons?|barbershops?|librar(?:y|ies)|pools?|theat(?:er|re)s?|cinemas?|museums?|parks?|arcades?|banks?|hotels?|diners?|boutiques?|showrooms?|studios?|business(?:es)?)`;
@@ -145,11 +147,20 @@ const STORE_OPEN = new RegExp([
 const OPEN_DAILY = new RegExp(String.raw`^\W*(?:open|abiert[oa]s?)\s+(?:(?:7|seven)\s+days\s+a\s+week|every\s+day|todos\s+los\s+d[ií]as)${DAY_GAP}$`, "i");
 /** Work words in the same part of the sentence: "Shifts at our store open 4pm-9pm", "You will work the hours the store is open, 4pm-9pm". */
 const WORK_WORD = /\b(?:work(?:s|ing)?|jobs?|spots?|positions?|openings?|shifts?|roles?|slots?|available|availability|turnos?|puestos?|empleos?|vacantes?|trabaj\w+|disponibles?|disponibilidad|mant[eé]n)(?![a-zá-ú])/i;
+/** "Shifts vary (store is open 8am-9pm)", "Cashier jobs: our store is open 8am-9pm": the store words stand on their own, so the work words before don't count. */
+const NEW_CLAUSE = /\(\s*(?:(?:our|the|la|el|nuestr[oa])\s+)?$/i;
+/** After a colon it takes a whole sentence ("our store IS open"): "Job openings: Park open 4pm-9pm" is work. */
+const NEW_SENTENCE = /:\s*(?:(?:our|the|la|el|nuestr[oa])\s+)?$/i;
+const HAS_VERB = /\b(?:is|are)\s|\bwe['’]re\b|\best(?:[aá]n?|amos)(?![a-zá-ú])/i;
 /** Do these words say the time after them is when the store is open? */
 function saysStoreOpen(line: string): boolean {
   const m = STORE_OPEN.exec(line);
-  return !!m && !WORK_WORD.test(line.slice(0, m.index).split(/[,;]|\s[-–—]\s/).pop() ?? "");
+  if (!m) return false;
+  const lead = line.slice(0, m.index);
+  return NEW_CLAUSE.test(lead) || (NEW_SENTENCE.test(lead) && HAS_VERB.test(m[0])) || !WORK_WORD.test(lead.split(/[,;]|\s[-–—]\s/).pop() ?? "");
 }
+/** Words after a later time in a list that make it a shift: "Sat 9am-5pm cashier shift". */
+const JOB_AFTER = /\b(?:cashiers?|servers?|baristas?|cooks?|hosts?|hostess(?:es)?|stockers?|baggers?|crew|lifeguards?|team\s+members?|associates?|clerks?|dishwashers?|help|needed|wanted|hiring|cajer[oa]s?|meser[oa]s?|cociner[oa]s?|ayudantes?|se\s+busca)(?![a-zá-ú])/i;
 const ONLY_DAYS = new RegExp(`^${DAY_GAP}$`, "i");
 /** A time and then "(store hours)", with nothing after it. Not "business hours": "Schedule: 9am-5pm business hours" is work. */
 const HOURS_AFTER = /^\s*\(?\s*(?:(?:are|is)\s+)?(?:our\s+|the\s+)?(?:(?:store|shop)\s+hours|horario\s+de\s+(?:la\s+)?tienda)\s*\)?\s*$/i;
@@ -174,6 +185,10 @@ function dayNumbers(s: string): Set<number> {
 }
 /** A store opens by 1 PM. A later start next to store hours is read as the shift. */
 const LATEST_OPENING = 13 * 60;
+/** More hours than one shift: a store's day. */
+const STORE_DAY = 10 * 60;
+/** "Sun 10am-6pm, Mon-Sat 8am-9pm": weekdays start earlier than a weekend listed first, but a 5 AM start is still the shift. */
+const WEEKDAY_OPENING = 7 * 60;
 /** "Mon." and "Sat." don't end a sentence. Same length, so the places in the text stay right. */
 const undotDays = (s: string): string => s.replace(/\b(mon|tues?|wed|thu(?:rs)?|fri|sat|sun|lun|mar|jue|vie|dom)\.(?=\s*(?:[-–,&\d]|to\b|thru\b|through\b|a\b|and\b|y\b))/gi, "$1 ");
 /** The whole line or sentence before a time (STORE_OPEN needs its real start, not the text since the previous time). */
@@ -251,7 +266,8 @@ export function readRangesFull(raw: string): RangeRead {
   const spans: [number, number][] = [];
   let prevEnd = 0;
   /** The last time read as store hours: where it ends (-1: none), the days listed so far, and if they stand after the time ("8am-9pm weekdays"). */
-  let store: { end: number; days: Set<number>; daysAfter: boolean; opens: number } = { end: -1, days: new Set(), daysAfter: false, opens: 0 };
+  const NO_STORE = { end: -1, days: new Set<number>(), daysAfter: false, opens: 0 };
+  let store: { end: number; days: Set<number>; daysAfter: boolean; opens: number } = NO_STORE;
   const all = [...text.matchAll(RANGE)];
   for (const [k, m] of all.entries()) {
     const [whole, h1, m1, ap1, w1, h2, m2, ap2, w2] = m;
@@ -260,15 +276,24 @@ export function readRangesFull(raw: string): RangeRead {
     const b = toMin(h2, m2, ap2, w2);
     const { before, after } = segments(text, at, at + whole.length, prevEnd, all[k + 1]?.index ?? text.length);
     const gap = text.slice(prevEnd, at);
+    const lastEnd = prevEnd;
     const goesOn: boolean = store.end === prevEnd && ONLY_DAYS.test(gap);
     prevEnd = at + whole.length;
     if (!a || !b) continue;
     if (!(ap1 || ap2 || w1 || w2 || m1 || m2)) continue;
     // "Store open: 4pm-9pm shift" is a shift; in "Store open 8am-9pm. Shifts 4pm-10pm." the time itself ends the sentence.
     const saysShift = !/(?<![ap]\.\s?m)\.$/i.test(whole.trim()) && /^\s*(shifts?|turnos?)\b/i.test(after);
-    const own = lineBefore(text, at);
-    const named = saysStoreOpen(headingAbove(text, at)) || saysStoreOpen(own)
-      || (OPEN_DAILY.test(own) && a.ap !== null && b.ap !== null && len(a.min, b.min) > 8 * 60)
+    // The time as it will be read: "9-6pm" starts at 9 AM. null: can't tell which half of the day.
+    const no12 = is24(h1) || is24(h2);
+    const from = a.ap !== null || is24(h1) || (b.ap === null && no12) ? a.min : b.ap === null ? null : pickHalf(a.h, a.mm, b.min, true);
+    const to = b.ap !== null || is24(h2) || (a.ap === null && no12) ? b.min : a.ap === null ? null : pickHalf(b.h, b.mm, a.min, false);
+    const open = from === null || to === null ? 0 : len(from, to);
+    // "Our shop is open Mon-Sun. 4pm-10pm cashier needed.": before a time too late for an opening, the full stop after a day ends the sentence.
+    const src = from !== null && from > LATEST_OPENING ? raw : text;
+    const own = lineBefore(src, at);
+    const hoursWord = NOT_SHIFT_HOURS.test(src === raw ? segments(raw, at, prevEnd, lastEnd, text.length).before : before);
+    const named = hoursWord || saysStoreOpen(headingAbove(src, at)) || saysStoreOpen(own)
+      || (OPEN_DAILY.test(own) && open > 8 * 60)
       || (HOURS_AFTER.test(after) && ONLY_DAYS.test(own) && all[k + 1]?.index !== prevEnd + after.length);
     // "Store open Mon-Sat 8am-9pm, Sun 10am-6pm": the same list goes on, but only for days not listed yet and from an opening time.
     // "Store open Mon-Sat 8am-9pm, Sat 4pm-9pm" names Saturday twice, so the second time is the shift, and
@@ -276,12 +301,14 @@ export function readRangesFull(raw: string): RangeRead {
     const newDays = dayNumbers(store.daysAfter ? after : gap);
     const ended = /(?<![ap]\.\s?m)\.$/i.test(text.slice(0, at - gap.length));
     const more: boolean = goesOn && !ended && store.days.size > 0 && newDays.size > 0 && [...newDays].every((d) => !store.days.has(d))
-      && a.ap !== null && a.min <= LATEST_OPENING && a.min >= store.opens - 60;
-    if (NOT_SHIFT.test(before) || ((named || more) && !saysShift)) {
+      && !WORK_WORD.test(after) && !JOB_AFTER.test(after) && from !== null && from <= LATEST_OPENING
+      && (from >= store.opens - 60 || open >= STORE_DAY || (from >= WEEKDAY_OPENING && [...store.days].every((d) => d > 4)));
+    if (NOT_SHIFT.test(before)) { store = NO_STORE; continue; }
+    if (hoursWord || ((named || more) && !saysShift)) {
       if (more && !named) store = { ...store, end: prevEnd, days: new Set([...store.days, ...newDays]) };
       else {
         const daysAfter = dayNumbers(own).size === 0 && /^[\s(]*[a-zá-ú]/i.test(after);
-        store = { end: prevEnd, days: dayNumbers(daysAfter ? after : own), daysAfter, opens: a.min };
+        store = { end: prevEnd, days: dayNumbers(daysAfter ? after : own), daysAfter, opens: from ?? a.min };
       }
       continue;
     }

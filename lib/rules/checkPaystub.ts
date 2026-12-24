@@ -33,6 +33,8 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 const cents = (n: number) => Math.round(n * 100);
 /** Payroll rounds each line, so a stub may be one cent off and still be right. */
 const PENNY = 1;
+/** The federal minimum wage, in cents. */
+const FEDERAL_MIN = 725;
 /** More paid hours per calendar day than this means the dates or the hours are wrong. */
 const MAX_HOURS_PER_DAY = 16;
 const addDays = (iso: string, n: number) => new Date(Date.parse(iso) + n * 86400000).toISOString().slice(0, 10);
@@ -161,7 +163,9 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     const late = maybeMw?.why === "dates" && ages.every((a) => maybeMw.rule.ages.includes(a)) ? maybeMw : null;
     const total = (tc.min_total_cents ?? Math.max(bestMw?.cents ?? 0, oldMw?.cents ?? 0, worstWage.limit ?? 0, late?.until ? late.cents : 0, overYouthHours && seenOver ? youthHours.maybe.cents : 0)) / 100;
     // Under 20 in the first 90 days, the "no tips" answer uses the lower federal youth wage, so both answers name it.
-    const youth = !tc.min_total_cents && (worstWage.limit ?? 0) < total * 100 && ages.some((a) => a < 20) && (stub.days_employed === undefined || stub.days_employed <= 90) ? fmtMoney((worstWage.limit ?? 0) / 100) : null;
+    // Only where the full minimum is the federal one: a higher state minimum is not lowered by the federal youth wage. There, no tip amount is named either.
+    const maybeYouth = !tc.min_total_cents && (worstWage.limit ?? 0) < total * 100 && ages.some((a) => a < 20) && (stub.days_employed === undefined || stub.days_employed <= 90);
+    const youth = maybeYouth && cents(total) === FEDERAL_MIN ? fmtMoney((worstWage.limit ?? 0) / 100) : null;
     const region = maybeMw?.why === "region" && maybeMw.cents > total * 100 ? fmtMoney(maybeMw.cents / 100) : null;
     const goal = `${fmtMoney(total)}${region ? ` (${region} in some parts of the state)` : youth ? ` (${youth} can be enough in the first 90 days of a job if you are under 20)` : ""}`;
     const goalEs = `${fmtMoney(total)}${region ? ` (${region} en algunas partes del estado)` : youth ? ` (${youth} puede bastar en los primeros 90 días de un trabajo si tienes menos de 20 años)` : ""}`;
@@ -169,7 +173,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     // The dollars the tips must add are only named when that total holds for every hour on the stub.
     // Overtime needs more than the plain minimum, so no amount is named for a stub that has it or may need it.
     const sure = !tc.min_total_cents && !tc.total_open && !wentUp && !maybeMw && yearsPast === 0 && stub.hours > 0
-      && !overYouthHours && !youth && otGiven === 0 && otExpectedLogged === 0 && stub.hours <= 40;
+      && !overYouthHours && !maybeYouth && otGiven === 0 && otExpectedLogged === 0 && stub.hours <= 40;
     const need = fmtMoney(round2((total - stub.rate) * stub.hours));
     const [en, es] = stub.tips === "yes"
       ? [`${pay} an hour can be OK if you get tips, but pay plus tips must reach at least ${goal}. ${sure ? `For ${fmtHours(stub.hours)} hours that takes ${need} in tips. If you got less, your boss should make up the difference.` : "I can't see your tips, so I can't tell."}`,
@@ -326,8 +330,17 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     // Even if every hour fell in one week, no more than (total − 40) could be weekly overtime: the stub already pays that.
     else expected = otGiven > 0 && otGiven >= hoursTotal - weeklyOver ? otGiven : null;
     const lowRate = otGiven > 0 && otRateCents !== null && cents(stub.gross) + PENNY < cents(stub.rate * regularHours + 1.5 * stub.rate * otGiven);
+    // Overtime for someone who gets tips is more than 1.5 times the low cash wage, and the app doesn't have that math. So it names no amount, and it
+    // says "may break" only when the stub pays less than even 1.5 times the cash wage.
+    const tipped = !!tipRule && stub.tips !== "no";
+    const tippedOpen = tipped && expected !== null && expected > otGiven + 0.01 && !lowRate
+      && cents(stub.gross) + PENNY >= cents(payRate * (hoursTotal - expected) + 1.5 * payRate * expected);
     let f: Finding;
-    if (expected === null) {
+    if (tippedOpen) {
+      otExpected = expected as number;
+      f = fromRule(otRule, "cant_tell", `${fmtHours(otExpected - otGiven)} overtime hours aren't on the stub, but the pay may include them. Overtime for someone who gets tips is worked out in a different way, so I can't tell if it was paid right.`,
+        `${fmtHours(otExpected - otGiven)} horas extra no están en el talón, pero puede que el pago las incluya. Para quien recibe propinas se calculan de otra manera, así que no puedo saber si se pagaron bien.`, ev("overtime", otGiven, round2(otExpected)));
+    } else if (expected === null) {
       f = fromRule(otRule, "cant_tell", `This stub covers ${stubDays} days and ${fmtHours(hoursTotal)} hours.`,
         `Este talón cubre ${stubDays} días y ${fmtHours(hoursTotal)} horas.`, ev("overtime", otGiven, "per week"));
     } else if (expected > otGiven + 0.01 || lowRate) {
@@ -335,7 +348,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       // More overtime than the week's total explains: it comes from long days.
       const overWeek = weeksInPeriod.reduce((n, w) => n + Math.max(0, weekHours(w.known) - weeklyOver), 0);
       const byDay = dailyAfter.length > 0 && weeksInPeriod.length > 0 && expected > overWeek + 0.01;
-      const owed = (otExpected - Math.min(otGiven, otExpected)) * payRate * (multiplier - 1) + (lowRate ? otGiven * (1.5 * stub.rate - (otRateCents as number) / 100) : 0);
+      const owed = tipped ? 0 : (otExpected - Math.min(otGiven, otExpected)) * payRate * (multiplier - 1) + (lowRate ? otGiven * (1.5 * stub.rate - (otRateCents as number) / 100) : 0);
       f = fromRule(otRule, "may_break",
         lowRate && expected <= otGiven + 0.01 ? `The overtime hours on the stub are paid at less than time and a half.` : byDay ? `${fmtHours(expected - otGiven)} hours over ${Math.min(...dailyAfter)} in a day weren't paid as overtime.` : `${fmtHours(expected - otGiven)} hours over ${weeklyOver} in a week weren't paid as overtime.`,
         lowRate && expected <= otGiven + 0.01 ? `Las horas extra del talón se pagan a menos de tiempo y medio.` : byDay ? `${fmtHours(expected - otGiven)} horas de más de ${Math.min(...dailyAfter)} en un día no se pagaron como extra.` : `${fmtHours(expected - otGiven)} horas de más de ${weeklyOver} en una semana no se pagaron como extra.`,
@@ -355,8 +368,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       const packed = gapAfter !== null && hoursTotal > gapAfter * stubDays;
       onlyDailyOpen = !(seventhOpen || longDays || packed);
       f = overtimeGapFinding(gap, longDays || packed ? "long_day" : seventhOpen ? "seventh" : dayOpen ? "no_log" : "seventh_no_log", ev("overtime", otGiven, "per day"));
-    } else if (tipRule && stub.tips !== "no" && otGiven > 0) {
-      // 1.5 times the low cash wage is not enough for someone who gets tips, and the app doesn't have that math: never "OK".
+    } else if (tipped && otGiven > 0) {
       otExpected = Math.max(otGiven, expected);
       f = fromRule(otRule, "cant_tell", `${fmtHours(otGiven)} overtime hours are on the stub. Overtime for someone who gets tips is worked out in a different way, so I can't tell if it was paid right.`,
         `El talón muestra ${fmtHours(otGiven)} horas extra. Para quien recibe propinas se calculan de otra manera, así que no puedo saber si se pagaron bien.`, ev("overtime", otGiven, round2(expected)));
@@ -369,13 +381,19 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
     lines.push({ key: "overtime", label: "Overtime", label_es: "Horas extra", stub: fmtHours(otGiven), should: expected === null ? null : fmtHours(expected), verdict: f.verdict, finding: f });
 
     // ---- gross pay: what the stub's own rate + hours should add up to ----
-    const shouldGross = round2(payRate * (hoursTotal - otExpected) + payRate * multiplier * otExpected);
+    // With tips and overtime only the plain hours times the rate are sure.
+    const tippedOt = tipped && otExpected > 0;
+    const shouldGross = round2(tippedOt ? payRate * hoursTotal : payRate * (hoursTotal - otExpected) + payRate * multiplier * otExpected);
     // Payroll may round the overtime rate to the cent ($26.025 → $26.03), so allow half a cent for each overtime hour.
     const gf = cents(stub.gross) + PENNY < cents(shouldGross)
       ? mathFinding("paystub.gross", "may_break", `Gross pay is ${fmtMoney(stub.gross)}, but your hours and rate add up to ${fmtMoney(shouldGross)}.`,
         `El pago bruto es ${fmtMoney(stub.gross)}, pero tus horas y tarifa suman ${fmtMoney(shouldGross)}.`,
         "Gross pay = regular hours × rate + overtime hours × 1.5 × rate.", "Pago bruto = horas normales × tarifa + horas extra × 1.5 × tarifa.",
         ev("gross", stub.gross, shouldGross, shouldGross - stub.gross))
+      : tippedOt
+      ? mathFinding("paystub.gross", "cant_tell", `Gross pay is ${fmtMoney(stub.gross)}. This stub has overtime and you may get tips, so I can't tell what it should add up to.`,
+        `El pago bruto es ${fmtMoney(stub.gross)}. Este talón tiene horas extra y puede que recibas propinas, así que no puedo saber cuánto debería sumar.`,
+        "Ask how your overtime was worked out.", "Pregunta cómo calcularon tus horas extra.", ev("gross", stub.gross, "with overtime"))
       : cents(stub.gross) > cents(shouldGross) + PENNY + Math.ceil(otExpected / 2)
       ? mathFinding("paystub.gross", "cant_tell", `Gross pay is ${fmtMoney(stub.gross)}, more than the ${fmtMoney(shouldGross)} your hours and rate add up to.`,
         `El pago bruto es ${fmtMoney(stub.gross)}, más que los ${fmtMoney(shouldGross)} que suman tus horas y tarifa.`,
@@ -385,7 +403,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       : mathFinding("paystub.gross", "ok", `Gross pay ${fmtMoney(stub.gross)} adds up.`, `El pago bruto de ${fmtMoney(stub.gross)} cuadra.`,
         "Gross pay = regular hours × rate + overtime hours × 1.5 × rate.", "Pago bruto = horas normales × tarifa + horas extra × 1.5 × tarifa.",
         ev("gross", stub.gross, shouldGross));
-    lines.push({ key: "gross", label: "Gross pay", label_es: "Pago bruto", stub: fmtMoney(stub.gross), should: fmtMoney(shouldGross), verdict: gf.verdict, finding: gf });
+    lines.push({ key: "gross", label: "Gross pay", label_es: "Pago bruto", stub: fmtMoney(stub.gross), should: tippedOt && gf.verdict === "cant_tell" ? null : fmtMoney(shouldGross), verdict: gf.verdict, finding: gf });
   }
 
   // ---- minimum wage from what was actually paid: the listed rate can be fine while gross ÷ hours is below the floor ----

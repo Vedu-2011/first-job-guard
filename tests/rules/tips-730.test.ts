@@ -161,3 +161,37 @@ describe("review of job 730: what the tips answer says", () => {
     expect(words(run(P("16-17", "TX"), stub(2.13, { ...WEEK, days_employed: 20, tips: "no" })))).toContain("$4.25");
   });
 });
+
+describe("second review of job 730: tips", () => {
+  const week = day("2027-01-11", "2027-01-17");
+  const both = (r: ReturnType<typeof run>) => `${rate(r)?.finding?.plain_words} ${rate(r)?.finding?.plain_words_es}`;
+  test.each([["RI", "16-17", 3.89], ["MD", "16-17", 3.63], ["AR", "16-17", 2.63], ["NE", "16-17", 2.13], ["MD", "18+", 3.63], ["VA", "18+", 2.13]] as const)(
+    "%s %s at $%d: the $4.25 federal youth wage is not named where the state minimum is higher, and no tip amount is", (state, age, pay) => {
+      for (const tips of [undefined, "yes"] as const) {
+        const r = run(P(age, state), stub(pay, { ...week, hours: 20, gross: Math.round(pay * 2000) / 100, days_employed: undefined, tips }));
+        expect(rate(r)?.verdict).toBe("cant_tell");
+        expect(both(r)).not.toContain("$4.25");
+        expect(both(r)).not.toMatch(/in tips\.|en propinas\./);
+      }
+    });
+  test("Texas still names it", () => expect(both(run(P("16-17", "TX"), stub(2.13, { ...week, days_employed: undefined })))).toContain("$4.25"));
+
+  test("45 hours at the tipped cash wage, no overtime on the stub: may be missing, with no made-up amount", () => {
+    for (const tips of [undefined, "yes"] as const) {
+      const r = run(P("18+", "TX"), stub(2.13, { ...week, hours: 45, gross: 95.85, tips }));
+      const ot = r.lines.find((l) => l.key === "overtime"), gross = r.lines.find((l) => l.key === "gross");
+      expect([ot?.verdict, gross?.verdict, r.owed]).toEqual(["may_break", "cant_tell", 0]);
+      expect(JSON.stringify(r)).not.toMatch(/101\.1|5\.32/);
+    }
+  });
+  test("45 hours and the gross is enough to hold overtime: can't tell", () => {
+    const r = run(P("18+", "TX"), stub(2.13, { ...week, hours: 45, gross: 120, tips: "yes" }));
+    expect([r.lines.find((l) => l.key === "overtime")?.verdict, r.lines.find((l) => l.key === "gross")?.verdict, r.owed]).toEqual(["cant_tell", "cant_tell", 0]);
+  });
+  test("pay under the plain hours times the rate is still named", () => {
+    const r = run(P("18+", "TX"), stub(2.13, { ...week, hours: 45, gross: 80, tips: "yes" }));
+    expect(r.lines.find((l) => l.key === "gross")?.verdict).toBe("may_break");
+    expect(r.owed).toBe(15.85);
+  });
+  test("with tips: no, the overtime math is back", () => expect(run(P("18+", "TX"), stub(2.13, { ...week, hours: 45, gross: 95.85, tips: "no" })).owed).toBeGreaterThan(200));
+});

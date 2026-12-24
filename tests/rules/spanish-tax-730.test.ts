@@ -29,3 +29,9 @@ describe("review of job 730: tax labels", () => {
     "Retención por Medicare", "Retención por FICA", "Retención por Seguro Social", "Retención de ISR", "ISR", "Ret. estatal", "Imp. ciudad", "Imp. est. CA", "Imp. sobre la renta", "Federal", "Federal withholding"])("%s is a tax", (l) => expect(isTaxLabel(l)).toBe(true));
   test.each(["Imp. locker", "Imp. local uniforme", "Imp. sobre uniforme", "Imp. estuche", "Imp. rentada", "Impuesto uniforme", "Federal Savings", "Caja de ahorro federal", "Withholding for cash shortage", "Withholding for a loan", "Retención por daños"])("%s is a charge to ask about", (l) => expect(isTaxLabel(l)).toBe(false));
 });
+
+describe("second review of job 730: tax labels", () => {
+  test.each(["Imp. sobre la renta estatal", "Imp. s/renta estatal", "Imp. estatal retenido", "Imp. est. California", "Imp. estatal YTD", "Imp. est. New York", "Imp. federal 2027",
+    "Withholding for PA", "Withholding for New York", "Withholding for city", "Withholding for SUI", "Withholding for single", "Tax withheld for December"])("%s is a tax", (l) => expect(isTaxLabel(l)).toBe(true));
+  test.each(["Tax withheld for tools", "Withholding for tools", "Withholding for cash drawer", "Withholding for meals", "Imp. estatal uniforme", "Imp. local comedor", "Retención por herramientas"])("%s is a charge to ask about", (l) => expect(isTaxLabel(l)).toBe(false));
+});
