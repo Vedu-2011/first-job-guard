@@ -6,7 +6,7 @@ import { fmtHours, fmtMoney } from "./format";
 import { shiftSpan, tzForState } from "./time";
 import { agesFor, groupByWeek, toEngineShift } from "./live/adapt";
 import { engineInput } from "./live/adapt";
-import { evaluate, minWageFor, overtimeGapFor, overtimeRulesFor, studentsLeftOut, wageMaybeFor, youthRateHours, type EnginePay, type Hit, type WageMaybe } from "./live/engine";
+import { evaluate, minWageFor, overtimeGapFor, overtimeRulesFor, studentsLeftOut, tippedWageRule, wageMaybeFor, youthRateHours, type EnginePay, type Hit, type WageMaybe } from "./live/engine";
 import { overtimeGapFinding, ruleFinding, stateNote } from "./live/findings";
 
 export type LineKey = "hours" | "rate" | "effective" | "overtime" | "gross" | "deduction" | "net";
@@ -141,8 +141,19 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   // ...or the table just has no state number for the first day, and the federal one stands in. Then I can't say it "started" now.
   const oldUnknown = ages.some((a) => wageMaybeFor(profile.state, a, stub.period_start)?.why === "dates");
   const openMw: WageMaybe | undefined = overYouthHours ? { ...youthHours.maybe, why: seenOver ? "hours_seen" : "hours" } : maybeMw;
+  // A tipped worker's lowest cash pay (TX $2.13) is lawful when tips make up the rest, and a stub here has no tips line: never "you are owed".
+  const tipRule = worstWage?.severity === "may_break_rule"
+    ? tippedWageRule(profile.state, ages, cents(stub.rate), [stub.period_start, stub.period_end], worstWage.rule) : null;
   let payRate = stub.rate;
-  if (worstWage?.severity === "may_break_rule" && wentUp && (worstWage.limit ?? 0) > oldMw.cents && cents(stub.rate) >= oldMw.cents) {
+  if (tipRule) {
+    // Hawaii's lower cash pay needs a set total with tips; everywhere else the total is the plain minimum.
+    const total = ((tipRule.check as { min_total_cents?: number }).min_total_cents ?? Math.max(bestMw?.cents ?? 0, worstWage.limit ?? 0)) / 100;
+    const f = fromRule(tipRule, "cant_tell",
+      `${fmtMoney(stub.rate)} an hour is the lowest cash pay for someone who gets tips. Pay plus tips must reach at least ${fmtMoney(total)}. I can't see tips on this stub, so I can't tell.`,
+      `${fmtMoney(stub.rate)} la hora es el pago en efectivo más bajo para quien recibe propinas. El pago más las propinas debe llegar al menos a ${fmtMoney(total)}. No veo propinas en este talón, así que no puedo saberlo.`,
+      ev("rate", stub.rate, total));
+    lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: null, verdict: "cant_tell", finding: f });
+  } else if (worstWage?.severity === "may_break_rule" && wentUp && (worstWage.limit ?? 0) > oldMw.cents && cents(stub.rate) >= oldMw.cents) {
     const need = (worstWage.limit ?? 0) / 100;
     const f = fromRule(worstWage.rule, "cant_tell",
       oldUnknown ? `${fmtMoney(stub.rate)} an hour is below ${fmtMoney(need)}. I don't have the state's number for the start of this pay period, so I can't tell.`

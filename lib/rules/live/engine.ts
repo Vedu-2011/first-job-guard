@@ -556,6 +556,30 @@ export function minWageFor(state: string, age: number, date: string): { rule: Ru
   return best;
 }
 
+/**
+ * Job 710: the rule that sets exactly this rate as a tipped worker's lowest cash pay, or null. The stub has no tips line, so such a rate is "can't tell".
+ *  - the state's own cash wage for this age wins; one set only for older workers is still a maybe;
+ *  - a state that counts no tips (CA, WA) has no such rate;
+ *  - the federal $2.13 only answers for a broken FEDERAL minimum, and only where no state cash wage surely covers this person.
+ */
+export function tippedWageRule(state: string, ages: number[], rateCents: number, dates: string[], broken: Rule): Rule | null {
+  const isFederal = (r: Rule) => r.id.startsWith("US.");
+  const all = allRulesFor(state);
+  const live = all.filter((r) => {
+    const c = r.check as Chk;
+    return c.type === "tipped" && dates.some((d) => (!c.effective || c.effective <= d) && (!c.until || d <= c.until));
+  });
+  const pays = (r: Rule) => (r.check as Chk).cash_wage_cents === rateCents;
+  for (const age of ages) {
+    const own = live.filter((r) => !isFederal(r) && r.ages.includes(age));
+    const sure = own.length > 0 && !all.some((r) => studentsLeftOut(r, age));
+    const use = sure ? own : live.filter((r) => !isFederal(r) || isFederal(broken));
+    const found = use.find((r) => pays(r) && !isFederal(r)) ?? use.find(pays);
+    if (found) return found;
+  }
+  return null;
+}
+
 /** "hours": the youth rate may not hold for this many hours. "hours_seen": a week over the limit is right there on the stub or in the log. */
 export interface WageMaybe { rule: Rule; cents: number; why: "age" | "region" | "dates" | "hours" | "hours_seen" }
 /** Rhode Island at 14-15: the lower youth pay only holds up to 24 hours in a week. Over that, the full minimum counts. */
