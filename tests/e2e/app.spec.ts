@@ -17,6 +17,18 @@ async function loadMaya(page: Page, lang: "en" | "es" = "en") {
   await page.getByRole("button", { name: lang === "en" ? "Try a sample week" : "Probar una semana de ejemplo" }).first().click();
 }
 
+/** "" when the focused control is fully on screen and nothing that sticks to the bottom covers it; else what is wrong. */
+function clearOfBars(page: Page) {
+  return page.evaluate(() => {
+    const el = document.activeElement!, r = el.getBoundingClientRect();
+    const tops = [...document.querySelectorAll<HTMLElement>(".tabs, .sticky-cta")]
+      .filter((bar) => ["fixed", "sticky"].includes(getComputedStyle(bar).position) && bar.offsetHeight > 0)
+      .map((bar) => bar.getBoundingClientRect().top);
+    const floor = Math.min(innerHeight, ...tops);
+    return r.top >= 0 && r.bottom <= floor + 1 ? "" : `${el.textContent?.trim()}: ${Math.round(r.top)} to ${Math.round(r.bottom)}, floor ${Math.round(floor)}`;
+  });
+}
+
 test.describe("axe: 0 serious/critical", () => {
   for (const path of PAGES) {
     test(`empty ${path}`, async ({ page }) => {
@@ -347,28 +359,41 @@ test("about: the privacy lines link the AI company's policy, in both languages (
   }
 });
 
-test("home, keyboard: every link in the 'what else' list is on screen when it gets focus, and all three steps are readable", async ({ page }) => {
-  await page.goto("/");
-  const steps = page.locator(".fx-how .fx-step-h");
-  await expect(steps).toHaveCount(3);
-  for (const step of await steps.all()) await expect(step).toBeVisible();
-  const links = page.locator(".fx-more-list a");
-  await page.locator(".fx-hero").getByRole("button", { name: en.home.tryMaya }).focus();
-  let seen = 0;
-  for (let i = 0; i < 30 && !(await links.last().evaluate((el) => el === document.activeElement)); i++) {
-    await page.keyboard.press("Tab");
-    if (!(await page.evaluate(() => !!document.activeElement?.closest(".fx-more-list")))) continue;
-    seen++;
-    // the middle of the focused link is on screen and is what you would tap there (not hidden under the bar)
-    await expect.poll(() => page.evaluate(() => {
-      const el = document.activeElement!, r = el.getBoundingClientRect();
-      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      return !!top && (el === top || el.contains(top));
-    }), { timeout: 8000 }).toBe(true);
-  }
-  await expect(links.last()).toBeFocused();
-  expect(seen).toBe(await links.count());
-});
+for (const [path, tryMaya] of [["/", en.home.tryMaya], ["/es", es.home.tryMaya]] as const) {
+  test(`${path} keyboard: every link below the first screen is fully on screen when it gets focus, and all three steps are readable`, async ({ page }) => {
+    await page.goto(path);
+    const steps = page.locator(".fx-how .fx-step-h");
+    await expect(steps).toHaveCount(3);
+    for (const step of await steps.all()) await expect(step).toBeVisible();
+    const last = page.locator(".fx-close a").last();
+    await page.locator(".fx-hero").getByRole("button", { name: tryMaya }).focus();
+    let seen = 0;
+    for (let i = 0; i < 40 && !(await last.evaluate((el) => el === document.activeElement)); i++) {
+      await page.keyboard.press("Tab");
+      if (!(await page.evaluate(() => !!document.activeElement?.closest(".fx-more-list, .fx-close")))) continue;
+      seen++;
+      await expect.poll(() => clearOfBars(page), { timeout: 8000 }).toBe("");
+    }
+    await expect(last).toBeFocused();
+    expect(seen).toBe(await page.locator(".fx-more-list a, .fx-close a").count());
+  });
+}
+
+for (const lang of ["en", "es"] as const) {
+  test(`keyboard, /shifts in ${lang}: the buttons that stick to the bottom never cover what has focus`, async ({ page }) => {
+    await loadMaya(page, lang);
+    await expect(page.locator(".sticky-cta")).toBeVisible();
+    await page.locator("main h1").evaluate((h) => { h.tabIndex = -1; h.focus(); });
+    let seen = 0;
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press("Tab");
+      if (await page.evaluate(() => !!document.activeElement?.closest(".sticky-cta"))) break;
+      seen++;
+      await expect.poll(() => clearOfBars(page), { timeout: 4000 }).toBe("");
+    }
+    expect(seen).toBeGreaterThan(10);
+  });
+}
 
 test("the wheel scrolls a long text box, not the page behind it, and the next page opens at its top", async ({ page }) => {
   await loadMaya(page);
@@ -405,6 +430,9 @@ test("home: Maya's time card holds its rows at every width, in both languages", 
         return Math.max(...[...card.querySelectorAll("*")].map((el) => el.getBoundingClientRect().right)) - edge;
       });
       expect(over, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+      // and the card itself keeps the same space on its right as the button column has on its left
+      const [left, right] = await page.evaluate(() => [document.querySelector(".fx-copy")!.getBoundingClientRect().left, innerWidth - document.querySelector(".fx-hero .tc")!.getBoundingClientRect().right]);
+      expect(Math.abs(left - right), `${path} side space at ${width}px`).toBeLessThanOrEqual(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} at ${width}px`).toBeLessThanOrEqual(0);
     }
   }
@@ -470,8 +498,8 @@ for (const [path, copy] of [["/", en], ["/es", es]] as const) {
     const result = page.viewportSize()!.width < 768 ? hero.locator(".tc-total") : hero.locator(".tc");
     await expect(result).toContainText(copy.verdict.may_break);
     const parts = [hero.locator(".fx-claim"), hero.getByText(copy.home.sub), hero.getByRole("link", { name: copy.home.ctaShifts }), sample, result];
-    // 1366x650 is a small laptop's window once the browser's own bars are taken off
-    const sizes = page.viewportSize()!.width < 768 ? [page.viewportSize()!] : [page.viewportSize()!, { width: 1366, height: 650 }];
+    // 375x667 is a small iPhone, 1366x650 a small laptop's window once the browser's own bars are taken off, 1180x820 a tablet on its side
+    const sizes = page.viewportSize()!.width < 768 ? [page.viewportSize()!, { width: 375, height: 667 }] : [page.viewportSize()!, { width: 1366, height: 650 }, { width: 1180, height: 820 }];
     for (const size of sizes) {
       await page.setViewportSize(size);
       for (const part of parts) {
