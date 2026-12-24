@@ -20,7 +20,7 @@ Wording the app must use: "may break the rule", "can't tell". Never "your boss b
 
 These need facts the app never sees. Each one should show as "can't tell", never as a finding.
 
-1. **Tip pooling and who keeps tips.** The app sees tip totals at most. It cannot tell if a boss took tips or shared them with managers.
+1. **Tip pooling and who keeps tips.** The app sees tip totals at most. It cannot tell if a boss took tips or shared them with managers. A pay stub here has no tips line, so when the hourly pay is exactly a tipped worker's lowest cash wage ($2.13 in Texas), the app says "can't tell", with nothing owed. Pay between that number and the full minimum still shows "may break the rule", because the app doesn't ask if you get tips.
 2. **Piece-rate pay.** Pay per item or per job is not an hourly rate, so I do not test it against the minimum.
 3. **Farm and agricultural work.** The federal and state rules I recorded are the non-farm ones. Farm work has different age and hour rules that I did not record.
 4. **Family businesses.** Work for a parent's business may be treated differently. I did not record any family-business rule, and the app cannot see who owns the business.
@@ -63,7 +63,7 @@ Full list with reasons is in each `rules.*.json` under `gaps`, and in `STATES.md
 - **New Jersey:** pay under 18, and summer nights at 16–17 (see 16 and 17).
 - **Virginia:** pay under 18, and no hours rule found for 16–17.
 - **Washington:** city wages, and the tipped rule at 14–15.
-- **Arizona:** the 2027 minimum wage (the app uses 2026's $15.15 as a floor, so pay between $15.15 and the real 2027 number is NOT flagged), and rules for 16–17, breaks and permits.
+- **Arizona:** the 2027 minimum wage (the app uses 2026's $15.15 as a floor, and pay from there up to 10% above it shows "can't tell" in 2027), and rules for 16–17, breaks and permits.
 - **Tennessee:** work permits.
 - **Massachusetts:** mass.gov blocked my downloads. In June the state limit under 16 is still 7 PM, but the app uses the summer limit from June 1, so a June shift ending between 7 and 9 PM is NOT flagged.
 - **Indiana:** the state's own hour numbers for 14–15; the federal numbers are used.
@@ -98,4 +98,4 @@ The U.S. Department of Labor pages (fact sheets, minimum wage, overtime, tipped 
 
 ## Rules change
 
-Everything here is true as of the date next to each rule (2026-12-19 or 2026-12-23). Minimum wages change on January 1 in several states. Rules whose id ends in `.2026` or `.2027` count only for pay periods in their `effective`/`until` dates; that goes for tipped rules too. The app should show the "read on" date next to each rule.
+Everything here is true as of the date next to each rule (2026-12-19 or 2026-12-23). Minimum wages change on January 1 in several states. Rules whose id ends in `.2026` or `.2027` count only for pay periods in their `effective`/`until` dates; that goes for tipped rules too. The app should show the "read on" date next to each rule. When a pay period ends after the last number in the table (most states: after December 31, 2027; Washington, D.C. and Oregon: after June 30, 2027), pay from that number up to 10% above it, for each year past it, shows "can't tell". The 10% is my own margin, not a legal number. States with a fixed amount in the law and no yearly raise keep their number.
