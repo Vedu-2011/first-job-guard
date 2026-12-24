@@ -90,7 +90,7 @@ export function ProofResults({ lang }: { lang: Lang }) {
         <p>
           {en
             ? `What else the app adds: it says "can't tell" instead of guessing. When the age was not given in the first test, the plain AI model guessed a violation on ${proof.heldoutAgeNotStated?.baselineGuessed} of ${proof.heldoutAgeNotStated?.n} facts; the app asked for the age.`
-            : `Qué más añade la app: dice "no puedo saber" en vez de adivinar. Cuando no se dio la edad en la primera prueba, el modelo sin reglas adivinó una infracción en ${proof.heldoutAgeNotStated?.baselineGuessed} de ${proof.heldoutAgeNotStated?.n} hechos; la app pidió la edad.`}
+            : `Qué más añade la app: dice "No puedo saberlo" en vez de adivinar. Cuando no se dio la edad en la primera prueba, el modelo sin reglas adivinó una infracción en ${proof.heldoutAgeNotStated?.baselineGuessed} de ${proof.heldoutAgeNotStated?.n} hechos; la app pidió la edad.`}
         </p>
         <p className="small muted">{r.resultsIntro}</p>
       </div>

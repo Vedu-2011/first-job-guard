@@ -75,6 +75,6 @@ describe("leave one out", () => {
 });
 
 test("/method says why the data files hold more entries than the rules it lists", () => {
-  expect(text(MethodPage, "en")).toContain("Why 943: my data files hold 949 entries, but 6 only repeat a rule");
-  expect(text(MethodPage, "es")).toContain("Por qué 943: mis archivos tienen 949 entradas, pero 6 solo repiten una regla");
+  expect(text(MethodPage, "en")).toContain("Why 949: my data files hold 955 entries, but 6 only repeat a rule");
+  expect(text(MethodPage, "es")).toContain("Por qué 949: mis archivos tienen 955 entradas, pero 6 solo repiten una regla");
 });

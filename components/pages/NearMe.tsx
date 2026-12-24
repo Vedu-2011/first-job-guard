@@ -12,6 +12,7 @@ interface CountyRow { fips: string; county: string; cases: number; minors: numbe
 interface IndustryRow { industry: string; cases: number; minors: number }
 interface ZipFile { zip: Record<string, string>; names?: Record<string, string> }
 const nf = (n: number, lang: Lang) => n.toLocaleString(lang === "en" ? "en-US" : "es-US");
+const fiscalYear = (y: number, lang: Lang) => (lang === "en" ? `FY${y}` : `año fiscal ${y}`);
 const TOP_COUNTIES_SHOWN = 8;
 const DOL_CHART = "https://www.dol.gov/agencies/whd/data/charts/child-labor";
 
@@ -96,7 +97,7 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
             {mine ? (
               <>
                 <p>{n.countyBig}.</p>
-                <p className="src">{n.cases(nf(mine.cases, lang))} · {n.latest}: FY{mine.latest_fy}</p>
+                <p className="src">{n.cases(nf(mine.cases, lang))} · {n.latest}: {fiscalYear(mine.latest_fy, lang)}</p>
                 {mine.top_industries.length > 0 && <p className="small"><b>{n.topJobs}:</b> {mine.top_industries.join(" · ")}</p>}
               </>
             ) : <p>{n.noCounty}</p>}
@@ -109,7 +110,7 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
           <p className="num tnum">{nf(row.minors, lang)}</p>
           <div>
             <p><b>{n.stateTitle(stateName(st))}.</b> {n.big("", stateName(st)).trim()}.</p>
-            <p className="src">{n.cases(nf(row.cases, lang))} · {n.latest}: FY{row.latest_fy}</p>
+            <p className="src">{n.cases(nf(row.cases, lang))} · {n.latest}: {fiscalYear(row.latest_fy, lang)}</p>
           </div>
         </section>
       )}
@@ -125,7 +126,7 @@ export function NearMe({ lang, states, industries, dataDate }: { lang: Lang; sta
                 <tbody>
                   {rows.slice(0, TOP_COUNTIES_SHOWN).map((c) => (
                     <tr key={c.fips} aria-current={c.fips === fips ? "true" : undefined} style={c.fips === fips ? { background: "var(--tint, #eef5ff)" } : undefined}>
-                      <td>{c.county}</td><td className="tnum">{nf(c.minors, lang)}</td><td className="tnum">{nf(c.cases, lang)}</td><td className="tnum">FY{c.latest_fy}</td>
+                      <td>{c.county}</td><td className="tnum">{nf(c.minors, lang)}</td><td className="tnum">{nf(c.cases, lang)}</td><td className="tnum">{fiscalYear(c.latest_fy, lang)}</td>
                     </tr>
                   ))}
                 </tbody>

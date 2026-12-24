@@ -9,7 +9,7 @@ import { readErrorText } from "@/lib/i18n/readError";
 import { STORY_MAX_CHARS, type StoryRead, type StoryShift } from "@/lib/hybrid/schema";
 import { verifyStory, type HybridResult } from "@/lib/hybrid/verify";
 import { useHydrated, useProfile } from "@/lib/client/store";
-import { fmtClock } from "@/lib/rules/format";
+import { clockEs, fmtClock } from "@/lib/rules/format";
 import { href, t, type Lang } from "@/lib/i18n";
 import { FindingBlock } from "../FindingBlock";
 
@@ -88,13 +88,16 @@ export function StoryView({ lang }: { lang: Lang }) {
     setPhase({ k: "confirm", read: res.data, demo: res.demo });
   };
 
-  const clock = (v: string) => fmtClock(toMin(v), lang);
+  // Spanish needs the article after the qualifier: "empieza a las 4:00 p. m.", "termina después de la 1:00 a. m."
+  const clock = (v: string, q: string) => {
+    const word = q === "before" ? s.before : q === "after" ? s.after : q === "about" ? s.about : lang === "es" ? "a" : "";
+    return `${word ? `${word} ` : ""}${lang === "es" ? clockEs(toMin(v)) : fmtClock(toMin(v), lang)}`;
+  };
   const shiftLine = (x: StoryShift) => {
     const parts: string[] = [x.weekday ? s.days[x.weekday] : s.aDay];
     if (x.date) parts.push(x.date);
-    const q = (k: string) => (k === "before" ? `${s.before} ` : k === "after" ? `${s.after} ` : k === "about" ? `${s.about} ` : "");
-    if (x.start) parts.push(`${s.starts} ${q(x.start_q)}${clock(x.start)}`);
-    if (x.end) parts.push(`${s.ends} ${q(x.end_q)}${clock(x.end)}`);
+    if (x.start) parts.push(`${s.starts} ${clock(x.start, x.start_q)}`);
+    if (x.end) parts.push(`${s.ends} ${clock(x.end, x.end_q)}`);
     if (x.hours !== null) parts.push(s.hours(String(x.hours), x.hours_q === "more_than"));
     if (x.school_day !== null) parts.push(x.school_day ? s.schoolDay : s.noSchoolDay);
     return parts.join(" · ");
@@ -218,7 +221,7 @@ export function StoryView({ lang }: { lang: Lang }) {
           id="story" className="input" rows={5} maxLength={STORY_MAX_CHARS} value={text}
           placeholder={s.placeholder} onChange={(e) => setText(e.target.value)} disabled={phase.k === "reading"}
         />
-        <p className="small muted">{s.thrownAway}</p>
+        <p className="small muted">{s.notSaved}</p>
       </div>
       {phase.k === "error" && (
         <div className="tint stack" role="alert">

@@ -197,7 +197,7 @@ export function readRangesFull(text: string): RangeRead {
     if (!(ap1 || ap2 || w1 || w2 || m1 || m2)) continue;
     if (NOT_SHIFT.test(before)) continue;
     spans.push([at, at + whole.length]);
-    const label = whole.trim().replace(/[.,;]$/, "");
+    const label = whole.trim().replace(/(?<![ap]\.\s?m)[.,;]$/i, "");
     let start = a.min;
     let end = b.min;
     if (a.ap === null && b.ap === null) {

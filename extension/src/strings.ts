@@ -28,7 +28,7 @@ export const S = {
   es: {
     title: "¿Este trabajo está bien para mi edad?",
     age: "Mi edad", state: "Mi estado", pickState: "Elige tu estado", school: "Hay clases ahora",
-    ages: { "under-14": "13 o menos", "14-15": "14 o 15", "16-17": "16 o 17", "18+": "18 o más" },
+    ages: { "under-14": "13 años o menos", "14-15": "14 o 15 años", "16-17": "16 o 17 años", "18+": "18 años o más" },
     check: "Revisar este anuncio", checking: "Leyendo la página…",
     paste: "O pega el texto del trabajo", pasteLabel: "Texto del anuncio", checkPasted: "Revisar el texto",
     cantRead: "No puedo leer esta página. Abre un anuncio de trabajo o pega el texto abajo.",

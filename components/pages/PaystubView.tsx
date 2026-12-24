@@ -71,7 +71,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
         <div className="stack-12">
           <h2 className="h2">{c.readTitle}</h2>
           <p>{c.readHint}</p>
-          <p className="small muted" role="status">{c.thrownAway}</p>
+          <p className="small muted" role="status">{c.notSaved}</p>
           {phase.demo && <p className="banner">{c.demo}</p>}
           <PaystubForm lang={lang} read={phase.read} onSave={saved} onCancel={() => setPhase({ k: "pick" })} />
         </div>
@@ -82,6 +82,7 @@ export function PaystubView({ lang }: { lang: Lang }) {
         <div className="split">
           <div className="camera">
             <p className="h3" style={{ color: "var(--vest)" }}>{c.promise}</p>
+            <p className="small">{c.notSaved}</p>
             <div className="frame" aria-hidden={phase.k !== "reading"}>
               <i /><i /><i /><i />
               {phase.k === "reading" ? <p role="status" className="h3">{c.reading}</p> : <p>{c.frameHint}</p>}

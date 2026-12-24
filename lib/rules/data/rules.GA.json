@@ -4,7 +4,7 @@
   "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 7,
+  "rule_count": 10,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -43,6 +43,15 @@
       "quote_checkable_by_script": true
     },
     {
+      "id": "ga_law",
+      "url": "https://dol.georgia.gov/document/child-labor/child-labor-georgia-laws-and-rules-regulating-employment-children/download",
+      "title": "Georgia DOL — Georgia laws and rules regulating employment of children (PDF)",
+      "read_on": "2026-12-23",
+      "page_date": "R-12-23",
+      "read_via": "saved copy in src/text/a560_ga-law-booklet.txt",
+      "quote_checkable_by_script": true
+    },
+    {
       "id": "ga_mw",
       "url": "https://dol.georgia.gov/minimum-wage",
       "title": "Georgia DOL — Minimum wage",
@@ -76,24 +85,98 @@
       "duplicate_of": null
     },
     {
-      "id": "GA.14-15.federal_only",
+      "id": "GA.14-15.hours.day.school_day",
       "jurisdiction": "GA",
-      "category": "principle",
+      "category": "hours",
       "ages": [
         14,
         15
       ],
       "when": {},
       "check": {
-        "type": "federal_hours_apply"
+        "type": "max_hours_day",
+        "max_hours": 4,
+        "day_type": "school_day"
       },
       "stricter_than_federal": false,
-      "source_id": "ga_hours",
-      "url": "https://dol.georgia.gov/child-labor-work-hour-restrictions",
-      "quote": "Employers subject to the Fair Labor Standards Act (FLSA) must adhere to the federal restrictions.",
-      "quote_kind": "verbatim",
-      "read_on": "2026-12-19",
-      "note": "Georgia's page lists the federal 14-15 limits: 3 h school day, 8 h non-school day, 18 h school week, 40 h non-school week, 7 AM-7 PM (9 PM June 1-Labor Day).",
+      "source_id": "ga_law",
+      "url": "https://dol.georgia.gov/document/child-labor/child-labor-georgia-laws-and-rules-regulating-employment-children/download",
+      "quote": "for more than four hours on any day in which the school attended by said minor is in session",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 39-2-7. Looser than federal (3 hours). Georgia's hours page lists the stricter federal limits for employers under the federal law, and Georgia's own limit matters most where that law does not cover the employer.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.14-15.hours.day.non_school_day",
+      "jurisdiction": "GA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_day",
+        "max_hours": 8,
+        "day_type": "non_school_day"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_law",
+      "url": "https://dol.georgia.gov/document/child-labor/child-labor-georgia-laws-and-rules-regulating-employment-children/download",
+      "quote": "more than eight hours on days other than school days, or more than 40 hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 39-2-7. Same number as federal.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.14-15.hours.week.any",
+      "jurisdiction": "GA",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_hours_week",
+        "max_hours": 40,
+        "week_type": "any"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_law",
+      "url": "https://dol.georgia.gov/document/child-labor/child-labor-georgia-laws-and-rules-regulating-employment-children/download",
+      "quote": "more than eight hours on days other than school days, or more than 40 hours in any one week",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 39-2-7. Looser than federal in a school week (18 hours). Georgia's hours page lists the stricter federal limits for employers under the federal law, and Georgia's own limit matters most where that law does not cover the employer.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "GA.14-15.time",
+      "jurisdiction": "GA",
+      "category": "time_window",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "time_window",
+        "earliest": "06:00",
+        "latest": "21:00"
+      },
+      "stricter_than_federal": false,
+      "source_id": "ga_law",
+      "url": "https://dol.georgia.gov/document/child-labor/child-labor-georgia-laws-and-rules-regulating-employment-children/download",
+      "quote": "no minor under 16 years of age shall be permitted to work for any person, firm, or corporation between the hours of 9:00 P.M.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-23",
+      "note": "Code 39-2-3. The sentence goes on: 'and 6:00 A.M.' Looser than federal (7 AM to 7 PM, 9 PM in summer). Georgia's hours page lists the stricter federal limits for employers under the federal law, and Georgia's own limit matters most where that law does not cover the employer. Newspaper delivery has its own times (39-2-6).",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },

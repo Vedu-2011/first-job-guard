@@ -20,7 +20,7 @@ Built for Cosmo Hacks 2026 (Middle/High School division, theme: Tech for Student
   If the listing leaves hours, days or tasks unclear, it should say "Can't tell", never "Looks OK". In its first test it wrongly flagged 12 of 27 unclear ads.
 - **Spanish:** every page and the extension, in English and Spanish.
 
-## Install the Chrome extension (about a minute)
+## Install the Chrome extension
 
 It is not on the Chrome Web Store, so you load it yourself:
 
@@ -37,12 +37,12 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 ## How it works
 
 - **Code decides every verdict.** AI only reads a photo or a story into fields (validated with zod). The rule engine (`lib/rules`) makes the call.
-- **943 rules** (federal + all 50 states and Washington, D.C.; Mississippi only in part, and the app says so). Each one has an official source link, a short quote and the date it was read.
+- **949 rules** (federal + all 50 states and Washington, D.C.; Mississippi only in part, and the app says so). Each one has an official source link, a short quote and the date it was read.
   Some are reminders, like work permits and complaint offices, that the app can list but can't test.
-  The method page lists the same 943. **Why you may see other numbers in the code:** the data files hold 949 entries (946 in `lib/rules/data`,
+  The method page lists the same 949. **Why you may see other numbers in the code:** the data files hold 955 entries (952 in `lib/rules/data`,
   3 in `lib/rules/extra`), but 6 only repeat a rule from a second official page, so the app counts those once. `npm run sync:rules`
-  copies in the 946 from the rules lane's files.
-- **Private by design:** photos are read and thrown away. Your profile and shifts stay on your device (localStorage / IndexedDB).
+  copies in the 952 from the rules lane's files.
+- **Private by design:** I don't save your photos. Your shifts stay on this phone. No account. Anthropic, the AI company that reads the photos, [usually deletes them within 30 days](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
 - **Honest results:** plain AI found more violations than my app. See the next section.
 
@@ -103,8 +103,8 @@ npx tsc --noEmit && npx eslint && npx vitest run && npm run build && npx playwri
 npm run e2e:ext                 # loads the real extension in Playwright's Chromium
 ```
 
-The tests include 323 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
-Last full run, Dec 23, 2026: 1108 unit tests, 133 browser tests and 8 extension tests, all passing.
+The tests include 333 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
+Last full run, Dec 23, 2026: 1130 unit tests, 137 browser tests and 8 extension tests, all passing (two browser tests timed out on a busy computer and passed when run again).
 
 ## AI use (how AI was used)
 

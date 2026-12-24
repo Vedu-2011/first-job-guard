@@ -90,7 +90,7 @@
       "quote": "(3) After nine p.m. from the first day of June to the first day of September",
       "quote_kind": "fragment",
       "read_on": "2026-12-19",
-      "note": null,
+      "note": "Ohio's summer ends September 1; the app's summer runs through Labor Day. A 7-9 PM shift from September 2 to Labor Day is not flagged here.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },

@@ -9,8 +9,8 @@ export const EXT_COPY = {
     title: "Check a job listing before you apply",
     sub: "A free Chrome extension. Open a job listing, click the yellow checkmark icon, pick your age and state, and it tells you if the job looks OK for your age.",
     download: "Download the extension (.zip)",
-    size: "About 145 KB. Works in Chrome and Edge on a computer.",
-    stepsTitle: "Install it in 1 minute",
+    size: "About 260 KB. Works in Chrome and Edge on a computer.",
+    stepsTitle: "How to install it",
     steps: [
       ["Download the zip", "Use the button above, then unzip the file. You get a folder called first-job-guard-extension."],
       ["Open the extensions page", "Type chrome://extensions in the address bar and press Enter."],
@@ -34,11 +34,11 @@ export const EXT_COPY = {
     paste: "Listing won't load? Open the extension and use \"Or paste the job text\".",
   },
   es: {
-    title: "Revisa un anuncio de trabajo antes de aplicar",
+    title: "Revisa un anuncio de trabajo antes de solicitarlo",
     sub: "Una extensión gratis para Chrome. Abre un anuncio, haz clic en el ícono amarillo de la palomita, elige tu edad y estado, y te dice si el trabajo parece bien para tu edad.",
     download: "Descargar la extensión (.zip)",
-    size: "Unos 145 KB. Funciona en Chrome y Edge en una computadora.",
-    stepsTitle: "Instálala en 1 minuto",
+    size: "Unos 260 KB. Funciona en Chrome y Edge en una computadora.",
+    stepsTitle: "Cómo instalarla",
     steps: [
       ["Descarga el zip", "Usa el botón de arriba y descomprime el archivo. Te queda una carpeta llamada first-job-guard-extension."],
       ["Abre la página de extensiones", "Escribe chrome://extensions en la barra de direcciones y presiona Enter."],
@@ -52,7 +52,7 @@ export const EXT_COPY = {
     howTitle: "Cómo decide",
     how: [
       "Lee el texto del anuncio solo cuando haces clic. Busca las tareas (como una rebanadora o una freidora), los horarios y las horas por semana.",
-      "El mismo motor de reglas de este sitio las compara con las reglas federales y estatales de trabajo infantil para tu edad.",
+      "El mismo motor de reglas de este sitio las compara con las reglas federales y estatales de trabajo de menores para tu edad.",
       `Si el anuncio no dice lo suficiente, debería decirte "No puedo saberlo". En mi primera prueba, aun así marcó ${unclearFlagged} de ${unclear} anuncios así.`,
       "\"Escribir mis preguntas para el empleador\" abre este sitio con un mensaje amable para la empresa. Tú lo editas y lo envías.",
     ],

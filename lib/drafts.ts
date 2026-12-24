@@ -3,7 +3,7 @@
  */
 import type { Finding, Profile } from "@/lib/schema";
 import type { Lang } from "@/lib/rules/format";
-import { fmtClock, fmtDate, fmtHours, fmtMoney } from "@/lib/rules/format";
+import { clockEs, fmtClock, fmtDate, fmtHours, fmtMoney } from "@/lib/rules/format";
 import { translateCite } from "@/lib/rules/live/adapt";
 
 export type DraftKind = "manager" | "office" | "school";
@@ -12,7 +12,7 @@ export interface DraftInput { profile: Profile | null; findings: Finding[]; owed
 
 const AGE_WORDS: Record<Lang, Record<Profile["age_band"], string>> = {
   en: { "under-14": "13 or younger", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
-  es: { "under-14": "13 o menos", "14-15": "14 o 15", "16-17": "16 o 17", "18+": "18 o más" },
+  es: { "under-14": "13 años o menos", "14-15": "14 o 15 años", "16-17": "16 o 17 años", "18+": "18 años o más" },
 };
 
 /** Swap "you/your" to "I/my" for findings that have no structured evidence. */
@@ -35,13 +35,13 @@ export function factLine(f: Finding, lang: Lang): string {
   if (kind === "time_window" && e.date && actual !== null && limit !== null) {
     const late = actual > limit;
     if (lang === "en") return `${fmtDate(e.date, lang)}: shift ${late ? "ends" : "starts"} at ${fmtClock(actual, lang)} (allowed ${late ? "until" : "from"} ${fmtClock(limit, lang)})`;
-    return `${fmtDate(e.date, lang)}: el turno ${late ? "termina" : "empieza"} a las ${fmtClock(actual, lang)} (se permite ${late ? "hasta" : "desde"} las ${fmtClock(limit, lang)})`;
+    return `${fmtDate(e.date, lang)}: el turno ${late ? "termina" : "empieza"} a ${clockEs(actual)} (se permite ${late ? "hasta" : "desde"} ${clockEs(limit)})`;
   }
   if (kind === "weekly_hours" && e.week_start && actual !== null && limit !== null) {
     return lang === "en" ? `Week of ${fmtDate(e.week_start, lang)}: ${fmtHours(actual)} hours (the limit is ${fmtHours(limit)})`
       : `Semana del ${fmtDate(e.week_start, lang)}: ${fmtHours(actual)} horas (el límite es ${fmtHours(limit)})`;
   }
-  const words = firstPerson(lang === "en" ? f.plain_words : f.plain_words_es, lang).replace(/\.$/, "");
+  const words = firstPerson(lang === "en" ? f.plain_words : f.plain_words_es, lang).replace(/(?<! [ap]\. m)\.$/, "");
   return e.date && !words.includes(fmtDate(e.date, lang)) ? `${fmtDate(e.date, lang)}: ${words}` : words;
 }
 
@@ -61,14 +61,14 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
         ? [`Hi! Quick question about my schedule and pay.`, age ? `I'm ${age}, and I looked up the work rules for my age.` : `I looked up the work rules for my job.`,
             `A few things may not fit them:`, bullets, owed ? `My pay may be short about ${owed}.` : "", `Could we look at this together? I like working here and want to do it the right way. Thanks!`, `— [your name]`]
             .filter(Boolean).join("\n\n")
-        : [`¡Hola! Tengo una pregunta sobre mi horario y mi pago.`, age ? `Tengo ${age} años y busqué las reglas de trabajo para mi edad.` : `Busqué las reglas de trabajo para mi empleo.`,
+        : [`¡Hola! Tengo una pregunta sobre mi horario y mi pago.`, age ? `Tengo ${age} y busqué las reglas de trabajo para mi edad.` : `Busqué las reglas de trabajo para mi empleo.`,
             `Puede que algunas cosas no cumplan las reglas:`, bullets, owed ? `Puede que me falten unos ${owed} de pago.` : "", `¿Podemos revisarlo juntos? Me gusta trabajar aquí y quiero hacerlo bien. ¡Gracias!`, `— [tu nombre]`]
             .filter(Boolean).join("\n\n");
     }
     return en
       ? [`Hello,`, age ? `I am ${age}. I checked my schedule and pay against the rules for my age. These items may not follow them:` : `I checked my schedule and pay against the rules. These items may not follow them:`,
           bullets, owed ? `Amount that may be owed: ${owed}.` : "", `Sources:\n${sources}`, `Please let me know how we can fix this. Thank you.`, `— [your name]`].filter(Boolean).join("\n\n")
-      : [`Hola:`, age ? `Tengo ${age} años. Revisé mi horario y mi pago con las reglas para mi edad. Puede que estas cosas no cumplan las reglas:` : `Revisé mi horario y mi pago con las reglas. Puede que estas cosas no cumplan las reglas:`,
+      : [`Hola:`, age ? `Tengo ${age}. Revisé mi horario y mi pago con las reglas para mi edad. Puede que estas cosas no cumplan las reglas:` : `Revisé mi horario y mi pago con las reglas. Puede que estas cosas no cumplan las reglas:`,
           bullets, owed ? `Cantidad que puede que me deban: ${owed}.` : "", `Fuentes:\n${sources}`, `Por favor díganme cómo lo podemos arreglar. Gracias.`, `— [tu nombre]`].filter(Boolean).join("\n\n");
   }
 
@@ -76,7 +76,7 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
     return en
       ? [`Hello,`, `I'm a student with a work permit from our school${age ? `, and I'm ${age}` : ""}. My schedule or pay at ${input.employer ?? "[employer name]"} may not follow the rules for my age:`,
           bullets, tone === "facts" ? `Sources:\n${sources}` : "", `Could you help me with the next step? Thank you.`, `— [your name], [grade]`].filter(Boolean).join("\n\n")
-      : [`Hola:`, `Soy estudiante y tengo el permiso de trabajo para menores que da la escuela${age ? `, y tengo ${age} años` : ""}. Puede que mi horario o mi pago en ${input.employer ?? "[nombre del empleador]"} no sigan las reglas para mi edad:`,
+      : [`Hola:`, `Soy estudiante y tengo el permiso de trabajo para menores que da la escuela${age ? `, y tengo ${age}` : ""}. Puede que mi horario o mi pago en ${input.employer ?? "[nombre del empleador]"} no sigan las reglas para mi edad:`,
           bullets, tone === "facts" ? `Fuentes:\n${sources}` : "", `¿Me pueden ayudar con el siguiente paso? Gracias.`, `— [tu nombre], [grado]`].filter(Boolean).join("\n\n");
   }
 

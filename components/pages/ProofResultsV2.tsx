@@ -66,7 +66,7 @@ export function ProofResultsV2({ lang }: { lang: Lang }) {
         <p className="small muted">
           {en
             ? "The range is the 95% Wilson interval. Cases from the same press release are not independent, so the real range is wider. Every real case is a violation, so this test cannot show false alarms. I ran each thing once. One AI made the labels and a person has not checked them. The app's code changed a little between the first test and this one (new rules and multi-state cases), so the two tests are not the same app. "
-            : "El rango es el intervalo de Wilson al 95%. Los casos del mismo comunicado no son independientes, así que el rango real es más amplio. Todos los casos reales son infracciones, así que esta prueba no puede mostrar falsas alarmas. Corrí cada cosa una sola vez. Una IA hizo las etiquetas y ninguna persona las ha revisado. El código de la app cambió un poco entre la primera prueba y esta (reglas nuevas y casos de varios estados), así que no es exactamente la misma app. "}
+            : "El rango es el intervalo de Wilson al 95%. Los casos del mismo comunicado no son independientes, así que el rango real es más amplio. Todos los casos reales son infracciones, así que esta prueba no puede mostrar falsas alarmas. Corrí cada cosa una sola vez. Una IA hizo las etiquetas y ninguna persona las ha revisado. El código de la app cambió un poco entre la primera prueba y esta (reglas nuevas y casos de varios estados), así que las dos pruebas no se hicieron con la misma app. "}
           <a className="link" href={`${REPO_URL}/blob/next/docs/proof/RESULTS-V2.md`}>docs/proof/RESULTS-V2.md</a>.
         </p>
       </section>

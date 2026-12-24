@@ -13,8 +13,8 @@ export function rootMetadata(lang: Lang): Metadata {
     metadataBase: new URL(SITE_URL),
     title: { default: en ? "First Job Guard — your boss has rules too" : "First Job Guard — tu jefe también tiene reglas", template: "%s · First Job Guard" },
     description: en
-      ? "Teens: snap your schedule or paystub and see if your hours and pay follow the law for your age. Free, no sign-up, photos never saved."
-      : "Jóvenes: toma una foto de tu horario o talón de pago y mira si tus horas y tu pago siguen la ley para tu edad. Gratis, sin registro.",
+      ? "Teens: snap your schedule or paystub and see if your hours and pay follow the law for your age. Free, no sign-up, and I never save your photos."
+      : "Jóvenes: toma una foto de tu horario o talón de pago y mira si tus horas y tu pago siguen la ley para tu edad. Gratis, sin registrarte, y nunca guardo tus fotos.",
     applicationName: "First Job Guard",
     appleWebApp: { capable: true, title: "Job Guard", statusBarStyle: "default" },
     openGraph: { images: [OG_IMAGE], type: "website", siteName: "First Job Guard", locale: en ? "en_US" : "es_US" },

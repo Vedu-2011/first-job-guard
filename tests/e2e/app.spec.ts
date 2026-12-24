@@ -328,6 +328,30 @@ test("home flagship: app clips link to the real pages, nothing overflows sideway
   expect(await seriousViolations(page)).toEqual([]);
 });
 
+test("home: a real click on the middle of 'Try Maya's sample week' works, even where the 3D clock flies over it (job 648)", async ({ page }) => {
+  await page.goto("/");
+  // Wide screens load the live clock after the intro. Wait for it, so the click is tested with the clock in place.
+  if (page.viewportSize()!.width >= 1024) await expect(page.locator(".clock-fly canvas")).toBeAttached({ timeout: 20_000 });
+  const cta = page.locator(".fx-punch-cta").getByRole("button");
+  await cta.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  const box = (await cta.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page).toHaveURL(/\/shifts$/);
+  await expect(page.getByText(/may break a rule ·/)).toBeVisible();
+});
+
+test("about: the privacy lines link the AI company's policy, in both languages (job 648)", async ({ page }) => {
+  for (const [path, line] of [["/", "I don't save your photos."], ["/es", "No guardo tus fotos."]] as const) {
+    await page.goto(path);
+    await page.locator(".fx-close-side a[href$='/about#privacy']").click();
+    const privacy = page.locator("#privacy");
+    await expect(privacy).toBeInViewport();
+    await expect(privacy).toContainText(line);
+    await expect(privacy.getByRole("link")).toHaveAttribute("href", /^https:\/\/privacy\.claude\.com\//);
+  }
+});
+
 test("home, keyboard: a clip card that gets focus is on screen, and all three steps are readable without scrolling", async ({ page }) => {
   await page.goto("/");
   await page.waitForTimeout(1200);
