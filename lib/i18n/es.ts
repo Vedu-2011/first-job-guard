@@ -334,7 +334,7 @@ export const es: typeof en = {
   },
   about: {
     title: "Por qué lo hice",
-    why: "Estudio la preparatoria en Fremont, California, y tengo justo la edad en que uno empieza su primer trabajo. Cuando supe que el Departamento de Trabajo de EE. UU. encontró a 5,272 menores en empleos que violaban las leyes de trabajo de menores en un solo año, frente a 1,393 en 2013, quise que pudieras revisar tu propio horario y tu talón de pago en 30 segundos, antes de que haya un problema, no después.",
+    why: "Estudio la preparatoria en Fremont, California, y tengo justo la edad en que uno empieza su primer trabajo. Cuando supe que el Departamento de Trabajo de EE. UU. encontró a 5,272 menores en empleos que violaban las leyes de trabajo de menores en un solo año, frente a 1,393 en 2013, quise que pudieras revisar tu propio horario y tu talón de pago antes de que haya un problema, no después.",
     text: "Hecho por Vedhanth, estudiante de preparatoria, para Cosmo Hacks 2026 (división Middle/High School).",
     privacyTitle: "Privacidad",
     privacyAi: "Cuando usas una foto o cuentas una historia, Anthropic, la empresa de IA, la lee para la app. Con una historia también se envían tu grupo de edad, tu estado y si hay clases. Anthropic normalmente borra lo que recibe en 30 días o menos. En casos raros lo guarda más tiempo, por revisiones de seguridad o por ley.",

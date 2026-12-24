@@ -332,7 +332,7 @@ export const en = {
   },
   about: {
     title: "Why I built this",
-    why: "I'm a high school student in Fremont, California, right at the age when people start their first jobs. When I learned the U.S. Labor Department found 5,272 minors in jobs that broke child labor law in one year, up from 1,393 in 2013, I wanted a teen to be able to check their own schedule and paystub in 30 seconds, before a problem, not after.",
+    why: "I'm a high school student in Fremont, California, right at the age when people start their first jobs. When I learned the U.S. Labor Department found 5,272 minors in jobs that broke child labor law in one year, up from 1,393 in 2013, I wanted a teen to be able to check their own schedule and paystub before a problem, not after.",
     text: "Built by Vedhanth, a high school student, for Cosmo Hacks 2026 (Middle/High School division).",
     privacyTitle: "Privacy",
     privacyAi: "When you use a photo or tell a story, Anthropic, the AI company, reads it for the app. A story also sends your age group, your state and whether school is in session. Anthropic usually deletes what it gets within 30 days. In rare cases it keeps it longer, for safety checks or the law.",

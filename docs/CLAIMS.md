@@ -53,13 +53,13 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 28 | A job the law bans for anyone **under 18** | `lib/rules/data/rules.federal.json:1541` | OK |
 | 30 | "**17** years old" + "baler / compactor" says may break a rule | `lib/rules/data/rules.federal.json:1541`; checked by `tests/extension/extension.spec.ts:99` (16–17 age choice) | OK. The app's age choice is "16 or 17", not "17" |
 | 32 | "Almost **four times** as many as in 2013" (5,272 / 1,393 = 3.78) | `public/data/numbers.json:4` (+278%) | OK |
-| 32 | Check a schedule and paystub in **30 seconds** | no source | A goal, not a measured time |
+| 32 | Check a schedule and paystub "before a problem, not after" | no number | **30 seconds** was taken out on Dec 23 (never timed) |
 | 34 | Up from **1,393** in **2013** | `_data/cosmo/data/raw/dol_chart_child_labor.csv:4`, `public/data/numbers.json:3` | OK |
-| 36 | Try it in **60 seconds** | no source | Estimate, not timed |
+| 36 | "Try it" | no number | **60 seconds** was taken out on Dec 23 (never timed) |
 | 39 | Maya is **15**; **2** may break, **3** look OK, **1** can't tell | `lib/sample/maya.ts:3`; `tests/rules/headline-090.test.ts:20` | OK. The app says "2 shifts and this week's total hours may break a rule" |
 | 40 | **Tue, Jan 12** ends **11:30 PM**; latest allowed **7:00 PM** | `lib/sample/maya.ts:11`; `tests/e2e/app.spec.ts:67`; law: `lib/rules/data/rules.federal.json:364` | OK |
 | 41 | May be owed **$25.38**; **3.5** missing hours | `tests/rules/maya.test.ts:33` (25.5 logged − 22 paid = 3.5; × $7.25 = $25.38) | OK |
-| 44 | The extension takes "**one** more minute" | no source | Estimate, not timed |
+| 44 | "On a computer" steps for the extension | no number | "**one** more minute" was taken out on Dec 23 (never timed) |
 | 58 | **Three** answers | `README.md:5` | OK |
 | 59 | Made-up deli job open to **16**-year-olds: slicer and baler flagged | `tests/extension/extension.spec.ts:92`, `tests/listing/listing.test.ts:58` | OK |
 | 66 | Alameda: **126** minors in **60** cases | `public/data/numbers.json:21`, `public/data/numbers.json:20`; shown from `public/data/near-me/by-state/CA.json:1` | OK. Cases since the file began, not one year |
