@@ -1,7 +1,7 @@
 {
  "id": "fx10-fed-8h01-non-school-day",
  "title": "15 y/o works 8 h 01 min on a Saturday",
- "rationale": "Non-school day limit is 8 hours.",
+ "rationale": "Non-school day limit is 8 hours, federal and Georgia.",
  "profile": {
   "age": 15,
   "state": "GA",
@@ -90,6 +90,11 @@
  "expected": [
   {
    "rule_id": "US.14-15.hours.day.non_school_day",
+   "severity": "may_break_rule",
+   "date": "2027-01-09"
+  },
+  {
+   "rule_id": "GA.14-15.hours.day.non_school_day",
    "severity": "may_break_rule",
    "date": "2027-01-09"
   }

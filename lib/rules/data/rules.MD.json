@@ -7,6 +7,15 @@
   "rule_count": 15,
   "sources": [
     {
+      "id": "md_3_211",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-211",
+      "title": "Maryland Labor and Employment Code § 3-211 — Hours under 16",
+      "read_on": "2026-12-23",
+      "page_date": "not shown on page",
+      "read_via": "saved copy in src/text/a560_md-3-211.txt",
+      "quote_checkable_by_script": true
+    },
+    {
       "id": "md_claim",
       "url": "https://labor.maryland.gov/labor/wagepay/wpwageissues.shtml",
       "title": "Maryland Dept. of Labor — Wage issues",
@@ -21,7 +30,7 @@
       "title": "Maryland Dept. of Labor — Employment of minors",
       "read_on": "2026-12-23",
       "page_date": "not shown on page",
-      "read_via": "saved copy in src/text/r2_md-empm.txt",
+      "read_via": "saved copy in src/text/a560_md-youth.txt",
       "quote_checkable_by_script": true
     },
     {
@@ -52,10 +61,10 @@
       "stricter_than_federal": false,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "work more than 3 hours on any day or more than 18 hours in any week when school is in session",
+      "quote": "No more than 3 hours on any school day (including Friday)",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Same number as federal.",
+      "note": "Same number as federal. The statute (3-211) is looser (4 hours, 23 a week, 8 PM); the state's own page gives these stricter numbers.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -76,10 +85,10 @@
       "stricter_than_federal": false,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "work more than 3 hours on any day or more than 18 hours in any week when school is in session",
+      "quote": "No more than 18 hours total per week",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Same number as federal.",
+      "note": "Same number as federal. The statute (3-211) is looser (4 hours, 23 a week, 8 PM); the state's own page gives these stricter numbers.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -99,12 +108,12 @@
         "max_hours_day": 8
       },
       "stricter_than_federal": false,
-      "source_id": "md_empm",
-      "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "work more than 8 hours a day on any day or more than 40 hours in any week when school is not in session",
+      "source_id": "md_3_211",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-211",
+      "quote": "40 hours in a week when school is not in session",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Same number as federal.",
+      "note": "Same number as federal. The same list says '8 hours on a day when school is not in session'.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -117,7 +126,7 @@
         15
       ],
       "when": {
-        "season": "not_summer"
+        "school": "in_session"
       },
       "check": {
         "type": "time_window",
@@ -127,10 +136,10 @@
       "stricter_than_federal": false,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "work before 7:00 a.m. or after 7:00 p.m. (minors may work until 9:00 p.m. from June 1 to Labor Day)",
+      "quote": "Not before 7 a.m. or after 7 p.m. on any day",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Same number as federal.",
+      "note": "From the page's 'When school is in session' row. On other days outside the summer the federal 7 PM limit is the one that is checked. The statute (3-211) is looser (4 hours, 23 a week, 8 PM); the state's own page gives these stricter numbers.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -153,10 +162,10 @@
       "stricter_than_federal": false,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "work before 7:00 a.m. or after 7:00 p.m. (minors may work until 9:00 p.m. from June 1 to Labor Day)",
+      "quote": "Not before 7 a.m. or after 9 p.m. on any day",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Same number as federal.",
+      "note": "Same number as federal. From the page's 'When school is not in session' row; the app tests it June 1 through Labor Day, like the federal rule.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -177,7 +186,7 @@
       "stricter_than_federal": true,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "work more than 5 consecutive hours without a non-working period of at least 30 minutes.",
+      "quote": "No more than 5 consecutive hours without a nonworking break of at least 30 consecutive minutes",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
       "note": null,
@@ -202,10 +211,10 @@
       "stricter_than_federal": true,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "May not spend more than 12 hours in a combination of school hours and work hours each day.",
-      "quote_kind": "verbatim",
+      "quote": "No more than 12 total school and work hours in one day",
+      "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": null,
+      "note": "The page lists this for 14-15 too, where the 3-hour limit is reached first on a normal school day.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -225,10 +234,10 @@
       "stricter_than_federal": true,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "Must be allowed at least 8 consecutive hours of non-work, non-school time in each 24 hour period.",
-      "quote_kind": "verbatim",
+      "quote": "At least 8 consecutive hours not spent in school or work",
+      "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Not checked from shifts; the app only reminds.",
+      "note": "Listed for 14-15 too. Not checked from shifts; the app only reminds.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -249,8 +258,8 @@
       "stricter_than_federal": true,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "May not be permitted to work more than 5 consecutive hours without a non-working period of at least 30 minutes.",
-      "quote_kind": "verbatim",
+      "quote": "No more than 5 consecutive hours without a nonworking break of at least 30 consecutive minutes",
+      "quote_kind": "fragment",
       "read_on": "2026-12-23",
       "note": null,
       "quote_checked_by_script": true,
@@ -275,7 +284,7 @@
       "stricter_than_federal": null,
       "source_id": "md_empm",
       "url": "https://labor.maryland.gov/labor/wages/empm.shtml",
-      "quote": "Work permits are required for all minors under the age of 18 to work in the State of Maryland.",
+      "quote": "In most cases, an employer must have a work permit to employ any person under the age of 18.",
       "quote_kind": "verbatim",
       "read_on": "2026-12-23",
       "note": "The app cannot see a permit; it can only remind.",

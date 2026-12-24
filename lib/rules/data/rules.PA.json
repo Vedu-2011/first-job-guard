@@ -4,7 +4,7 @@
   "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 10,
+  "rule_count": 11,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -140,7 +140,7 @@
       "quote": "between 6 a.m. and 12 a.m. and no more than eight hours a day on school days, or 28 hours per school week.",
       "quote_kind": "verbatim",
       "read_on": "2026-12-19",
-      "note": null,
+      "note": "PA says different standards 'may apply for non-school days'. The U.S. DOL state table (as of July 15, 2025) shows 1 a.m. before a non-school day, so a school-day shift that ends 12-1 a.m. with no school the next day may be fine.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -303,6 +303,31 @@
       "note": null,
       "quote_checked_by_script": true,
       "duplicate_of": "PA.14-15.not_in_session"
+    },
+    {
+      "id": "PA.under18.days.max_6_consecutive",
+      "jurisdiction": "PA",
+      "category": "hours",
+      "ages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "pa_press",
+      "url": "https://www.pa.gov/agencies/dli/newsroom/shapiro-administration-reminds-pennsylvanians-about-young-workers-rights",
+      "quote": "Except for minors who work in newspaper delivery, no minors may work more than six consecutive days.",
+      "quote_kind": "verbatim",
+      "read_on": "2026-12-23",
+      "note": "Added by the job 560 audit. Checked inside one Monday-Sunday week. Newspaper delivery is left out of the rule.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
     }
   ],
   "gaps": []

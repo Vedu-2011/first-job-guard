@@ -4,7 +4,7 @@
   "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 5,
+  "rule_count": 6,
   "sources": [
     {
       "id": "ms_dfa",
@@ -13,6 +13,15 @@
       "read_on": "2026-12-23",
       "page_date": "not shown on page",
       "read_via": "saved copy in src/text/r3_ms_dfa.txt",
+      "quote_checkable_by_script": true
+    },
+    {
+      "id": "ms_dol_cert",
+      "url": "https://www.dol.gov/agencies/whd/state/age-certificates",
+      "title": "U.S. DOL — Employment and age certificates, by state",
+      "read_on": "2026-12-23",
+      "page_date": "January 1, 2024",
+      "read_via": "fetch agent copy of the table cells, saved in src/text/a560_dol-ms-rows.txt (dol.gov blocks automated downloads)",
       "quote_checkable_by_script": true
     },
     {
@@ -93,7 +102,33 @@
       "quote": "more than eight (8) hours in one (1) day, or more than forty-four (44) hours in any one (1) week",
       "quote_kind": "fragment",
       "read_on": "2026-12-23",
-      "note": "Code 71-1-21, only for mills, canneries, workshops, factories and manufacturing. Same text reprinted in HB 318 (2007) and HB 998 (2010); the Legislature's index shows no later bill on this section. Also not between 7 PM and 6 AM. Shown, not tested: the app cannot see the workplace, and federal law already keeps 14-15 out of factories. These bills also proposed a 10 PM limit for everyone under 18; none became law.",
+      "note": "Code 71-1-21, only for mills, canneries, workshops, factories and manufacturing. Same text reprinted in HB 318 (2007) and HB 998 (2010); the Legislature's index shows no later bill on this section. Also not between 7 PM and 6 AM. Shown, not tested: the app cannot see the workplace, and federal law already keeps 14-15 out of factories. The U.S. DOL state table (as of July 15, 2025) lists the same limits for the same places. These bills also proposed a 10 PM limit for everyone under 18; none became law.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "MS.under16.factory_papers",
+      "jurisdiction": "MS",
+      "category": "permit",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "info",
+        "places": "mill, cannery, workshop, factory",
+        "who": "under_16",
+        "issuer": "school",
+        "cant_check": true
+      },
+      "stricter_than_federal": null,
+      "source_id": "ms_dol_cert",
+      "url": "https://www.dol.gov/agencies/whd/state/age-certificates",
+      "quote": "Under 16 in mills, canneries, workshops, factories (M)",
+      "quote_kind": "table_row",
+      "read_on": "2026-12-23",
+      "note": "Added by the job 560 audit. (M) means required by state law; the table says the school issues it. This is the U.S. Labor Department's table, not the state code, which could not be opened.",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },
@@ -195,7 +230,7 @@
       "jurisdiction": "MS",
       "topic": "16-17 hours",
       "status": "cant_tell",
-      "why": "No state page I could open shows a limit at 16-17. Bills for a 10 PM limit on school nights (2006 to 2010) did not pass.",
+      "why": "No state page I could open shows a limit at 16-17, and the U.S. Labor Department's state table is blank there. Bills for a 10 PM limit on school nights (2006 to 2010) did not pass.",
       "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
     },
     {
@@ -209,7 +244,7 @@
       "jurisdiction": "MS",
       "topic": "permit or school certificate",
       "status": "cant_tell",
-      "why": "The state code may ask for school papers for under-16s in factories, but I couldn't open that section, so nothing is claimed.",
+      "why": "For under-16s in mills, canneries, workshops and factories, a U.S. Labor Department table says school papers are required. I couldn't open the state code section, and found nothing about other jobs.",
       "pointer_url": "https://www.sos.ms.gov/communications-publications/mississippi-law"
     },
     {
@@ -220,5 +255,5 @@
       "pointer_url": "https://billstatus.ls.state.ms.us/documents/2026/html/HB/0800-0899/HB0880IN.htm"
     }
   ],
-  "partial": "The state's own code is only on an outside site I couldn't read, and the Secretary of State and jobs-office sites refused my requests. Factory hours come from a bill that reprints the law. For ordinary jobs I found no state hours, break, tip or work-paper page."
+  "partial": "The state's own code is only on an outside site I couldn't read, and the Secretary of State and jobs-office sites refused my requests. Factory hours come from a bill that reprints the law, and factory school papers from a U.S. Labor Department table. For ordinary jobs I found no state hours, break, tip or work-paper page."
 }

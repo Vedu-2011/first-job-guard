@@ -54,10 +54,10 @@ nothing to stream from the server. This also avoids prerender errors from `local
 Shared files (package.json, lockfile, layouts, `lib/schema`, `app/globals.css`, next/tsconfig) = lead (jg1) only.
 
 ## Rules data (live since Dec 19, 2026)
-The checker always uses jg2's 946 checked rules (federal + all 50 states and Washington, D.C.; Mississippi's file is `partial`, so it keeps the "can't tell for your state" note), plus 3 federal Hazardous Orders jg2 does not have yet (HO3 coal mining, HO9 other mining, HO13 brick and tile; lib/rules/extra/, each with an eCFR link, quote and read date). Extras are skipped if jg2 adds the same id. That is 949 entries; 6 are marked `duplicate_of` (same rule, second official page) and skipped, so the app loads and lists 943 rules (some, like permits and complaint offices, are reminders it can't test). **Say 943 in public.** There is no sample-rules mode any more.
-`node scripts/sync-rules.mjs` (`npm run sync:rules`) copies them from `_data/cosmo/rules/ts` into `lib/rules/data/` and the 323 fixtures into `tests/fixtures/rules/`.
+The checker always uses jg2's 952 checked rules (federal + all 50 states and Washington, D.C.; Mississippi's file is `partial`, so it keeps the "can't tell for your state" note), plus 3 federal Hazardous Orders jg2 does not have yet (HO3 coal mining, HO9 other mining, HO13 brick and tile; lib/rules/extra/, each with an eCFR link, quote and read date). Extras are skipped if jg2 adds the same id. That is 955 entries; 6 are marked `duplicate_of` (same rule, second official page) and skipped, so the app loads and lists 949 rules (some, like permits and complaint offices, are reminders it can't test). **Say 949 in public.** There is no sample-rules mode any more.
+`node scripts/sync-rules.mjs` (`npm run sync:rules`) copies them from `_data/cosmo/rules/ts` into `lib/rules/data/` and the 333 fixtures into `tests/fixtures/rules/`.
 It then puts 160 reviewed Spanish sentences back (`lib/rules/extra/es-fixes.json`, job 646). If the source changed one of those rules' English or Spanish since, the script keeps the source's text, lists the id and exits with an error so someone reads it.
-`lib/rules/live/engine.ts` is a TypeScript port of jg2's Python checker (`_data/cosmo/rules/_build/check_fixtures.py`); vitest runs all 323 fixtures.
+`lib/rules/live/engine.ts` is a TypeScript port of jg2's Python checker (`_data/cosmo/rules/_build/check_fixtures.py`); vitest runs all 333 fixtures.
 `lib/rules/live/adapt.ts` turns the app's inputs (age band, shifts, stub) into the engine's input; `findings.ts` turns hits into the UI's `Finding`s with wording from `wording.json` (en + es).
 The only "sample" left is Maya (`lib/sample/maya.ts`), the "Try a sample" button, always labelled SAMPLE.
 

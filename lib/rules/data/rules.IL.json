@@ -4,7 +4,7 @@
   "read_on": "2026-12-23",
   "disclaimer": "This is information, not legal advice. A shift that may break a rule is not a finding that anyone broke the law; only a court or the labor agency can decide that.",
   "schema_note": "duplicate_of = this rule repeats the one named (same fact, second page); show only the primary. Each rule: id, jurisdiction, category, ages (list), when (conditions), check (type + numbers), stricter_than_federal (true/false/null=mixed or n/a), source_id, url, quote (<=25 words, copied from the page), quote_kind, read_on, note. The app applies the STRICTER of federal and state for each check. Anything in 'gaps' is 'can't tell' - never guess it.",
-  "rule_count": 13,
+  "rule_count": 14,
   "sources": [
     {
       "id": "dol_tipped_rows",
@@ -226,6 +226,29 @@
       "quote_kind": "verbatim",
       "read_on": "2026-12-19",
       "note": "The 8-hour work-plus-school total is stricter than federal. The app needs the school-day length to check it; if not given it only checks the 3 hours.",
+      "quote_checked_by_script": true,
+      "duplicate_of": null
+    },
+    {
+      "id": "IL.14-15.days.max_6",
+      "jurisdiction": "IL",
+      "category": "hours",
+      "ages": [
+        14,
+        15
+      ],
+      "when": {},
+      "check": {
+        "type": "max_days_week",
+        "max_days": 6
+      },
+      "stricter_than_federal": true,
+      "source_id": "il_faq",
+      "url": "https://labor.illinois.gov/faqs/child-labor-faq.html",
+      "quote": "more than six days per week.",
+      "quote_kind": "fragment",
+      "read_on": "2026-12-19",
+      "note": "Added by the job 560 audit. From the state's list that starts 'Generally, a minor may NOT work:'. Park district jobs and child performers have special rules (same answer).",
       "quote_checked_by_script": true,
       "duplicate_of": null
     },

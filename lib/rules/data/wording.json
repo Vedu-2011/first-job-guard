@@ -1883,8 +1883,8 @@
   ],
   "duplicate_of": null,
   "check_type": "time_window",
-  "en": "In New York, when school is in session, you can't start before 6 AM or work past 10 PM.",
-  "es": "En Nueva York, cuando hay escuela, no puedes empezar antes de las 6 a. m. ni trabajar después de las 10 p. m."
+  "en": "In New York, on school days, 16- and 17-year-olds can't work before 6 AM or after 10 PM. With written OK from a parent (and from your school, if there's school the next day) it's midnight. I can't see that OK.",
+  "es": "En Nueva York, en días de escuela, los de 16 y 17 años no pueden trabajar antes de las 6 a. m. ni después de las 10 p. m. Con permiso escrito de un padre (y de tu escuela, si hay escuela al día siguiente) es la medianoche. No puedo ver ese permiso."
  },
  {
   "id": "NY.16-17.not_in_session",
@@ -2002,8 +2002,8 @@
   ],
   "duplicate_of": null,
   "check_type": "max_hours_day",
-  "en": "In Pennsylvania, when school is in session, 16- and 17-year-olds can work up to 8 hours a day and 28 a week, between 6 AM and midnight.",
-  "es": "En Pensilvania, cuando hay escuela, los de 16 y 17 años pueden trabajar hasta 8 horas al día y 28 a la semana, entre las 6 a. m. y la medianoche."
+  "en": "In Pennsylvania, when school is in session, 16- and 17-year-olds can work up to 8 hours a day and 28 a week, between 6 AM and midnight. If there's no school the next day, it may be 1 AM.",
+  "es": "En Pensilvania, cuando hay escuela, los de 16 y 17 años pueden trabajar hasta 8 horas al día y 28 a la semana, entre las 6 a. m. y la medianoche. Si no hay escuela al día siguiente, puede ser la 1 a. m."
  },
  {
   "id": "PA.meal.30_by_5h",
@@ -2086,6 +2086,20 @@
   "check_type": "max_hours_week",
   "en": "In Pennsylvania, when school isn't in session, 14- and 15-year-olds can work up to 8 hours a day and 40 hours a week, between 7 AM and 9 PM.",
   "es": "En Pensilvania, cuando no hay escuela, los de 14 y 15 años pueden trabajar hasta 8 horas al día y 40 a la semana, entre las 7 a. m. y las 9 p. m."
+ },
+ {
+  "id": "PA.under18.days.max_6_consecutive",
+  "jurisdiction": "PA",
+  "ages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In Pennsylvania, workers under 18 can't work more than 6 days in a row, except for newspaper delivery.",
+  "es": "En Pensilvania, los menores de 18 años no pueden trabajar más de 6 días seguidos, excepto si reparten periódicos."
  },
  {
   "id": "IL.scope.under16_only",
@@ -2172,6 +2186,18 @@
   "check_type": "max_hours_day",
   "en": "In Illinois, on a school day you can work up to 3 hours. Work plus school together can't be more than 8 hours.",
   "es": "En Illinois, en un día de escuela puedes trabajar hasta 3 horas. El trabajo más la escuela juntos no pueden pasar de 8 horas."
+ },
+ {
+  "id": "IL.14-15.days.max_6",
+  "jurisdiction": "IL",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_days_week",
+  "en": "In Illinois, 14- and 15-year-olds can't work more than 6 days in a week.",
+  "es": "En Illinois, los de 14 y 15 años no pueden trabajar más de 6 días en una semana."
  },
  {
   "id": "IL.14-15.meal_by_5h",
@@ -2490,16 +2516,52 @@
   "es": "Georgia no limita las horas de jóvenes de 16 y 17 años. La ley federal tampoco."
  },
  {
-  "id": "GA.14-15.federal_only",
+  "id": "GA.14-15.hours.day.school_day",
   "jurisdiction": "GA",
   "ages": [
    14,
    15
   ],
   "duplicate_of": null,
-  "check_type": "federal_hours_apply",
-  "en": "Georgia has no hours rule of its own for 14- and 15-year-olds, so the federal limits apply.",
-  "es": "Georgia no tiene una regla de horas propia para los de 14 y 15 años, así que aplican los límites federales."
+  "check_type": "max_hours_day",
+  "en": "Georgia's own limit at 14 and 15 is 4 hours on a school day. The federal limit, 3 hours, is stricter and covers most jobs.",
+  "es": "El límite propio de Georgia a los 14 y 15 años es de 4 horas en un día de escuela. El límite federal, 3 horas, es más estricto y cubre la mayoría de los trabajos."
+ },
+ {
+  "id": "GA.14-15.hours.day.non_school_day",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_day",
+  "en": "In Georgia, 14- and 15-year-olds can work up to 8 hours on a day with no school.",
+  "es": "En Georgia, los de 14 y 15 años pueden trabajar hasta 8 horas en un día sin escuela."
+ },
+ {
+  "id": "GA.14-15.hours.week.any",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "max_hours_week",
+  "en": "Georgia's own limit at 14 and 15 is 40 hours in any week. In a school week the federal limit, 18 hours, is stricter and covers most jobs.",
+  "es": "El límite propio de Georgia a los 14 y 15 años es de 40 horas en cualquier semana. En una semana de escuela el límite federal, 18 horas, es más estricto y cubre la mayoría de los trabajos."
+ },
+ {
+  "id": "GA.14-15.time",
+  "jurisdiction": "GA",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "time_window",
+  "en": "Georgia's own rule at 14 and 15 is no work before 6 AM or after 9 PM. The federal times are stricter and cover most jobs.",
+  "es": "La regla propia de Georgia a los 14 y 15 años es no trabajar antes de las 6 a. m. ni después de las 9 p. m. Los horarios federales son más estrictos y cubren la mayoría de los trabajos."
  },
  {
   "id": "GA.under16.school_hours",
@@ -4296,8 +4358,8 @@
   ],
   "duplicate_of": null,
   "check_type": "time_window",
-  "en": "In Maryland, outside the summer months, you can't start before 7 AM or work past 7 PM.",
-  "es": "En Maryland, fuera del verano, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
+  "en": "In Maryland, when school is in session, you can't start before 7 AM or work past 7 PM.",
+  "es": "En Maryland, cuando hay escuela, no puedes empezar antes de las 7 a. m. ni trabajar después de las 7 p. m."
  },
  {
   "id": "MD.14-15.time.summer",
@@ -4370,8 +4432,8 @@
   ],
   "duplicate_of": null,
   "check_type": "permit_required",
-  "en": "In Maryland, everyone under 18 needs a work permit. I can't see yours, so I can't tell.",
-  "es": "En Maryland, todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración). No puedo ver el tuyo, así que no puedo saberlo."
+  "en": "In Maryland, in most cases you need a work permit if you're under 18. I can't see yours, so I can't tell.",
+  "es": "En Maryland, en la mayoría de los casos necesitas un permiso de trabajo para menores (no es un permiso de inmigración) si tienes menos de 18 años. No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "MD.wage.min",
@@ -9295,6 +9357,18 @@
   "check_type": "info",
   "en": "Mississippi's teen hours law is only about mills, canneries and factories: under 16, up to 8 hours a day, 44 a week, and not from 7 PM to 6 AM. U.S. rules are stricter.",
   "es": "La ley de horas para jóvenes de Mississippi solo trata de molinos, enlatadoras y fábricas: con menos de 16 años, hasta 8 horas al día, 44 por semana, y no de 7 p. m. a 6 a. m. Las reglas de EE. UU. son más estrictas."
+ },
+ {
+  "id": "MS.under16.factory_papers",
+  "jurisdiction": "MS",
+  "ages": [
+   14,
+   15
+  ],
+  "duplicate_of": null,
+  "check_type": "info",
+  "en": "A U.S. Labor Department list says Mississippi asks for school papers under 16 in mills, canneries, workshops and factories. I found nothing about other jobs, so I can't tell.",
+  "es": "Una lista del Departamento de Trabajo de EE. UU. dice que Mississippi pide papeles de la escuela con menos de 16 años en molinos, enlatadoras, talleres y fábricas. No encontré nada sobre otros trabajos, así que no puedo saberlo."
  },
  {
   "id": "MS.under18.hazardous",

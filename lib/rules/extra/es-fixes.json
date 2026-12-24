@@ -526,9 +526,9 @@
   "fixes": [
    "A3"
   ],
-  "en": "In Maryland, everyone under 18 needs a work permit. I can't see yours, so I can't tell.",
-  "was": "En Maryland, todos los menores de 18 años necesitan un permiso de trabajo. No puedo ver el tuyo, así que no puedo saberlo.",
-  "es": "En Maryland, todos los menores de 18 años necesitan un permiso de trabajo para menores (no es un permiso de inmigración). No puedo ver el tuyo, así que no puedo saberlo."
+  "en": "In Maryland, in most cases you need a work permit if you're under 18. I can't see yours, so I can't tell.",
+  "was": "En Maryland, en la mayoría de los casos necesitas un permiso de trabajo si tienes menos de 18 años. No puedo ver el tuyo, así que no puedo saberlo.",
+  "es": "En Maryland, en la mayoría de los casos necesitas un permiso de trabajo para menores (no es un permiso de inmigración) si tienes menos de 18 años. No puedo ver el tuyo, así que no puedo saberlo."
  },
  {
   "id": "MD.wage.tipped",

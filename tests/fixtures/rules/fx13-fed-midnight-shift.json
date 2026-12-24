@@ -92,6 +92,11 @@
    "rule_id": "US.14-15.time.default",
    "severity": "may_break_rule",
    "date": "2027-01-09"
+  },
+  {
+   "rule_id": "GA.14-15.time",
+   "severity": "may_break_rule",
+   "date": "2027-01-09"
   }
  ],
  "schema": "profile, calendar (Mon..next Mon), shifts, optional paystub, expected findings. Made-up person. Dates are made up. See _build/check_fixtures.py header for meaning."

@@ -14,11 +14,11 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 11 | Cosmo Hacks **2026** | https://cosmohacks.com/rules.html section 2 (Dec 19, 2026 to Jan 18, 2027) | OK |
 | 20 | Wrongly flagged **12 of 27** unclear ads | `docs/proof/PHOTO-AND-LISTINGS.md:11` | OK |
 | 23 | Extension install takes "about **a minute**" | no source | Estimate, not timed |
-| 40 | **943** rules, federal + **50** states and Washington, D.C. | `tests/meta/doc-counts.test.ts:24` counts the data; states: `lib/rules/data/rules.ts:58` | OK |
-| 42 | **943** on the method page, **949** entries | `tests/meta/doc-counts.test.ts:24`, `tests/meta/doc-counts.test.ts:22` | OK |
-| 42 | **946** in `lib/rules/data`, **3** in `lib/rules/extra` | `tests/meta/doc-counts.test.ts:21`; the 3: `lib/rules/extra/rules.federal.extra.json:39` | OK |
+| 40 | **949** rules, federal + **50** states and Washington, D.C. | `tests/meta/doc-counts.test.ts:24` counts the data; states: `lib/rules/data/rules.ts:58` | OK |
+| 42 | **949** on the method page, **955** entries | `tests/meta/doc-counts.test.ts:24`, `tests/meta/doc-counts.test.ts:22` | OK |
+| 42 | **952** in `lib/rules/data`, **3** in `lib/rules/extra` | `tests/meta/doc-counts.test.ts:21`; the 3: `lib/rules/extra/rules.federal.extra.json:39` | OK |
 | 42 | **6** only repeat another rule | `tests/meta/doc-counts.test.ts:23` | OK |
-| 43–44 | `npm run sync:rules` copies in **946** | `tests/meta/doc-counts.test.ts:21` | OK |
+| 43–44 | `npm run sync:rules` copies in **952** | `tests/meta/doc-counts.test.ts:21` | OK |
 | 46 | Maya is **15** (made up) | `lib/sample/maya.ts:3` | OK |
 | 51 | **62** real cases | `docs/proof/RESULTS-V2.md:5` | OK |
 | 51 | **60** from the U.S. Department of Labor, **2** from Minnesota | `_data/cosmo/data/proof/v2/PROOF-V2.md:14` | OK |
@@ -40,7 +40,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 82 | Listings: **50** real ads; **7 of 22** flags real = **31.8%** (16.4–52.7) | `docs/proof/PHOTO-AND-LISTINGS.md:73` | OK, from before the fixes; no new score yet |
 | 83 | Caught **7 of 14** = **50.0%** (26.8–73.2); never said "Looks OK" | `docs/proof/PHOTO-AND-LISTINGS.md:72`, `docs/proof/PHOTO-AND-LISTINGS.md:75` | OK, from before the fixes |
 | 92 | Port **3070** (2 mentions) | `docs/SETUP.md:11` | OK |
-| 106 | **323** saved fixtures | `tests/meta/doc-counts.test.ts:25` counts `tests/fixtures/rules/fx*.json` | OK |
+| 106 | **333** saved fixtures | `tests/meta/doc-counts.test.ts:25` counts `tests/fixtures/rules/fx*.json` | OK |
 | 106 | Checks at **375** and **1440** px | `playwright.config.ts:12`, `playwright.config.ts:13` | OK |
 | 107 | **1108** unit, **133** browser, **8** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Run Dec 23 (job 646), all passing; 1 browser test skips itself at 375 px (desktop only) |
 | 110 | Model **claude-opus-5-5** | `lib/ai/read.ts:13` | OK |

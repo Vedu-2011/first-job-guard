@@ -15,7 +15,7 @@ interface Fixture extends EngineInput {
 const key = (id: string, sev: string, date: string | null) => `${id}|${sev}|${date ?? "-"}`;
 
 describe("jg2 rule fixtures (all of them, each fixture's own dates)", () => {
-  it("has all 323 fixtures", () => expect(files).toHaveLength(323));
+  it("has all 333 fixtures", () => expect(files).toHaveLength(333));
   const seenUnhandled = new Set<string>();
   for (const f of files) {
     const fx = JSON.parse(readFileSync(join(DIR, f), "utf8")) as Fixture;
