@@ -3,6 +3,7 @@ import { Paystub, Profile, Shift, type Finding, type PaystubInput, type ShiftInp
 import { isCoveredState, type Rule } from "./data/rules";
 import { WHERE_TO_ASK, parseOrThrow, worstOf } from "./common";
 import { fmtHours, fmtMoney } from "./format";
+import { isTaxLabel } from "./taxLabel";
 import { shiftSpan, tzForState } from "./time";
 import { agesFor, groupByWeek, toEngineShift } from "./live/adapt";
 import { engineInput } from "./live/adapt";
@@ -25,7 +26,6 @@ export interface PaystubResult {
   adds_up: boolean;
 }
 
-const TAX = /(federal|fed\b|fica|social security|soc\.? ?sec|oasdi|medicare|state tax|income tax|withholding|\bfit\b|\bsit\b|\bsdi\b|\btax)/i;
 const round2 = (n: number) => Math.round(n * 100) / 100;
 /** Money is compared in whole cents: 174 / 10 in floating point is 17.399…, which used to read as $17.39. */
 const cents = (n: number) => Math.round(n * 100);
@@ -385,7 +385,7 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
 
   // ---- deductions ----
   for (const d of stub.deductions) {
-    if (TAX.test(d.label)) {
+    if (isTaxLabel(d.label)) {
       lines.push({ key: "deduction", label: d.label, label_es: d.label, stub: fmtMoney(d.amount), should: null, verdict: "ok", finding: null });
       continue;
     }

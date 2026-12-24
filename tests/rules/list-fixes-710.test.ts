@@ -99,3 +99,21 @@ describe("FJG-2: when the wage table runs out, pay near the last number is 'can'
     expect(line(run(P("18+", "MO"), stub(6, JAN28)), "rate")?.verdict).toBe("may_break");
   });
 });
+
+describe("FJG-3: 'fit' and 'tax' inside an everyday word are not a tax", () => {
+  const took = (label: string) => {
+    const r = run(P("16-17", "TX"), stub(10, { deductions: [{ label, amount: 12 }] }));
+    return line(r, "deduction");
+  };
+  test.each(["Uniform fit fee", "UNIFORM FIT FEE", "Taxi advance", "Taxi", "Sit-down fee", "Fit test", "Outfit", "Taxidermy class", "Sit in training", "FIT card", "Baby sit fund"])("%s is a charge to ask about", (label) => {
+    const l = took(label);
+    expect(l?.verdict).toBe("cant_tell");
+    expect(l?.finding?.plain_words).toBe(`"${label}" took $12.00 from your pay.`);
+    expect(l?.finding?.plain_words_es).toBe(`Te descontaron $12.00 por "${label}".`);
+  });
+  test.each(["FIT", "SIT", "fit", "Fed FIT W/H", "FIT W/H", "FIT withheld", "CA SIT", "SIT - CA", "SIT IN", "SIT: Georgia", "SIT New York", "ca sit", "FIT EE", "FIT Single 0", "FIT (M-2)", "FIT/SIT", "SIT YTD",
+    "Tax", "TAXES", "TAX_FED", "TaxFed", "CA tax", "Local tax", "State tax", "Federal income tax", "FICA", "Medicare", "Social Security", "SDI", "CA SDI", "OASDI"])("%s is still a tax", (label) => {
+    expect(took(label)?.verdict).toBe("ok");
+    expect(took(label)?.finding).toBeNull();
+  });
+});
