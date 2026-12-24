@@ -29,6 +29,13 @@ function photoRequest(opts: { type?: string; size?: number; field?: string } = {
 afterEach(() => vi.restoreAllMocks());
 
 describe("photo readers", () => {
+  // Job 730: the instruction is there; whether the AI follows it needs a paid photo test.
+  it("tells the AI that store hours on a schedule photo are not a shift", async () => {
+    const client = fakeClient({ parsed_output: scheduleFixture });
+    await handleRead("schedule", photoRequest(), () => client);
+    expect((client.calls[0] as { system: string }).system).toContain("are not a shift: leave them out");
+  });
+
   it("returns a demo read marked demo:true when no AI key is set", async () => {
     const res = await handleRead("schedule", photoRequest(), () => null);
     const body = await res.json();
