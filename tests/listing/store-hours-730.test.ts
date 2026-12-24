@@ -194,3 +194,26 @@ describe("third review of job 730", () => {
     ["Open house Saturday 10am-2pm and Sunday 12pm-3pm", []],
   ] as const)("%s", (ad, want) => expect(texts(ad).map((x) => x.replace(/\.$/, ""))).toEqual(want));
 });
+
+describe("last review of job 730", () => {
+  test.each([
+    // More hours than one shift are the store's, even with work words before them.
+    ["Work at a busy restaurant open 11am-10pm. No experience needed", []],
+    ["Jobs available: restaurant open 11am-10pm", []],
+    ["All shifts available our store is open 7am-10pm", []],
+    ["hiring for summer jobs store open 9am-8pm", []],
+    ["Part-time jobs | Store open 9am-9pm", []],
+    ["Must be available to work weekends as our store is open 9am-9pm", []],
+    ["Trabajo en restaurante abierto 11am-10pm", []],
+    ["Puestos disponibles: tienda abierta 9am-9pm", []],
+    // The shifts vary, so the hours in brackets are the store's.
+    ["Flexible shifts (store open 10am-6pm)", []],
+    ["Shifts vary (store open 7am-3pm)", []],
+    ["Turnos flexibles (tienda abierta 10am-6pm)", []],
+    // Real shifts.
+    ["Our shop is open Mon-Sat. 9am-5pm cashier needed.", ["9am-5pm"]],
+    ["Orientation Friday 4pm-6pm, Sat-Sun 9am-5pm", ["9am-5pm"]],
+    ["Interviews Mon-Fri 2pm-4pm, weekends 9am-6pm", ["9am-6pm"]],
+  ] as const)("%s", (ad, want) => expect(texts(ad)).toEqual(want));
+  test("'closed Sun.' does not name the day of the next shift", () => expect(readRanges("We are closed Sun. 3pm-7pm Mon-Fri, $12/hr").map((r) => r.days)).toEqual(["weekday"]));
+});
