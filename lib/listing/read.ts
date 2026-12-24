@@ -120,6 +120,15 @@ const DAY_WORD = /\b(sat(?:urday)?s?|sun(?:day)?s?|weekends?)\b|\b(weekdays?|wee
 /** A time RIGHT AFTER these words is not a shift ("Walk-in interviews 1-2 pm"). Only words before the time count. */
 const NOT_SHIFT = /\b(interviews?|open\s+house|hiring\s+(event|fair)|job\s+fair|orientation|webinar|info(rmation)?\s+session|call\s+(us|between)|office\s+hours|store\s+hours|we('| a)re\s+open|open\s+(daily|from))\b[^.\n]{0,25}$/i;
 
+/**
+ * Job 710: "Store open 8am-9pm", "Open Monday through Saturday 8am-9pm" say when the store is open, not when you work. Between "open" and the
+ * time only day words may stand, and "open" needs a store before it or must start the line: "Must be open 4pm-9pm", "Open shifts 4pm-9pm" still count.
+ */
+const STORE_OPEN = new RegExp(String.raw`(?:^\s*(?:hours\s*:?\s*)?|(?<!\bkeep(?:ing)?\s+(?:the|our)\s+)\b(?:stores?|shops?|restaurants?|caf[eé]s?|malls?|locations?|doors?)\s+(?:(?:is|are)\s+)?|\b(?:tiendas?|restaurantes?)\s+(?:est[aá]n?\s+)?)(?:now\s+)?(?:open|abiert[oa]s?)\b`
+  + String.raw`(?:[\s:,(&–-]|\b(?:from|daily|every|days?|7|seven|a|week|and|through|thru|to|weekdays?|weekends?|(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:days?)?|de|diario|todos los d[ií]as|lunes|viernes|domingo)\b)*$`, "i");
+/** The whole line or sentence before a time (STORE_OPEN needs its real start, not the text since the previous time). */
+const lineBefore = (text: string, at: number): string => (at > 400 ? `x${text.slice(at - 400, at)}` : text.slice(0, at)).split(/\n|[.;!?•](?=\s)/).pop() ?? "";
+
 /** The part of the text a time belongs to: from the previous time (or line / sentence start) up to this one, and on to the next time. */
 function segments(text: string, start: number, end: number, prevEnd: number, nextStart: number): { before: string; after: string } {
   const from = Math.max(prevEnd, start - 80);
@@ -195,7 +204,7 @@ export function readRangesFull(text: string): RangeRead {
     prevEnd = at + whole.length;
     if (!a || !b) continue;
     if (!(ap1 || ap2 || w1 || w2 || m1 || m2)) continue;
-    if (NOT_SHIFT.test(before)) continue;
+    if (NOT_SHIFT.test(before) || STORE_OPEN.test(lineBefore(text, at))) continue;
     spans.push([at, at + whole.length]);
     const label = whole.trim().replace(/(?<![ap]\.\s?m)[.,;]$/i, "");
     let start = a.min;
