@@ -41,8 +41,8 @@ const mathFinding = (id: string, verdict: Verdict, en: string, es: string, why: 
 
 const fromRule = (r: Rule, verdict: Verdict, en: string, es: string, ev: Finding["evidence"]): Finding => ruleFinding(r, verdict, en, es, ev);
 const BIG_OT_RATE = 10_000_000;
-/** Not a legal number: Arizona's new yearly rate isn't in the table, so pay within 10% above the old one is "can't tell". */
-const AZ_RAISE_MARGIN = 1.1;
+/** Not a legal number: past the last minimum in the table, pay up to 10% above it (for each year past it) is "can't tell", since a raise may have started. */
+const RAISE_MARGIN = 1.1;
 
 /** Why a higher state minimum may or may not count (see wageMaybeFor). */
 const MAYBE_WORDS: Record<WageMaybe["why"], Record<"en" | "es", (need: string) => string>> = {
@@ -127,14 +127,16 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
   const worstWage = wageHits.filter((h) => h.severity === "may_break_rule").sort((x, y) => (y.limit ?? 0) - (x.limit ?? 0))[0]
     ?? wageHits.filter((h) => h.severity === "cant_tell").sort((x, y) => (y.limit ?? 0) - (x.limit ?? 0))[0];
   const bestMw = ages.map((a) => minWageFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
-  // A higher state minimum that may or may not cover this age (NJ, VA, MD), or a yearly raise I don't have the number for (AZ).
+  // A higher state minimum that may or may not cover this age (NJ, VA, MD), or a date the table has no state number for.
   const maybeMw = ages.map((a) => wageMaybeFor(profile.state, a, stub.period_end)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   // Rhode Island at 14-15: the lower youth pay stops at 24 hours in a week.
   const youthHours = ages.map((a) => youthRateHours(profile.state, a, stub.period_end)).find((x) => x !== null);
   const overYouthHours = !!youthHours && stub.hours > youthHours.hours && stub.rate < youthHours.maybe.cents / 100
     && !(logFull && weeksInPeriod.every((w) => weekHours(w.known) <= youthHours.hours));
   const seenOver = !!youthHours && (stubDays <= 7 || weeksInPeriod.some((w) => weekHours(w.known) > youthHours.hours));
-  const raised = bestMw?.rule.id === "AZ.wage.min" && stub.period_end >= "2027-01-01";
+  // The table's last number may have run out by the end of this pay period (AZ after 2026, most states after 2027): job 710.
+  const top = maybeMw && (!bestMw || maybeMw.cents > bestMw.cents) ? maybeMw : bestMw;
+  const yearsPast = top?.until && stub.period_end > top.until ? Math.max(1, Number(stub.period_end.slice(0, 4)) - Number(top.until.slice(0, 4))) : 0;
   // The minimum on the first day is lower than on the last (New Year): the stub doesn't say which hours came after, so only the first is sure.
   const oldMw = ages.map((a) => minWageFor(profile.state, a, stub.period_start)).filter((x) => x !== null).sort((x, y) => y.cents - x.cents)[0];
   const wentUp = !!oldMw && !!bestMw && oldMw.cents < bestMw.cents;
@@ -188,11 +190,11 @@ export function checkPaystub(profileIn: unknown, stubIn: PaystubInput, shiftsIn:
       `${fmtMoney(stub.rate)} la hora ${MAYBE_WORDS[openMw.why].es(fmtMoney(need))}, así que no puedo saberlo.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: null, verdict: "cant_tell", finding: f });
-  } else if (bestMw && raised && stub.rate * 100 < bestMw.cents * AZ_RAISE_MARGIN) {
-    const need = bestMw.cents / 100;
-    const f = fromRule(bestMw.rule, "cant_tell",
-      `${fmtMoney(stub.rate)} an hour is at or above the 2026 minimum of ${fmtMoney(need)}, but the minimum goes up every January. I can't tell the new number.`,
-      `${fmtMoney(stub.rate)} la hora está igual o arriba del mínimo de 2026 de ${fmtMoney(need)}, pero el mínimo sube cada enero. No puedo saber el número nuevo.`,
+  } else if (top && yearsPast > 0 && cents(stub.rate) < top.cents * RAISE_MARGIN ** yearsPast) {
+    const need = top.cents / 100;
+    const f = fromRule(top.rule, "cant_tell",
+      `${fmtMoney(stub.rate)} an hour is at or above ${fmtMoney(need)}, the last minimum I have. A higher one may have started by the end of this pay period, so I can't tell.`,
+      `${fmtMoney(stub.rate)} la hora está igual o arriba de ${fmtMoney(need)}, el último mínimo que tengo. Puede que uno más alto haya empezado antes del final de este periodo de pago, así que no puedo saberlo.`,
       ev("rate", stub.rate, need));
     lines.push({ key: "rate", label: "Pay rate", label_es: "Tarifa por hora", stub: fmtMoney(stub.rate), should: `${fmtMoney(need)}+`, verdict: "cant_tell", finding: f });
   } else if (bestMw) {

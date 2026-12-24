@@ -546,12 +546,29 @@ export const studentsLeftOut = (r: Rule, age: number): boolean => age >= 18 && r
   && loadRuleFile(r.jurisdiction).rules.some((x) => x.id.endsWith(".wage.under18_students") && x.ages.includes(age));
 const highestAmount = (c: Chk): number => (c.by_region ? Math.max(...(Object.values(c.by_region) as number[])) : c.amount_cents);
 
-/** The highest plain minimum wage (cents) that applies on `date` for this age, with the rule it comes from. */
-export function minWageFor(state: string, age: number, date: string): { rule: Rule; cents: number } | null {
-  let best: { rule: Rule; cents: number } | null = null;
+/**
+ * Two rows have no end date and no year in their name, but their own source says the number moves every January 1:
+ * Arizona's $15.15 is the 2026 number, and Florida's $15.00 is indexed from September 30, 2027, for the January after (Fla. Const. art. X, s. 24(c)).
+ */
+const YEARLY_UNTIL: Record<string, string> = { "AZ.wage.min": "2026-12-31", "FL.wage.min": "2027-12-31" };
+/** Job 710: the last day a wage number surely holds, or null when the law sets a fixed amount (TX, MA). A row named for a year ("WA.wage.min.2027") is that year's number. */
+function holdsUntil(r: Rule): string | null {
+  const c = r.check as Chk;
+  // A youth share of the adult number moves when the adult number does.
+  if ("percent_of_general" in c) {
+    const ends = loadRuleFile(r.jurisdiction).rules.filter((x) => x.check.type === "min_wage" && x.ages.includes(18)).map(holdsUntil);
+    return ends.length && ends.every((e) => e !== null) ? (ends.sort().at(-1) ?? null) : null;
+  }
+  const year = /\.(20\d\d)$/.exec(r.id)?.[1];
+  return c.until ?? (year ? `${year}-12-31` : YEARLY_UNTIL[r.id] ?? null);
+}
+
+/** The highest plain minimum wage (cents) that applies on `date` for this age, with the rule it comes from. `until`: see holdsUntil. */
+export function minWageFor(state: string, age: number, date: string): { rule: Rule; cents: number; until: string | null } | null {
+  let best: { rule: Rule; cents: number; until: string | null } | null = null;
   for (const r of allRulesFor(state)) {
     const cents = r.ages.includes(age) && !studentsLeftOut(r, age) ? wageCents(r, date) : null;
-    if (cents !== null && (!best || cents > best.cents)) best = { rule: r, cents };
+    if (cents !== null && (!best || cents > best.cents)) best = { rule: r, cents, until: holdsUntil(r) };
   }
   return best;
 }
@@ -580,13 +597,16 @@ export function tippedWageRule(state: string, ages: number[], rateCents: number,
   return null;
 }
 
-/** "hours": the youth rate may not hold for this many hours. "hours_seen": a week over the limit is right there on the stub or in the log. */
-export interface WageMaybe { rule: Rule; cents: number; why: "age" | "region" | "dates" | "hours" | "hours_seen" }
+/**
+ * "hours": the youth rate may not hold for this many hours. "hours_seen": a week over the limit is right there on the stub or in the log.
+ * `until`: the last day the number surely holds (null: no end known, or the number is for later dates).
+ */
+export interface WageMaybe { rule: Rule; cents: number; until: string | null; why: "age" | "region" | "dates" | "hours" | "hours_seen" }
 /** Rhode Island at 14-15: the lower youth pay only holds up to 24 hours in a week. Over that, the full minimum counts. */
 export function youthRateHours(state: string, age: number, date: string): { maybe: WageMaybe; hours: number } | null {
   const r = allRulesFor(state).find((x) => x.ages.includes(age) && (x.check as Chk).max_hours_week_for_rate);
   const full = r ? minWageFor(state, 18, date) : null;
-  return r && full ? { maybe: { rule: r, cents: full.cents, why: "hours" }, hours: (r.check as Chk).max_hours_week_for_rate } : null;
+  return r && full ? { maybe: { rule: r, cents: full.cents, until: full.until, why: "hours" }, hours: (r.check as Chk).max_hours_week_for_rate } : null;
 }
 /**
  * Overtime the tables don't hold (their "gaps" say so): by the day in AK, CO and NV, and for a 7th day in KY and CT.
@@ -631,13 +651,14 @@ export function wageMaybeFor(state: string, age: number, date: string): WageMayb
       if (c.type === "min_wage") return [{ rule: r, from: (c.effective ?? "") as string, cents: highestAmount(c) }];
       return Object.entries(c).flatMap(([k, v]) => { const y = /^amount_(\d{4})_cents$/.exec(k)?.[1]; return y ? [{ rule: r, from: `${y}-01-01`, cents: v as number }] : []; });
     }).sort((a, b) => (a.from < b.from ? -1 : a.from > b.from ? 1 : b.cents - a.cents));
-    const near = known.find((k) => k.from > date) ?? known.at(-1);
-    return near ? { rule: near.rule, cents: near.cents, why: "dates" } : null;
+    const next = known.find((k) => k.from > date);
+    const near = next ?? known.at(-1);
+    return near ? { rule: near.rule, cents: near.cents, until: next ? null : holdsUntil(near.rule), why: "dates" } : null;
   }
-  if ((now.rule.check as Chk).by_region) return { rule: now.rule, cents: highestAmount(now.rule.check as Chk), why: "region" };
+  if ((now.rule.check as Chk).by_region) return { rule: now.rule, cents: highestAmount(now.rule.check as Chk), until: holdsUntil(now.rule), why: "region" };
   if (own.length) return null;
   const note = all.find((r) => r.id.includes(".wage.under18") && (r.check as Chk).type === "info" && r.ages.includes(age));
-  return { rule: note ?? now.rule, cents: now.cents, why: "age" };
+  return { rule: note ?? now.rule, cents: now.cents, until: holdsUntil(now.rule), why: "age" };
 }
 
 /** Overtime rules (weekly, and daily at 1.5x) that apply to this age. */

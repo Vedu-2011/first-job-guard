@@ -63,3 +63,39 @@ describe("FJG-1: a tipped worker's cash wage is 'can't tell', never 'you are owe
     expect(r.owed).toBe(13.9);
   });
 });
+
+describe("FJG-2: when the wage table runs out, pay near the last number is 'can't tell', not OK", () => {
+  const day = (period_start: string, period_end: string) => ({ period_start, period_end });
+  const JAN28 = day("2028-01-10", "2028-01-23");
+  test.each([
+    ["WA", "18+", 17.73, JAN28], ["CA", "16-17", 17.4, JAN28], ["NJ", "18+", 16.48, JAN28], ["VA", "18+", 13.75, JAN28], ["ME", "18+", 16, JAN28],
+    ["CO", "18+", 15.71, JAN28], ["MO", "18+", 15, JAN28], ["FL", "18+", 15, JAN28], ["AZ", "18+", 15.2, JAN28], ["AZ", "18+", 15.2, day("2027-01-11", "2027-01-24")],
+    // Rows that end mid-year, a pay period over New Year, a youth rate, an "only maybe covers you" number, and New York's higher region.
+    ["DC", "18+", 18.4, day("2027-07-05", "2027-07-18")], ["OR", "18+", 16.8, day("2027-07-05", "2027-07-18")],
+    ["WA", "16-17", 17.73, day("2027-12-20", "2028-01-02")], ["WA", "14-15", 15.08, JAN28], ["NJ", "16-17", 16.48, JAN28], ["NY", "18+", 17, JAN28],
+    // Two raises later the gap can be wider.
+    ["WA", "18+", 20, day("2029-01-08", "2029-01-21")],
+  ] as const)("%s %s at $%d", (state, age, rate, dates) => {
+    const r = run(P(age, state), stub(rate, dates));
+    const f = line(r, "rate")?.finding;
+    expect(f?.verdict).toBe("cant_tell");
+    expect(f?.plain_words).toContain("the last minimum I have. A higher one may have started");
+    expect(f?.plain_words_es).toContain("el último mínimo que tengo. Puede que uno más alto");
+    expect(r.owed).toBe(0);
+  });
+  test.each([
+    // The table still has the number, or it is a fixed amount in the law, or the pay is far above.
+    ["WA", "18+", 17.73, day("2027-12-06", "2027-12-19")], ["DC", "18+", 18.4, day("2027-06-14", "2027-06-27")], ["FL", "18+", 15, day("2027-10-04", "2027-10-17")],
+    ["FL", "18+", 15, day("2027-12-13", "2027-12-26")], ["AZ", "18+", 15.2, day("2026-12-14", "2026-12-27")], ["MA", "18+", 15, JAN28], ["TX", "18+", 7.25, JAN28],
+    ["WA", "18+", 20, JAN28], ["NY", "18+", 19, JAN28],
+    // Dates before the table starts are not a raise: a number above the next one is fine.
+    ["WA", "18+", 17.13, day("2025-06-02", "2025-06-15")], ["MO", "18+", 15, day("2025-06-02", "2025-06-15")],
+  ] as const)("%s %s at $%d is still OK", (state, age, rate, dates) => {
+    expect(line(run(P(age, state), stub(rate, dates)), "rate")?.verdict).toBe("ok");
+  });
+  test("under the last number stays as it was", () => {
+    expect(line(run(P("18+", "MO"), stub(8, JAN28)), "rate")?.finding?.plain_words).toContain("the closest state minimum I have");
+    expect(line(run(P("18+", "AZ"), stub(12, JAN28)), "rate")?.verdict).toBe("may_break");
+    expect(line(run(P("18+", "MO"), stub(6, JAN28)), "rate")?.verdict).toBe("may_break");
+  });
+});
