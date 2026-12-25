@@ -10,6 +10,10 @@ Everything the app uses that I didn't write. Not endorsed by the U.S. Department
 | California minors summary charts | CA Labor Commissioner (DLSE) | https://www.dir.ca.gov/dlse/MinorsSummaryCharts.pdf | sample California rows (ages 16–17 hours) |
 | How to File a Complaint | U.S. DOL Wage and Hour Division | https://www.dol.gov/agencies/whd/contact/complaints | "Ask an office" links |
 | State Labor Offices | U.S. DOL Wage and Hour Division | https://www.dol.gov/agencies/whd/state/contacts | "Ask an office" links |
+| Fact Sheet #43 (teen hours), #22 (hours worked) and #77A (no punishing workers who complain); Breaks and Meal Periods page (read Dec 25, 2026) | U.S. DOL Wage and Hour Division | https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture · …/22-flsa-hours-worked · …/77a-flsa-prohibiting-retaliation · https://www.dol.gov/agencies/whd/retaliation · https://www.dol.gov/general/topic/workhours/breaks | the "Someone's pushing me to work more" page |
+
+## Research
+The "Before your shift" and "For parents" safety cards are based on research by Rabbani et al. (2025). General workplace safety information.
 
 ## Data
 | What | Who | Link | Used for |
