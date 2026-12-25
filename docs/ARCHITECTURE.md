@@ -73,7 +73,8 @@ The only "sample" left is Maya (`lib/sample/maya.ts`), the "Try a sample" button
 
 ## Pages
 `/` home · `/start` 3-step profile · `/shifts` week log (+ `/shifts/check` snap/type) · `/paystub` · `/act` drafts ·
-`/near-me` DOL cases by county · `/method` every rule + source · `/research` · `/about` · `/more`. All are mirrored under `/es/*`.
+`/near-me` DOL cases by county · `/method` every rule + source · `/research` · `/about` · `/more` ·
+`/pushed` "Someone's pushing me to work more" (words and links in `components/pages/pressureCopy.ts`; linked from home and every "may break" result). All are mirrored under `/es/*`.
 
 ## Checks
 `npm run typecheck` · `npm test` (vitest) · `npm run build` · `npx playwright test` (phone 375 + desktop 1440;

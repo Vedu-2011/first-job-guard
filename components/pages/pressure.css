@@ -2,9 +2,13 @@
 .pushed { display: grid; gap: 56px; }
 .pushed .page-head { margin-bottom: 0; }
 .pushed-case { display: grid; gap: 24px; align-items: start; scroll-margin-top: calc(var(--nav-h) + 16px); }
-.pushed-list { padding-left: 1.2em; display: grid; gap: 10px; }
+/* the yellow button keeps dark words inside the dark block (.ink-block turns links yellow) */
+.pushed-call .btn-vest { color: var(--ink); }
+.pushed-list { list-style: disc; padding-left: 1.2em; display: grid; gap: 10px; }
 .pushed-list li::marker { color: var(--vest-2); }
 .pushed .choice { text-decoration: none; }
+.pushed .choice, .pushed .tint, .pushed .card { border-radius: 12px; }
+.pushed .src-chip { border-radius: 8px; }
 .pushed .src-chip { background: var(--vest-tint); }
 .pushed-script { display: grid; gap: 12px; }
 .pushed-script .draft-text { margin: 0; }

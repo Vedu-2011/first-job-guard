@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LINKS } from "@/lib/links";
 import { href, type Lang } from "@/lib/i18n";
 import { PageBody } from "./simple";
-import { CaliforniaSheet, FamilyCards, ScriptCard } from "./PressureParts";
+import { CaliforniaSheet, FamilyCards, JumpLink, ScriptCard } from "./PressureParts";
 import { PRESSURE_COPY, PRESSURE_SOURCES } from "./pressureCopy";
 import "./pressure.css";
 
@@ -20,7 +20,7 @@ export function PressurePage({ lang }: { lang: Lang }) {
         </div>
         <nav className="stack-12 read" aria-labelledby="pick-title">
           <h2 className="h3" id="pick-title">{c.pickTitle}</h2>
-          {c.situations.map((s) => <a key={s.id} className="choice" href={`#${s.id}`}>{s.pick}</a>)}
+          {c.situations.map((s) => <JumpLink key={s.id} to={s.id}>{s.pick}</JumpLink>)}
         </nav>
 
         {c.situations.map((s) => (

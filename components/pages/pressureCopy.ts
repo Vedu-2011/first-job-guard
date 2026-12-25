@@ -162,7 +162,7 @@ export const PRESSURE_COPY: Record<Lang, PressureCopy> = {
     ],
     parentTitle: "For parents",
     parent: "Tell your teen up front that you want them to speak up, even when work's busy, and agree on who else they can go to with a concern.",
-    safetyNote: "This is general workplace safety information.",
+    safetyNote: "General workplace safety information.",
     research: "Based on research by Rabbani et al. (2025).",
   },
   es: {
@@ -251,7 +251,7 @@ export const PRESSURE_COPY: Record<Lang, PressureCopy> = {
     ],
     parentTitle: "Para padres",
     parent: "Dile a tu hijo o hija desde el principio que quieres que hable, aunque haya mucho trabajo, y decidan juntos a quién más puede acudir si algo le preocupa.",
-    safetyNote: "Esta es información general de seguridad en el trabajo.",
+    safetyNote: "Información general de seguridad en el trabajo.",
     research: "Basado en la investigación de Rabbani et al. (2025).",
   },
 };

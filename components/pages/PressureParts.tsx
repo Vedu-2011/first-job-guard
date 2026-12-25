@@ -1,9 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useHydrated, useProfile } from "@/lib/client/store";
 import { t, type Lang } from "@/lib/i18n";
 import { Copy, Message } from "../Icons";
 import { CA_SHEET_CONFIRMED, PRESSURE_COPY, PRESSURE_SOURCES } from "./pressureCopy";
+
+/** A jump within this page. The browser does it: the smooth scroller (Lenis, listening on window) would add its own scroll on top and overshoot. */
+export function JumpLink({ to, children }: { to: string; children: ReactNode }) {
+  return <a className="choice" href={`#${to}`} onClick={(e) => e.stopPropagation()}>{children}</a>;
+}
 
 /** A text the teen can copy or open in their own messages app. Nothing is sent from here. */
 export function ScriptCard({ lang, text, name }: { lang: Lang; text: string; name: string }) {
