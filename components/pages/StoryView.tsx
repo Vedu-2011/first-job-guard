@@ -180,7 +180,7 @@ export function StoryView({ lang }: { lang: Lang }) {
           )}
           {found.length === 0 && r.ask.length === 0 && !r.allowedYoung && <p className="read">{s.noneFound}</p>}
           {r.verified.map((f, i) => <FindingBlock key={`v-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
-          {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
+          {r.verified.length > 0 && r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
           {r.codeFound.map((f, i) => <FindingBlock key={`c-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
           {r.askHours && (
             <div className="tint stack">
