@@ -10,9 +10,12 @@ import { AgeBand, StateCode } from "@/lib/schema";
 import type { ReadError, ReadResponse } from "@/lib/schema/read";
 import { candidateRules, catalogText } from "@/lib/hybrid/catalog";
 import { STORY_MAX_CHARS, StoryAi, StoryRead } from "@/lib/hybrid/schema";
-import { MODEL, overDailyCap, rateLimited, type ParseClient } from "./read";
+import { aiGate, memoryKey, visitorAddress } from "@/lib/server/limits";
+import { fromAnotherSite, readBody } from "@/lib/server/request";
+import { defaultClient, json, MODEL, overDailyCap, rateLimited, refusal, type ParseClient } from "./read";
 
 export const STORY_MAX_TOKENS = 6000;
+const MAX_BODY_BYTES = 16 * 1024;
 
 /** What the browser sends: the story + only the two profile fields needed to pick the rule list. */
 export const StoryRequest = z.object({
@@ -83,11 +86,14 @@ export function demoStory(): StoryRead {
 }
 
 export async function handleStory(req: Request, getClient: () => ParseClient | null = defaultClient): Promise<Response> {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (rateLimited(ip)) return json({ ok: false, error: "rate_limited" }, 429);
+  if (fromAnotherSite(req)) return json({ ok: false, error: "server" }, 403);
+  const address = visitorAddress(req.headers);
+  if (rateLimited(memoryKey(address))) return json({ ok: false, error: "rate_limited" }, 429);
   let body: unknown;
   try {
-    body = await req.json();
+    const raw = await readBody(req, MAX_BODY_BYTES);
+    if (!raw) return json({ ok: false, error: "too_big" }, 413);
+    body = JSON.parse(new TextDecoder().decode(raw));
   } catch {
     return json({ ok: false, error: "bad_type" }, 400);
   }
@@ -95,15 +101,8 @@ export async function handleStory(req: Request, getClient: () => ParseClient | n
   if (!parsed.success) return json({ ok: false, error: "bad_type" }, 400);
   const client = getClient();
   if (!client) return json({ ok: true, data: demoStory(), demo: true }, 200);
-  if (overDailyCap()) return json({ ok: false, error: "daily_cap" }, 429);
+  const no = refusal(await aiGate(address, () => overDailyCap()));
+  if (no) return no;
   const result = await readStory(parsed.data, client);
   return json(result, result.ok ? 200 : result.error === "rate_limited" ? 429 : result.error === "server" ? 502 : 422);
-}
-
-function defaultClient(): ParseClient | null {
-  return process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
-}
-
-function json(body: unknown, status: number): Response {
-  return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }

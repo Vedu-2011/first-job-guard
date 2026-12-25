@@ -9,10 +9,14 @@ import { z } from "zod";
 import { TASKS } from "@/lib/schema";
 import { PAYSTUB_FIELDS, PaystubRead, ScheduleRead, SHIFT_FIELDS, type ReadError, type ReadResponse } from "@/lib/schema/read";
 import { isYearless, readDate } from "@/lib/schema/readDate";
+import { aiGate, dailyCap, memoryKey, visitorAddress, type Gate } from "@/lib/server/limits";
+import { fromAnotherSite, readBody } from "@/lib/server/request";
 import { MAYA_EMPLOYER, MAYA_PAYSTUB, MAYA_SHIFTS } from "@/lib/sample/maya";
 
 export const MODEL = "claude-opus-5-5";
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+/** The photo plus the form text around it. */
+const MAX_BODY_BYTES = MAX_IMAGE_BYTES + 64 * 1024;
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
 type ImageType = (typeof IMAGE_TYPES)[number];
 export type ReadKind = "schedule" | "paystub";
@@ -146,25 +150,22 @@ export async function readWithClaude(
   }
 }
 
-/* ---------- tiny per-IP rate limit (memory only; resets on cold start) ---------- */
+/* ---------- first gate: a quick count in this server's memory (the real limits are in lib/server/limits.ts) ---------- */
 
 const WINDOW_MS = 60_000;
 const MAX_PER_WINDOW = 8;
+const MAX_TRACKED = 5_000;
 const hits = new Map<string, number[]>();
 export function rateLimited(ip: string, now = Date.now()): boolean {
+  if (hits.size >= MAX_TRACKED) for (const [k, times] of hits) if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
   const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
   const limited = recent.length >= MAX_PER_WINDOW;
   hits.set(ip, limited ? recent : [...recent, now]);
   return limited;
 }
 
-/* ---------- daily cap on AI calls (memory only, per server instance; resets each UTC day) ---------- */
+/* ---------- daily count for tests and local work, where there is no shared store ---------- */
 
-export const DEFAULT_DAILY_CAP = 300;
-export function dailyCap(): number {
-  const n = Number.parseInt(process.env.AI_DAILY_CAP ?? "", 10);
-  return Number.isFinite(n) && n >= 0 ? n : DEFAULT_DAILY_CAP;
-}
 let dayKey = "";
 let dayCount = 0;
 /** Counts one AI call. Returns true when today's cap is already used up (the call is not counted). */
@@ -183,17 +184,27 @@ export function resetDailyCap(): void {
   dayCount = 0;
 }
 
+/** The answer when the gate says no, or null when the call may go ahead. */
+export function refusal(gate: Gate): Response | null {
+  if (gate === "ok") return null;
+  if (gate === "unavailable") return json({ ok: false, error: "server" }, 503);
+  return json({ ok: false, error: gate }, 429);
+}
+
 /** Full request handler shared by both routes. `getClient` is injectable for tests. */
 export async function handleRead(
   kind: ReadKind,
   req: Request,
   getClient: () => ParseClient | null = defaultClient,
 ): Promise<Response> {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (rateLimited(ip)) return json({ ok: false, error: "rate_limited" }, 429);
+  if (fromAnotherSite(req)) return json({ ok: false, error: "server" }, 403);
+  const address = visitorAddress(req.headers);
+  if (rateLimited(memoryKey(address))) return json({ ok: false, error: "rate_limited" }, 429);
   let form: FormData;
   try {
-    form = await req.formData();
+    const body = await readBody(req, MAX_BODY_BYTES);
+    if (!body) return json({ ok: false, error: "too_big" }, 413);
+    form = await new Response(body, { headers: { "content-type": req.headers.get("content-type") ?? "" } }).formData();
   } catch {
     return json({ ok: false, error: "bad_type" }, 400);
   }
@@ -201,17 +212,19 @@ export async function handleRead(
   if (!checked.ok) return json(checked, checked.error === "too_big" ? 413 : 400);
   const client = getClient();
   if (!client) return json({ ok: true, data: demoRead(kind), demo: true }, 200);
-  if (overDailyCap()) return json({ ok: false, error: "daily_cap" }, 429);
+  const no = refusal(await aiGate(address, () => overDailyCap()));
+  if (no) return no;
   const image: ImageOk = { ok: true, mediaType: checked.mediaType, bytes: Buffer.from(await checked.file.arrayBuffer()) };
   const result = await readWithClaude(kind, image, client);
   return json(result, result.ok ? 200 : result.error === "rate_limited" ? 429 : result.error === "server" ? 502 : 422);
 }
 
-function defaultClient(): ParseClient | null {
-  return process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
+/** One counted read is at most one paid call: no silent retries, and it gives up before the route's 60 seconds run out. */
+export function defaultClient(): ParseClient | null {
+  return process.env.ANTHROPIC_API_KEY ? new Anthropic({ maxRetries: 0, timeout: 50_000 }) : null;
 }
 
-function json(body: unknown, status: number): Response {
+export function json(body: unknown, status: number): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { "content-type": "application/json", "cache-control": "no-store" },
