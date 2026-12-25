@@ -1,0 +1,20 @@
+{
+ "started": "2026-12-25T14:54:23.982Z",
+ "fingerprints": {
+  "cases.json": "923b9ce62e2cdc9e",
+  "split.json": "a5f2ba2a16d1daf1",
+  "legal_weeks.json": "445401eec80daea5",
+  "baseline_prompt.json": "94025c2b459c8a29"
+ },
+ "prompts_sha": "6269a2ea89986ddd",
+ "model": "claude-opus-5-5",
+ "baseline_max_tokens": 1000,
+ "temperature": "omitted (rejected by claude-opus-5-5)",
+ "app_git_sha": "65232df4baa193f324d1199598e69aef923eb37d",
+ "lib_tree_sha": "df8112541c69294b6ba973e797f13e66781d034c",
+ "rules_tree_sha": "9f99d1e6b210b97eaebec75a1fa936debf1531a8",
+ "hybrid_tree_sha": "527bd0ddfebf7a4ec23faf201ea2095574621a0e",
+ "story_sha": "ca0e468588fd63ad",
+ "harness_sha": "b67350295c027bc4",
+ "pre_run_sha": "0fd33f61257c86ae"
+}
