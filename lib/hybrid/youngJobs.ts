@@ -17,7 +17,7 @@ const PARENTS_ES = "(?:pap[áa]s?|padres?|mam[áa]|madre)";
 const FOOD = "pizza|taco|burger|sandwich|coffee|ice cream|bbq|donut";
 const KIND_OF_PLACE = `(?:own\\s+)?(?:(?:small|little|family|${FOOD}|food|auto|car|bike|repair|grocery|corner|convenience|clothing|clothes|flower|barber|hair|nail|gift|book|hardware|pet|furniture|candy|thrift)\\s+){0,2}`;
 const JOBS: [YoungJob, RegExp][] = [
-  ["babysitting", /\b(?:baby-?\s?sit(?:ting|ter)?|baby-?\s?sat)\b|(?<![\p{L}])(?:cuid(?:o|ar|ando|é)\s+(?:a\s+)?(?:(?:(?:los|unos|dos|tres)\s+)?(?:niñ[oa]s|bebés?)|mis?\s+herman\p{L}+)|(?:soy|de)\s+niñer[oa])(?![\p{L}])/giu],
+  ["babysitting", /\b(?:baby-?\s?sit(?:ting(?:\s+job)?|ter)?|baby-?\s?sat)\b|(?<![\p{L}])(?:cuid(?:o|ar|ando|é)\s+(?:a\s+)?(?:(?:(?:los|unos|dos|tres)\s+)?(?:niñ[oa]s|bebés?)|mis?\s+herman\p{L}+)|(?:soy|de)\s+niñer[oa])(?![\p{L}])/giu],
   ["newspapers", /\b(?:deliver(?:ing|ed|y of)?\s+(?:the\s+)?(?:(?:morning|sunday|daily|weekly|local)\s+)?(?:news)?papers?|(?:news)?paper\s+(?:route|delivery))\b|(?<![\p{L}])repart(?:o|ir|iendo|í)\s+(?:los\s+)?periódicos\b/giu],
   ["acting", /\b(?:act(?:ing|ed)?|perform(?:ing|ed)?)\s+(?:in|on)\s+(?:(?:a|an|the|my|some)\s+)?(?:tv\s+|television\s+|local\s+|school\s+)?(?:commercials?|movies?|films?|tv|shows?|plays?|series|theat(?:er|re)|musicals?)\b|(?<![\p{L}])act(?:úo|uar|uando|ué)\s+en\s+(?:(?:un|una|el|la)\s+)?(?:comercial(?:es)?|anuncios?|películas?|serie|obra|teatro|tele(?:visión)?)(?![\p{L}])/giu],
   ["parents", new RegExp([
@@ -39,6 +39,8 @@ const CLAUSE = /[.!?;,\n]|(?<![\p{L}])(?:and|but|so|while|because|y|pero|mientra
 const NOT = /\b(?:want(?:s|ed)?|wish|hope|asked|applied|would|don['’]?t|do not|didn['’]?t|never|not|no longer|stopped|quit|can['’]?t|cannot|won['’]?t|was|were)\b|(?<![\p{L}])(?:no|nunca|dejé|quiero|quería|quisiera)(?![\p{L}])/iu;
 /** Someone else is doing it: "my sister is babysitting". Looked for after the last "I" or "me" ("my mom lets me help at…" is the teen). */
 const SOMEONE = /\b(?:he|she|they|we|friends?|sisters?|brothers?|siblings?|cousins?|mom|mum|mother|dad|father|parents?|aunt|uncle|grand\p{L}+|boss|girl|boy|guy)\b|(?<![\p{L}])(?:él|ella|ellos|herman[oa]s?|prim[oa]s?|amig[oa]s?|mamá|papá|tí[oa])(?![\p{L}])|(?:^|\s)\p{L}+\s+(?:is|are)\s+(?:\p{L}+\s+)?$/iu;
+/** "I have a babysitter", "my babysitter": the teen is the one being looked after. */
+const NEEDS = /\b(?:have|has|had|need|needs|got|get|find|with)\s+(?:a|an|my|our|the)?\s*$|\b(?:my|our|the)\s+$/i;
 const LIVES = /\b(?:live|lives|living|stay|staying|grew up)\s+$|(?<![\p{L}])viv[oe]\s+$/iu;
 /** At a shop or a farm the teen has to be the one working: "I…", "lets me…", "work at…", "ayudo en…". Not "Emma works at…". */
 const TEEN = /\b(?:i|im|me)\b|^\s*(?:also\s+)?(?:work|help|pick|working|helping|picking)\b|(?<![\p{L}])(?:yo|trabajo|ayudo|atiendo|limpio|lavo|vendo|cocino|sirvo|acomodo|barro|empaco|cosecho|pisco|recojo|trabajar|ayudar)(?![\p{L}])/iu;
@@ -77,36 +79,50 @@ const isSafe = (text: string) => [...text.matchAll(WORDS)].every(([w]) => {
   return SAFE.has(x) || SAFE.has(x.replace(/'s$/, "")) || SAFE.has(x.replaceAll("'", ""));
 });
 /** "at school", or a name after "at" or "for", is a workplace: "at Wendy's". */
-const AT_NAME = /\b(?:at|for)\s+(?:(?:a|the|my|our)\s+)?school\b|\b(?:at|for)\s+(?:the\s+)?(?!(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b|I\b)\p{Lu}|(?<![\p{L}])(?:en|para)\s+(?:el\s+|la\s+)?\p{Lu}/u;
+const AT_NAME = /\b(?:at|for)\s+(?:(?:a|the|my|our)\s+)?(?:\p{L}+\s+)?school\b|\bin\s+(?:a|the|my|our)\s+(?:\p{L}+\s+)?school\b|(?<![\p{L}])en\s+(?:una|mi)\s+escuela\b|\b(?:at|for|in)\s+the\s+y\b|\bat\s+(?:a\s+)?7[-\s]?11\b|\b(?:at|for)\s+(?:the\s+)?(?!(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b|I\b)\p{Lu}|(?<![\p{L}])(?:en|para)\s+(?:el\s+|la\s+)?\p{Lu}/u;
 /** People with names are not workplaces: "◆ for the Smiths", "for Mrs. Lee", "at Jake's house". */
 const PEOPLE = /◆\s+for\s+the\s+\p{Lu}\p{L}+s\b(?!['’]|\s+(?:\p{Lu}|&|and\s+\p{Lu}))|\bfor\s+(?:Mrs?|Ms|Miss)\.?\s+\p{Lu}\p{L}+(?!['’])|\bat\s+\p{Lu}\p{L}+['’]s\s+(?:house|home|place|apartment)\b/gu;
 /** "I have a job babysitting", "trabajo cuidando niños": fine in the words that lead up to the allowed job, nowhere else. */
 const WORK_WORDS = /\b(?:job|work|working|a|as)\b|(?<![\p{L}])(?:trabajo|trabajar|trabajando|ayudo|ayudar)(?![\p{L}])/giu;
 
+/** What teens do at a family shop or farm. Only these words, and the safe ones, may lead up to "at my mom's store": "I work in a nail salon" may not. */
+const CHORES = new Set((`
+  stock stocking shelf shelves wash washing dish dishes clean cleaning wipe wiping table tables bus busing sweep sweeping mop mopping floor floors kitchen counter trash run running cash register cashier take taking orders
+  serve serving server waiter waitress host hostess greet greeting seat seating food drink drinks customer customers box boxes bag bags bagging pack packing unpack unpacking fold folding clothes cook cooking bake baking answer answering phone phones
+  help helping helped out set setting sell selling put car cars feed feeding animals chickens cows horses goats eggs water watering plants weeds
+  lavo lavar limpio limpiar barro barrer trapeo trapear acomodo acomodar atiendo atender sirvo servir cocino cocinar vendo vender cobro cobrar empaco empacar doblo doblar contesto recojo recoger riego alimento ayudando platos trastes mesa mesas piso pisos
+  estantes caja cajas bolsas clientes comida bebidas ropa teléfono cocina mesero mesera cajero cajera animales gallinas vacas huevos plantas`).split(/\s+/).filter(Boolean));
+const HOMES = /(?<![\p{L}])(?:houses?|homes?|apartments?|buildings?|blocks?|streets?|neighborhood|casas?|edificios?|calles?|barrio|apartamentos?)(?![\p{L}])/iu;
+const isChores = (text: string) => !HOMES.test(text) && (text.match(/(?<![\p{L}])i(?!['’\p{L}])/giu) ?? []).length < 2
+  && [...text.matchAll(WORDS)].every(([w]) => CHORES.has(w.toLowerCase()) || isSafe(w));
+/** Words that may join two jobs: "I mow lawns then help at…". Each side is checked by itself. "After school" and "before 5" join nothing. */
+const JOIN = /[&/+]|(?<![\p{L}])(?:then|(?:after|before)(?!\s+(?:school|class)|\s+\d)|when|plus|e|luego|después(?!\s+de\s+(?:la\s+escuela|clases?))|igual|cuando)(?![\p{L}])/giu;
+const ONE_MORE = /(?<![\p{L}])(?:besides|in addition|aside from|apart from|as well as|además|aparte de)(?![\p{L}])/iu;
+
 /** The allowed job, or null when the story shows another job, a job this list doesn't know, or none. */
 export function youngJob(read: Pick<StoryRead, "tasks" | "other_tasks">, story = ""): YoungJob | null {
   // The story decides. The reader's own short words count only when there is no story to look at.
   const text = story.trim() ? story : read.other_tasks.join(". ");
-  if (ENDED.test(text)) return null;
+  if (ENDED.test(text) || ONE_MORE.test(text)) return null;
   const kinds = new Set<YoungJob>();
   const left = JOBS.reduce((now, [job, re]) => now.replace(re, (hit: string, ...rest: unknown[]) => {
     const at = rest.find((x): x is number => typeof x === "number") as number;
     const clause = now.slice(0, at).split(CLAUSE).at(-1) ?? "";
     const doer = clause.split(/\b(?:i|me)\b/i).at(-1) ?? "";
-    if (NOT.test(clause) || SOMEONE.test(doer)) return hit;
+    if (NOT.test(clause) || SOMEONE.test(doer) || (/ter$/i.test(hit) && NEEDS.test(clause))) return hit;
     if (job === "farm" && (LIVES.test(clause) || /\b(?:Farm|Ranch|Orchard)\b/.test(hit))) return hit;
     if ((job === "farm" || job === "parents") && !TEEN.test(clause + hit)) return hit;
     kinds.add(job);
     return " ◆ ";
   }), text).replace(PEOPLE, " ◆ ");
   if (!kinds.size || AT_NAME.test(left)) return null;
-  // At the parents' business or on a farm the chores can be anything ("I wash dishes ◆"), but not another place ("I work at a diner ◆").
+  // At the parents' business or on a farm, the usual chores may come first ("I wash dishes ◆"), but not another place ("I work at a diner ◆").
   const chores = kinds.has("parents") || kinds.has("farm");
-  for (const clause of left.split(CLAUSE)) {
+  for (const clause of left.split(CLAUSE).flatMap((c) => c.split(JOIN))) {
     const cut = clause.lastIndexOf("◆");
     const before = cut < 0 ? "" : clause.slice(0, cut).replace(WORK_WORDS, " ");
     if (!isSafe(clause.slice(cut + 1))) return null;
-    if (!(chores ? !/\b(?:at|for)\b|(?<![\p{L}])(?:en|para)(?![\p{L}])/iu.test(before) : isSafe(before))) return null;
+    if (!(chores ? isChores(before) && !/\b(?:at|for)\b|(?<![\p{L}])(?:en|para)(?![\p{L}])/iu.test(before) : isSafe(before))) return null;
   }
   // Next to babysitting, papers or acting, any extra work the reader saw may be another job.
   const known = (x: string) => JOBS.some(([, re]) => new RegExp(re.source, re.flags.replace("g", "")).test(x));

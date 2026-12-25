@@ -83,6 +83,7 @@ export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: St
   for (const s of read.shifts.filter(dayIsOpen)) {
     const kinds = dayKinds(s, read, profile);
     const runs = kinds.map((k) => check(s, DAYS[k]));
+    let flagged = false;
     for (const side of SIDES) {
       const perDay = runs.map((fs) => fs.filter((f) => sideOf(f) === side));
       const broken = kinds.flatMap((k, i) => (perDay[i].length ? [{ k, f: strictest(perDay[i], side) }] : []));
@@ -99,6 +100,7 @@ export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: St
         if (!asks.has(card.rule_id)) asks.set(card.rule_id, { finding: card, ids, ...question(broken.map((b) => b.k), kinds, onSchool ? dependsOn(fri !== null, sun !== null) : "next") });
         continue;
       }
+      flagged = true;
       const limits = broken.map((b) => num(b.f.evidence.limit));
       const schoolLimit = onSchool ? num(onSchool.f.evidence.limit) : null;
       const finding = dateless(s, side, broken, {
@@ -110,6 +112,12 @@ export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: St
       const worse = before === undefined || (side === "early" ? num(finding.evidence.actual) < num(before) : num(finding.evidence.actual) > num(before));
       if (worse) found.set(key, { finding, ids });
     }
+    // School hours only count on a school day, so without the day they are always a question. A shift that already shows a problem needs no more of them.
+    const inClass = runs.flat().filter((f) => f.evidence.kind === "school_hours");
+    if (!inClass.length || !kinds.includes("other") && !kinds.includes("summer") || flagged) continue;
+    const same = [...asks.values()].find((a) => a.question === ASK_SCHOOL.today.question);
+    if (same) inClass.forEach((f) => same.ids.add(f.rule_id));
+    else asks.set(inClass[0].rule_id, { finding: inClass[0], ids: new Set(inClass.map((f) => f.rule_id)), ...ASK_SCHOOL.today });
   }
   const foundIds = new Set([...found.values()].map((x) => x.finding.rule_id));
   return { found: [...found.values()], asks: [...asks.values()].filter((a) => !foundIds.has(a.finding.rule_id)) };
@@ -177,12 +185,25 @@ function limitWords(days: PerDay, show: (n: number) => string, lang: "en" | "es"
 /** Spanish clock times end in "p. m.", which already brings the period. */
 const stop = (x: string) => (x.endsWith(".") ? x : `${x}.`);
 const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+const mod = (m: number) => ((m % 1440) + 1440) % 1440;
+
+/** The story only bounds a time ("before 8"), guesses it ("about 8"), or gives one end of the shift. */
+const vague = (s: StoryShift) => [s.start_q, s.end_q, s.hours_q].some((q) => q !== "exact") || (s.hours === null && (!s.start || !s.end));
+/** A finding on a known day, in the story's own words. Code nudges "after 9" to 9:01 to check it, and nobody said 9:01. */
+export function inStoryWords(f: Finding, s: StoryShift): Finding {
+  const side = sideOf(f);
+  if (!side || !vague(s)) return f;
+  const day: PerDay = [{ k: "other", f }];
+  const w: Wording = { depends: "today", upTo: false };
+  const [plain_words, plain_words_es] = side === "hours" ? hoursWords(s, day, w) : side === "late" ? lateWords(s, day, w) : earlyWords(s, day, w);
+  return { ...f, plain_words, plain_words_es };
+}
 
 function hoursWords(s: StoryShift, days: PerDay, w: Wording): [string, string] {
   const span = s.hours === null || (s.hours_q === "more_than" && s.start !== null && s.end !== null);
-  const n = fmtHours(span ? num(days[0].f.evidence.actual) : (s.hours as number));
-  const more = !span && s.hours_q === "more_than";
+  const n = fmtHours(span ? mod(minutes(s.end as string) - minutes(s.start as string)) / 60 : (s.hours as number));
   const about = span ? s.start_q === "about" || s.end_q === "about" : s.hours_q === "about";
+  const more = !about && (span ? s.start_q === "before" || s.end_q === "after" : s.hours_q === "more_than");
   return [
     `You worked ${more ? "more than " : about ? "about " : ""}${n} hours in one day. The limit is ${limitWords(days, fmtHours, "en", w)}.`,
     `Trabajaste ${more ? "más de " : about ? "unas " : ""}${n} horas en un día. El límite es ${limitWords(days, fmtHours, "es", w)}.`,
@@ -228,7 +249,9 @@ function earlyWords(s: StoryShift, days: PerDay, w: Wording): [string, string] {
   if (s.start && s.start_q !== "after") return started(s, en, es);
   // Only an end is known ("I was done at 5 AM"), or an end and the hours: the start is worked out from them.
   const known = s.hours !== null && !s.start;
-  const m = known ? num(days[0].f.evidence.actual) : minutes(s.end as string);
+  const m = mod(minutes(s.end as string) - (known ? Math.round((s.hours as number) * 60) : 0));
+  const bound = s.end_q !== "about" && s.hours_q !== "about" && (s.end_q === "before" || s.hours_q === "more_than");
+  if (known && bound) return [`You started before ${fmtClock(m)}. ${en}`, `Empezaste antes de ${clockEs(m)} ${es}`];
   return known
     ? [`You started at about ${fmtClock(m)}. ${en}`, `Empezaste como a ${clockEs(m)} ${es}`]
     : [`You were at work before ${fmtClock(m)}. ${en}`, `Estabas trabajando antes de ${clockEs(m)} ${es}`];

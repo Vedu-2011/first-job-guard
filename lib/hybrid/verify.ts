@@ -6,12 +6,12 @@
  */
 import { mergeTasks } from "@/lib/rules/taskWords";
 import type { Finding, Profile, Shift } from "@/lib/schema";
-import { checkShifts, youngFarmNote, youngNote } from "@/lib/rules/checkShifts";
+import { checkShifts, oddStoryNote, youngFarmNote, youngNote } from "@/lib/rules/checkShifts";
 import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
-import { checkOpenShifts, dayIsOpen, provable, sideOf, type OpenAsk } from "./openDays";
+import { checkOpenShifts, dayIsOpen, inStoryWords, provable, sideOf, type OpenAsk, type Side } from "./openDays";
 import { nothingToCheck } from "./storyFacts";
 import { YOUNG_JOB_WORDS, youngJob } from "./youngJobs";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
@@ -181,6 +181,12 @@ function clearOfLimit(f: Finding): boolean {
   return f.evidence.kind === "time_window" ? gap >= APPROX_MINUTES : gap >= APPROX_HOURS;
 }
 
+/** Does this shift's words prove the finding, and is it the shift that starts or ends at that time? */
+function shows(f: Finding, side: Side, b: Built): boolean {
+  if (b.said !== null && !provable(b.said, side, Number(f.evidence.limit))) return false;
+  return side === "hours" || toMin((side === "late" ? b.shift.end : b.shift.start) ?? b.shift.start) === Number(f.evidence.actual) % DAY_MIN;
+}
+
 /** Does every built fact this finding rests on support its kind? */
 function supported(f: Finding, built: Built[]): boolean {
   const kind = f.evidence.kind;
@@ -192,14 +198,18 @@ function supported(f: Finding, built: Built[]): boolean {
   if (!pool.length) return false;
   if (!pool.every((b) => b.allowed.has(kind))) return false;
   const side = sideOf(f);
-  if (side) {
-    // For the clock, only the shift that ends (or starts) at that time counts. For the hours, every shift that day does.
-    const actual = Number(ev.actual) % DAY_MIN;
-    const proves = (b: Built) => b.said === null || provable(b.said, side, Number(ev.limit));
-    if (side === "hours" ? !pool.every(proves) : !pool.some((b) => proves(b) && toMin((side === "late" ? b.shift.end : b.shift.start) ?? b.shift.start) === actual)) return false;
-  }
+  // For the clock, one shift that ends (or starts) at that time is enough. For the hours, every shift that day counts.
+  if (side && !(side === "hours" ? pool.every((b) => shows(f, side, b)) : pool.some((b) => shows(f, side, b)))) return false;
   if (pool.some((b) => b.approx) && !clearOfLimit(f)) return false;
   return true;
+}
+
+/** The words for a finding that rests on one shift with a time the story only bounds. */
+function worded(f: Finding, built: Built[]): Finding {
+  const side = sideOf(f);
+  const pool = side && f.evidence.date ? built.filter((b) => b.shift.date === f.evidence.date) : [];
+  const from = side === "hours" ? (pool.length === 1 ? pool[0] : undefined) : pool.find((b) => shows(f, side as Side, b));
+  return from?.said ? inStoryWords(f, from.said) : f;
 }
 
 function addDays(iso: string, n: number): string {
@@ -222,7 +232,7 @@ function provenFindings(profile: Profile, built: Built[], school: boolean): Map<
   for (const f of findings) {
     const key = `${f.rule_id}|${f.evidence.kind ?? ""}|${String(f.evidence.limit ?? "")}`;
     if (f.verdict !== "may_break" || out.has(key)) continue;
-    if (supported(f, built)) out.set(key, f);
+    if (supported(f, built)) out.set(key, worded(f, built));
   }
   // The engine names one time per day. If that came from a vague shift ("done before 10:30"), an exact one that day still counts by itself.
   if (built.length > 1)
@@ -248,7 +258,8 @@ const CLEARABLE: Kind[] = ["daily_hours", "time_window", "school_hours"];
 /** Which kinds the stated facts fully answer with no problem. Weekly totals clear only when the story gives one. */
 function clearKinds(profile: Profile, built: Built[], school: boolean, weekStated: boolean): Set<Kind> {
   const out = new Set<Kind>();
-  if (!built.length) return out;
+  // The engine skips a shift with impossible times, so its silence there is no "OK".
+  if (!built.length || built.some((b) => oddStoryNote(b.shift))) return out;
   let findings: Finding[];
   try {
     findings = checkShifts({ ...profile, school_in_session: school }, built.map((b) => b.shift)).findings;
@@ -409,7 +420,8 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   const young = job === "farm" ? youngFarmNote() : job ? null : minAge;
   const allowedYoung = minAge && job && job !== "farm" ? { job: YOUNG_JOB_WORDS[job].en, job_es: YOUNG_JOB_WORDS[job].es, source_url: minAge.source_url } : null;
   const askHours = young !== null && read.week_hours === null && !read.shifts.some((s) => s.start || s.end || s.hours !== null);
-  const codeFound = [...proven.filter((f) => !verified.includes(f)), ...(young && !verified.some((f) => f.rule_id === young.rule_id) ? [young] : [])];
+  const odd = [...new Map(runs[0].built.flatMap((b) => oddStoryNote(b.shift) ?? []).map((f) => [f.plain_words, f])).values()];
+  const codeFound = [...proven.filter((f) => !verified.includes(f)), ...odd, ...(young && !verified.some((f) => f.rule_id === young.rule_id) ? [young] : [])];
   return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch, askHours, allowedYoung };
 }
 
