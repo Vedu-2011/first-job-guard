@@ -13,7 +13,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 |---|---|---|---|
 | 53 | The plain AI model got a list of **25** kinds of violation | `docs/proof/v3/plain-ai-prompt.json` | OK |
 | 68 | **23** of **68** facts have no label; on labeled facts only, app **90.2%** (37 of 41), plain AI **85.7%** (78 of 91) | `lib/proofResultsV3.json` (`labelledOnly`), made by `scripts/proof/v3_page.mjs` | OK, worked out after the run, not in the plan |
-| 51 | Today's app: **60** new cases, run once Dec 25 2026; **68** facts with an age, **84** labelled violations | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json`, `tests/proof/research-v3.test.tsx` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
+| 51 | The app on Dec 25, before the job 580 fixes: **60** new cases, run once Dec 25 2026; **68** facts with an age, **84** labelled violations | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json`, `tests/proof/research-v3.test.tsx` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
 | 58 | App **37 of 84** = **44.0%** (33.9–54.7); plain AI **78 of 84** = **92.9%** (85.3–96.7) | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
 | 59 | App **37 of 42** = **88.1%** (75.0–94.8); plain AI **78 of 106** = **73.6%** (64.5–81.0) | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
 | 60 | App **37 of 68** = **54.4%** (42.7–65.7); plain AI **11 of 68** = **16.2%** (9.3–26.7) | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |

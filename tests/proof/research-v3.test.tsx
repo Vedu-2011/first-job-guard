@@ -14,7 +14,7 @@ const RUN = "docs/proof/v3/runs/20261225T145422Z-v3";
 const text = (c: (p: { lang: "en" | "es" }) => ReturnType<typeof ProofResults>, lang: "en" | "es") =>
   renderToStaticMarkup(createElement(c, { lang })).replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
-describe("v3: the score for today's app", () => {
+describe("v3: the score for the app on Dec 25", () => {
   test("the page data is exactly what the saved results give", () => {
     expect(page).toEqual(pageData());
     expect(errors(json(`${RUN}/rows.json`), json("docs/proof/v3/story-cache.json"))).toEqual(saved);
@@ -23,7 +23,7 @@ describe("v3: the score for today's app", () => {
 
   test("the page leads with the loss and shows both sides", () => {
     const out = text(ProofResults, "en");
-    const headline = "Today's app found 37 of 84 labeled violations (44.0%). A plain AI model, given only a list of violation types, found 78 (92.9%).";
+    const headline = "On Dec 25, the app found 37 of 84 labeled violations (44.0%). A plain AI model, given only a list of violation types, found 78 (92.9%).";
     expect(out).toContain(headline);
     expect(out.indexOf(headline)).toBeLessThan(200);
     expect(out).toContain("On labeled facts only (worked out after the run) it was 90.2% against 85.7%");
@@ -37,6 +37,18 @@ describe("v3: the score for today's app", () => {
     expect(out).toContain("17 of 56 (30.4%)");
     expect(out).toContain("could not find a work story in the words. It did that on 26 of 79 tries");
     expect(out).toContain("A person has not checked the labels yet");
+  });
+
+  test("the page and the README say the score is from before the job 580 fixes, and nothing gives a new score", () => {
+    const words = "The 37 of 84 result is from before these fixes; I haven't scored the fixed version on new cases yet.";
+    const md = readFileSync("README.md", "utf8");
+    expect(text(ProofResultsV3, "en")).toContain(words);
+    expect(md).toContain(words);
+    expect(text(ProofResultsV3, "es")).toContain("El resultado de 37 de 84 es de antes de estos arreglos; todavía no he calificado la versión arreglada con casos nuevos.");
+    for (const x of [text(ProofResultsV3, "en"), md]) {
+      expect(x).not.toMatch(/today's app/i);
+      expect([...x.matchAll(/(\d+) of 84/g)].map((m) => m[1]).filter((n) => n !== "37" && n !== "78")).toEqual([]);
+    }
   });
 
   test("the README table has the same numbers as the saved results", () => {

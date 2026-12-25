@@ -6,16 +6,16 @@ import { ProofResults } from "@/components/pages/ProofResults";
 const text = (lang: "en" | "es") =>
   renderToStaticMarkup(createElement(ProofResults, { lang })).replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
-// Job 650: the score for today's app (v3) leads the page. These older results moved under "Earlier tests".
+// Job 650: the newest score (v3) leads the page. These older results moved under "Earlier tests".
 describe("/research keeps the older results, marked as older versions", () => {
   test("they come after today's score, under Earlier tests, with the win and then the misses", () => {
     const out = text("en");
     const lead = out.indexOf("97.3% of the time (72 of 74 flags), and every flag links to the official rule");
     const loss = out.indexOf("It found 72 of the 131 labeled violations (55.0%). The plain AI model found 129 (98.5%)");
     const earlier = out.indexOf("Earlier tests, on older versions of the app");
-    expect(out).toContain("Today's app found 37 of 84");
-    expect(out.indexOf("Today's app found 37 of 84")).toBeLessThan(200);
-    expect(earlier).toBeGreaterThan(out.indexOf("Today's app found 37 of 84"));
+    expect(out).toContain("On Dec 25, the app found 37 of 84");
+    expect(out.indexOf("On Dec 25, the app found 37 of 84")).toBeLessThan(200);
+    expect(earlier).toBeGreaterThan(out.indexOf("On Dec 25, the app found 37 of 84"));
     expect(lead).toBeGreaterThan(earlier);
     expect(loss).toBeGreaterThan(lead);
     expect(out).toContain("82.2% of the time there (129 of 157)");
