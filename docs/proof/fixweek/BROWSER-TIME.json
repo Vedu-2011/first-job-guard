@@ -1,0 +1,28 @@
+{
+ "note": "Headless Chromium with the CPU slowed 4 times: a slowed-down laptop, not a phone. Click to answer on screen.",
+ "when": "2026-12-25T16:51:22.446Z",
+ "cpu": "Apple M1",
+ "load_average": [
+  32,
+  42,
+  40
+ ],
+ "sample_week_tap": {
+  "n": 5,
+  "median_ms": 228,
+  "p95_ms": 291,
+  "max_ms": 291
+ },
+ "practice_weeks_tap": {
+  "n": 30,
+  "median_ms": 158,
+  "p95_ms": 261,
+  "max_ms": 329
+ },
+ "open_page_to_fixed_week": {
+  "n": 5,
+  "median_ms": 1601,
+  "p95_ms": 1858,
+  "max_ms": 1858
+ }
+}
