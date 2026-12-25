@@ -8,7 +8,7 @@ import { mergeTasks } from "@/lib/rules/taskWords";
 import type { Finding, Profile, Shift } from "@/lib/schema";
 import { checkShifts, oddStoryNote, youngFarmNote, youngNote } from "@/lib/rules/checkShifts";
 import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
-import { shiftTimeProblem } from "@/lib/rules/sanity";
+import { MAX_SHIFT_HOURS, shiftTimeProblem } from "@/lib/rules/sanity";
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
@@ -23,6 +23,7 @@ const SUMMER_WEEK = ["2027-07-12", "2027-07-13", "2027-07-14", "2027-07-15", "20
 const APPROX_MINUTES = 30;
 const APPROX_HOURS = 0.5;
 const LUNCH_MINUTES = 60;
+const LONGEST = MAX_SHIFT_HOURS * 60;
 const DAY_MIN = 1440;
 const SMALL_HOURS = 5 * 60;
 /** Rule check type -> the evidence kind the engine reports for it. */
@@ -153,9 +154,11 @@ function weekShifts(read: StoryRead, school: boolean, realMinutes: number): { bu
   if (realMinutes >= total) return null;
   const inSchool = read.week_is_school_week ?? school;
   const week = inSchool ? SCHOOL_WEEK : SUMMER_WEEK;
-  const base = Math.floor(total / 5);
-  const built = [0, 1, 2, 3, 4].map((k): Built => {
-    const len = base + (k === 0 ? total - base * 5 : 0);
+  // The engine skips a day over 16 hours, so a very long week uses all 7 days, 16 hours each at most. That still proves the break.
+  const days = total > 5 * LONGEST ? 7 : 5;
+  const base = Math.floor(total / days);
+  const built = Array.from({ length: days }, (_, k): Built => {
+    const len = Math.min(LONGEST, base + (k === 0 ? total - base * days : 0));
     const start = inSchool ? toMin("15:00") : toMin("07:00");
     return {
       shift: { id: `story-week-${k}`, date: week[k], start: hhmm(start), end: hhmm(start + len), tasks: [], school_day: inSchool },
@@ -209,8 +212,12 @@ function supported(f: Finding, built: Built[]): boolean {
 /** The words for a finding that rests on one shift with a time the story only bounds. */
 function worded(f: Finding, built: Built[]): Finding {
   const side = sideOf(f);
-  const pool = side && f.evidence.date ? built.filter((b) => b.shift.date === f.evidence.date) : [];
-  if (side === "hours" && pool.length > 1) return pool.every((b) => b.said) ? sumInStoryWords(f, pool.map((b) => b.said as StoryShift)) : f;
+  const week = f.evidence.kind === "weekly_hours" ? f.evidence.week_start : undefined;
+  if (!side && !week) return f;
+  // The engine leaves impossible shifts out of the sum, so they stay out of the words.
+  const pool = built.filter((b) => !shiftTimeProblem(b.shift) && (week ? b.shift.date >= week && b.shift.date < addDays(week, 7) : b.shift.date === f.evidence.date));
+  if (!pool.length) return f;
+  if (week || (side === "hours" && pool.length > 1)) return pool.every((b) => b.said) ? sumInStoryWords(f, pool.map((b) => b.said as StoryShift)) : f;
   const from = side === "hours" ? pool[0] : pool.find((b) => shows(f, side as Side, b));
   return from?.said ? inStoryWords(f, from.said) : f;
 }
@@ -349,7 +356,7 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     if (!t) return [];
     const shift: Shift = { id: "open", date: day.date, start: hhmm(t.start), end: hhmm(t.end), tasks: [], ...breakPart(breakOf(s, t.start, t.end)), school_day: day.school_day };
     return [...provenFindings(profile, [{ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, said: s }], day.school).values()];
-  });
+  }, new Set([...intersect(runs.map((r) => r.proven)).values()].map((f) => f.rule_id)));
   /** Every rule an open-day finding rests on (its school-day and its summer rule can differ). */
   const openRules = new Map(open.found.map((o) => [o.finding, o.ids]));
   const proven = [...intersect(runs.map((r) => r.proven)).values(), ...openRules.keys()];

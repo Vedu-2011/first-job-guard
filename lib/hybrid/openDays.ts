@@ -76,8 +76,8 @@ function dependsOn(today: boolean, next: boolean): Depends {
   return today && next ? "either" : today ? "today" : next ? "next" : "both";
 }
 
-/** `check` runs the rule engine on this one shift, placed on one day, and returns only what the stated facts prove. */
-export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: StoryShift, day: OpenDay) => Finding[]): OpenChecks {
+/** `check` runs the rule engine on this one shift, placed on one day, and returns only what the stated facts prove. `proven`: rules another shift already breaks. */
+export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: StoryShift, day: OpenDay) => Finding[], proven: Set<string> = new Set()): OpenChecks {
   const found = new Map<string, OpenChecks["found"][number]>();
   const asks = new Map<string, OpenAsk>();
   for (const s of read.shifts.filter(dayIsOpen)) {
@@ -118,7 +118,7 @@ export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: St
     asks.set(inClass[0].rule_id, { finding: inClass[0], ids: new Set(inClass.map((f) => f.rule_id)), ...ASK_SCHOOL.today });
   }
   const foundIds = new Set([...found.values()].map((x) => x.finding.rule_id));
-  const open = [...asks.values()].filter((a) => !foundIds.has(a.finding.rule_id));
+  const open = [...asks.values()].filter((a) => !foundIds.has(a.finding.rule_id) && !proven.has(a.finding.rule_id));
   // "Was it a school day?" for the hours and for the school hours is one question: one card.
   const inClass = open.filter((a) => a.finding.evidence.kind === "school_hours");
   const same = open.find((a) => a.finding.evidence.kind !== "school_hours" && a.question === ASK_SCHOOL.today.question);
@@ -192,25 +192,31 @@ const mod = (m: number) => ((m % 1440) + 1440) % 1440;
 
 /** The story only bounds a time ("before 8"), guesses it ("about 8"), or gives one end of the shift. */
 const vague = (s: StoryShift) => [s.start_q, s.end_q, s.hours_q].some((q) => q !== "exact") || (s.hours === null && (!s.start || !s.end));
+/** Clock times win over "more than 4 hours", as in the engine. */
+const byClock = (s: StoryShift) => s.start !== null && s.end !== null && (s.hours === null || s.hours_q === "more_than");
 /** How long the story says this shift was, without code's extra minute for "before" and "after". */
-const saidMinutes = (s: StoryShift) => (s.hours !== null ? s.hours * 60 : s.start && s.end ? mod(minutes(s.end) - minutes(s.start)) : null);
+const saidMinutes = (s: StoryShift) => (byClock(s) ? mod(minutes(s.end as string) - minutes(s.start as string)) : s.hours !== null ? s.hours * 60 : NaN);
 const amount = (qs: string[]): [string, string] => (qs.includes("about") ? ["about ", "unas "] : qs.some((q) => q !== "exact") ? ["more than ", "más de "] : ["", ""]);
-/** Several shifts on one day, at least one with a time the story only bounds. */
-export function sumInStoryWords(f: Finding, all: StoryShift[]): Finding {
-  const parts = all.map(saidMinutes);
-  const total = parts.reduce<number>((n, m) => n + (m ?? NaN), 0);
-  // Shifts that overlap count once, so the sum isn't the total: keep the engine's words.
-  if (!all.some(vague) || !(Math.abs(total - num(f.evidence.actual) * 60) <= 2 * all.length)) return f;
-  const [en, es] = amount(all.flatMap((s) => [s.start_q, s.end_q, s.hours_q]));
-  return { ...f, plain_words: `You worked ${en}${fmtHours(total / 60)} hours in one day. The limit is ${fmtHours(num(f.evidence.limit))}.`,
-    plain_words_es: `Trabajaste ${es}${fmtHours(total / 60)} horas en un día. El límite es ${fmtHours(num(f.evidence.limit))}.` };
+const PERIOD = { daily_hours: ["day", "un día"], weekly_hours: ["week", "una semana"] } as const;
+function totalWords(f: Finding, hours: number, qs: string[]): Finding {
+  const [day, dia] = PERIOD[f.evidence.kind as keyof typeof PERIOD];
+  const [en, es] = amount(qs);
+  const [n, limit] = [fmtHours(hours), fmtHours(num(f.evidence.limit))];
+  return { ...f, plain_words: `You worked ${en}${n} hours in one ${day}. The limit is ${limit}.`, plain_words_es: `Trabajaste ${es}${n} horas en ${dia}. El límite es ${limit}.` };
 }
-/** A weekly total the story gives as "more than 18" or "about 18". */
+/** Several shifts added up for a day or a week, at least one with a time the story only bounds. */
+export function sumInStoryWords(f: Finding, all: StoryShift[]): Finding {
+  const total = all.reduce((n, s) => n + saidMinutes(s), 0);
+  const qs = all.flatMap((s) => (byClock(s) ? [s.start_q, s.end_q] : [s.hours_q]));
+  // Shifts that overlap count once, so the sum isn't the total: keep the engine's words.
+  if (qs.every((q) => q === "exact") || !(Math.abs(total - num(f.evidence.actual) * 60) <= 2 * all.length)) return f;
+  return totalWords(f, total / 60, qs);
+}
+/** A weekly total the story gives: "more than 18", "about 18", or more than code can spread over a week. */
 export function weekInStoryWords(f: Finding, hours: number, q: string): Finding {
-  if (f.evidence.kind !== "weekly_hours" || q === "exact") return f;
-  const [en, es] = amount([q]);
-  return { ...f, plain_words: `You worked ${en}${fmtHours(hours)} hours in one week. The limit is ${fmtHours(num(f.evidence.limit))}.`,
-    plain_words_es: `Trabajaste ${es}${fmtHours(hours)} horas en una semana. El límite es ${fmtHours(num(f.evidence.limit))}.` };
+  if (f.evidence.kind !== "weekly_hours" || (q === "exact" && f.evidence.actual === hours)) return f;
+  const out = totalWords(f, hours, [q]);
+  return q === "exact" ? { ...out, evidence: { ...f.evidence, actual: hours } } : out;
 }
 /** A finding on a known day, in the story's own words. Code nudges "after 9" to 9:01 to check it, and nobody said 9:01. */
 export function inStoryWords(f: Finding, s: StoryShift): Finding {
