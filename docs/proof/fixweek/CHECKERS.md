@@ -23,7 +23,7 @@ In both, the engine says "can't tell" where the second checker says "breaks":
    The engine doesn't know how long the school day is, so it says "can't tell". The second checker takes school as 8:00 to 15:00, 7 hours with
    lunch, which leaves 1 hour of work. Both follow from what each was told.
 
-What this means for the app: the solver can hand back a week that still holds one of these "can't tell" warnings. The screen shows the warning under
-the new week, so nobody is told that it is settled. Nothing in the engine or in the second checker's readings was changed after this comparison.
+What this means for the app: the solver can hand back a week that still holds one of these "can't tell" warnings. Then the
+line under the headline says "I can't tell about everything", and the warning is shown below the new week. Nothing in the engine or in the second checker's readings was changed after this comparison.
 
 Every row that differs is in `CHECKERS.json`. Run it again: `node scripts/fixweek/compareCheckers.mjs`.
