@@ -250,5 +250,7 @@ function blockers(originals: Times[], times: NewTimes[], judge: Judge): Blocked[
 }
 
 const RANK: Partial<Record<Hit["kind"], number>> = { school_hours: 0, time_window: 1, daily_hours: 2, days_week: 3, weekly_hours: 4 };
+/** For a start that is too early, the later limit is the stricter one. Everywhere else it is the smaller one. */
+const tight = (h: Hit): number => (h.side === "early" ? -1 : 1) * (h.limit ?? 0);
 const strictest = (hits: Hit[]): Hit | undefined =>
-  [...hits].sort((a, b) => (RANK[a.kind] ?? 9) - (RANK[b.kind] ?? 9) || (a.limit ?? 0) - (b.limit ?? 0) || (a.rule.id < b.rule.id ? -1 : 1))[0];
+  [...hits].sort((a, b) => (RANK[a.kind] ?? 9) - (RANK[b.kind] ?? 9) || tight(a) - tight(b) || (a.rule.id < b.rule.id ? -1 : 1))[0];

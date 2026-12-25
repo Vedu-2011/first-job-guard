@@ -35,6 +35,24 @@ describe("a shift that starts too early and ends too late", () => {
   });
 });
 
+describe("a start that is too early under two rules: the reason names the later, stricter limit", () => {
+  const sat = (start: string, end: string): ShiftInput => ({ id: "a", date: "2027-01-16", start, end, tasks: [] });
+  it.each([
+    ["RI", [sat("05:00", "06:30")]],
+    ["NE", [sat("05:00", "06:30"), { id: "b", date: "2027-01-12", start: "16:00", end: "18:00", tasks: [] }]],
+    ["TX", [sat("04:30", "06:15")]],
+  ] as [string, ShiftInput[]][])("%s", (state, shifts) => {
+    const plan = planWeek(who(state), shifts, MON)!;
+    const fix = solveWeek(plan.input);
+    const i = plan.shifts.findIndex((s) => s.date === "2027-01-16");
+    expect(fix.times[i]?.start ?? 420).toBeGreaterThanOrEqual(420); // moved to 7:00 AM or later, or taken off
+    const hit = fix.blocked.find((b) => b.shift === i)!.hit;
+    expect(whyText(hit, "en")).toBe("Work can't start before 7:00 AM that day.");
+    const page = checkShifts(who(state), shifts).findings.find((f) => f.verdict === "may_break" && f.evidence.kind === "time_window")!;
+    expect(hit.rule.id).toBe(page.rule_id);
+  });
+});
+
 it("the 56 made-up legal weeks get no Fix my week button", () => {
   const V3 = "docs/proof/v3";
   const json = (p: string) => JSON.parse(readFileSync(`${V3}/${p}`, "utf8"));

@@ -127,7 +127,7 @@ on Dec 25, 2026. The ranges are 95% ranges.
 | Passes the app's own rule checker | 300 = **100%** (98.7–100%) | 300 = **100%** (98.7–100%) | 298 = **99.3%** (97.6–99.8%) |
 | Change is as small as the solver's | - | 256 = **85.3%** (80.9–88.9%) | 280 = **93.3%** (89.9–95.6%) |
 
-- **Plain AI was about as good at making a week that passes.** The solver's edge is a smaller change, no internet, no cost, and the law shown for each problem.
+- **Plain AI was about as good at making a week that passes.** The solver's edge is a smaller change, no internet, no cost, and a law shown for each shift it changed.
   Nobody found a smaller change than the solver's in any of the 300 weeks.
 - The 100% is expected: the solver uses the app's own rule checker as its judge. The second checker is the fairer test. A separate AI wrote it from the rule
   quotes without seeing my code. No lawyer has checked it.
@@ -157,7 +157,7 @@ npm run e2e:ext                 # loads the real extension in Playwright's Chrom
 ```
 
 The tests include 333 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
-Last full run, Dec 25, 2026: 1643 unit tests, 187 browser tests and 8 extension tests, all passing.
+Last full run, Dec 25, 2026: 1646 unit tests, 187 browser tests and 8 extension tests, all passing.
 
 ## AI use (how AI was used)
 

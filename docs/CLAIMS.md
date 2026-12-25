@@ -19,7 +19,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 64 | App **37 of 68** = **54.4%** (42.7–65.7); plain AI **11 of 68** = **16.2%** (9.3–26.7) | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
 | 68 | No work story found on **26 of 79** tries; **25** of **47** misses | `docs/proof/v3/errors.json`, made by `scripts/proof/v3_errors.mjs` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
 | 70 | **56** legal weeks; app flagged **0**, plain AI **1** | `docs/proof/v3/runs/20261225T145422Z-v3/summary.json` | OK. See `docs/proof/v3/RESULTS-V3.md` for limits |
-| 12 | Cosmo Hacks **2026** | https://cosmohacks.com/rules.html section 2 (Dec 19, 2026 to Jan 18, 2027) | OK |
+| 11 | Cosmo Hacks **2026** | https://cosmohacks.com/rules.html section 2 (Dec 19, 2026 to Jan 18, 2027) | OK |
 | 21 | Wrongly flagged **12 of 27** unclear ads | `docs/proof/PHOTO-AND-LISTINGS.md:11` | OK |
 | 41 | **949** rules, federal + **50** states and Washington, D.C. | `tests/meta/doc-counts.test.ts:24` counts the data; states: `lib/rules/data/rules.ts:58` | OK |
 | 43 | **949** on the method page, **955** entries | `tests/meta/doc-counts.test.ts:24`, `tests/meta/doc-counts.test.ts:22` | OK |
@@ -56,8 +56,8 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 134 | In all **7** weeks where the second checker disagreed, the app shows "I can't tell" | `docs/proof/fixweek/RESULTS.md` | OK |
 | 135 | Every possible answer tried on **60** smaller weeks: same smallest change **60 of 60** | `docs/proof/fixweek/SMALLEST.json` | OK |
 | 136 | A tap took **181 ms** (median), **342 ms** (95th percentile), processor slowed **4** times, **30** practice weeks | `docs/proof/fixweek/BROWSER-TIME.json` | OK, a slowed-down laptop, not a phone |
-| 160 | **1643** unit, **187** browser, **8** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Run Dec 25 (job 690): all passed; 1 more browser test skips itself at 375 px (desktop only) |
-| 163 | Model **claude-opus-5-5** | `lib/ai/read.ts:13` | OK |
+| 160 | **1646** unit, **187** browser, **8** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Run Dec 25 (job 690): all passed; 1 more browser test skips itself at 375 px (desktop only) |
+| 164 | Model **claude-opus-5-5** | `lib/ai/read.ts:13` | OK |
 
 ## DEVPOST-v2.md (below its paste line)
 
@@ -79,7 +79,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 59 | Made-up deli job open to **16**-year-olds: slicer and baler flagged | `tests/extension/extension.spec.ts:92`, `tests/listing/listing.test.ts:58` | OK |
 | 66 | Alameda: **126** minors in **60** cases | `public/data/numbers.json:21`, `public/data/numbers.json:20`; shown from `public/data/near-me/by-state/CA.json:1` | OK. Cases since the file began, not one year |
 | 71 | **371** rules = **66** federal + **305** from **20** states; **3** more = **374**; page lists **368**; **6** repeats | `tests/meta/doc-counts.test.ts:21`, `tests/meta/doc-counts.test.ts:22`, `tests/meta/doc-counts.test.ts:24`, `tests/meta/doc-counts.test.ts:23`; states: `lib/rules/data/rules.ts:58` | Out of date in the Devpost draft. Now 946 = 66 federal + 880 from 50 states and Washington, D.C.; 3 more = 949; page lists 943; 6 repeats |
-| 76 | **622** unit, **102** browser, **5** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Out of date in the Devpost draft. Latest run, Dec 25 (job 690): 1643, 187 and 8, all passing |
+| 76 | **622** unit, **102** browser, **5** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Out of date in the Devpost draft. Latest run, Dec 25 (job 690): 1646, 187 and 8, all passing |
 | 83 | **62** cases, **60** + **2**, scored **once**, **56** with an age | `docs/proof/RESULTS-V2.md:5`, `_data/cosmo/data/proof/v2/PROOF-V2.md:14`, `docs/proof/RESULTS-V2.md:31` | OK |
 | 83 | **56** cases, **131** violations | `docs/proof/RESULTS-V2.md:31`, `docs/proof/RESULTS-V2.md:37` | OK |
 | 87 | **72 of 131** = **55.0%** (46.4–63.2); **72 of 74** = **97.3%** (90.7–99.3) | `docs/proof/RESULTS-V2.md:38` | OK |

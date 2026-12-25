@@ -5,7 +5,7 @@
 - **The solver changes less.** It changed as little as anyone in all 300 weeks. Nobody found a smaller change that passes. The plain AI's answer passed the
   engine but changed more in 18 weeks (15 are in the table below; in the other 3, the Illinois weeks, the solver fails the second checker). The trim rule did in 44.
 - **The other differences are how it runs, not how right it is.** The solver runs in the browser, works with no internet, costs nothing, answers
-  in milliseconds, and the app shows the law for each problem it fixed. The AI call needs the internet and cost about 1 cent a week.
+  in milliseconds, and the app shows a law for each shift it changed. The AI call needs the internet and cost about 1 cent a week.
 - **In all 7 weeks where the second checker says no, the app shows "I can't tell" about that same rule.** It does not call those weeks clean.
   - *Michigan, 4 weeks.* The law says "not more than 3 hours per day during a week when school is in session." The second checker counts Saturday and Sunday
     too. The app isn't sure a day off counts, so it warns and leaves that day alone. The plain AI left the same 4 weeks over the limit. The second
