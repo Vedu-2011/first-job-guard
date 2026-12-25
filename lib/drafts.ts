@@ -6,9 +6,10 @@ import type { Lang } from "@/lib/rules/format";
 import { clockEs, fmtClock, fmtDate, fmtHours, fmtMoney } from "@/lib/rules/format";
 import { translateCite } from "@/lib/rules/live/adapt";
 
-export type DraftKind = "manager" | "office" | "school";
+export type DraftKind = "manager" | "office" | "school" | "times";
 export type Tone = "friendly" | "facts";
-export interface DraftInput { profile: Profile | null; findings: Finding[]; owed: number; employer?: string }
+export interface DraftInput { profile: Profile | null; findings: Finding[]; owed: number; employer?: string; /** Only for "times" (Fix my week). */ week?: WeekChange }
+export interface WeekChange { week_start: string; lines: string[]; /** Shifts with no end time on the schedule. */ noEnd: string[] }
 
 const AGE_WORDS: Record<Lang, Record<Profile["age_band"], string>> = {
   en: { "under-14": "13 or younger", "14-15": "14 or 15", "16-17": "16 or 17", "18+": "18 or older" },
@@ -55,6 +56,17 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
   const sources = [...new Set(items.map((f) => f.source_url))].join("\n");
   const en = lang === "en";
 
+  if (kind === "times") {
+    const { week_start, lines, noEnd } = input.week ?? { week_start: "", lines: [], noEnd: [] };
+    const week = week_start ? fmtDate(week_start, lang) : "";
+    const days = noEnd.map((d) => fmtDate(d, lang)).join(", ");
+    return (en
+      ? [`Hi! Could we change my hours for the week of ${week}?`, `${age ? `I'm ${age}. ` : ""}I looked up the hour rules for my age, and this week may go past them. These times fit the rules I checked${days ? ", not counting a shift with no end time" : ""}:`,
+          lines.map((l) => `• ${l}`).join("\n"), days ? `I also don't see an end time for ${days}. When ${noEnd.length > 1 ? "do those shifts" : "does that shift"} end?` : "", `Could that work? Thanks!`, `— [your name]`]
+      : [`¡Hola! ¿Podemos cambiar mis horas de la semana del ${week}?`, `${age ? `Tengo ${age}. ` : ""}Busqué las reglas de horas para mi edad y puede que esta semana las pase. Estas horas cumplen las reglas que revisé${days ? ", sin contar un turno sin hora de salida" : ""}:`,
+          lines.map((l) => `• ${l}`).join("\n"), days ? `Tampoco veo la hora de salida del ${days}. ¿A qué hora ${noEnd.length > 1 ? "terminan esos turnos" : "termina ese turno"}?` : "", `¿Se puede? ¡Gracias!`, `— [tu nombre]`]).filter(Boolean).join("\n\n");
+  }
+
   if (kind === "manager") {
     if (tone === "friendly") {
       return en
@@ -89,5 +101,5 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
 }
 
 export const draftSubject = (kind: DraftKind, lang: Lang) =>
-  lang === "en" ? (kind === "manager" ? "Question about my schedule and pay" : kind === "school" ? "Work permit question" : "Wage and hour facts")
+  kind === "times" ? (lang === "en" ? "New hours for my week" : "Horas nuevas para mi semana") : lang === "en" ? (kind === "manager" ? "Question about my schedule and pay" : kind === "school" ? "Work permit question" : "Wage and hour facts")
     : kind === "manager" ? "Pregunta sobre mi horario y pago" : kind === "school" ? "Pregunta sobre mi permiso de trabajo para menores" : "Datos de salario y horas";
