@@ -13,6 +13,7 @@ const ROUTES = [
   ["research", "ResearchPage", "InfoPages"],
   ["about", "AboutPage", "InfoPages"],
   ["more", "MorePage", "InfoPages"],
+  ["privacy", "PrivacyPage", "PrivacyPage"],
 ];
 for (const [dir, lang] of [["app/(en)", "en"], ["app/es", "es"]]) {
   for (const [route, comp, file] of ROUTES) {

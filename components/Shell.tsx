@@ -54,6 +54,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
             <Link href={href(lang, "/method")}>{d.nav.how}</Link>
             <Link href={href(lang, "/research")}>{d.nav.research}</Link>
             <Link href={href(lang, "/about")}>{d.nav.about}</Link>
+            <Link href={href(lang, "/privacy")}>{lang === "en" ? "Privacy" : "Privacidad"}</Link>
             <Link href={href(lang, "/extension")}>{lang === "en" ? "Chrome extension" : "Extensión de Chrome"}</Link>
             <Link href={href(lang, "/about") + "#credits"}>{d.nav.credits}</Link>
             <a href={REPO_URL}>GitHub</a>
