@@ -251,3 +251,12 @@ export function underFourteenNote(rule: Rule): Finding {
     cite: citeFor(rule), source_url: rule.url, evidence: { scope: "profile" },
   };
 }
+
+/** 13 or younger on a farm (job 580): the federal age rule leaves out some farm work, and a story doesn't show which kind it is. */
+export function underFourteenFarmNote(rule: Rule): Finding {
+  return {
+    ...underFourteenNote(rule), verdict: "cant_tell",
+    plain_words: "At 13 or younger, some farm work is allowed and some isn't. I can't see which kind yours is, so I can't tell.",
+    plain_words_es: "A los 13 años o menos, algunos trabajos de campo están permitidos y otros no. No veo de qué tipo es el tuyo, así que no puedo saberlo.",
+  };
+}

@@ -6,12 +6,13 @@
  */
 import { mergeTasks } from "@/lib/rules/taskWords";
 import type { Finding, Profile, Shift } from "@/lib/schema";
-import { checkShifts, youngNote } from "@/lib/rules/checkShifts";
+import { checkShifts, youngFarmNote, youngNote } from "@/lib/rules/checkShifts";
 import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
 import { checkOpenShifts, dayIsOpen, type OpenAsk } from "./openDays";
+import { YOUNG_JOB_WORDS, youngJob } from "./youngJobs";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
 
 /* Reference weeks (Mon..Sun) used when the story gives a weekday but no date. Same weeks as the proof mapping. */
@@ -57,6 +58,10 @@ export interface HybridResult {
   placedBothWays: boolean;
   /** The age the story states when it doesn't fit the profile's age band (then nothing is cleared). */
   ageMismatch: number | null;
+  /** 13 or younger, and the story gives no hours at all: the page says the age rule and asks for them. */
+  askHours: boolean;
+  /** 13 or younger, in a job the federal age rule leaves out (babysitting, newspapers, acting, the parents' own business). Not an "OK". */
+  allowedYoung: { job: string; job_es: string; source_url: string } | null;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -369,9 +374,14 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   // Code asks for a missing day even when the AI proposed nothing. A rule that is already a finding needs no question.
   for (const a of open.asks) if (openAsks.has(a) && !proven.some((f) => f.rule_id === a.finding.rule_id)) askOpen(a, "");
   // At 13 or younger most jobs aren't allowed yet: the profile alone settles that note, so code always adds it.
-  const young = youngNote(profile);
+  // A job the rule leaves out gets no note, and farm work gets "can't tell".
+  const minAge = youngNote(profile);
+  const job = minAge ? youngJob(read, story) : null;
+  const young = job === "farm" ? youngFarmNote() : job ? null : minAge;
+  const allowedYoung = minAge && job && job !== "farm" ? { job: YOUNG_JOB_WORDS[job].en, job_es: YOUNG_JOB_WORDS[job].es, source_url: minAge.source_url } : null;
+  const askHours = young !== null && read.week_hours === null && !read.shifts.some((s) => s.start || s.end || s.hours !== null);
   const codeFound = [...proven.filter((f) => !verified.includes(f)), ...(young && !verified.some((f) => f.rule_id === young.rule_id) ? [young] : [])];
-  return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch };
+  return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch, askHours, allowedYoung };
 }
 
 /** Counts per tier. "Worth asking about" (ask) is its own tier: never counted as "may break a rule". */

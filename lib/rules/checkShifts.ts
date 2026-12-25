@@ -7,7 +7,7 @@ import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type Time
 import { clockEs, fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
 import { allRulesFor, evaluateShifts, hitKey, restRuleFor, studentLimitsAt18, unsureLateHits, unsureLimitHits, weeklyLimit, type Hit } from "./live/engine";
-import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
+import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenFarmNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
   shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[];
@@ -190,6 +190,12 @@ export function youngNote(profile: Pick<Profile, "age_band">): Finding | null {
   if (profile.age_band !== "under-14") return null;
   const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
   return minAge ? underFourteenNote(minAge) : null;
+}
+
+/** The same note for farm work at 13 or younger ("can't tell"). Story mode only: the other pages don't know the kind of job. */
+export function youngFarmNote(): Finding | null {
+  const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
+  return minAge ? underFourteenFarmNote(minAge) : null;
 }
 
 /** Connecticut's "most jobs need 16" note at 14-15, or null. */

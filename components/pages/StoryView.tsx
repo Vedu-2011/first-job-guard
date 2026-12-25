@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { ReadError, ReadResponse } from "@/lib/schema/read";
 import type { Profile } from "@/lib/schema";
-import { nothingToCheck, storyTasks } from "@/lib/hybrid/storyFacts";
+import { nothingToCheck, onlyAgeToCheck, storyTasks } from "@/lib/hybrid/storyFacts";
 import { SAMPLE_STORY_PROFILE, sampleStory } from "@/lib/sample/story";
 import { readErrorText } from "@/lib/i18n/readError";
 import { STORY_MAX_CHARS, type StoryRead, type StoryShift } from "@/lib/hybrid/schema";
@@ -113,11 +113,12 @@ export function StoryView({ lang }: { lang: Lang }) {
     const checkedProfile = isSample ? SAMPLE_STORY_PROFILE : profile;
     if (!checkedProfile) return null;
     const empty = nothingToCheck(read);
+    const ageOnly = onlyAgeToCheck(read, checkedProfile.age_band);
     const work = storyTasks(read);
     const facts = (
       <div className="tint stack-12">
         <h2 className="h3">{s.understood}</h2>
-        {empty && <p>{s.nothingRead}</p>}
+        {empty && <p>{ageOnly ? s.onlyAge : s.nothingRead}</p>}
         {empty && work.other.length > 0 && <p>{s.otherLabel}: {work.other.join(", ")}</p>}
         {!empty && (
           <ul className="stack" style={{ margin: 0, paddingLeft: 20 }}>
@@ -141,7 +142,7 @@ export function StoryView({ lang }: { lang: Lang }) {
           {head}
           {facts}
           <div className="btn-row row-lg">
-            {!empty && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(checkedProfile, read, text) })}>{s.confirm}</button>}
+            {(!empty || ageOnly) && <button className="btn btn-ink" onClick={() => setPhase({ k: "result", read, result: verifyStory(checkedProfile, read, text) })}>{s.confirm}</button>}
             {typeLink}
             <button className="btn btn-ghost" onClick={restart}>{s.again}</button>
           </div>
@@ -170,10 +171,23 @@ export function StoryView({ lang }: { lang: Lang }) {
         <section className="stack-12" aria-labelledby="story-results">
           <h2 className="h2" id="story-results">{s.resultsTitle}</h2>
           {r.ageMismatch !== null && <p className="tint read" role="note">{s.ageMismatch(r.ageMismatch, d.start.ages[checkedProfile.age_band])}</p>}
-          {found.length === 0 && r.ask.length === 0 && <p className="read">{s.noneFound}</p>}
+          {r.allowedYoung && (
+            <div className="tint stack">
+              <h3 className="h3">{s.allowedYoungTitle}</h3>
+              <p className="read">{s.allowedYoung(lang === "en" ? r.allowedYoung.job : r.allowedYoung.job_es)}</p>
+              <a className="small" href={r.allowedYoung.source_url} target="_blank" rel="noopener noreferrer">{s.askLaw}</a>
+            </div>
+          )}
+          {found.length === 0 && r.ask.length === 0 && !r.allowedYoung && <p className="read">{s.noneFound}</p>}
           {r.verified.map((f, i) => <FindingBlock key={`v-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
           {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
           {r.codeFound.map((f, i) => <FindingBlock key={`c-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
+          {r.askHours && (
+            <div className="tint stack">
+              <h3 className="h3">{s.askHoursTitle}</h3>
+              <p className="read">{s.askHours}</p>
+            </div>
+          )}
           {found.some((f) => f.verdict === "may_break") && <p><PushedLink lang={lang} className="text-link" /></p>}
         </section>
         {r.ask.length > 0 && (
