@@ -206,7 +206,7 @@ export const es: typeof en = {
     askHoursTitle: "¿Qué días y a qué horas trabajas?",
     askHours: "Tu historia no dice cuántas horas. La regla de la edad es la misma sin importar cuántas horas trabajes. Aun así, anota tus días y horas: te sirven para hablar de este trabajo con tu mamá, tu papá u otro adulto de confianza.",
     allowedYoungTitle: "La regla de la edad no incluye este tipo de trabajo",
-    allowedYoung: (job: string) => `Por ley federal, la edad mínima para la mayoría de los trabajos es 14 años, pero esa regla no incluye ${job}. Tu estado puede tener su propia regla, así que esto no es un visto bueno completo.`,
+    allowedYoung: (job: string) => `Por ley federal, la edad mínima para la mayoría de los trabajos es 14 años, pero esa regla no incluye ${job}. Si también haces otro trabajo, ese puede romper la regla. Tu estado puede tener su propia regla, así que esto no es un visto bueno completo.`,
     addShifts: "Agregar mis turnos reales",
     howItWorks: "Cómo funciona: la IA solo sugiere qué reglas mirar. El código revisa cada una con los datos que confirmaste. Si los datos no alcanzan, recibes una pregunta, nunca un veredicto.",
     needProfile: "Primero dime tu edad y tu estado.",

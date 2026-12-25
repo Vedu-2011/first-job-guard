@@ -8,10 +8,11 @@ import { mergeTasks } from "@/lib/rules/taskWords";
 import type { Finding, Profile, Shift } from "@/lib/schema";
 import { checkShifts, oddStoryNote, youngFarmNote, youngNote } from "@/lib/rules/checkShifts";
 import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/adapt";
+import { shiftTimeProblem } from "@/lib/rules/sanity";
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
-import { checkOpenShifts, dayIsOpen, inStoryWords, provable, sideOf, type OpenAsk, type Side } from "./openDays";
+import { checkOpenShifts, dayIsOpen, inStoryWords, provable, sumInStoryWords, weekInStoryWords, sideOf, type OpenAsk, type Side } from "./openDays";
 import { nothingToCheck } from "./storyFacts";
 import { YOUNG_JOB_WORDS, youngJob } from "./youngJobs";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
@@ -95,7 +96,8 @@ function times(s: StoryShift, schoolDay: boolean): { start: number; end: number;
     || (s.hours !== null && s.hours_q === "more_than");
   const st = s.start ? toMin(s.start) + nudge(s.start_q) : null;
   const en = s.end ? toMin(s.end) + nudge(s.end_q) : null;
-  const len = s.hours !== null ? hoursMin(s.hours, s.hours_q) : null;
+  // Over 23 hours would wrap around the clock into a short shift. Capped, it is still "too long" for the engine.
+  const len = s.hours !== null ? Math.min(hoursMin(s.hours, s.hours_q), 23 * 60) : null;
   if (st !== null && en !== null) return { start: st, end: en, allowed: breakOf(s, st, en) ? NO_MEAL : ALL_KINDS, approx, open };
   if (st !== null && len !== null) return { start: st, end: st + len, allowed: ALL_KINDS, approx, open };
   if (en !== null && len !== null) return { start: en - len, end: en, allowed: ALL_KINDS, approx, open };
@@ -208,7 +210,8 @@ function supported(f: Finding, built: Built[]): boolean {
 function worded(f: Finding, built: Built[]): Finding {
   const side = sideOf(f);
   const pool = side && f.evidence.date ? built.filter((b) => b.shift.date === f.evidence.date) : [];
-  const from = side === "hours" ? (pool.length === 1 ? pool[0] : undefined) : pool.find((b) => shows(f, side as Side, b));
+  if (side === "hours" && pool.length > 1) return pool.every((b) => b.said) ? sumInStoryWords(f, pool.map((b) => b.said as StoryShift)) : f;
+  const from = side === "hours" ? pool[0] : pool.find((b) => shows(f, side as Side, b));
   return from?.said ? inStoryWords(f, from.said) : f;
 }
 
@@ -259,7 +262,7 @@ const CLEARABLE: Kind[] = ["daily_hours", "time_window", "school_hours"];
 function clearKinds(profile: Profile, built: Built[], school: boolean, weekStated: boolean): Set<Kind> {
   const out = new Set<Kind>();
   // The engine skips a shift with impossible times, so its silence there is no "OK".
-  if (!built.length || built.some((b) => oddStoryNote(b.shift))) return out;
+  if (!built.length || built.some((b) => shiftTimeProblem(b.shift))) return out;
   let findings: Finding[];
   try {
     findings = checkShifts({ ...profile, school_in_session: school }, built.map((b) => b.shift)).findings;
@@ -335,7 +338,7 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     const built = buildShifts(read, school, unplaced);
     const proven = provenOnPlacedDays(profile, built, openIds, school);
     const wk = weekShifts(read, school, built.filter((b) => b.allowed.has("weekly_hours")).reduce((n, b) => n + shiftMinutes(b.shift), 0));
-    if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, f);
+    if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, weekInStoryWords(f, read.week_hours ?? 0, read.week_hours_q));
     const weekStated = read.week_hours !== null;
     const clear = clearKinds(profile, wk ? [...built, ...wk.built] : built, wk?.school ?? school, weekStated);
     const all = wk ? [...built, ...wk.built] : built;
@@ -420,7 +423,7 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   const young = job === "farm" ? youngFarmNote() : job ? null : minAge;
   const allowedYoung = minAge && job && job !== "farm" ? { job: YOUNG_JOB_WORDS[job].en, job_es: YOUNG_JOB_WORDS[job].es, source_url: minAge.source_url } : null;
   const askHours = young !== null && read.week_hours === null && !read.shifts.some((s) => s.start || s.end || s.hours !== null);
-  const odd = [...new Map(runs[0].built.flatMap((b) => oddStoryNote(b.shift) ?? []).map((f) => [f.plain_words, f])).values()];
+  const odd = [...new Map(runs[0].built.flatMap((b) => (b.said && b.said.hours !== 0 && shiftTimeProblem(b.shift) ? [oddStoryNote(b.said.start === b.said.end ? b.said.start : null)] : [])).map((f) => [f.plain_words, f])).values()];
   const codeFound = [...proven.filter((f) => !verified.includes(f)), ...odd, ...(young && !verified.some((f) => f.rule_id === young.rule_id) ? [young] : [])];
   return { verified, codeFound, ask, cleared, dropped, shifts: runs[0].built.map((b) => b.shift), placedBothWays: needsBoth, ageMismatch, askHours, allowedYoung };
 }

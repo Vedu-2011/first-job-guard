@@ -262,14 +262,11 @@ function oddTimesFinding(s: Shift, problem: TimeProblem): Finding {
     { scope: "shift", date: s.date, shift_id: s.id });
 }
 
-/** The same note for a story: its shift may have no real date, so the words name none. */
-export function oddStoryNote(s: Pick<Shift, "start" | "end">): Finding | null {
-  const problem = shiftTimeProblem(s);
-  if (!problem) return null;
-  const same = problem === "same_time";
+/** The same note for a story: its shift may have no real date, so the words name none. `sameTime`: the story gave one time for both ends. */
+export function oddStoryNote(sameTime: string | null): Finding {
   return noteFinding("shift.odd_times", "cant_tell",
-    same ? `That shift starts and ends at ${fmtClock(toMinOf(s.start))}. I did not count it.` : `That shift would be more than ${MAX_SHIFT_HOURS} hours long. I did not count it.`,
-    same ? `Ese turno empieza y termina a ${clockEs(toMinOf(s.start))} No lo conté.` : `Ese turno duraría más de ${MAX_SHIFT_HOURS} horas. No lo conté.`,
+    sameTime ? `That shift starts and ends at ${fmtClock(toMinOf(sameTime))}. I did not count it.` : `That shift would be more than ${MAX_SHIFT_HOURS} hours long. I did not count it.`,
+    sameTime ? `Ese turno empieza y termina a ${clockEs(toMinOf(sameTime))} No lo conté.` : `Ese turno duraría más de ${MAX_SHIFT_HOURS} horas. No lo conté.`,
     "Check the start and end times, and AM and PM, then tell me again.", "Revisa las horas de entrada y salida, y AM y PM, y cuéntame otra vez.",
     { scope: "shift" });
 }

@@ -204,7 +204,7 @@ export const en = {
     askHoursTitle: "What days and hours do you work?",
     askHours: "Your story doesn't give any hours. The age rule is the same no matter how many hours you work. Still, write down your days and times: they help when you talk to a parent or another adult you trust about this job.",
     allowedYoungTitle: "The age rule leaves out this kind of job",
-    allowedYoung: (job: string) => `Federal law usually starts most jobs at 14, but it leaves out ${job}. Your state may have its own rule, so this is not a full OK.`,
+    allowedYoung: (job: string) => `Federal law usually starts most jobs at 14, but it leaves out ${job}. If you also do any other job, that one may break the rule. Your state may have its own rule, so this is not a full OK.`,
     addShifts: "Add my real shifts",
     howItWorks: "How this works: the AI only suggests which rules to look at. Code checks each one against the facts you confirmed. If the facts can't prove it, you get a question, never a verdict.",
     needProfile: "First tell me your age and state.",

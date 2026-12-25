@@ -56,4 +56,13 @@ for (const [lang, d, rink, sit] of [["en", en, "I'm 13 and I work at a rink", "I
     await expect(page.locator("main .chip-may_break")).toHaveCount(0);
     await clean(page);
   });
+  test(`15, 5 AM to 11 PM: a note about the times, never "nothing breaks a rule" (${lang})`, async ({ page }, info) => {
+    await tell(page, lang, "14-15", "I worked 5 AM to 11 PM on Monday", { shifts: [{ ...SHIFT, weekday: "mon", start: "05:00", end: "23:00" }] });
+    await page.getByRole("button", { name: d.story.confirm }).click();
+    await expect(page.locator("main .chip-cant_tell")).toHaveCount(1);
+    await expect(page.getByText(lang === "en" ? "That shift would be more than 16 hours long. I did not count it." : "Ese turno duraría más de 16 horas. No lo conté.")).toBeVisible();
+    await expect(page.getByText(d.story.noneFound)).toHaveCount(0);
+    await clean(page);
+    await page.screenshot({ path: `test-results/580-odd-${lang}-${info.project.name}.png`, fullPage: true });
+  });
 }
