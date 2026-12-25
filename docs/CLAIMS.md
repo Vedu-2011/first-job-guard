@@ -41,7 +41,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 92 | Port **3070** (2 mentions) | `docs/SETUP.md:11` | OK |
 | 106 | **333** saved fixtures | `tests/meta/doc-counts.test.ts:25` counts `tests/fixtures/rules/fx*.json` | OK |
 | 106 | Checks at **375** and **1440** px | `playwright.config.ts:12`, `playwright.config.ts:13` | OK |
-| 107 | **1130** unit, **137** browser, **8** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Run Dec 23 (job 648): 1130 and 8 passed; 135 of 137 browser tests passed in the full run, 2 timed out on a busy computer and passed when run again alone; 1 more skips itself at 375 px (desktop only) |
+| 107 | **1149** unit, **137** browser, **8** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Run Dec 24 (job 230): 1149, 137 and 8 all passed; 1 browser test skips itself at 375 px (desktop only) |
 | 110 | Model **claude-opus-5-5** | `lib/ai/read.ts:13` | OK |
 
 ## DEVPOST-v2.md (below its paste line)
@@ -64,7 +64,7 @@ planning folder on my computer, not in this repo. Line numbers move when a file 
 | 59 | Made-up deli job open to **16**-year-olds: slicer and baler flagged | `tests/extension/extension.spec.ts:92`, `tests/listing/listing.test.ts:58` | OK |
 | 66 | Alameda: **126** minors in **60** cases | `public/data/numbers.json:21`, `public/data/numbers.json:20`; shown from `public/data/near-me/by-state/CA.json:1` | OK. Cases since the file began, not one year |
 | 71 | **371** rules = **66** federal + **305** from **20** states; **3** more = **374**; page lists **368**; **6** repeats | `tests/meta/doc-counts.test.ts:21`, `tests/meta/doc-counts.test.ts:22`, `tests/meta/doc-counts.test.ts:24`, `tests/meta/doc-counts.test.ts:23`; states: `lib/rules/data/rules.ts:58` | Out of date in the Devpost draft. Now 946 = 66 federal + 880 from 50 states and Washington, D.C.; 3 more = 949; page lists 943; 6 repeats |
-| 76 | **622** unit, **102** browser, **5** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Out of date in the Devpost draft. Latest run, Dec 23 (job 648): 1130, 137 and 8, all passing once 2 timed-out browser tests were run again |
+| 76 | **622** unit, **102** browser, **5** extension tests | `npx vitest run`, `npx playwright test`, `npm run e2e:ext` | Out of date in the Devpost draft. Latest run, Dec 24 (job 230): 1149, 137 and 8, all passing |
 | 83 | **62** cases, **60** + **2**, scored **once**, **56** with an age | `docs/proof/RESULTS-V2.md:5`, `_data/cosmo/data/proof/v2/PROOF-V2.md:14`, `docs/proof/RESULTS-V2.md:31` | OK |
 | 83 | **56** cases, **131** violations | `docs/proof/RESULTS-V2.md:31`, `docs/proof/RESULTS-V2.md:37` | OK |
 | 87 | **72 of 131** = **55.0%** (46.4–63.2); **72 of 74** = **97.3%** (90.7–99.3) | `docs/proof/RESULTS-V2.md:38` | OK |
