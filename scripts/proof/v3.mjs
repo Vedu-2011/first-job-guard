@@ -61,7 +61,7 @@ export function baseOutcome(parsed) {
   return {
     codes: named,
     flagged: named.length > 0,
-    cant_tell: parsed.ok && named.length === 0 && parsed.codes.includes("CANT_TELL"),
+    cant_tell: named.length === 0 && (!parsed.ok || parsed.codes.includes("CANT_TELL")),
     no_answer: !parsed.ok,
   };
 }

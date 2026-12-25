@@ -30,7 +30,7 @@ describe("v3 counting rules", () => {
     expect(baseOutcome({ ok: true, codes: ["STATE_OTHER"] }).flagged).toBe(true);
     expect(baseOutcome({ ok: true, codes: ["CANT_TELL"] })).toMatchObject({ flagged: false, cant_tell: true });
     expect(baseOutcome({ ok: true, codes: ["NONE"] })).toMatchObject({ flagged: false, cant_tell: false });
-    expect(baseOutcome({ ok: false, codes: [] }).no_answer).toBe(true);
+    expect(baseOutcome({ ok: false, codes: [] })).toMatchObject({ no_answer: true, cant_tell: true });
   });
 
   test("types two blocks of one day as one entry with the gap as the break", () => {

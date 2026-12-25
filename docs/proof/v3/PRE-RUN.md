@@ -28,10 +28,14 @@ No rule-table-only row and no old-engine row: this page gives one score for toda
 - App findings are turned into label codes by the frozen v2 mapping (`scripts/proof/mapping2.mjs`). A "may break"
   with no matching code (for example a state clock limit that has no label) finds nothing and is listed. It does not
   count as a false alarm, because there is no code for it to be wrong about. The list is published.
+- When one task finding fits more than one task code, the labelled one is taken (the v2 rule). This favors the app's
+  precision.
+- The app has to be told whether school is in session, and it is told yes. The frozen plain-AI prompt does not say.
+  This can change which school-day and school-week limits each system applies.
 - **Found** = labelled codes the system named ÷ all labelled codes, over facts with a stated age.
 - **Precision** = named codes that were labelled ÷ all codes named.
 - **Can't tell** = share of stated-age facts where the system named no "may break" and said it could not tell, asked
-  a question, or gave no answer (app: unreadable or "nothing to check").
+  a question, or gave no answer (app: unreadable or "nothing to check"; plain AI: no readable list of codes).
 - **Fully found cases** = cases where every labelled code was named.
 - Facts with no stated age are reported apart. The app needs an age, so it does not run on them; plain AI's guesses
   on them are counted.
@@ -42,9 +46,9 @@ Every week is legal as far as my reading of the official pages goes, so any "may
 
 | Reading | Input | False alarm | Can't tell |
 |---|---|---|---|
-| App, story mode | the week typed as sentences, one line per stretch of work, with the tasks and the stated facts | any "may break" shown | none shown, but a can't-tell finding, a question card, or no answer |
+| App, story mode | the week typed as sentences, one line per stretch of work, with the tasks, the stated facts, the school hours and "a gap is unpaid" | any "may break" shown | none shown, but a can't-tell finding, a question card, or no answer |
 | App, Shifts screen (no AI) | one typed entry per day, the unpaid gap as the break, the tasks ticked | the screen marks anything "may break" | the screen's verdict is "can't tell" |
-| Plain AI | the frozen week prompt, changed in three places (below) | any code named | answers `CANT_TELL` |
+| Plain AI | the frozen week prompt, changed in three places (below) | any code named | answers `CANT_TELL`, or gives no readable answer |
 
 The frozen week prompt only knows California state law, so for these weeks: (a) "California if the state is
 California" becomes "the state named below" and the real state is named, (b) one code is added, `STATE_OTHER`, for
@@ -66,9 +70,12 @@ prompts' fingerprint is saved with the run.
 ## 6. Rules of the run
 
 - Run once. A finished run folder (`DONE`) blocks a second run. A stopped run resumes from saved answers
-  (`baseline-cache.json`, `story-cache.json`); a failed call is not saved and is tried again. If any call is still
+  (`baseline-cache.json`, `story-cache.json`); a call that got no answer is not saved and is tried again. A resume is refused if the app code, the scoring code, this file or the prompts changed. If any call is still
   unanswered, no result is written.
-- Spending stops at $4.80 (job cap $5). Estimate: 155 plain-AI calls and 136 story calls, about $4.
+- Each call reserves its worst-case price first, and spending cannot pass $4.95 (job cap $5). Estimate: 155 plain-AI
+  calls and 136 story calls, about $4.
+- A paid story answer that does not parse is saved and counted as no answer. It is not asked again, the same as
+  plain AI.
 - The app code (`lib/`) does not change after this commit for this score. The run records the commit, the `lib/`,
   rules and checker tree hashes and the fingerprint of this file.
 - Labels are not edited after seeing answers. Misses and false alarms are published.

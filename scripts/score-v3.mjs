@@ -22,9 +22,9 @@ const V3 = path.join(DATA, "proof", "v3");
 const OUT = path.join(REPO_ROOT, "docs", "proof", "v3");
 const BASE_CACHE = path.join(OUT, "baseline-cache.json");
 const STORY_CACHE = path.join(OUT, "story-cache.json");
-const CAP = 4.8; // job cap is $5; hard stop below it, counting the call about to be made
+const CAP = 4.95; // job cap is $5; every call first reserves its worst case, so spend stays under this
 const WORST_BASE = 3000 * (4 / 1e6) + B.MAX_TOKENS * (20 / 1e6);
-const WORST_STORY = 9000 * (4 / 1e6) + 6000 * (20 / 1e6);
+const WORST_STORY = 5000 * (4 / 1e6) + 6000 * (20 / 1e6); // largest story request is about 10,200 characters
 const FINGERPRINTS = [
   [path.join(V3, "cases.json"), "923b9ce62e2cdc9e"],
   [path.join(V3, "split.json"), "a5f2ba2a16d1daf1"],
@@ -35,7 +35,11 @@ const COUNTED_CODE = ["lib", "scripts/proof", "scripts/score-v3.mjs", "docs/proo
 
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
-const writeJson = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 1) + "\n");
+const writeJson = (p, v) => {
+  fs.writeFileSync(p + ".tmp", JSON.stringify(v, null, 1) + "\n");
+  fs.renameSync(p + ".tmp", p); // a kill mid-write must not leave a broken saved answer
+};
+const HARNESS = ["scripts/score-v3.mjs", "scripts/proof/v3.mjs", "scripts/proof/render_prompts_v3.py", "scripts/proof/score.mjs", "scripts/proof/mapping2.mjs", "scripts/proof/stats.mjs", "scripts/proof/baseline.mjs", "scripts/proof/hybrid.mjs"];
 const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 const log = (m) => process.stdout.write(m + "\n");
 
@@ -55,6 +59,7 @@ const engineState = () => ({
   rules_tree_sha: git(REPO_ROOT, "rev-parse", "HEAD:lib/rules"),
   hybrid_tree_sha: git(REPO_ROOT, "rev-parse", "HEAD:lib/hybrid"),
   story_sha: sha(fs.readFileSync(path.join(REPO_ROOT, "lib/ai/story.ts"))).slice(0, 16),
+  harness_sha: sha(HARNESS.map((f) => sha(fs.readFileSync(path.join(REPO_ROOT, f)))).join("")).slice(0, 16),
   pre_run_sha: sha(fs.readFileSync(path.join(OUT, "PRE-RUN.md"))).slice(0, 16),
 });
 
@@ -100,6 +105,13 @@ async function pool(items, limit, fn) {
   }));
 }
 
+/** Two identical requests in flight share one call, so one answer is saved and paid for once. */
+const inflight = new Map();
+function once(key, call) {
+  if (!inflight.has(key)) inflight.set(key, call().finally(() => inflight.delete(key)));
+  return inflight.get(key);
+}
+
 /** Money guard shared by both systems: saved spend + calls in flight + this one must stay under CAP. */
 function wallet(caches) {
   let held = 0;
@@ -121,23 +133,37 @@ function wallet(caches) {
 async function askPlain(client, money, cache, prompt, tag) {
   const key = B.cacheKey(prompt);
   if (cache[key]) return cache[key];
-  const m = await money.hold(WORST_BASE, () =>
-    client.messages.create({ model: B.MODEL, max_tokens: B.MAX_TOKENS, messages: [{ role: "user", content: prompt }] }));
-  cache[key] = { tag, text: B.textOf(m), stop_reason: m.stop_reason, usage: m.usage, cost: B.costOf(m.usage), at: new Date().toISOString() };
-  B.saveCache(BASE_CACHE, cache);
-  return cache[key];
+  return once("base:" + key, async () => {
+    const m = await money.hold(WORST_BASE, () =>
+      client.messages.create({ model: B.MODEL, max_tokens: B.MAX_TOKENS, messages: [{ role: "user", content: prompt }] }));
+    cache[key] = { tag, text: B.textOf(m), stop_reason: m.stop_reason, usage: m.usage, cost: B.costOf(m.usage), at: new Date().toISOString() };
+    writeJson(BASE_CACHE, cache);
+    return cache[key];
+  });
 }
 
-/** The app's own story request and answer checks (lib/ai/story.ts readStory). Failed calls are not saved. */
+/**
+ * The app's own story request (lib/ai/story.ts storyParams). The answer is read the way the SDK's parse() does it,
+ * but a paid answer that does not parse is saved as unreadable (a user would see an error) instead of being asked
+ * again. A call with no answer (network, rate limit) is not saved.
+ */
 async function askStory(H, client, money, cache, job) {
   const params = H.storyParams(job.req);
   const key = sha(JSON.stringify({ m: params.model, s: params.system, u: params.messages }));
-  if (!cache[key]) {
-    const res = await money.hold(WORST_STORY, () => client.messages.parse(params));
-    cache[key] = { tag: job.tag, stop_reason: res.stop_reason, usage: res.usage, cost: HY.costOf(res.usage), parsed: res.parsed_output ?? null, at: new Date().toISOString() };
-    B.saveCache(STORY_CACHE, cache);
-  }
-  return cache[key];
+  if (cache[key]) return cache[key];
+  return once("story:" + key, async () => {
+    const res = await money.hold(WORST_STORY, () => client.messages.create(params));
+    const block = res.content.find((b) => b.type === "text");
+    let parsed = null;
+    try {
+      parsed = block ? params.output_config.format.parse(block.text) : null;
+    } catch {
+      parsed = null;
+    }
+    cache[key] = { tag: job.tag, stop_reason: res.stop_reason, usage: res.usage, cost: HY.costOf(res.usage), parsed, at: new Date().toISOString() };
+    writeJson(STORY_CACHE, cache);
+    return cache[key];
+  });
 }
 
 /** What the screen would do with one saved answer: unreadable, "nothing to check", or the checked result. */
@@ -181,7 +207,9 @@ async function run() {
   const state = engineState();
   const metaFile = path.join(dir, "meta.json");
   const before = fs.existsSync(metaFile) ? readJson(metaFile) : null;
-  if (before && before.lib_tree_sha !== state.lib_tree_sha) throw new Error("Refusing: lib/ changed since this run started");
+  const changed = before ? ["lib_tree_sha", "harness_sha", "pre_run_sha"].filter((k) => before[k] !== state[k]) : [];
+  if (before && before.prompts_sha !== all.prompts_sha) changed.push("prompts_sha");
+  if (changed.length) throw new Error(`Refusing: changed since this run started: ${changed.join(", ")}`);
   const meta = { started: before?.started ?? new Date().toISOString(), fingerprints, prompts_sha: all.prompts_sha, model: B.MODEL, baseline_max_tokens: B.MAX_TOKENS, temperature: "omitted (rejected by claude-opus-5-5)", ...state };
   writeJson(metaFile, meta);
 
@@ -211,7 +239,7 @@ async function run() {
   // ---- 2. app, story mode as shipped ---------------------------------------------------------
   const jobs = items.flatMap((x) => x.jobs);
   done = 0;
-  await pool(jobs, 3, async (job) => {
+  await pool(jobs, 2, async (job) => {
     job.entry = await guard(job.tag, () => askStory(H, client, money, storyCache, job));
     if (++done % 20 === 0 || done === jobs.length) log(`  app story ${done}/${jobs.length} · spent $${money.spent().toFixed(3)}`);
   });

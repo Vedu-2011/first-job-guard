@@ -53,7 +53,9 @@ def week_prompt(mod, week):
 def week_story(week):
     """The same week the way a teen might type it (one line per stretch of work)."""
     in_session = week["school"]["in_session_that_week"]
-    lines = [f"I'm {week['teen']['age']}. I work as a {week['job']}. My tasks: {tasks_of(week)}. {also_true(week)}",
+    hours = f" School hours on school days are {week['school']['school_hours_on_school_days']}." if in_session else ""
+    lines = [f"I'm {week['teen']['age']}. I work as a {week['job']}. My tasks: {tasks_of(week)}. {also_true(week)}{hours}",
+             "A gap between two entries on the same day is unpaid.",
              "Here is my work week " + ("(school is in session):" if in_session else "(no school this week):")]
     for day in week["days"]:
         name = dt.date.fromisoformat(day["date"]).strftime("%A")
