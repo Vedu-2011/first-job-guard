@@ -93,12 +93,27 @@ const CHORES = new Set((`
   lavo lavar limpio limpiar barro barrer trapeo trapear acomodo acomodar atiendo atender sirvo servir cocino cocinar vendo vender cobro cobrar empaco empacar doblo doblar contesto recojo recoger riego alimento ayudando platos trastes mesa mesas piso pisos
   estantes caja cajas bolsas clientes comida bebidas ropa teléfono cocina mesero mesera cajero cajera animales gallinas vacas huevos plantas`).split(/\s+/).filter(Boolean));
 const HOMES = /(?<![\p{L}])(?:houses?|homes?|apartments?|buildings?|blocks?|streets?|neighborhood|casas?|edificios?|calles?|barrio|apartamentos?)(?![\p{L}])/iu;
-/** "I sell clothes some days … help at my mom's store": a chore with its own day, and another day for the shop, is probably its own job. */
-const DAY_WORD = /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun|week)days?|weekends?|days?|mornings?|afternoons?|evenings?|nights?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|semana|días?|mañanas?|tardes?|noches?)$/i;
+const DAY = /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun|week)days?|weekends?|days?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|semanas?|días?)$/i;
+const DAY_PART = /^(?:mornings?|afternoons?|evenings?|nights?|mañanas?|tardes?|noches?)$/i;
+/** Words inside one mention of days: "Monday to Friday", "every day of the week", "tres días a la semana". */
+const DAY_LINK = /^(?:to|through|thru|till|until|of|a|the|per|in|on|every|each|al?|de|del|la|las|los|el|en|por|hasta|week|am|pm)$/i;
+/** Two separate mentions of days, or of times of day, in one clause. "Saturday mornings" and "Monday to Friday" are one mention. */
+function twoTimes(text: string): boolean {
+  const seen = [0, 0];
+  let open = [false, false];
+  for (const [w] of text.matchAll(/[\p{L}]+(?:['’.][\p{L}]+)*|◆/gu)) {
+    const kind = DAY.test(w) ? 0 : DAY_PART.test(w) ? 1 : -1;
+    if (kind >= 0) {
+      if (!open[kind]) seen[kind]++;
+      open[kind] = true;
+    } else if (!DAY_LINK.test(w)) open = [false, false];
+  }
+  return seen.some((n) => n > 1);
+}
+/** "I sell clothes some days … help at my mom's store Saturdays": a chore with its own day, and another day for the shop, is probably its own job. */
 function choreThenDay(text: string): boolean {
-  const ws = [...text.matchAll(WORDS)].map(([w]) => w.toLowerCase());
-  const first = ws.findIndex((w) => CHORES.has(w) && !/^(?:help|helping|helped|out|ayudando)$/.test(w));
-  return first >= 0 && ws.slice(first).filter((w) => DAY_WORD.test(w)).length > 1;
+  const first = [...text.matchAll(WORDS)].find(([w]) => CHORES.has(w.toLowerCase()) && !/^(?:help|helping|helped|out|ayudando)$/i.test(w));
+  return first !== undefined && twoTimes(text.slice(first.index));
 }
 const isChores = (text: string) => !HOMES.test(text) && (text.match(/(?<![\p{L}])i(?!['’\p{L}])/giu) ?? []).length < 2
   && [...text.matchAll(WORDS)].every(([w]) => CHORES.has(w.toLowerCase()) || isSafe(w));
@@ -106,7 +121,11 @@ const isChores = (text: string) => !HOMES.test(text) && (text.match(/(?<![\p{L}]
 const JOIN = /[&/+]|(?<![\p{L}])(?:then|or|also|o|u|también|(?:after|before)(?!\s+(?:school|class)|\s+\d)|when|plus|e|luego|después(?!\s+de\s+(?:la\s+escuela|clases?))|igual|cuando)(?![\p{L}])/giu;
 const OTHERS = /(?<![\p{L}])(?:uncle|aunt|grandma|grandpa|brother|sister|sibling|cousin|niece|nephew|neighbou?r|friend|famil(?:y|ies)|ti[oa]|t[íi][oa]|abuel[oa]|herman[oa]|hermanit[oa]|prim[oa]|vecin[oa]|amig[oa]|familia)s?(?![\p{L}])/iu;
 /** Working next to someone is no second job: "with my brother", "my cousin and I". */
-const TOGETHER = /(?<![\p{L}])(?:with|con)\s+(?:my|mis?)\s+(?:\p{L}+\s+)?\p{L}+(?!['’\p{L}])|(?<=^|[.!?]\s*)my\s+(?:\p{L}+\s+)?\p{L}+\s+and\s+(?=I\b)/giu;
+const WITH = /(?<![\p{L}])(?:with|con)\s+(?:my|mis?)\s+(?:\p{L}+\s+)?\p{L}+(?!['’\p{L}])/giu;
+const AND_I = /(?<=^|[.!?]\s*)my\s+(?:\p{L}+\s+)?\p{L}+\s+and\s+(?=I\b)/giu;
+/** Someone else's name next to the family shop. "With my uncle" is fine in the shop's own words, not in "…and with my uncle on Sundays". */
+const otherPeople = (left: string) => left.replace(AND_I, " ").split(CLAUSE)
+  .some((c) => OTHERS.test(c.includes("◆") && !twoTimes(c) ? c.replace(WITH, " ") : c));
 /** "…at my uncle's": a place. Babysitting there is one job; anything else may be a second one. */
 const AT_MY = /\bat\s+(?:my|our)\s+\p{L}+['’]?s['’]?(?![\p{L}'’])(?!\s+(?:house|home|place|apartment)\b)/iu;
 const ONE_MORE = /(?<![\p{L}])(?:besides|in addition|aside from|apart from|as well as|además|aparte de)(?![\p{L}])/iu;
@@ -131,10 +150,11 @@ export function youngJob(read: Pick<StoryRead, "tasks" | "other_tasks">, story =
   // At the parents' business or on a farm, the usual chores may come first ("I wash dishes ◆"), but not another place ("I work at a diner ◆").
   const chores = kinds.has("parents") || kinds.has("farm");
   // "…and at my uncle's", "y a mi tío los domingos": any other person's name for a place next to the family shop may be a second job.
-  if (chores && OTHERS.test(left.replace(TOGETHER, " "))) return null;
+  if (chores && otherPeople(left)) return null;
   for (const clause of left.split(CLAUSE).flatMap((c) => c.split(JOIN))) {
     const cut = clause.lastIndexOf("◆");
-    if (AT_MY.test(clause) && !(cut >= 0 && kinds.size === 1 && kinds.has("babysitting"))) return null;
+    const places = clause.match(new RegExp(AT_MY.source, "giu"))?.length ?? 0;
+    if (places > 1 || (places && !(cut >= 0 && kinds.size === 1 && kinds.has("babysitting")))) return null;
     if (chores && choreThenDay(clause)) return null;
     const before = cut < 0 ? "" : clause.slice(0, cut).replace(WORK_WORDS, " ");
     if (!isSafe(clause.slice(cut + 1))) return null;

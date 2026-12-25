@@ -210,7 +210,9 @@ export function sumInStoryWords(f: Finding, all: StoryShift[]): Finding {
   const qs = all.flatMap((s) => (byClock(s) ? [s.start_q, s.end_q] : [s.hours_q]));
   // Shifts that overlap count once, so the sum isn't the total: keep the engine's words.
   if (qs.every((q) => q === "exact") || !(Math.abs(total - num(f.evidence.actual) * 60) <= 2 * all.length)) return f;
-  return totalWords(f, total / 60, qs);
+  // "After 3" or "before 7" makes the shift shorter, so the sum isn't "more than".
+  const less = all.some((s) => byClock(s) && (s.start_q === "after" || s.end_q === "before"));
+  return totalWords(f, total / 60, less ? ["about"] : qs);
 }
 /** A weekly total the story gives: "more than 18", "about 18", or more than code can spread over a week. */
 export function weekInStoryWords(f: Finding, hours: number, q: string): Finding {
