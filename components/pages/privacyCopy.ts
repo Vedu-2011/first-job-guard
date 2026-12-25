@@ -68,7 +68,7 @@ export const PRIVACY_COPY: Record<Lang, PrivacyCopy> = {
         title: "The companies that help run this",
         list: [
           "Anthropic reads the photos and stories. It usually deletes them within 30 days. It can keep them longer for safety checks or the law.",
-          "Vercel runs the website. Like any web host, it gets your network address (IP), your browser type, the page you asked for and the time. The "Near me" page asks for one state's list, so Vercel can see which state. A ZIP code you type there stays in your browser.",
+          "Vercel runs the website. Like any web host, it gets your network address (IP), your browser type, the page you asked for and the time. The \"Near me\" page asks for one state's list, so Vercel can see which state. A ZIP code you type there stays in your browser.",
           "Upstash holds the counts described below.",
         ],
         links: [["Anthropic: how long it keeps data", CLAUDE], ["Vercel's privacy notice", VERCEL], ["Upstash's privacy policy", UPSTASH]],
@@ -156,7 +156,7 @@ export const PRIVACY_COPY: Record<Lang, PrivacyCopy> = {
         title: "Las empresas que ayudan a que esto funcione",
         list: [
           "Anthropic lee las fotos y las historias. Normalmente las borra en 30 días o menos. Puede guardarlas más tiempo por revisiones de seguridad o por ley.",
-          "Vercel mantiene el sitio en internet. Como cualquier servicio así, recibe tu dirección de red (IP), tu tipo de navegador, la página que pediste y la hora. La página "Cerca de mí" pide la lista de un estado, así que Vercel puede ver cuál. El código postal que escribes ahí se queda en tu navegador.",
+          "Vercel mantiene el sitio en internet. Como cualquier servicio así, recibe tu dirección de red (IP), tu tipo de navegador, la página que pediste y la hora. La página \"Cerca de mí\" pide la lista de un estado, así que Vercel puede ver cuál. El código postal que escribes ahí se queda en tu navegador.",
           "Upstash guarda los conteos que se explican abajo.",
         ],
         links: [["Anthropic: cuánto tiempo guarda los datos (en inglés)", CLAUDE], ["Aviso de privacidad de Vercel (en inglés)", VERCEL], ["Política de privacidad de Upstash (en inglés)", UPSTASH]],
