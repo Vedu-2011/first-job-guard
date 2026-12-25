@@ -310,7 +310,9 @@ for (const [id, e] of Object.entries(LIMITS)) {
     throw new Error(`${id}: ${err.message}`);
   }
 }
-const STATES = new Set(Object.values(LIMITS).map((e) => e.state));
+/** No hour or night rule of their own in rules-as-words.json, so only the federal ones are checked. */
+const FEDERAL_ONLY = ["IN", "MS"];
+const STATES = new Set([...Object.values(LIMITS).map((e) => e.state), ...FEDERAL_ONLY]);
 
 function readShifts(week, times, monday) {
   if (times !== undefined && times.length !== week.shifts.length) throw new Error("times must match week.shifts");

@@ -1,5 +1,6 @@
-.panel { display: grid; gap: 22px; }
+.panel { display: grid; gap: 22px; scroll-margin-top: 84px; }
 .head { display: grid; gap: 16px; }
+.head :global(.small) { margin-top: 6px; }
 .go { min-width: 220px; }
 .rows, .changes { list-style: none; margin: 0; padding: 0; display: grid; }
 .rows { gap: 14px; }
@@ -15,9 +16,7 @@
 .bad { background: var(--flag); }
 .moved { background: var(--ok); }
 .ticks { position: relative; height: 22px; margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
-.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.ticks span:first-child { transform: none; }
-.ticks span:last-child { transform: translateX(-100%); }
+.ticks span { position: absolute; white-space: nowrap; }
 .msgHead { display: grid; gap: 10px; justify-items: start; }
 .draft { background: #f6f4ee; box-shadow: none; font-size: 17px; }
 .send { display: grid; gap: 12px; }
@@ -25,10 +24,10 @@
 @media (min-width: 768px) {
   .head { grid-template-columns: 1fr auto; align-items: center; }
   .go { width: auto; }
-  .row { grid-template-columns: 7.2em 1fr 15em; align-items: center; }
+  .row { grid-template-columns: 6.5rem 1fr 14rem; align-items: center; }
   .track { grid-column: 2; grid-row: 1; height: 26px; }
   .time { grid-column: 3; }
-  .ticks { margin: 8px calc(15em + 12px) 0 calc(7.2em + 12px); }
+  .ticks { margin: 8px calc(14rem + 12px) 0 calc(6.5rem + 12px); }
   .msgHead { display: flex; justify-content: space-between; align-items: center; }
   .send { grid-template-columns: auto auto; justify-content: start; }
   .send :global(.btn) { width: auto; }

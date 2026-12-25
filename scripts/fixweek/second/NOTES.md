@@ -78,3 +78,7 @@ Different answers:
 Same limits, clearer text or status:
 - RI.16-17.hours.day (status), IL.14-15.hours.day.school_day, MI.16-17.limits (readings).
   Michigan's average now has a settled case (total / 7).
+
+## Added after the author finished
+Indiana and Mississippi have no hour or night rule of their own in `rules-as-words.json`, so the checker stopped with an error. They now get
+the federal rules only. That is the only change made to the author's files. No reading was changed after the comparison with the app's engine.

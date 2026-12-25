@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Profile, ShiftInput } from "@/lib/schema";
 import type { ShiftResult } from "@/lib/rules";
 import { isCoveredState } from "@/lib/rules/data/rules";
@@ -26,6 +26,8 @@ export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [busy, setBusy] = useState(false);
   const [showOld, setShowOld] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+  const bars = useRef<HTMLDivElement>(null);
   if (!plan) return null;
   if (plan.kind === "overlap") return <p className="banner">{c.overlap}</p>;
 
@@ -34,6 +36,11 @@ export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
     if (now) { setShowOld(!showOld); return; }
     if (busy) return;
     setBusy(true);
+    // On a phone the bars sit under the bottom bar, so bring them up before they slide.
+    if (bars.current && bars.current.getBoundingClientRect().bottom > window.innerHeight - 150) {
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panel.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+    }
     // Let the button say "working" before the search takes the thread.
     setTimeout(() => {
       const fix = solveWeek(plan.input);
@@ -45,7 +52,7 @@ export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
   };
   const shown: NewTimes[] = now?.ok && !showOld ? now.fix.times : plan.old;
   return (
-    <section className={`card ${css.panel}`} aria-labelledby={`fix-${week_start}`}>
+    <section ref={panel} className={`card ${css.panel}`} aria-labelledby={`fix-${week_start}`}>
       <div className={css.head}>
         <div>
           <h2 className="h2" id={`fix-${week_start}`} aria-live="polite">{now ? (now.ok ? (leftFor(result, week_start).length ? c.hoursDone : c.done) : c.none) : c.before}</h2>
@@ -57,7 +64,7 @@ export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
           </button>
         )}
       </div>
-      <Bars plan={plan} shown={shown} flagged={!now?.ok || showOld} result={result} lang={lang} />
+      <div ref={bars}><Bars plan={plan} shown={shown} flagged={!now?.ok || showOld} result={result} lang={lang} /></div>
       {now?.ok && <After key={week_start} answer={now} profile={profile} result={result} lang={lang} />}
     </section>
   );
@@ -105,7 +112,7 @@ function Bars({ plan, shown, flagged, result, lang }: { plan: WeekPlan; shown: N
         })}
       </ul>
       <p className={css.ticks} aria-hidden="true">
-        {ticks.map((m) => <span key={m} style={{ left: `${pct(m)}%` }}>{fmtClock(m, lang).replace(":00", "")}</span>)}
+        {ticks.map((m) => <span key={m} style={{ left: `${pct(m)}%`, transform: `translateX(${m === from ? 0 : m === to ? -100 : -50}%)` }}>{fmtClock(m, lang).replace(":00", "")}</span>)}
       </p>
     </div>
   );

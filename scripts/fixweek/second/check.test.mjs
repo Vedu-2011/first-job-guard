@@ -214,7 +214,9 @@ for (const [y, iso] of [[2025, "2025-09-01"], [2026, "2026-09-07"], [2027, "2027
 
 // bad input throws
 assert.throws(() => secondCheck(makeWeek("TX", 15, "2026-10-06", true, "Mon 16:00-19:00")), /Monday/);
-assert.throws(() => secondCheck(makeWeek("MS", 15, ...OCT, "Mon 16:00-19:00")), /Unknown state/);
+assert.throws(() => secondCheck(makeWeek("ZZ", 15, ...OCT, "Mon 16:00-19:00")), /Unknown state/);
+// Indiana and Mississippi have no hour rule of their own in the list: federal rules only (added by the job's main AI, not the checker's author)
+for (const s of ["IN", "MS"]) assert.deepEqual(ids(secondCheck(makeWeek(s, 15, ...OCT, "Mon 16:00-20:00")).breaks), ["US.14-15.hours.day.school_day", "US.14-15.time.default"]);
 assert.throws(() => secondCheck(makeWeek("TX", 13, ...OCT, "Mon 16:00-19:00")), /Unknown age/);
 assert.throws(() => secondCheck(makeWeek("TX", 15, ...OCT, "Mon 16:00-19:00"), []), /times/);
 // unknown words in limits.json throw
