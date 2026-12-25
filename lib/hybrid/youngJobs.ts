@@ -8,22 +8,23 @@ import type { StoryRead } from "./schema";
 
 export type YoungJob = "babysitting" | "newspapers" | "acting" | "parents" | "farm";
 
-/** No "office" or "work": those are often the parent's employer, not the parents' own business. */
-const PLACE = "store|shop|stand|salon|business|restaurant|cafe|café|bakery|deli|diner|market|garage|company|food truck";
-const PLACE_ES = "tienda|negocio|restaurante|panadería|taller|puesto|cafetería|taquería|salón|empresa|mercado";
+/** No "office", "company" or "work": those are often the parent's employer, not the parents' own business. */
+const PLACE = "store|shop|stand|salon|business|restaurant|cafe|café|bakery|deli|diner|market|garage|food truck";
+const PLACE_ES = "tienda|negocio|restaurante|panadería|taller|puesto|cafetería|taquería|salón|mercado";
 const PARENT = "(?:mom|mum|mother|dad|father|parent)";
 const PARENTS_ES = "(?:pap[áa]s?|padres?|mam[áa]|madre)";
-const KIND_OF_PLACE = "(?:own\\s+)?(?:(?!friend|boss|old\\b|former|work\\b)\\p{L}+\\s+)?";
-const END = "(?!\\p{L}|\\s+(?:manager|owner|friend|boss))";
+/** Only known kinds of shop go between: "my moms sisters store" and "my mom's favorite restaurant" are someone else's. */
+const FOOD = "pizza|taco|burger|sandwich|coffee|ice cream|bbq|donut";
+const KIND_OF_PLACE = `(?:own\\s+)?(?:(?:small|little|family|${FOOD}|food|auto|car|bike|repair|grocery|corner|convenience|clothing|clothes|flower|barber|hair|nail|gift|book|hardware|pet|furniture|candy|thrift)\\s+){0,2}`;
 const JOBS: [YoungJob, RegExp][] = [
   ["babysitting", /\b(?:baby-?\s?sit(?:ting|ter)?|baby-?\s?sat)\b|(?<![\p{L}])(?:cuid(?:o|ar|ando|é)\s+(?:a\s+)?(?:(?:(?:los|unos|dos|tres)\s+)?(?:niñ[oa]s|bebés?)|mis?\s+herman\p{L}+)|(?:soy|de)\s+niñer[oa])(?![\p{L}])/giu],
   ["newspapers", /\b(?:deliver(?:ing|ed|y of)?\s+(?:the\s+)?(?:(?:morning|sunday|daily|weekly|local)\s+)?(?:news)?papers?|(?:news)?paper\s+(?:route|delivery))\b|(?<![\p{L}])repart(?:o|ir|iendo|í)\s+(?:los\s+)?periódicos\b/giu],
   ["acting", /\b(?:act(?:ing|ed)?|perform(?:ing|ed)?)\s+(?:in|on)\s+(?:(?:a|an|the|my|some)\s+)?(?:tv\s+|television\s+|local\s+|school\s+)?(?:commercials?|movies?|films?|tv|shows?|plays?|series|theat(?:er|re)|musicals?)\b|(?<![\p{L}])act(?:úo|uar|uando|ué)\s+en\s+(?:(?:un|una|el|la)\s+)?(?:comercial(?:es)?|anuncios?|películas?|serie|obra|teatro|tele(?:visión)?)(?![\p{L}])/giu],
   ["parents", new RegExp([
     // "at my parents' (pizza) restaurant". Only "my": "his mom's store" is someone else's.
-    `\\b(?:at|in|for)\\s+(?:my|our)\\s+(?:(?:mom|mum|dad)\\s+and\\s+)?${PARENT}(?:['’]s|s['’]?)\\s+(?:${KIND_OF_PLACE}(?:${PLACE})|(?!work\\b)\\p{L}+\\s+place)${END}`,
+    `\\b(?:at|in|for)\\s+(?:my|our)\\s+(?:(?:mom|mum|dad)\\s+and\\s+)?${PARENT}(?:['’]s|s['’]?)\\s+(?:${KIND_OF_PLACE}(?:${PLACE})|(?:${FOOD})\\s+place)\\b`,
     // "I help my parents at their restaurant"
-    `\\b(?:help|helping|work(?:ing)?\\s+(?:for|with))\\s+(?:out\\s+)?my\\s+${PARENT}s?\\s+(?:out\\s+)?(?:at|in)\\s+(?:their|her|his)\\s+${KIND_OF_PLACE}(?:${PLACE})${END}`,
+    `\\b(?:help|helping|work(?:ing)?\\s+(?:for|with))\\s+(?:out\\s+)?my\\s+${PARENT}s?\\s+(?:out\\s+)?(?:at|in)\\s+(?:their|her|his)\\s+${KIND_OF_PLACE}(?:${PLACE})\\b`,
     // "My parents own a restaurant and I help there"
     `(?<=^|[.!?]\\s*)My\\s+${PARENT}s?\\s+owns?\\s+(?:a|an|the)\\s+${KIND_OF_PLACE}(?:${PLACE})\\s*,?\\s+(?:and|where|so)\\s+I\\s+(?:help|work)(?:\\s+out)?(?:\\s+there)?(?=\\s*(?:[.!?,]|$|on\\b|after\\b))`,
     `(?<![\\p{L}])(?:en|para)\\s+(?:el|la|un|una)\\s+(?:${PLACE_ES})\\s+de\\s+mis?\\s+${PARENTS_ES}(?![\\p{L}])`,
@@ -32,62 +33,84 @@ const JOBS: [YoungJob, RegExp][] = [
   ["farm", /(?<!-)\b(?:(?:on|at|for)\s+(?:(?:a|an|the|my|our|\p{L}+['’]s)\s+){0,2}(?:\p{L}+\s+)?(?:farm|ranch|orchard)|farm\s*(?:work|hand|ing)|pick(?:ing|ed)?\s+(?:\p{L}*berries|apples|fruit|cherries|vegetables|tomatoes|corn|crops))\b(?!-to-|\s+to\s+table|\s+(?:stand|store|shop|market))|(?<![\p{L}])(?:en|para)\s+(?:un|una|el|la)\s+(?:granja|rancho|huerto|huerta|campo)(?![\p{L}]|\s+de(?:portivo)?\b)|(?<![\p{L}])(?:cosech|pisc)(?:o|ar|ando)\s+(?:la\s+|las\s+|los\s+)?(?:fresas|fruta|manzanas|uvas|verduras|tomates|maíz)(?![\p{L}])/giu],
 ];
 
-/** The reader's short form of the same thing ("work at mom's shop", "la tienda de sus papás"). Trusted only when the story itself shows the parents' business. */
-const PARENTS_SHORT = new RegExp(`\\b${PARENT}(?:['’]s|s['’]?)\\s+${KIND_OF_PLACE}(?:${PLACE})${END}|(?<![\\p{L}])(?:${PLACE_ES})\\s+de\\s+(?:[mst]us?\\s+|mis?\\s+|los\\s+)?${PARENTS_ES}(?![\\p{L}])`, "giu");
-
 /** Where the words about one job start: after a full stop, a comma or a joining word. */
 const CLAUSE = /[.!?;,\n]|(?<![\p{L}])(?:and|but|so|while|because|y|pero|mientras|porque)(?![\p{L}])/giu;
-/** "I don't babysit", "I was babysitting", "no cuido niños": not a job the teen has now. */
-const NOT = /\b(?:don['’]?t|do not|didn['’]?t|never|not|no longer|stopped|quit|can['’]?t|cannot|won['’]?t|was|were)\b|(?<![\p{L}])(?:no|nunca|dejé)(?![\p{L}])/iu;
+/** "I don't babysit", "I was babysitting", "I want to work at…", "no cuido niños": not a job the teen has now. */
+const NOT = /\b(?:want(?:s|ed)?|wish|hope|asked|applied|would|don['’]?t|do not|didn['’]?t|never|not|no longer|stopped|quit|can['’]?t|cannot|won['’]?t|was|were)\b|(?<![\p{L}])(?:no|nunca|dejé|quiero|quería|quisiera)(?![\p{L}])/iu;
 /** Someone else is doing it: "my sister is babysitting". Looked for after the last "I" or "me" ("my mom lets me help at…" is the teen). */
 const SOMEONE = /\b(?:he|she|they|we|friends?|sisters?|brothers?|siblings?|cousins?|mom|mum|mother|dad|father|parents?|aunt|uncle|grand\p{L}+|boss|girl|boy|guy)\b|(?<![\p{L}])(?:él|ella|ellos|herman[oa]s?|prim[oa]s?|amig[oa]s?|mamá|papá|tí[oa])(?![\p{L}])|(?:^|\s)\p{L}+\s+(?:is|are)\s+(?:\p{L}+\s+)?$/iu;
 const LIVES = /\b(?:live|lives|living|stay|staying|grew up)\s+$|(?<![\p{L}])viv[oe]\s+$/iu;
+/** At a shop or a farm the teen has to be the one working: "I…", "lets me…", "work at…", "ayudo en…". Not "Emma works at…". */
+const TEEN = /\b(?:i|im|me)\b|^\s*(?:also\s+)?(?:work|help|pick|working|helping|picking)\b|(?<![\p{L}])(?:yo|trabajo|ayudo|atiendo|limpio|lavo|vendo|cocino|sirvo|acomodo|barro|empaco|cosecho|pisco|recojo|trabajar|ayudar)(?![\p{L}])/iu;
 /** A job that ended, anywhere in the story: too easy to mix up with the new one. */
-const ENDED = /\b(?:used to|any\s?more|no longer|stopped|quit|fired|laid off|last (?:year|summer|month|fall|winter|spring))\b|(?<![\p{L}])(?:ya no|antes(?!\s+de)|dejé|solía|(?:año|verano) pasado)(?![\p{L}])/iu;
+const ENDED = /\b(?:used to|any\s?more|no longer|stopped|quit|fired|laid off|last (?:year|summer|month|fall|winter|spring)|until (?:last|january|february|march|april|may|june|july|august|september|october|november|december))\b|(?<![\p{L}])(?:ya no|antes(?!\s+de)|dejé|solía|(?:año|verano) pasado)(?![\p{L}])/iu;
 
-/** After "at", "for" or "in": people, homes, times and pay are not another workplace. "◆" is where an allowed job stood. */
-const FINE = "◆|neighbou?r|famil|home\\b|house\\b|houses\\b|kids?\\b|child\\b|children\\b|baby\\b|babies\\b|toddler|cousin|sister|brother|aunt|uncle\\b(?!['’]s)|grand|friend\\b(?!['’]s)|friends\\b|morning|afternoon|evening|night|weekend|week\\b|day\\b|summer|winter|spring|fall\\b|hour|few|couple|lot\\b|while|month|year|school\\s+year|past|last|neighborhood|building\\b|block\\b|street\\b|apartment|living|whole|same|age\\b";
-const FINE_BARE = `${FINE}|a\\b|an\\b|the\\b|my\\b|our\\b|this\\b|some\\b|\\d|one\\b|two\\b|three\\b|four\\b|five\\b|six\\b|seven\\b|eight\\b|nine\\b|ten\\b|her\\b|him\\b|them\\b|people\\b|other\\s+famil|money\\b|cash\\b|pay\\b|fun\\b|free\\b|about\\b|around\\b|almost\\b|over\\b|more\\b|less\\b|only\\b|just\\b|least\\b|most\\b|(?:mon|tues|wednes|thurs|fri|satur|sun)days?\\b`;
-const OTHER_JOB: RegExp[] = [
-  new RegExp(`\\b(?:at|for|in)\\s+(?:a|an|the|my|our|this|another|some)\\s+(?:(?:other|local|big|small|new)\\s+)?(?!${FINE})\\p{L}`, "iu"),
-  new RegExp(`\\b(?:at|for)\\s+(?!${FINE_BARE})\\p{L}`, "iu"),
-  new RegExp(`\\b(?:${PLACE}|office|supermarket|grocery|groceries|mall|rink|pool|warehouse|factory|plant|car\\s*wash|day\\s*care|daycare|hotel|gym|pizz\\p{L}+|second job|other job|also work)\\b`, "iu"),
-  new RegExp(`(?<![\\p{L}])(?:${PLACE_ES}|oficina|supermercado|almacén|fábrica|guardería|hotel|pista|lavado de (?:autos|carros)|otro trabajo|también trabajo)(?![\\p{L}])`, "iu"),
-  /(?<![\p{L}])trabaj\p{L}*\s+(?:en|para)\s+(?!◆|mis?\s+(?:vecin|famil|ti[oa]|prim|herman)|la\s+(?:noche|tarde|mañana|casa)|casa|el\s+verano|verano|los\s+)\p{L}/iu,
-  // A name after "at" or "for" is a workplace: "at Wendy's".
-  /\b(?:at|for)\s+(?:the\s+)?(?!(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b|I\b)\p{Lu}|(?<![\p{L}])(?:en|para)\s+(?:el\s+|la\s+)?\p{Lu}/u,
-];
+/**
+ * Every word around the allowed job must be on this list: age, days, times, pay, school, family, homes and questions. One word it doesn't
+ * know ("tables", "guys", "depot", "manager", "gerente") may be another job or someone else's shop, so the age note stays.
+ */
+const SAFE = new Set((`
+  i im ive id me my mine our we us you your it its is am are be been was were he she they him her them his their who that this these those there here
+  a an the and or but so if because since when while then than as of to too also just only about around almost at in on for from by with without before after until till between up over under during through per each every
+  one two three four five six seven eight nine ten twelve thirteen half couple few some many much more less most least lot lots bit all both other another any same whole no not
+  am pm a.m p.m oclock noon midnight morning mornings afternoon afternoons evening evenings night nights tonight today yesterday tomorrow now day days week weeks weekend weekends weekday weekdays month months year years hour hours hr hrs minute minutes min time times
+  monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays sundays mon tue tues wed thu thurs fri sat sun
+  january february march april may june july august september october november december summer winter spring fall autumn break vacation holiday holidays christmas
+  sometimes usually always often once twice late early long last next
+  have has had do does did dont didnt can cant could should will get gets got go goes going start starts started finish finished end ends ended done stay know think like love need make makes making earn let lets
+  pay pays paid money cash dollars bucks free fun tips
+  ok okay legal illegal allowed law laws rule rules right wrong fine bad old enough young age aged turned turning permit parent parents mom moms mum mums dad dads mother mothers father fathers
+  school homework class grade middle student
+  kid kids child children baby babies toddler toddlers twins boy boys girl girls brother brothers sister sisters sibling siblings cousin cousins niece nephew nieces nephews aunt aunts uncle uncles grandma grandmas grandpa family families friend friends neighbor neighbors neighbour neighbours
+  home house houses apartment building block street neighborhood living room little big
+  yo mi mis me tu tus su sus él ella ellos el la los las lo un una unos unas y o e u pero si sí que qué porque como cómo cuando cuándo cuánto cuántas mientras de del al a en por para con sin sobre entre hasta desde antes después durante cada todos todas todo más menos muy también solo sólo casi unas no
+  uno dos tres cuatro cinco seis siete ocho nueve diez doce trece media medio
+  tengo tiene soy es son está están estoy hay voy va empiezo termino salgo entro puedo puede debo gano paga pagan pagó dan da gusta
+  años año edad día días semana semanas mes meses hora horas mañana mañanas tarde tardes noche noches fin fines hoy ayer
+  lunes martes miércoles jueves viernes sábado sábados domingo domingos enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre verano invierno primavera otoño vacaciones navidad
+  escuela clases clase tarea grado dólares dinero efectivo gratis legal ilegal permitido ley leyes regla reglas bien mal permiso
+  mamá papá mama papa mamás papás papas padres padre madre hermano hermana hermanos hermanas hermanito hermanita primo prima primos primas tío tía tíos tías abuela abuelo familia familias vecino vecina vecinos vecinas amigo amiga amigos amigas niño niña niños niñas bebé bebés
+  casa casas edificio calle barrio apartamento pequeño pequeños pequeña pequeñas`).split(/\s+/).filter(Boolean));
+const WORDS = /[\p{L}]+(?:['’.][\p{L}]+)*/gu;
+const isSafe = (text: string) => [...text.matchAll(WORDS)].every(([w]) => {
+  const x = w.toLowerCase().replaceAll("’", "'");
+  return SAFE.has(x) || SAFE.has(x.replace(/'s$/, "")) || SAFE.has(x.replaceAll("'", ""));
+});
+/** "at school", or a name after "at" or "for", is a workplace: "at Wendy's". */
+const AT_NAME = /\b(?:at|for)\s+(?:(?:a|the|my|our)\s+)?school\b|\b(?:at|for)\s+(?:the\s+)?(?!(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days?\b|I\b)\p{Lu}|(?<![\p{L}])(?:en|para)\s+(?:el\s+|la\s+)?\p{Lu}/u;
 /** People with names are not workplaces: "◆ for the Smiths", "for Mrs. Lee", "at Jake's house". */
 const PEOPLE = /◆\s+for\s+the\s+\p{Lu}\p{L}+s\b(?!['’]|\s+(?:\p{Lu}|&|and\s+\p{Lu}))|\bfor\s+(?:Mrs?|Ms|Miss)\.?\s+\p{Lu}\p{L}+(?!['’])|\bat\s+\p{Lu}\p{L}+['’]s\s+(?:house|home|place|apartment)\b/gu;
-
-/** Shop work or odd jobs: a chore at the parents' store, but a sign of another job next to babysitting. */
-const OTHER_WORK = /\b(?:cashier|register|customers?|(?:mow|scoop|bagg?|clean|wash|sell|stock|buss?|serv|cook|rak|shovel|paint|pack|load|unload|sweep|mopp?|landscap)(?:e|s|es|ing|ed)?)\b|\bdeliver\p{L}*\s+(?:pizza|food|flyers|packages)|(?<![\p{L}])(?:cajer[oa]|clientes?|(?:limpi|vend|lav|cocin|sirv|cort|empac|pint)(?:o|ar|er|ir|ando|iendo))(?![\p{L}])/iu;
+/** "I have a job babysitting", "trabajo cuidando niños": fine in the words that lead up to the allowed job, nowhere else. */
+const WORK_WORDS = /\b(?:job|work|working|a|as)\b|(?<![\p{L}])(?:trabajo|trabajar|trabajando|ayudo|ayudar)(?![\p{L}])/giu;
 
 /** The allowed job, or null when the story shows another job, a job this list doesn't know, or none. */
 export function youngJob(read: Pick<StoryRead, "tasks" | "other_tasks">, story = ""): YoungJob | null {
-  if (ENDED.test(story)) return null;
-  const strip = (text: string): { left: string; kinds: YoungJob[] } => {
-    const kinds: YoungJob[] = [];
-    const left = JOBS.reduce((now, [job, re]) => now.replace(re, (hit: string, ...rest: unknown[]) => {
-      const at = rest.find((x): x is number => typeof x === "number") as number;
-      const clause = now.slice(0, at).split(CLAUSE).at(-1) ?? "";
-      const doer = clause.split(/\b(?:I|me)\b/).at(-1) ?? "";
-      if (NOT.test(clause) || SOMEONE.test(doer)) return hit;
-      if (job === "farm" && (LIVES.test(clause) || /\b(?:Farm|Ranch|Orchard)\b/.test(hit))) return hit;
-      kinds.push(job);
-      return " ◆ ";
-    }), text);
-    return { left: left.replace(PEOPLE, " ◆ "), kinds };
-  };
-  const told = strip(story);
-  const items = read.other_tasks.map((x) => strip(told.kinds.includes("parents") ? x.replace(PARENTS_SHORT, " ◆ ") : x));
   // The story decides. The reader's own short words count only when there is no story to look at.
-  const kinds = new Set(story.trim() ? told.kinds : items.flatMap((x) => x.kinds));
-  if (!kinds.size) return null;
-  if ([told, ...items].some((x) => OTHER_JOB.some((re) => re.test(x.left)))) return null;
-  // At the parents' business or on a farm the chores can be anything. For the other three, extra work means there may be another job.
+  const text = story.trim() ? story : read.other_tasks.join(". ");
+  if (ENDED.test(text)) return null;
+  const kinds = new Set<YoungJob>();
+  const left = JOBS.reduce((now, [job, re]) => now.replace(re, (hit: string, ...rest: unknown[]) => {
+    const at = rest.find((x): x is number => typeof x === "number") as number;
+    const clause = now.slice(0, at).split(CLAUSE).at(-1) ?? "";
+    const doer = clause.split(/\b(?:i|me)\b/i).at(-1) ?? "";
+    if (NOT.test(clause) || SOMEONE.test(doer)) return hit;
+    if (job === "farm" && (LIVES.test(clause) || /\b(?:Farm|Ranch|Orchard)\b/.test(hit))) return hit;
+    if ((job === "farm" || job === "parents") && !TEEN.test(clause + hit)) return hit;
+    kinds.add(job);
+    return " ◆ ";
+  }), text).replace(PEOPLE, " ◆ ");
+  if (!kinds.size || AT_NAME.test(left)) return null;
+  // At the parents' business or on a farm the chores can be anything ("I wash dishes ◆"), but not another place ("I work at a diner ◆").
   const chores = kinds.has("parents") || kinds.has("farm");
-  if (!chores && (read.tasks.length > 0 || items.some((x) => !x.kinds.length) || OTHER_WORK.test(told.left))) return null;
+  for (const clause of left.split(CLAUSE)) {
+    const cut = clause.lastIndexOf("◆");
+    const before = cut < 0 ? "" : clause.slice(0, cut).replace(WORK_WORDS, " ");
+    if (!isSafe(clause.slice(cut + 1))) return null;
+    if (!(chores ? !/\b(?:at|for)\b|(?<![\p{L}])(?:en|para)(?![\p{L}])/iu.test(before) : isSafe(before))) return null;
+  }
+  // Next to babysitting, papers or acting, any extra work the reader saw may be another job.
+  const known = (x: string) => JOBS.some(([, re]) => new RegExp(re.source, re.flags.replace("g", "")).test(x));
+  if (!chores && (read.tasks.length > 0 || !read.other_tasks.every(known))) return null;
   // The parents' exception doesn't cover factory, mining or dangerous work.
   if (kinds.has("parents") && /\b(?:factory|manufactur\w*|mine|mining|construction|roofing|demolition|sawmill)\b|fábrica|construcción/iu.test(`${story} ${read.other_tasks.join(" ")}`)) return null;
   return kinds.has("farm") ? "farm" : [...kinds][0];

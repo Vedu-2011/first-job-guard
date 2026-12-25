@@ -11,7 +11,7 @@ import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/a
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
-import { checkOpenShifts, dayIsOpen, provable, sideOf, SIDES, type OpenAsk, type Side } from "./openDays";
+import { checkOpenShifts, dayIsOpen, provable, sideOf, type OpenAsk } from "./openDays";
 import { nothingToCheck } from "./storyFacts";
 import { YOUNG_JOB_WORDS, youngJob } from "./youngJobs";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
@@ -41,8 +41,8 @@ interface Built {
   approx: boolean;
   /** A number that is only a bound ("after 6", "more than 2 hours"): fine for proving a problem, never for clearing one. */
   open: boolean;
-  /** What this shift's words can't prove: "before 10" is no proof of a late end. */
-  cant: Set<Side>;
+  /** The story's own words for this shift: "before 10" is no proof of a late end. null = built from a task or a weekly total. */
+  said: StoryShift | null;
 }
 
 export interface HybridResult {
@@ -77,11 +77,9 @@ const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const nudge = (q: string) => (q === "before" ? -1 : q === "after" ? 1 : 0);
 const hoursMin = (h: number, q: string) => Math.round(h * 60) + (q === "more_than" ? 1 : 0);
 
-const cantProve = (s: StoryShift): Set<Side> => new Set(SIDES.filter((side) => !provable(s, side)));
-
-/** Start, end and hours are all given, and the hours are fewer than the clock span: the rest was an unpaid break. */
+/** Start, end and hours are all given, and the hours are fewer than the clock span: the rest was an unpaid break. "More than 2 hours" says nothing about one. */
 function breakOf(s: StoryShift, start: number, end: number): number {
-  if (!s.start || !s.end || s.hours === null) return 0;
+  if (!s.start || !s.end || s.hours === null || s.hours_q === "more_than") return 0;
   const span = end > start ? end - start : end + DAY_MIN - start;
   return Math.max(0, span - hoursMin(s.hours, s.hours_q));
 }
@@ -123,7 +121,7 @@ function buildShifts(read: StoryRead, school: boolean, unplacedSchool: boolean):
   const freeOrder = unplacedSchool ? [0, 1, 2, 3, 4, 5, 6] : [5, 6, 0, 1, 2, 3, 4];
   read.shifts.forEach((s, i) => {
     let date = placed[i];
-    let schoolDay: boolean | undefined = s.school_day ?? undefined;
+    let schoolDay: boolean | undefined = s.school_day ?? (read.week_is_school_week === false ? false : undefined);
     if (!date) {
       const free = freeOrder.map((k) => week[k]).find((d) => !used.has(d)) ?? week[1];
       date = free;
@@ -137,11 +135,11 @@ function buildShifts(read: StoryRead, school: boolean, unplacedSchool: boolean):
       id: `story-${i}`, date, start: hhmm(t.start), end: hhmm(t.end), tasks: [...read.tasks], ...breakPart(breakOf(s, t.start, t.end)),
       ...(schoolDay !== undefined ? { school_day: schoolDay } : {}),
     };
-    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, cant: cantProve(s) });
+    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, said: s });
   });
   if (out.length === 0 && read.tasks.length) {
     const date = week[1];
-    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false, open: false, cant: new Set() });
+    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false, open: false, said: null });
   }
   return out;
 }
@@ -162,7 +160,7 @@ function weekShifts(read: StoryRead, school: boolean, realMinutes: number): { bu
       allowed: new Set<Kind>(["weekly_hours"]),
       approx: read.week_hours_q === "about",
       open: read.week_hours_q === "more_than",
-      cant: new Set(),
+      said: null,
     };
   });
   return { built, school: inSchool };
@@ -194,7 +192,12 @@ function supported(f: Finding, built: Built[]): boolean {
   if (!pool.length) return false;
   if (!pool.every((b) => b.allowed.has(kind))) return false;
   const side = sideOf(f);
-  if (side && pool.some((b) => b.cant.has(side))) return false;
+  if (side) {
+    // For the clock, only the shift that ends (or starts) at that time counts. For the hours, every shift that day does.
+    const actual = Number(ev.actual) % DAY_MIN;
+    const proves = (b: Built) => b.said === null || provable(b.said, side, Number(ev.limit));
+    if (side === "hours" ? !pool.every(proves) : !pool.some((b) => proves(b) && toMin((side === "late" ? b.shift.end : b.shift.start) ?? b.shift.start) === actual)) return false;
+  }
   if (pool.some((b) => b.approx) && !clearOfLimit(f)) return false;
   return true;
 }
@@ -221,6 +224,9 @@ function provenFindings(profile: Profile, built: Built[], school: boolean): Map<
     if (f.verdict !== "may_break" || out.has(key)) continue;
     if (supported(f, built)) out.set(key, f);
   }
+  // The engine names one time per day. If that came from a vague shift ("done before 10:30"), an exact one that day still counts by itself.
+  if (built.length > 1)
+    for (const b of built) for (const [key, f] of provenFindings(profile, [b], school)) if (f.evidence.kind === "time_window" && !out.has(key)) out.set(key, f);
   return out;
 }
 
@@ -328,7 +334,7 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     const t = times(s, day.school_day);
     if (!t) return [];
     const shift: Shift = { id: "open", date: day.date, start: hhmm(t.start), end: hhmm(t.end), tasks: [], ...breakPart(breakOf(s, t.start, t.end)), school_day: day.school_day };
-    return [...provenFindings(profile, [{ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, cant: cantProve(s) }], day.school).values()];
+    return [...provenFindings(profile, [{ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, said: s }], day.school).values()];
   });
   /** Every rule an open-day finding rests on (its school-day and its summer rule can differ). */
   const openRules = new Map(open.found.map((o) => [o.finding, o.ids]));

@@ -40,6 +40,29 @@ describe("a time known from one side only", () => {
   ])("%s proves no clock problem, with or without a weekday", (_, o) => {
     for (const weekday of [null, "mon", "sat"] as const) expect(found(teen, read({ ...o, weekday })).filter((f) => f.evidence.kind === "time_window")).toEqual([]);
   });
+  test("the other end can still prove it", () => {
+    const clock = (r: StoryRead) => found(teen, r).filter((f) => f.evidence.kind === "time_window");
+    for (const weekday of [null, "mon"] as const) {
+      expect(clock(read({ weekday, start: "21:30", end: "23:00", end_q: "before" }))).toHaveLength(1);
+      expect(clock(read({ weekday, start: "22:30", end: "02:00", end_q: "before" }))).toHaveLength(1);
+      expect(clock(read({ weekday, start: "04:00", start_q: "after", end: "06:30" }))).toHaveLength(1);
+      expect(clock(read({ weekday, start: "16:00", end: "22:00", end_q: "before" }))).toEqual([]);
+    }
+    expect(clock(read({ start: "21:30", end: "23:00", end_q: "before" }))[0].plain_words).toMatch(/^You started at 9:30 PM\./);
+    expect(clock(read({ start: "04:00", start_q: "after", end: "06:30" }))[0].plain_words).toMatch(/^You were at work before 6:30 AM\./);
+  });
+  test("one vague shift doesn't silence an exact one on the same day", () => {
+    const exact = read({ weekday: "mon", start: "16:00", end: "22:00" });
+    for (const end of ["07:30", "22:30"]) {
+      const vague = read({ weekday: "mon", end, end_q: "before" }).shifts[0];
+      for (const shifts of [[vague, ...exact.shifts], [...exact.shifts, vague]]) expect(found(teen, { ...exact, shifts }).filter((f) => f.evidence.kind === "time_window").map((f) => f.evidence.actual)).toEqual([1320]);
+    }
+  });
+  test("more hours than the story's 'more than' are counted from the clock", () => {
+    const f = found(teen, read({ weekday: "mon", start: "15:00", end: "19:00", hours: 2, hours_q: "more_than" }));
+    expect(f.map((x) => x.evidence.actual)).toContain(4);
+    expect(found(teen, read({ start: "08:00", end: "17:00", hours: 8, hours_q: "more_than" }))[0].plain_words).toMatch(/^You worked 9 hours/);
+  });
   test("the side it does prove still flags", () => {
     expect(found(teen, read({ start: "19:30", start_q: "after", hours: 3 })).some((f) => f.evidence.kind === "time_window")).toBe(true);
     expect(found(teen, read({ end: "22:00", end_q: "after", weekday: "mon" })).some((f) => f.evidence.kind === "time_window")).toBe(true);
@@ -96,6 +119,20 @@ describe("a day the story already gave", () => {
   });
 });
 
+describe("a day off, before a school day or not", () => {
+  test("California 16-17: a Sunday until 11 PM asks about the next day, also when lunch splits the shift", () => {
+    for (const r of [read({ weekday: "sun", start: "13:00", end: "23:00", hours: 6 }), read({ school_day: false, end: "23:00" })])
+      expect(questions(P("16-17", "CA"), r)).toEqual(["Was there school the next day?"]);
+  });
+  test("until 12:45 AM on a day off names both limits", () => {
+    expect(found(P("16-17", "CA"), read({ school_day: false, end: "00:45" }))[0].plain_words).toBe("You worked until 12:45 AM. The latest allowed is 10:00 PM before a school day and 12:30 AM on other nights.");
+  });
+  test("'not a school week' counts for a named weekday too", () => {
+    const r = read({ weekday: "mon", start: "09:00", end: "16:00" }, { week_is_school_week: false });
+    expect(found(teen, r)).toEqual([]);
+  });
+});
+
 describe("13 in the story", () => {
   test("a 14-15 profile still gets the age rule the page promises, next to the age mismatch", () => {
     const r = verifyStory(teen, read(null, { age: 13 }), "I'm 13 and I have a job");
@@ -130,6 +167,14 @@ describe("jobs that must not be called allowed", () => {
     "I work for State Farm answering phones", "I work at Knott's Berry Farm", "I live on a farm and I bus tables", "Trabajo en un campo de golf", "Cuido niños en McDonald's",
     "My parents own a restaurant and I work at a car wash", "My aunt's friend and her parents own a restaurant and I help there", "I help my mom at her work",
   ])("%s", (s) => expect(job(s)).toBeNull());
+  test.each([
+    "i work at my moms sisters store", "I work at my dads brothers shop", "i help at my moms boyfriends restaurant", "i work for my dads business partner", "I work at my mom's favorite restaurant",
+    "i help at my moms store and work at five guys", "i work at my dads shop and at 7-eleven", "i work at my dads shop and at home depot", "i babysit and work at five guys", "i babysit and work at 7 eleven",
+    "i babysit at home depot", "i babysit and work at family dollar", "I wanted to work at my mom's store but I flip burgers instead", "I want to work at my mom's store", "I worked at my mom's store until June, now I flip burgers",
+    "I worked at my mom's store until June", "Emma works at my dad's shop and I flip burgers", "Emma works at my dad's shop", "Ayudo en la tienda de mis papás y trabajo de mesero los sábados",
+    "I work at my dad's store. He is the manager there", "Trabajo en la tienda de mi papá. Él es el gerente", "I work for a babysitting agency", "i babysit my neighbors dogs", "Cuido niños y trabajo de mesera",
+    "I babysit and wait tables", "I deliver paper towels", "I babysit at school", "I babysit and work on Fridays", "I work at a diner for my dad's shop", "i work at in and out and i babysit", "I pick berries on a farm and work at five guys",
+  ])("second round: %s", (s) => { expect(job(s)).toBeNull(); expect(job(s, ["babysitting"])).toBeNull(); });
   test("the reader's words alone don't make a job the story doesn't show", () => {
     expect(job("My sister babysits. I mow lawns", ["babysitting"])).toBeNull();
     expect(job("I babysit and clean tables", [], ["cleaning"])).toBeNull();
@@ -141,6 +186,8 @@ describe("jobs the rule leaves out, said other ways", () => {
     ["My mom lets me help at my dad's shop", "parents"], ["Ayudo a mis papás en su restaurante", "parents"], ["Trabajo en la tienda de mis papas", "parents"],
     ["I babysit for the Smiths", "babysitting"], ["I babysit for Mrs. Lee on Fridays", "babysitting"], ["I babysit in my building", "babysitting"], ["I babysit at Jake's house for two kids", "babysitting"],
     ["Soy niñera los fines de semana", "babysitting"], ["Cuido a mi hermanito", "babysitting"], ["I deliver the Sunday paper", "newspapers"], ["Reparto periódicos antes de la escuela", "newspapers"],
+    ["im 13 and i help at my moms store on saturdays from 9 to 2 and she pays me 10 dollars an hour. is that ok", "parents"], ["i babysit my little cousins every friday night until 11 pm, is that legal?", "babysitting"],
+    ["I stock shelves at my mom and dad's grocery store after school, 3 hours a day", "parents"], ["Tengo 13 años y ayudo en el restaurante de mi mamá los sábados, de 10 a 2", "parents"],
     ["I work on my uncle’s farm", "farm"], ["Trabajo en el campo", "farm"],
   ])("%s → %s", (s, want) => expect(job(s)).toBe(want));
   test("no pattern is slow on long text", () => {
