@@ -144,6 +144,12 @@ for (const k of new Set(refused.map((m) => m.k))) {
 }
 console.log(`Would be named: ${back} of ${refused.length}. Still missed: ${refused.length - back}.`);
 
+console.log("\nReader left something out (b2), same code with the facts filled in:");
+say("whd20230530/1", "today", (r) => r);
+say("whd20230530/1", "\"exactly\" changed to \"more than\"", (r) => ({ ...r, week_hours_q: "more_than", shifts: r.shifts.map((s) => (s.hours === null ? s : { ...s, hours_q: "more_than" })) }));
+say("whd20230821/0", "today", (r) => r);
+say("whd20230821/0", "all five facts filled in", () => form([late("19:00", true), late("21:00", false), over(3, true), over(8, false)], wk18));
+
 // 6. What the refused texts have in common.
 const groups = { "starts with a count of people or cases": /^(at least )?\d+ (?!hours)/i, "everything else": /./ };
 const seen = new Set();
