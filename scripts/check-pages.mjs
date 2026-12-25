@@ -29,7 +29,8 @@ async function visit(p) {
   }));
   if (!missing) t.links.filter((h) => h.startsWith(base)).forEach((h) => links.add(h.split("#")[0]));
   if (!missing) {
-    if (t.canon.length !== 1 || t.canon[0] !== (SITE + p).replace(/\/$/, "") && t.canon[0] !== SITE + p) say(p, `canonical ${JSON.stringify(t.canon)}`);
+    const wantCanon = (SITE + p).replace(/\/$/, ""); const gotCanon = (t.canon[0] || "").replace(/\/$/, "");
+    if (t.canon.length !== 1 || gotCanon !== wantCanon) say(p, `canonical ${JSON.stringify(t.canon)}`);
     if (seen.title.has(t.title)) say(p, `same title as another page: ${t.title}`); seen.title.add(t.title);
   }
   if (!t.title || !t.desc) say(p, "no title or description");
