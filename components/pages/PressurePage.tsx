@@ -21,6 +21,7 @@ export function PressurePage({ lang }: { lang: Lang }) {
         <nav className="stack-12 read" aria-labelledby="pick-title">
           <h2 className="h3" id="pick-title">{c.pickTitle}</h2>
           {c.situations.map((s) => <JumpLink key={s.id} to={s.id}>{s.pick}</JumpLink>)}
+          <p><JumpLink to="together" className="text-link">{c.fromHome}</JumpLink></p>
         </nav>
 
         {c.situations.map((s) => (
@@ -29,7 +30,7 @@ export function PressurePage({ lang }: { lang: Lang }) {
               <h2 className="h2" id={`${s.id}-title`}>{s.title}</h2>
               <div className="stack-12">
                 <p>{s.rule}</p>
-                <a className="src-chip" href={PRESSURE_SOURCES[s.id === "late" ? "hours" : s.id]} {...ext}>{s.source}</a>
+                {s.sources.map(([words, page]) => <a key={page} className="src-chip" href={PRESSURE_SOURCES[page]} {...ext}>{words}</a>)}
               </div>
               <ul className="pushed-list">{s.steps.map((x) => <li key={x}>{x}</li>)}</ul>
               <p><Link className="text-link" href={href(lang, s.tool[1])}>{s.tool[0]}</Link></p>
@@ -42,18 +43,19 @@ export function PressurePage({ lang }: { lang: Lang }) {
           <div className="stack-12">
             <h2 className="h2" id="punish-title">{c.punishTitle}</h2>
             {c.punish.map((p) => <p key={p}>{p}</p>)}
-            <p><a className="text-link" href={PRESSURE_SOURCES.retaliation} {...ext}>{c.punishSource}</a></p>
+            {c.punishSources.map(([words, page]) => <p key={page}><a className="text-link" href={PRESSURE_SOURCES[page]} {...ext}>{words}</a></p>)}
           </div>
           <div className="stack-12">
             <h2 className="h2">{c.callTitle}</h2>
             <p>{c.call}</p>
             <a className="btn btn-vest" href={`tel:+${LINKS.whdPhone.replace(/-/g, "")}`}>{c.callButton}</a>
             <p><a className="text-link" href={LINKS.whdComplaint} {...ext}>{c.complaint}</a></p>
+            <p>{c.callState}</p>
             <p><a className="text-link" href={LINKS.stateOffices} {...ext}>{c.stateOffice}</a></p>
           </div>
         </section>
 
-        <section className="stack-20 read" aria-labelledby="together-title">
+        <section id="together" className="stack-20 read pushed-jump" aria-labelledby="together-title">
           <h2 className="h2" id="together-title">{c.togetherTitle}</h2>
           <dl className="pushed-who">
             {c.together.map(([who, why]) => <div key={who}><dt>{who}</dt><dd>{why}</dd></div>)}

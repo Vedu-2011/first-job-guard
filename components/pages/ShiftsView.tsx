@@ -108,6 +108,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
         {result?.notes.map((n) => (
           <FindingBlock key={n.rule_id} f={n} lang={lang} chip />
         ))}
+        {hasFlag && <PushedLink lang={lang} />}
         <div className="stack-12">
           {result?.shifts.map((sv) => (
             <ShiftCard key={sv.shift.id} sv={sv} lang={lang} open={sv.verdict === "may_break"} onDelete={sv.shift.id ? () => removeShift(sv.shift.id!) : undefined} />
@@ -118,7 +119,6 @@ export function ShiftsView({ lang }: { lang: Lang }) {
             <Link className="btn btn-ink" href={href(lang, "/act")}>{d.shifts.actCta}</Link>
           </div>
         )}
-        {hasFlag && <PushedLink lang={lang} />}
       </div>
       {actions}
     </div>

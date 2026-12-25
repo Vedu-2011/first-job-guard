@@ -6,8 +6,8 @@ import { Copy, Message } from "../Icons";
 import { CA_SHEET_CONFIRMED, PRESSURE_COPY, PRESSURE_SOURCES } from "./pressureCopy";
 
 /** A jump within this page. The browser does it: the smooth scroller (Lenis, listening on window) would add its own scroll on top and overshoot. */
-export function JumpLink({ to, children }: { to: string; children: ReactNode }) {
-  return <a className="choice" href={`#${to}`} onClick={(e) => e.stopPropagation()}>{children}</a>;
+export function JumpLink({ to, className = "choice", children }: { to: string; className?: string; children: ReactNode }) {
+  return <a className={className} href={`#${to}`} onClick={(e) => e.stopPropagation()}>{children}</a>;
 }
 
 /** A text the teen can copy or open in their own messages app. Nothing is sent from here. */

@@ -3,7 +3,7 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { en } from "@/lib/i18n/en";
 import { es } from "@/lib/i18n/es";
-import { PRESSURE_COPY } from "@/components/pages/pressureCopy";
+import { PRESSURE_COPY, PRESSURE_SOURCES } from "@/components/pages/pressureCopy";
 
 const LANGS = [["en", "", en], ["es", "/es", es]] as const;
 const HAZARD = "a=16-17&s=TX&sc=1&t=food_slicer%2Cbaler_compactor&r=900-1260-any&w=25&m=16";
@@ -65,7 +65,9 @@ for (const [lang, base, d] of LANGS) {
     expect(await seriousViolations(page)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect(page.getByRole("link", { name: c.callButton })).toHaveAttribute("href", "tel:+18664879243");
-    await expect(page.getByRole("link", { name: c.punishSource })).toHaveAttribute("href", /77a-flsa-prohibiting-retaliation$/);
+    for (const [words, key] of c.punishSources) await expect(page.getByRole("link", { name: words })).toHaveAttribute("href", PRESSURE_SOURCES[key]);
+    await page.getByRole("link", { name: c.fromHome }).click();
+    await expect(page.getByRole("heading", { name: c.togetherTitle })).toBeInViewport();
     await expect(page.getByRole("link", { name: c.stateOffice })).toHaveAttribute("href", /dol\.gov/);
     for (const [i, s] of c.situations.entries()) {
       await page.getByRole("link", { name: s.pick, exact: true }).click();
