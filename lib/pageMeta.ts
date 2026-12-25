@@ -37,8 +37,14 @@ const ROUTE: Record<PageKey, string> = {
   extension: "/extension", "extension-draft": "/extension/draft", privacy: "/privacy",
 };
 
-/** Tab title plus the English and Spanish address of this same page (the layout's default points at the home page). */
-export const pageMeta = (lang: Lang, key: PageKey): Metadata => ({
-  title: pageTitle(lang, key),
-  alternates: { canonical: lang === "en" ? ROUTE[key] : `/es${ROUTE[key]}`, languages: { en: ROUTE[key], es: `/es${ROUTE[key]}` } },
-});
+/** One page's own address in both languages, for search engines and link previews. `path` is "" for the home page. */
+export const pageAddress = (lang: Lang, path: string): Metadata => {
+  const en = path || "/", es = `/es${path}`, own = lang === "en" ? en : es;
+  return {
+    alternates: { canonical: own, languages: { en, es } },
+    openGraph: { images: [OG_IMAGE], type: "website", siteName: "First Job Guard", locale: lang === "en" ? "en_US" : "es_US", url: own },
+  };
+};
+
+/** Tab title plus the English and Spanish address of this same page. */
+export const pageMeta = (lang: Lang, key: PageKey): Metadata => ({ title: pageTitle(lang, key), ...pageAddress(lang, ROUTE[key]) });

@@ -41,7 +41,9 @@ self.addEventListener("fetch", (event) => {
       .then((res) => {
         if (res.ok && (req.mode === "navigate" || url.searchParams.has("_rsc"))) {
           const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put(req, copy));
+          // A page is saved under its plain address, so nothing after a ? or # (like facts from the Chrome extension) is kept.
+          const key = req.mode === "navigate" ? url.origin + url.pathname : req;
+          caches.open(VERSION).then((c) => c.put(key, copy));
         }
         return res;
       })

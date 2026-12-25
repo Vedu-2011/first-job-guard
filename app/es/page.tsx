@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { HomePage } from "@/components/pages/HomePage";
+import { pageAddress } from "@/lib/pageMeta";
 
-export const metadata: Metadata = { alternates: { canonical: "/es", languages: { en: "/", es: "/es" } } };
+export const metadata = pageAddress("es", "");
 
 export default function Page() { return <HomePage lang="es" />; }
