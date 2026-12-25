@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { checkShifts, type ShiftResult } from "@/lib/rules";
 import { weekHeadline } from "@/lib/rules/weekHeadline";
 import { addShift, clearAll, loadSampleAsking, removeShift, saveShifts, useHydrated, useIsSample, useProfile, useShifts } from "@/lib/client/store";
@@ -8,6 +8,7 @@ import { href, t, type Lang } from "@/lib/i18n";
 import { ShiftCard } from "../ShiftCard";
 import { ShiftForm } from "../ShiftForm";
 import { WeekStrip } from "../WeekStrip";
+import { FixWeek } from "../fixweek/FixWeek";
 import { FindingBlock } from "../FindingBlock";
 import { Camera, Plus } from "../Icons";
 import { PushedLink } from "../PushedLink";
@@ -103,7 +104,10 @@ export function ShiftsView({ lang }: { lang: Lang }) {
           </div>
         )}
         {result?.weeks.map((w) => (
-          <WeekStrip key={w.week_start} week={w} shifts={result.shifts} lang={lang} />
+          <Fragment key={w.week_start}>
+            <FixWeek profile={profile} shifts={shifts} result={result} week_start={w.week_start} lang={lang} />
+            <WeekStrip week={w} shifts={result.shifts} lang={lang} />
+          </Fragment>
         ))}
         {result?.notes.map((n) => (
           <FindingBlock key={n.rule_id} f={n} lang={lang} chip />

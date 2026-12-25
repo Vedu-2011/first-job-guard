@@ -1,0 +1,11 @@
+{
+ "note": "Frozen Dec 25, 2026, before the solver and before any score. tests/fixweek/frozen.test.ts fails if one changes.",
+ "files": {
+  "scripts/fixweek/prompt.txt": "46f4ef9e608b6e43f0605672d4acd6a0fb2761feb5f1b6ef5c849745f29f72a5",
+  "scripts/fixweek/llm.mjs": "24b16efa27be9435e8c520307f1d377aa34094f9540c3f472c473ea8e4d9ed97",
+  "scripts/fixweek/trimRule.mjs": "faf31bb21488461b68a07ab6bfa894cf74c24f58e97ce94d9297666d2bbec993",
+  "scripts/fixweek/score.mjs": "4a717258252eeb970477944cf1c2aa1ac761c873055bc9c65e04d0d267fd7d89",
+  "scripts/fixweek/SCORING.md": "d484b4929b400a0a3ad4f9f6168584aa877170ca91f92163f31c90ba6de19261",
+  "lib/fixweek/change.ts": "5124c0f8007e383b8065382429d74a832fdf9bb4d402f4c410c815780e58faea"
+ }
+}

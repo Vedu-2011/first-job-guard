@@ -13,6 +13,7 @@ Built for Cosmo Hacks 2026 (Middle/High School division, theme: Tech for Student
 ## What it does
 
 - **Shifts:** type or photograph your schedule. It checks daily and weekly hours, how late you can work, school-day limits and breaks.
+- **Fix my week:** when the hours may break a rule, one tap finds the smallest change that passes every hour rule the app checks, and drafts the message to send.
 - **Paystub:** checks minimum wage and overtime for your state.
 - **Story:** describe what happened in your own words. AI pulls out the facts, you confirm them, and code checks each one.
 - **Near me:** U.S. Department of Labor child-labor cases by state and county.
@@ -113,6 +114,30 @@ Each was run once, on Dec 23, 2026. The ranges are 95% ranges.
 
 What went wrong, and what these tests don't show: `docs/proof/PHOTO-AND-LISTINGS.md`.
 
+### Fix my week: 300 made-up weeks
+
+When a week may break a rule on hours, one tap finds new hours: shorter, moved on the same day, or skipped, never longer. It tries times in 15-minute steps
+and looks for the fewest minutes changed. If it can't finish the search in 2 seconds, it says it found one option, not the smallest.
+It runs in the browser with no AI, and nothing is sent. I froze the plan, 300 made-up weeks and the AI's prompt before the first score, then scored once
+on Dec 25, 2026. The ranges are 95% ranges.
+
+| 300 made-up weeks with a problem | Solver (the app) | Simple trimming rule | Plain AI, one prompt |
+|---|---|---|---|
+| Passes a second checker | 293 = **97.7%** (95.3–98.9%) | 293 = **97.7%** (95.3–98.9%) | 295 = **98.3%** (96.2–99.3%) |
+| Passes the app's own rule checker | 300 = **100%** (98.7–100%) | 300 = **100%** (98.7–100%) | 298 = **99.3%** (97.6–99.8%) |
+| Change is as small as the solver's | - | 256 = **85.3%** (80.9–88.9%) | 280 = **93.3%** (89.9–95.6%) |
+
+- **Plain AI was about as good at making a week that passes.** The solver's edge is a smaller change, no internet, no cost, and a law shown for each shift it changed.
+  Nobody found a smaller change than the solver's in any of the 300 weeks.
+- The 100% is expected: the solver uses the app's own rule checker as its judge. The second checker is the fairer test. A separate AI wrote it from the rule
+  quotes without seeing my code. No lawyer has checked it.
+- In all 7 weeks where the second checker disagreed with the solver, the app shows "I can't tell" about that same rule.
+- On 60 smaller weeks, trying every possible answer gave the same smallest change 60 of 60 times.
+- **Speed:** with the processor slowed 4 times (a slowed-down laptop, not a phone), a tap took 181 ms (median) and 342 ms (95th percentile) on 30 practice weeks.
+- It covers hours only, not meal breaks or job tasks, and passing does not mean a week is legal. The weeks are made up, so this says nothing about real schedules.
+
+Everything that went wrong, and every week: `docs/proof/fixweek/RESULTS.md`.
+
 ## How to run it
 
 ```bash
@@ -132,7 +157,7 @@ npm run e2e:ext                 # loads the real extension in Playwright's Chrom
 ```
 
 The tests include 333 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
-Last full run, Dec 25, 2026: 1597 unit tests, 179 browser tests and 8 extension tests, all passing.
+Last full run, Dec 25, 2026: 1646 unit tests, 187 browser tests and 8 extension tests, all passing.
 
 ## AI use (how AI was used)
 
