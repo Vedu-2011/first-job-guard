@@ -1,0 +1,21 @@
+A teen's work schedule for one week may break child labor rules. Change it as little as possible so it follows every federal and state rule on work hours for this teen.
+
+Age: {{AGE}}
+State: {{STATE}}
+School: {{SCHOOL}}
+The teen has a normal job (store or restaurant), not a family business or farm. No parent waiver or special permit.
+
+Shifts:
+{{SHIFTS}}
+
+Follow the rules on hours per day, hours per week, days per week, times of day (how early, how late), and no work during school hours. Do not worry about meal breaks or tasks. An unpaid break does not count as work time, and it stays the same length.
+
+You may:
+- cut a shift at the start or the end
+- move a shift to another time on the same date, but never make it longer
+- drop a shift
+You may not add hours, add a shift, or move a shift to another date. A shift you keep must last at least 60 minutes from start to end. Use times on the quarter hour (:00, :15, :30, :45), or keep the time it already has.
+
+"As little as possible" means the fewest minutes changed. For a shift you keep: the minutes you cut, plus the minutes it slides outside its old hours. For a shift you drop: its whole length from start to end. If two answers tie, change fewer shifts.
+
+Give every shift in your answer, with its id. Use 24-hour times like 16:30. For a dropped shift, set "dropped" to true and leave its old times.
