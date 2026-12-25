@@ -1,0 +1,74 @@
+{
+ "model": "claude-opus-5-6",
+ "plan": null,
+ "sending": null,
+ "waiting": [],
+ "answers": [
+  {
+   "split": "pilot",
+   "effort": "medium",
+   "week": "practice-006",
+   "batch": "msgbatch_01EQe3S4DgfmAQf3moUY6sjY",
+   "stop": "end_turn",
+   "text": "{\"shifts\":[{\"id\":\"s1\",\"start\":\"10:00\",\"end\":\"18:30\",\"dropped\":false},{\"id\":\"s2\",\"start\":\"08:45\",\"end\":\"17:15\",\"dropped\":false},{\"id\":\"s3\",\"start\":\"07:30\",\"end\":\"16:00\",\"dropped\":false},{\"id\":\"s4\",\"start\":\"07:30\",\"end\":\"16:00\",\"dropped\":false},{\"id\":\"s5\",\"start\":\"05:15\",\"end\":\"09:45\",\"dropped\":true},{\"id\":\"s6\",\"start\":\"08:45\",\"end\":\"17:15\",\"dropped\":false}]}",
+   "tokens_in": 1043,
+   "tokens_out": 950,
+   "dollars": 0.011586
+  },
+  {
+   "split": "pilot",
+   "effort": "medium",
+   "week": "practice-001",
+   "batch": "msgbatch_01EQe3S4DgfmAQf3moUY6sjY",
+   "stop": "end_turn",
+   "text": "{\"shifts\":[{\"id\":\"s1\",\"start\":\"08:00\",\"end\":\"15:30\",\"dropped\":false},{\"id\":\"s2\",\"start\":\"08:00\",\"end\":\"13:45\",\"dropped\":false},{\"id\":\"s3\",\"start\":\"09:45\",\"end\":\"18:15\",\"dropped\":false},{\"id\":\"s4\",\"start\":\"10:00\",\"end\":\"18:30\",\"dropped\":false},{\"id\":\"s5\",\"start\":\"07:00\",\"end\":\"14:15\",\"dropped\":false},{\"id\":\"s6\",\"start\":\"07:00\",\"end\":\"12:30\",\"dropped\":false},{\"id\":\"s7\",\"start\":\"09:00\",\"end\":\"20:00\",\"dropped\":true}]}",
+   "tokens_in": 1091,
+   "tokens_out": 1224,
+   "dollars": 0.014422
+  },
+  {
+   "split": "pilot",
+   "effort": "medium",
+   "week": "practice-005",
+   "batch": "msgbatch_01EQe3S4DgfmAQf3moUY6sjY",
+   "stop": "end_turn",
+   "text": "{\"shifts\":[{\"id\":\"s1\",\"start\":\"08:45\",\"end\":\"16:30\",\"dropped\":false},{\"id\":\"s2\",\"start\":\"08:45\",\"end\":\"14:45\",\"dropped\":false},{\"id\":\"s3\",\"start\":\"08:45\",\"end\":\"14:45\",\"dropped\":false},{\"id\":\"s4\",\"start\":\"08:00\",\"end\":\"14:00\",\"dropped\":false},{\"id\":\"s5\",\"start\":\"10:00\",\"end\":\"17:30\",\"dropped\":false},{\"id\":\"s6\",\"start\":\"07:00\",\"end\":\"10:15\",\"dropped\":false},{\"id\":\"s7\",\"start\":\"09:30\",\"end\":\"16:00\",\"dropped\":false}]}",
+   "tokens_in": 1082,
+   "tokens_out": 1125,
+   "dollars": 0.013414
+  },
+  {
+   "split": "pilot",
+   "effort": "medium",
+   "week": "practice-003",
+   "batch": "msgbatch_01EQe3S4DgfmAQf3moUY6sjY",
+   "stop": "end_turn",
+   "text": "{\"shifts\":[{\"id\":\"s1\",\"start\":\"17:15\",\"end\":\"23:30\",\"dropped\":false},{\"id\":\"s2\",\"start\":\"16:15\",\"end\":\"18:25\",\"dropped\":false},{\"id\":\"s3\",\"start\":\"16:15\",\"end\":\"18:25\",\"dropped\":false},{\"id\":\"s4\",\"start\":\"15:15\",\"end\":\"21:40\",\"dropped\":false},{\"id\":\"s5\",\"start\":\"15:30\",\"end\":\"17:55\",\"dropped\":false},{\"id\":\"s6\",\"start\":\"09:30\",\"end\":\"19:00\",\"dropped\":false},{\"id\":\"s7\",\"start\":\"11:00\",\"end\":\"17:10\",\"dropped\":false}]}",
+   "tokens_in": 1099,
+   "tokens_out": 967,
+   "dollars": 0.011868000000000002
+  },
+  {
+   "split": "pilot",
+   "effort": "medium",
+   "week": "practice-004",
+   "batch": "msgbatch_01EQe3S4DgfmAQf3moUY6sjY",
+   "stop": "end_turn",
+   "text": "{\"shifts\":[{\"id\":\"s1\",\"start\":\"16:30\",\"end\":\"22:00\",\"dropped\":false},{\"id\":\"s2\",\"start\":\"15:30\",\"end\":\"17:40\",\"dropped\":false},{\"id\":\"s3\",\"start\":\"16:15\",\"end\":\"19:55\",\"dropped\":false},{\"id\":\"s4\",\"start\":\"15:45\",\"end\":\"18:10\",\"dropped\":false},{\"id\":\"s5\",\"start\":\"10:15\",\"end\":\"15:55\",\"dropped\":false},{\"id\":\"s6\",\"start\":\"11:30\",\"end\":\"18:55\",\"dropped\":false}]}",
+   "tokens_in": 1058,
+   "tokens_out": 679,
+   "dollars": 0.008906
+  },
+  {
+   "split": "pilot",
+   "effort": "medium",
+   "week": "practice-002",
+   "batch": "msgbatch_01EQe3S4DgfmAQf3moUY6sjY",
+   "stop": "end_turn",
+   "text": "{\"shifts\":[{\"id\":\"s1\",\"start\":\"15:45\",\"end\":\"18:45\",\"dropped\":false},{\"id\":\"s2\",\"start\":\"17:15\",\"end\":\"19:00\",\"dropped\":false},{\"id\":\"s3\",\"start\":\"10:00\",\"end\":\"18:30\",\"dropped\":false},{\"id\":\"s4\",\"start\":\"07:00\",\"end\":\"10:45\",\"dropped\":false}]}",
+   "tokens_in": 994,
+   "tokens_out": 755,
+   "dollars": 0.009538
+  }
+ ]
+}
