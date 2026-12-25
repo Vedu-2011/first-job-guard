@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test, vi } from "vitest";
 import { PRIVACY_COPY } from "@/components/pages/privacyCopy";
 import { CSP, SECURITY_HEADERS } from "@/lib/server/headers";
-import { PER_MINUTE, PER_VISITOR_DAY, VISITOR_KEY_SECONDS } from "@/lib/server/limits";
+import { PER_MINUTE, PER_VISITOR_DAY, TOTAL_KEY_SECONDS, VISITOR_KEY_SECONDS } from "@/lib/server/limits";
 import nextConfig from "@/next.config";
 import { SITE_PATHS } from "@/app/sitemap";
 
@@ -16,6 +16,10 @@ describe("/privacy says what the code does", () => {
     expect(words("es")).toContain(`${PER_MINUTE} por minuto y ${PER_VISITOR_DAY} al día`);
     expect(words("en")).toContain(`after ${VISITOR_KEY_SECONDS / 3600} hours`);
     expect(words("es")).toContain(`después de ${VISITOR_KEY_SECONDS / 3600} horas`);
+    // Nothing in the store may outlive the time the page promises, or the page would be untrue.
+    const promised = (VISITOR_KEY_SECONDS / 3600) * 3600;
+    expect(VISITOR_KEY_SECONDS).toBeLessThanOrEqual(promised);
+    expect(TOTAL_KEY_SECONDS).toBeLessThanOrEqual(promised);
   });
   test("both languages name the same companies and have the same sections", () => {
     for (const lang of ["en", "es"] as const) for (const who of ["Anthropic", "Vercel", "Upstash"]) expect(words(lang)).toContain(who);

@@ -15,7 +15,8 @@ export const PER_VISITOR_DAY = 40;
 export const DEFAULT_DAILY_CAP = 300;
 export const VISITOR_KEY_SECONDS = 86_400;
 const MINUTE_KEY_SECONDS = 120;
-const TOTAL_KEY_SECONDS = 172_800;
+// The counts in the store never outlive what /privacy promises (24 hours). Each day has its own key, so 24 h fully covers its day.
+export const TOTAL_KEY_SECONDS = 86_400;
 const STORE_TIMEOUT_MS = 2_000;
 
 /** AI calls allowed per UTC day, for all visitors together. */
