@@ -63,14 +63,16 @@ export interface Hit {
   kind: "daily_hours" | "work_plus_school" | "weekly_hours" | "days_week" | "time_window" | "school_hours" | "task" | "meal" | "pay" | "overtime";
   actual?: number;
   limit?: number;
+  /** Clock hits only: a start that is too early or an end that is too late. One shift can have both. */
+  side?: "early" | "late";
   /** Set when the rule only covers an 18-year-old who is still in high school (AL, NV). */
   at18?: true;
 }
 /**
- * One hit per rule, severity, date and kind. The kind matters: one rule can hold several limits (MA 16-17: 9 hours a day, 6 days and
- * 48 hours a week), and going over one must not hide going over another.
+ * One hit per rule, severity, date, kind and side. The kind matters: one rule can hold several limits (MA 16-17: 9 hours a day, 6 days and
+ * 48 hours a week), and going over one must not hide going over another. The side too: a late end must not hide an early start.
  */
-export const hitKey = (h: Hit): string => `${h.rule.id}|${h.severity}|${h.date ?? ""}|${h.kind}`;
+export const hitKey = (h: Hit): string => `${h.rule.id}|${h.severity}|${h.date ?? ""}|${h.kind}|${h.side ?? ""}`;
 export interface PayNote { expectedOt: number; givenOt: number }
 export interface EngineResult { hits: Hit[]; pay: PayNote | null; unhandled: string[] }
 
@@ -165,8 +167,11 @@ function dayOk(c: Chk, ctx: Ctx, date: string): boolean {
   return weekOk(c.week_type, ctx);
 }
 
-const outsideClock = (c: Chk, s: PreShift, late: string | null | undefined = c.latest): boolean =>
-  Boolean((c.earliest && s.a < mins(c.earliest)) || (late && s.b > mins(late)));
+/** Which ends of a shift fall outside a rule's clock hours: none, one or both, each with its own time and limit. */
+const outsideClock = (c: Chk, s: PreShift, late: string | null | undefined = c.latest): Required<Pick<Hit, "side" | "actual" | "limit">>[] => [
+  ...(c.earliest && s.a < mins(c.earliest) ? [{ side: "early" as const, actual: s.a, limit: mins(c.earliest) }] : []),
+  ...(late && s.b > mins(late) ? [{ side: "late" as const, actual: s.b, limit: mins(late) }] : []),
+];
 
 /**
  * Does a rule cover this age? jg1 addition (job 060): a federal (US.*) hazardous order that bans a task also covers a worker under 14
@@ -189,6 +194,9 @@ function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string
     const dm = ctx.dayMinutes();
     const hit = (severity: Severity, date: string | null, kind: Hit["kind"], actual?: number, limit?: number) =>
       out.push({ rule: r, severity, date, kind, actual, limit });
+    const clockHits = (s: PreShift, late?: string | null) => {
+      for (const o of outsideClock(c, s, late)) out.push({ rule: r, severity: M, date: s.date, kind: "time_window", ...o });
+    };
 
     if (t === "max_hours_day") {
       for (const [date, m] of dm) {
@@ -216,8 +224,7 @@ function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string
       }
       if (c.earliest || c.latest) {
         for (const s of ctx.shifts) {
-          if (whenOk(r, ctx, s.date, unhandled) && dayOk(c, ctx, s.date) && outsideClock(c, s))
-            hit(M, s.date, "time_window", s.b, c.latest ? mins(c.latest) : undefined);
+          if (whenOk(r, ctx, s.date, unhandled) && dayOk(c, ctx, s.date)) clockHits(s);
         }
       }
     } else if (t === "max_hours_week") {
@@ -230,7 +237,7 @@ function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string
       if (weekOk(c.week_type, ctx)) {
         if (c.max_hours_day) for (const [date, m] of dm) if (m > c.max_hours_day * 60) hit(M, date, "daily_hours", m / 60, c.max_hours_day);
         if (c.max_days && dm.size > c.max_days) hit(M, null, "days_week", dm.size, c.max_days);
-        for (const s of ctx.shifts) if (outsideClock(c, s)) hit(M, s.date, "time_window", s.b, c.latest ? mins(c.latest) : undefined);
+        for (const s of ctx.shifts) clockHits(s);
       }
     } else if (t === "max_days_week") {
       if (dm.size > c.max_days) hit(M, null, "days_week", dm.size, c.max_days);
@@ -241,7 +248,7 @@ function evalShiftRules(input: EngineInput, rules: Rule[], unhandled: Set<string
         if (c.student_late_nights && p.student) {
           if (c.student_late_nights.includes(ctx.weekday(s.date)) || !ctx.schoolWeek()) late = c.student_late_latest;
         }
-        if (outsideClock(c, s, late)) hit(M, s.date, "time_window", s.b, late ? mins(late) : undefined);
+        clockHits(s, late);
       }
     } else if (t === "outside_school_hours") {
       for (const s of ctx.shifts) {
@@ -433,16 +440,12 @@ export function unsureLateHits(input: EngineInput): Hit[] {
   return allRulesFor(input.profile.state).flatMap((r) => {
     const c = r.check as Chk;
     if (input.profile.age === 18 && STUDENTS_AT_18.has(r.id))
-      return evalShiftRules(input, [{ ...r, ages: [18] }], ignore).map((h): Hit => {
-        // A start that is too early is told by its start time, a late end by its end.
-        const start = c.earliest ? new Ctx(input, "US").shifts.find((s) => s.date === h.date && s.a < mins(c.earliest))?.a : undefined;
-        return { ...h, rule: r, severity: C, at18: true, ...(start === undefined ? {} : { actual: start, limit: mins(c.earliest) }) };
-      });
+      return evalShiftRules(input, [{ ...r, ages: [18] }], ignore).map((h): Hit => ({ ...h, rule: r, severity: C, at18: true }));
     const june = JUNE_STILL_7PM.has(r.id);
     const soft: string | undefined = june ? "19:00" : (c.most_jobs_latest ?? STORES_LATEST[r.id]);
     if (!soft) return [];
     return evalShiftRules(input, [{ ...r, check: { ...r.check, latest: soft } }], ignore)
-      .filter((h) => h.kind === "time_window" && (h.actual ?? 0) > mins(soft) && (h.actual ?? 0) <= mins(c.latest) && (!june || h.date?.slice(5, 7) === "06"))
+      .filter((h) => h.side === "late" && (h.actual ?? 0) > mins(soft) && (h.actual ?? 0) <= mins(c.latest) && (!june || h.date?.slice(5, 7) === "06"))
       .map((h) => ({ ...h, rule: r, severity: C }));
   });
 }
@@ -480,7 +483,7 @@ export function unsureLimitHits(input: EngineInput): Hit[] {
     if (!r.ages.includes(input.profile.age)) continue;
     const night = NIGHT_BEFORE_DAY_OFF[r.id];
     if (night && (!night.schoolWeek || ctx.schoolWeek())) {
-      for (const s of ctx.shifts) if (s.a < SIX_AM && !ctx.school(s.date)) out.push({ rule: r, severity: C, date: s.date, kind: "time_window", actual: s.a, limit: SIX_AM });
+      for (const s of ctx.shifts) if (s.a < SIX_AM && !ctx.school(s.date)) out.push({ rule: r, severity: C, date: s.date, kind: "time_window", side: "early", actual: s.a, limit: SIX_AM });
     }
     if (r.id === NH_LABOR && total > NH_LABOR_WEEK) out.push({ rule: r, severity: C, date: null, kind: "weekly_hours", actual: total, limit: NH_LABOR_WEEK });
     const day = SOME_JOBS_DAY[r.id];
@@ -491,7 +494,7 @@ export function unsureLimitHits(input: EngineInput): Hit[] {
       if (total > c.max_hours && ctx.weekDates.filter((d) => ctx.school(d)).length >= c.min_school_days)
         out.push({ rule: r, severity: C, date: null, kind: "weekly_hours", actual: total, limit: c.max_hours });
     } else if (r.id === AR_MIDNIGHT) {
-      for (const s of ctx.shifts) if (s.b > DAY && !ctx.school(addDay(s.date))) out.push({ rule: r, severity: C, date: s.date, kind: "time_window", actual: s.b, limit: DAY });
+      for (const s of ctx.shifts) if (s.b > DAY && !ctx.school(addDay(s.date))) out.push({ rule: r, severity: C, date: s.date, kind: "time_window", side: "late", actual: s.b, limit: DAY });
     }
   }
   return out;
