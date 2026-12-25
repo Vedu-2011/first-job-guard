@@ -29,7 +29,7 @@ function Table({ label, head, children }: { label: string; head: string[]; child
 }
 
 /**
- * The one fair score for the app as it is now. Numbers come from lib/proofResultsV3.json (scripts/proof/v3_page.mjs).
+ * The one fair score for the app as it was on Dec 25 2026, before the job 580 fixes. Numbers come from lib/proofResultsV3.json (scripts/proof/v3_page.mjs).
  * The plan (docs/proof/v3/PRE-RUN.md) allows no "beats" and no "fewer false alarms" claim for this run.
  */
 export function ProofResultsV3({ lang }: { lang: Lang }) {
@@ -84,8 +84,13 @@ export function ProofResultsV3({ lang }: { lang: Lang }) {
         <h2 id="proof" className="h2">{r.resultsTitle}</h2>
         <p className="h3">
           {en
-            ? `Today's app found ${app.found.k} of ${app.found.n} labeled violations (${pct(app.found.k, app.found.n, lang)}). A plain AI model, given only a list of violation types, found ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`
-            : `La app de hoy halló ${app.found.k} de ${app.found.n} infracciones etiquetadas (${pct(app.found.k, app.found.n, lang)}). Un modelo de IA solo, con una lista de tipos de infracción, halló ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`}
+            ? `On Dec 25, the app found ${app.found.k} of ${app.found.n} labeled violations (${pct(app.found.k, app.found.n, lang)}). A plain AI model, given only a list of violation types, found ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`
+            : `El 25 de diciembre, la app halló ${app.found.k} de ${app.found.n} infracciones etiquetadas (${pct(app.found.k, app.found.n, lang)}). Un modelo de IA solo, con una lista de tipos de infracción, halló ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`}
+        </p>
+        <p>
+          {en
+            ? "The 37 of 84 result is from before these fixes; I haven't scored the fixed version on new cases yet. The fixes: hours with no day given, a shift that starts too early and ends too late, and a job at 13 or younger with no hours given."
+            : "El resultado de 37 de 84 es de antes de estos arreglos; todavía no he calificado la versión arreglada con casos nuevos. Los arreglos: horas sin decir qué día, un turno que empieza muy temprano y termina muy tarde, y un trabajo a los 13 años o menos sin decir las horas."}
         </p>
         <p>
           {en
@@ -99,8 +104,8 @@ export function ProofResultsV3({ lang }: { lang: Lang }) {
         </p>
         <p className="small muted">
           {r.resultsIntro} {en
-            ? `${v3.cases} new real cases from the U.S. Department of Labor and state agencies, run once on Dec 25, 2026, on the story page as it is now.`
-            : `${v3.cases} casos reales nuevos del Departamento de Trabajo de EE. UU. y de agencias estatales, corridos una sola vez el 25 de diciembre de 2026, en la página de historias tal como está ahora.`}
+            ? `${v3.cases} new real cases from the U.S. Department of Labor and state agencies, run once on Dec 25, 2026, on the story page as it was that day.`
+            : `${v3.cases} casos reales nuevos del Departamento de Trabajo de EE. UU. y de agencias estatales, corridos una sola vez el 25 de diciembre de 2026, en la página de historias tal como estaba ese día.`}
         </p>
       </div>
 

@@ -46,14 +46,17 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
 - **Honest results:** plain AI found far more violations than my app. See the next section.
 
-## Does it work? One fresh test of today's app
+## Does it work? One fresh test, run on Dec 25, 2026
+
+The 37 of 84 result is from before these fixes; I haven't scored the fixed version on new cases yet. "These fixes" are three gaps the
+test helped me find: a day's hours with no day given, a shift that both starts too early and ends too late, and a job at 13 or younger with no hours given.
 
 60 new real cases from the U.S. Department of Labor and state agencies were frozen before any scoring, then run once
-on Dec 25, 2026, on the story page as it is now. 68 of their facts give an age; those hold 84 labelled violations.
+on Dec 25, 2026, on the story page as it was that day. 68 of their facts give an age; those hold 84 labelled violations.
 The comparison is the same AI model without the app's rule checker, given a list of the 25 kinds of violation to pick from
 (`docs/proof/v3/plain-ai-prompt.json`). The ranges are 95% ranges.
 
-| What was counted | Today's app | Same AI model, no rule checker |
+| What was counted | The app on Dec 25 | Same AI model, no rule checker |
 |---|---|---|
 | Violations found | 37 of 84 = **44.0%** (33.9–54.7%) | 78 of 84 = **92.9%** (85.3–96.7%) |
 | Flags that matched a label | 37 of 42 = **88.1%** (75.0–94.8%) | 78 of 106 = **73.6%** (64.5–81.0%) |
@@ -92,7 +95,7 @@ scored once. The table uses the 56 cases that gave an age; they hold 131 labelle
   Without the state that has the most (Florida), they find 55.0% and 98.2% (`docs/proof/LEAVE-ONE-OUT.md`).
 - **Cases already seen, not a fair test:** after the fair test, Claude Code read the misses and changed the app and the test's fact mapping to
   fix them. The rule checker ran on the same cases again, got three more mapping fixes for its false alarms, and ran once more. It found
-  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then. The score for today's app is
+  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then. The newest score is
   the fresh test above.
 
 Full numbers: `docs/proof/RESULTS-V2.md` (fair test) · `docs/proof/ANALYSIS-V2-AFTER.md` (after the fixes).
@@ -129,7 +132,7 @@ npm run e2e:ext                 # loads the real extension in Playwright's Chrom
 ```
 
 The tests include 333 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
-Last full run, Dec 25, 2026: 1149 unit tests, 163 browser tests and 8 extension tests, all passing.
+Last full run, Dec 25, 2026: 1597 unit tests, 179 browser tests and 8 extension tests, all passing.
 
 ## AI use (how AI was used)
 

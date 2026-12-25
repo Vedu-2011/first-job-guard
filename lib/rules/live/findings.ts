@@ -44,8 +44,7 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
   const date = h.date ?? undefined;
   const onDate = shifts.filter((s) => s.date === h.date);
   const shift = h.kind === "meal" ? mealShiftFor(h, shifts)
-    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === minutesEnd(s))
-      ?? onDate.find((s) => h.kind === "time_window" && v === "cant_tell" && h.actual === toMin(s.start)) ?? onDate[0];
+    : onDate.find((s) => h.kind === "time_window" && s.end && h.actual === (h.side === "early" ? toMin(s.start) : minutesEnd(s))) ?? onDate[0];
   const d = date ? fmtDate(date) : "";
   const dEs = date ? fmtDate(date, "es") : "";
   const ev = (scope: Finding["evidence"]["scope"], more: Partial<Finding["evidence"]> = {}): Finding["evidence"] => ({
@@ -105,10 +104,9 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
       { scope: "week", kind: "days_week", week_start: weekStartDate, actual: h.actual, limit: h.limit });
   }
   if (h.kind === "time_window") {
-    const late = h.limit !== undefined && (h.actual ?? 0) > h.limit;
-    if (late) {
-      const a = h.actual as number;
-      const l = h.limit as number;
+    const a = h.actual ?? 0;
+    const l = h.limit ?? 0;
+    if (h.side === "late") {
       if (v === "cant_tell") {
         // Only unsureLateHits and unsureLimitHits get here: the earlier limit may be the one that counts.
         if (h.at18) return ruleFinding(r, v,
@@ -125,19 +123,16 @@ export function hitToFinding(h: Hit, shifts: Shift[], weekStartDate: string): Fi
         `Tu turno del ${dEs} ${endsEs(a)} Se permite hasta ${clockEs(l)}`,
         ev("shift", { actual: a, limit: l }));
     }
-    if (v === "cant_tell" && h.limit !== undefined) {
-      const a = h.actual ?? 0;
+    if (v === "cant_tell") {
       return ruleFinding(r, v,
-        `Your shift on ${d} starts at ${fmtClock(a)}. ${h.at18 ? "If you're 18 and still in high school, the" : "The"} earliest may be ${fmtClock(h.limit)}, so I can't tell if this is OK.`,
-        `Tu turno del ${dEs} empieza a ${clockEs(a)} ${h.at18 ? "Si tienes 18 y sigues en la preparatoria, puede" : "Puede"} que solo se permita desde ${clockEs(h.limit)}, así que no puedo saber si está bien.`,
-        ev("shift", { actual: a, limit: h.limit }));
+        `Your shift on ${d} starts at ${fmtClock(a)}. ${h.at18 ? "If you're 18 and still in high school, the" : "The"} earliest may be ${fmtClock(l)}, so I can't tell if this is OK.`,
+        `Tu turno del ${dEs} empieza a ${clockEs(a)} ${h.at18 ? "Si tienes 18 y sigues en la preparatoria, puede" : "Puede"} que solo se permita desde ${clockEs(l)}, así que no puedo saber si está bien.`,
+        ev("shift", { actual: a, limit: l }));
     }
-    const earliest = toMin((r.check as { earliest?: string }).earliest ?? "00:00");
-    const start = shift ? toMin(shift.start) : 0;
     return ruleFinding(r, v,
-      `Your shift on ${d} starts at ${fmtClock(start)}. The earliest allowed is ${fmtClock(earliest)}.`,
-      `Tu turno del ${dEs} empieza a ${clockEs(start)} Se permite desde ${clockEs(earliest)}`,
-      ev("shift", { actual: start, limit: earliest }));
+      `Your shift on ${d} starts at ${fmtClock(a)}. The earliest allowed is ${fmtClock(l)}.`,
+      `Tu turno del ${dEs} empieza a ${clockEs(a)} Se permite desde ${clockEs(l)}`,
+      ev("shift", { actual: a, limit: l }));
   }
   if (h.kind === "school_hours") {
     return ruleFinding(r, v,
@@ -246,13 +241,23 @@ export function restFinding(rule: Rule, need: number, gap: number, s: { id?: str
  * jg2's table marks this "can't tell"; I show "may break" with the exceptions spelled out, because a typical first job
  * (store, restaurant) is not one of them. Flagged for Vedhanth/jg2 in the job 060 handoff.
  */
-export function underFourteenNote(rule: Rule): Finding {
+export function underFourteenNote(rule: Rule, jobStated = true): Finding {
+  const [en, es] = jobStated ? ["This job may", "Este trabajo puede"] : ["If you have a job now, it may", "Si ya tienes un trabajo, puede"];
   return {
     rule_id: rule.id, verdict: "may_break",
-    plain_words: "At 13 or younger, most jobs aren't allowed yet. This job may break that rule unless it's one of the exceptions.",
-    plain_words_es: "A los 13 años o menos, la mayoría de los trabajos todavía no están permitidos. Este trabajo puede romper esa regla, a menos que sea una de las excepciones.",
+    plain_words: `At 13 or younger, most jobs aren't allowed yet. ${en} break that rule unless it's one of the exceptions.`,
+    plain_words_es: `A los 13 años o menos, la mayoría de los trabajos todavía no están permitidos. ${es} romper esa regla, a menos que sea una de las excepciones.`,
     why: "Federal law usually starts most jobs at 14. Exceptions: delivering newspapers, acting, babysitting, some farm work, and working in your parents' own business.",
     why_es: "Por ley federal, la edad mínima para la mayoría de los trabajos es 14 años. Excepciones: repartir periódicos, actuar, cuidar niños, algunos trabajos de campo y trabajar en el negocio de tus padres.",
     cite: citeFor(rule), source_url: rule.url, evidence: { scope: "profile" },
+  };
+}
+
+/** 13 or younger on a farm (job 580): the federal age rule leaves out some farm work, and a story doesn't show which kind it is. */
+export function underFourteenFarmNote(rule: Rule): Finding {
+  return {
+    ...underFourteenNote(rule), verdict: "cant_tell",
+    plain_words: "At 13 or younger, some farm work is allowed and some isn't. I can't see which kind yours is, so I can't tell.",
+    plain_words_es: "A los 13 años o menos, algunos trabajos de campo están permitidos y otros no. No veo de qué tipo es el tuyo, así que no puedo saberlo.",
   };
 }

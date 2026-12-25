@@ -7,7 +7,7 @@ import { shiftTimeProblem, trimOverlaps, MAX_SHIFT_HOURS, spanMinutes, type Time
 import { clockEs, fmtClock, fmtDate, fmtHours } from "./format";
 import { agesFor, engineInput, groupByWeek, strictestHits } from "./live/adapt";
 import { allRulesFor, evaluateShifts, hitKey, restRuleFor, studentLimitsAt18, unsureLateHits, unsureLimitHits, weeklyLimit, type Hit } from "./live/engine";
-import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenNote } from "./live/findings";
+import { hitToFinding, mealShiftFor, mostJobsAt16Note, noteFinding, restFinding, ruleFinding, stateNote, underFourteenFarmNote, underFourteenNote } from "./live/findings";
 
 export interface ShiftVerdict {
   shift: Shift; span: Span; school_day: boolean; verdict: Verdict; findings: Finding[];
@@ -185,11 +185,17 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
 }
 
-/** The "13 or younger" note (most jobs start at 14), or null for older teens. Story mode and the act page use it too. */
-export function youngNote(profile: Pick<Profile, "age_band">): Finding | null {
+/** The "13 or younger" note (most jobs start at 14), or null for older teens. Story mode and the act page use it too. `jobStated` = false when a story names no job. */
+export function youngNote(profile: Pick<Profile, "age_band">, jobStated = true): Finding | null {
   if (profile.age_band !== "under-14") return null;
   const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
-  return minAge ? underFourteenNote(minAge) : null;
+  return minAge ? underFourteenNote(minAge, jobStated) : null;
+}
+
+/** The same note for farm work at 13 or younger ("can't tell"). Story mode only: the other pages don't know the kind of job. */
+export function youngFarmNote(): Finding | null {
+  const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
+  return minAge ? underFourteenFarmNote(minAge) : null;
 }
 
 /** Connecticut's "most jobs need 16" note at 14-15, or null. */
@@ -254,6 +260,15 @@ function oddTimesFinding(s: Shift, problem: TimeProblem): Finding {
     `A shift can't be longer than ${MAX_SHIFT_HOURS} hours here. Check the start and end times, and AM and PM, then fix the shift.`,
     `Aquí un turno no puede durar más de ${MAX_SHIFT_HOURS} horas. Revisa las horas de entrada y salida, y AM y PM, y corrige el turno.`,
     { scope: "shift", date: s.date, shift_id: s.id });
+}
+
+/** The same note for a story: its shift may have no real date, so the words name none. `sameTime`: the story gave one time for both ends. */
+export function oddStoryNote(sameTime: string | null): Finding {
+  return noteFinding("shift.odd_times", "cant_tell",
+    sameTime ? `That shift starts and ends at ${fmtClock(toMinOf(sameTime))}. I did not count it.` : `That shift would be more than ${MAX_SHIFT_HOURS} hours long. I did not count it.`,
+    sameTime ? `Ese turno empieza y termina a ${clockEs(toMinOf(sameTime))} No lo conté.` : `Ese turno duraría más de ${MAX_SHIFT_HOURS} horas. No lo conté.`,
+    "Check the start and end times, and AM and PM, then tell me again.", "Revisa las horas de entrada y salida, y AM y PM, y cuéntame otra vez.",
+    { scope: "shift" });
 }
 
 function overlapFinding(a: Shift, b: Shift): Finding {
