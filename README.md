@@ -157,7 +157,7 @@ npm run e2e:ext                 # loads the real extension in Playwright's Chrom
 ```
 
 The tests include 333 saved fixtures (made-up work weeks and pay stubs, each with its expected answer), Playwright + axe accessibility checks at 375 and 1440 px, and the extension e2e.
-Last full run, Dec 25, 2026: 1597 unit tests, 179 browser tests and 8 extension tests, all passing.
+Last full run, Dec 25, 2026: 1643 unit tests, 187 browser tests and 8 extension tests, all passing.
 
 ## AI use (how AI was used)
 
