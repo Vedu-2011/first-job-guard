@@ -1,0 +1,407 @@
+{
+ "facts": {
+  "total": 99,
+  "age_stated": 68,
+  "labelled": 45,
+  "app": {
+   "found": {
+    "p": 0.44047619047619047,
+    "lo": 0.3392278217957345,
+    "hi": 0.5469309002676157,
+    "k": 37,
+    "n": 84
+   },
+   "precision": {
+    "p": 0.8809523809523809,
+    "lo": 0.7499931819289246,
+    "hi": 0.9480627323498091,
+    "k": 37,
+    "n": 42
+   },
+   "tp": 37,
+   "fp": 5,
+   "fn": 47,
+   "fully_found_cases": {
+    "p": 0.41935483870967744,
+    "lo": 0.26415303073549257,
+    "hi": 0.5923403564797902,
+    "k": 13,
+    "n": 31
+   },
+   "cant_tell": {
+    "p": 0.5441176470588235,
+    "lo": 0.4265639778429344,
+    "hi": 0.6569530930463552,
+    "k": 37,
+    "n": 68
+   },
+   "no_answer": {
+    "p": 0.5,
+    "lo": 0.3843786388809909,
+    "hi": 0.6156213611190091,
+    "k": 34,
+    "n": 68
+   },
+   "per_code": {
+    "H_AFTER_7PM": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 8,
+     "labelled_facts": 14
+    },
+    "H_GT3_SCHOOL_DAY": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 5,
+     "labelled_facts": 11
+    },
+    "H_GT18_SCHOOL_WEEK": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 5,
+     "labelled_facts": 10
+    },
+    "H_DURING_SCHOOL": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 3,
+     "labelled_facts": 3
+    },
+    "H_GT8_NONSCHOOL_DAY": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 6,
+     "labelled_facts": 7
+    },
+    "H_BEFORE_7AM": {
+     "tp": 1,
+     "fp": 1,
+     "fn": 2,
+     "labelled_facts": 3
+    },
+    "T_FRYER": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 5
+    },
+    "H_AFTER_9PM": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 9,
+     "labelled_facts": 9
+    },
+    "H_GT40_NONSCHOOL_WEEK": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 2,
+     "labelled_facts": 2
+    },
+    "AGE_UNDER_14": {
+     "tp": 2,
+     "fp": 3,
+     "fn": 5,
+     "labelled_facts": 7
+    },
+    "T_BAKING_COOKING": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 2
+    },
+    "T_POWER_MACHINERY": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "labelled_facts": 5
+    },
+    "T_DOUGH_MIXER": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_BALER": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_MEAT_SLICER": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_ROOFING": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_TRASH_COMPACTOR": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_MEAT_POULTRY": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "labelled_facts": 1
+    },
+    "T_SAWMILL_WOOD": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "labelled_facts": 0
+    }
+   }
+  },
+  "base": {
+   "found": {
+    "p": 0.9285714285714286,
+    "lo": 0.8528025594745215,
+    "hi": 0.9668546416693556,
+    "k": 78,
+    "n": 84
+   },
+   "precision": {
+    "p": 0.7358490566037735,
+    "lo": 0.6447384301544464,
+    "hi": 0.8104625137502307,
+    "k": 78,
+    "n": 106
+   },
+   "tp": 78,
+   "fp": 28,
+   "fn": 6,
+   "fully_found_cases": {
+    "p": 0.9032258064516129,
+    "lo": 0.7509971000182295,
+    "hi": 0.966535963905356,
+    "k": 28,
+    "n": 31
+   },
+   "cant_tell": {
+    "p": 0.16176470588235295,
+    "lo": 0.09279997195749148,
+    "hi": 0.2669024845579536,
+    "k": 11,
+    "n": 68
+   },
+   "no_answer": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.05347319658804926,
+    "k": 0,
+    "n": 68
+   },
+   "per_code": {
+    "H_AFTER_7PM": {
+     "tp": 14,
+     "fp": 5,
+     "fn": 0,
+     "labelled_facts": 14
+    },
+    "H_GT3_SCHOOL_DAY": {
+     "tp": 11,
+     "fp": 5,
+     "fn": 0,
+     "labelled_facts": 11
+    },
+    "H_GT18_SCHOOL_WEEK": {
+     "tp": 9,
+     "fp": 7,
+     "fn": 1,
+     "labelled_facts": 10
+    },
+    "H_DURING_SCHOOL": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 3
+    },
+    "H_GT8_NONSCHOOL_DAY": {
+     "tp": 5,
+     "fp": 2,
+     "fn": 2,
+     "labelled_facts": 7
+    },
+    "H_BEFORE_7AM": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 1,
+     "labelled_facts": 3
+    },
+    "T_FRYER": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 5
+    },
+    "H_GT40_NONSCHOOL_WEEK": {
+     "tp": 1,
+     "fp": 2,
+     "fn": 1,
+     "labelled_facts": 2
+    },
+    "H_AFTER_9PM": {
+     "tp": 8,
+     "fp": 2,
+     "fn": 1,
+     "labelled_facts": 9
+    },
+    "AGE_UNDER_14": {
+     "tp": 7,
+     "fp": 3,
+     "fn": 0,
+     "labelled_facts": 7
+    },
+    "T_BAKING_COOKING": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 2
+    },
+    "T_POWER_MACHINERY": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 5
+    },
+    "T_DOUGH_MIXER": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_BALER": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_MEAT_SLICER": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_ROOFING": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_TRASH_COMPACTOR": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    },
+    "T_MEAT_POULTRY": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "labelled_facts": 1
+    }
+   }
+  },
+  "app_beats_base": false,
+  "base_beats_app": false,
+  "cases_fully_found_paired": {
+   "only_first": 0,
+   "only_second": 15,
+   "p": 0.00006103515625000003
+  },
+  "age_not_stated": {
+   "n": 31,
+   "base_named_a_rule": 11,
+   "base_cant_tell": 20
+  }
+ },
+ "weeks": {
+  "n": 56,
+  "story": {
+   "false_alarms": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   },
+   "cant_tell": {
+    "p": 0.30357142857142855,
+    "lo": 0.19900164620775923,
+    "hi": 0.43336112484114314,
+    "k": 17,
+    "n": 56
+   },
+   "no_answer": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   }
+  },
+  "typed": {
+   "false_alarms": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   },
+   "cant_tell": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   },
+   "no_answer": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   }
+  },
+  "base": {
+   "false_alarms": {
+    "p": 0.017857142857142856,
+    "lo": 0.003159128964463985,
+    "hi": 0.0944585817919329,
+    "k": 1,
+    "n": 56
+   },
+   "cant_tell": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   },
+   "no_answer": {
+    "p": 0,
+    "lo": 0,
+    "hi": 0.06419614448811528,
+    "k": 0,
+    "n": 56
+   }
+  },
+  "story_vs_base": {
+   "only_first": 0,
+   "only_second": 1,
+   "p": 1
+  },
+  "typed_vs_base": {
+   "only_first": 0,
+   "only_second": 1,
+   "p": 1
+  }
+ }
+}
