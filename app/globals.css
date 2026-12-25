@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts/fallback.css";
 
 /* First Job Guard — "time card" system (docs/DESIGN-DIRECTION.md). Hi-vis yellow field, punch-card stock, rubber stamps.
    No hairline borders: separation comes from tinted rows, card stock on concrete, and spacing. */

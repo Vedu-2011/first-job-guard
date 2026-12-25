@@ -24,7 +24,7 @@ The three verdict colors are status roles (each one always comes with an icon + 
 "1 dominant + 1 accent" rule reads as: yellow dominant, stamp red accent, green/slate only inside a verdict stamp.
 
 ## Type
-- Display: **Archivo Black** (`next/font/google`, `--font-display`). Headlines, the brand, big numbers.
+- Display: **Archivo Black** (`next/font/local`, `--font-display`). Headlines, the brand, big numbers.
 - Text: **Archivo** variable with the width axis (`--font-body`, `wdth` 62–125). Body at 100% width;
   punched times and table figures at `font-stretch: 75%` + `tabular-nums`, like a time clock prints them.
 - Scale (desktop): hero 120px Archivo Black → body 19px Archivo 400 (over 6x). Labels 13px condensed caps 700.

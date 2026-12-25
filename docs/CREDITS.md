@@ -40,7 +40,7 @@ No outside footage, images or music. The reference site I studied for motion ide
 none of its code, images, videos, fonts or text is used.
 
 ## Fonts
-Archivo Black and Archivo (SIL Open Font License, Omnibus-Type), both loaded through `next/font/google`.
+Archivo Black and Archivo (SIL Open Font License, Omnibus-Type), the Latin files from Google Fonts, kept in `app/fonts/` with their license.
 
 ## AI tools
 - **In the app:** Claude (Anthropic), model `claude-opus-5-5`, reads photos of schedules and paystubs into fields.

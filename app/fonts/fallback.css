@@ -1,0 +1,17 @@
+/* Device fonts sized to match the site's fonts, so text keeps its place while a font file loads. Used by lib/fonts.ts. */
+@font-face {
+  font-family: "Archivo Black Fallback";
+  src: local("Arial");
+  ascent-override: 70.78%;
+  descent-override: 16.93%;
+  line-gap-override: 0%;
+  size-adjust: 124.05%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  ascent-override: 88.96%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+  size-adjust: 98.7%;
+}
