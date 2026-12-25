@@ -204,7 +204,7 @@ export const es: typeof en = {
     noneFound: "Nada de lo que pude revisar rompe una regla. No es una promesa: agrega tus turnos reales para una revisión completa.",
     onlyAge: "No encontré días, horas ni tareas. A los 13 años o menos todavía puedo revisar una regla: la edad que hay que tener.",
     askHoursTitle: "¿Qué días y a qué horas trabajas?",
-    askHours: "Tu historia no lo dice. La regla de la edad es la misma sin importar cuántas horas trabajes. Aun así, anota tus días y horas: te sirven para hablar de este trabajo con tu mamá, tu papá u otro adulto de confianza.",
+    askHours: "Tu historia no dice cuántas horas. La regla de la edad es la misma sin importar cuántas horas trabajes. Aun así, anota tus días y horas: te sirven para hablar de este trabajo con tu mamá, tu papá u otro adulto de confianza.",
     allowedYoungTitle: "La regla de la edad no incluye este tipo de trabajo",
     allowedYoung: (job: string) => `Por ley federal, la edad mínima para la mayoría de los trabajos es 14 años, pero esa regla no incluye ${job}. Tu estado puede tener su propia regla, así que esto no es un visto bueno completo.`,
     addShifts: "Agregar mis turnos reales",

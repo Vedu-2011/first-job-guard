@@ -185,11 +185,11 @@ function checkOneState(profile: Profile, shifts: Shift[]): ShiftResult {
   return { findings, shifts: shiftVerdicts, weeks, summary, notes, states: [profile.state], verdict: overallVerdict({ shifts: shiftVerdicts, weeks, notes }) };
 }
 
-/** The "13 or younger" note (most jobs start at 14), or null for older teens. Story mode and the act page use it too. */
-export function youngNote(profile: Pick<Profile, "age_band">): Finding | null {
+/** The "13 or younger" note (most jobs start at 14), or null for older teens. Story mode and the act page use it too. `jobStated` = false when a story names no job. */
+export function youngNote(profile: Pick<Profile, "age_band">, jobStated = true): Finding | null {
   if (profile.age_band !== "under-14") return null;
   const minAge = allRulesFor("").find((r) => r.id === "US.min_age.14");
-  return minAge ? underFourteenNote(minAge) : null;
+  return minAge ? underFourteenNote(minAge, jobStated) : null;
 }
 
 /** The same note for farm work at 13 or younger ("can't tell"). Story mode only: the other pages don't know the kind of job. */

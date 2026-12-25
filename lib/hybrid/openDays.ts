@@ -14,11 +14,14 @@ const DAYS = {
   summer: { date: "2027-07-13", school: false, school_day: false },
 } as const;
 type DayKind = keyof typeof DAYS;
-export type OpenDay = (typeof DAYS)[DayKind];
+export interface OpenDay { date: string; school: boolean; school_day: boolean }
+/** Not the week before: that Monday is a holiday. */
+const FRIDAY: OpenDay = { date: "2027-01-22", school: true, school_day: true };
+const SUNDAY: OpenDay = { date: "2027-01-24", school: true, school_day: false };
 
 /** The three things one shift alone can break: too many hours, too early, too late. */
-type Side = "hours" | "early" | "late";
-const SIDES: Side[] = ["hours", "early", "late"];
+export type Side = "hours" | "early" | "late";
+export const SIDES: Side[] = ["hours", "early", "late"];
 
 export interface OpenAsk {
   /** The rule shown on the card, and every rule the check used (any of them being proposed is answered by this card). */
@@ -35,26 +38,37 @@ export const dayIsOpen = (s: StoryShift): boolean =>
 function dayKinds(s: StoryShift, read: StoryRead, profile: Profile): DayKind[] {
   const inSchool = read.school_in_session ?? (read.week_is_school_week ? true : profile.school_in_session ? null : false);
   const kinds: DayKind[] = [];
-  if (inSchool !== false) kinds.push(...(s.school_day === false ? ["other" as const] : ["school" as const, "other" as const]));
+  const freeDay = s.school_day === false || read.week_is_school_week === false;
+  if (inSchool !== false) kinds.push(...(freeDay ? ["other" as const] : ["school" as const, "other" as const]));
   if (inSchool !== true) kinds.push("summer");
   return kinds;
 }
 
 const num = (x: unknown) => (typeof x === "number" ? x : 0);
-const sideOf = (f: Finding): Side | null =>
+export const sideOf = (f: Finding): Side | null =>
   f.evidence.kind === "daily_hours" ? "hours"
     : f.evidence.kind === "time_window" ? (num(f.evidence.actual) > num(f.evidence.limit) ? "late" : "early") : null;
 
-/** "before 10" is no proof of a late end, and "after 6" is no proof of an early start: the words only bound the time from the wrong side. */
-function provable(s: StoryShift, side: Side): boolean {
-  if (side === "late") return !(s.end && s.end_q === "before");
-  if (side === "early") return !(s.start && s.start_q === "after");
+/**
+ * "before 10" is no proof of a late end, and "after 6" is no proof of an early start: the words only bound the time from the wrong side.
+ * The same goes for an end worked out from a "before" start, and a start worked out from an "after" end.
+ */
+export function provable(s: StoryShift, side: Side): boolean {
+  if (side === "late") return s.end ? s.end_q !== "before" : s.start_q !== "before";
+  if (side === "early") return s.start ? s.start_q !== "after" : s.end_q !== "after";
   return s.hours !== null || (s.start_q !== "after" && s.end_q !== "before");
 }
 
 /** The strictest limit on one kind of day. A start that is too early: the later limit is the stricter one. */
 const strictest = (fs: Finding[], side: Side) =>
   fs.reduce((a, b) => (side === "early" ? num(b.evidence.limit) > num(a.evidence.limit) : num(b.evidence.limit) < num(a.evidence.limit)) ? b : a);
+
+/** What the school-day limit goes with: that day, the next day ("before a school day"), both, or either one. */
+type Depends = "today" | "next" | "both" | "either";
+/** Asks the engine, not the rule's fields: federal and state rules overlap. Friday has school today only, Sunday only the next day. */
+function dependsOn(today: boolean, next: boolean): Depends {
+  return today && next ? "either" : today ? "today" : next ? "next" : "both";
+}
 
 /** `check` runs the rule engine on this one shift, placed on one day, and returns only what the stated facts prove. */
 export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: StoryShift, day: OpenDay) => Finding[]): OpenChecks {
@@ -64,17 +78,27 @@ export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: St
     const kinds = dayKinds(s, read, profile);
     const runs = kinds.map((k) => check(s, DAYS[k]));
     for (const side of SIDES) {
-      if (!provable(s, side)) continue;
       const perDay = runs.map((fs) => fs.filter((f) => sideOf(f) === side));
       const broken = kinds.flatMap((k, i) => (perDay[i].length ? [{ k, f: strictest(perDay[i], side) }] : []));
       if (!broken.length) continue;
+      const limitOn = (day: OpenDay) => {
+        const fs = check(s, day).filter((f) => sideOf(f) === side);
+        return fs.length ? num(strictest(fs, side).evidence.limit) : null;
+      };
+      const onSchool = broken.find((b) => b.k === "school");
+      const [fri, sun] = onSchool ? [limitOn(FRIDAY), limitOn(SUNDAY)] : [null, null];
       const ids = new Set(perDay.flat().map((f) => f.rule_id));
       if (broken.length < kinds.length) {
         const card = broken[0].f;
-        if (!asks.has(card.rule_id)) asks.set(card.rule_id, { finding: card, ids, ...question(broken.map((b) => b.k), kinds) });
+        if (!asks.has(card.rule_id)) asks.set(card.rule_id, { finding: card, ids, ...question(broken.map((b) => b.k), kinds, onSchool ? dependsOn(fri !== null, sun !== null) : "today") });
         continue;
       }
-      const finding = dateless(s, side, broken);
+      const limits = broken.map((b) => num(b.f.evidence.limit));
+      const schoolLimit = onSchool ? num(onSchool.f.evidence.limit) : null;
+      const finding = dateless(s, side, broken, {
+        depends: onSchool ? dependsOn(fri === schoolLimit, sun === schoolLimit) : "today",
+        upTo: [fri, sun].some((l) => l !== null && !limits.includes(l)),
+      });
       const key = `${finding.rule_id}|${side}`;
       const before = found.get(key)?.finding.evidence.actual;
       const worse = before === undefined || (side === "early" ? num(finding.evidence.actual) < num(before) : num(finding.evidence.actual) > num(before));
@@ -85,9 +109,16 @@ export function checkOpenShifts(read: StoryRead, profile: Profile, check: (s: St
   return { found: [...found.values()], asks: [...asks.values()].filter((a) => !foundIds.has(a.finding.rule_id)) };
 }
 
-function question(broken: DayKind[], kinds: DayKind[]): { question: string; question_es: string } {
+const ASK_SCHOOL: Record<Depends, { question: string; question_es: string }> = {
+  today: { question: "Was it a school day?", question_es: "¿Fue un día de clases?" },
+  next: { question: "Was there school the next day?", question_es: "¿Había clases al día siguiente?" },
+  both: { question: "Was it a school day, with school the next day too?", question_es: "¿Fue un día de clases y también había clases al día siguiente?" },
+  either: { question: "Was it a school day, or was there school the next day?", question_es: "¿Fue un día de clases, o había clases al día siguiente?" },
+};
+
+function question(broken: DayKind[], kinds: DayKind[], depends: Depends): { question: string; question_es: string } {
   const has = (k: DayKind) => broken.includes(k);
-  if (!kinds.includes("summer") || (has("school") && !has("other") && !has("summer"))) return { question: "Was it a school day?", question_es: "¿Fue un día de clases?" };
+  if (!kinds.includes("summer") || (has("school") && !has("other") && !has("summer"))) return ASK_SCHOOL[depends];
   if (has("other") && !has("summer") && (has("school") || !kinds.includes("school")))
     return { question: "Was it during the school year or in the summer?", question_es: "¿Fue durante el año escolar o en el verano?" };
   return {
@@ -97,13 +128,15 @@ function question(broken: DayKind[], kinds: DayKind[]): { question: string; ques
 }
 
 type PerDay = { k: DayKind; f: Finding }[];
+/** `upTo`: some other day has a limit in between (Maine, 16-17: 6 hours, 8 on the last school day of the week, 10 on days off). */
+interface Wording { depends: Depends; upTo: boolean }
 
 /** Every kind of day breaks a rule: one finding with the limit for each kind, resting on the most lenient one. */
-function dateless(s: StoryShift, side: Side, days: PerDay): Finding {
+function dateless(s: StoryShift, side: Side, days: PerDay, w: Wording): Finding {
   const byLimit = [...days].sort((a, b) => (num(b.f.evidence.limit) - num(a.f.evidence.limit)) * (side === "early" ? -1 : 1));
   const base = byLimit[0].f;
   const rules = [...new Map([base, ...days.map((d) => d.f)].map((f) => [f.rule_id, f])).values()];
-  const [en, es] = side === "hours" ? hoursWords(s, days) : side === "late" ? lateWords(s, days) : earlyWords(s, days);
+  const [en, es] = side === "hours" ? hoursWords(s, days, w) : side === "late" ? lateWords(s, days, w) : earlyWords(s, days, w);
   return {
     ...base, plain_words: en, plain_words_es: es,
     why: rules.map((r) => r.why).join(" "), why_es: rules.map((r) => r.why_es).join(" "),
@@ -112,16 +145,23 @@ function dateless(s: StoryShift, side: Side, days: PerDay): Finding {
 }
 
 /** "3 on a school day and 8 on other days": each limit once, with the days it is for. */
-function limitWords(days: PerDay, show: (n: number) => string, lang: "en" | "es"): string {
+const SCHOOL_WORDS: Record<Depends, Record<"en" | "es", [school: string, others: string]>> = {
+  today: { en: [" on a school day", " on other days"], es: [" en un día de clases", " en otros días"] },
+  next: { en: [" before a school day", " on other nights"], es: [" antes de un día de clases", " en otras noches"] },
+  both: { en: [" on a school day before another school day", " on other days"], es: [" en un día de clases antes de otro día de clases", " en otros días"] },
+  either: { en: [" on a school day or the night before one", " on other days"], es: [" en un día de clases o la noche antes de uno", " en otros días"] },
+};
+function limitWords(days: PerDay, show: (n: number) => string, lang: "en" | "es", { depends, upTo }: Wording): string {
   const at = (k: DayKind) => { const d = days.find((x) => x.k === k); return d ? show(num(d.f.evidence.limit)) : null; };
   const [school, other, summer] = [at("school"), at("other"), at("summer")];
   const en = lang === "en";
   const and = en ? "and" : "y";
+  const [onSchool, onOthers] = SCHOOL_WORDS[depends][lang];
   const parts: [string | null, string][] =
     new Set([school, other, summer].filter(Boolean)).size === 1 ? [[school ?? other ?? summer, ""]]
       : school === null || school === other ? [[other, en ? " in the school year" : " en el año escolar"], [summer, en ? " in the summer" : " en el verano"]]
-      : other === summer || summer === null ? [[school, en ? " on a school day" : " en un día de clases"], [other, en ? " on other days" : " en otros días"]]
-      : [[school, en ? " on a school day" : " en un día de clases"], [other, en ? " on a day off in the school year" : " en un día libre del año escolar"],
+      : other === summer || summer === null ? [[school, onSchool], [other && upTo ? `${en ? "up to" : "hasta"} ${other}` : other, onOthers]]
+      : [[school, onSchool], [other, en ? " on a day off in the school year" : " en un día libre del año escolar"],
         [summer, en ? " in the summer" : " en el verano"]];
   const said = parts.map(([l, w]) => `${l}${w}`);
   return said.length < 3 ? said.join(` ${and} `) : `${said.slice(0, -1).join(", ")} ${and} ${said.at(-1)}`;
@@ -130,37 +170,43 @@ function limitWords(days: PerDay, show: (n: number) => string, lang: "en" | "es"
 const stop = (x: string) => (x.endsWith(".") ? x : `${x}.`);
 const minutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 
-function hoursWords(s: StoryShift, days: PerDay): [string, string] {
+function hoursWords(s: StoryShift, days: PerDay, w: Wording): [string, string] {
   const span = s.hours === null;
   const n = fmtHours(span ? num(days[0].f.evidence.actual) : (s.hours as number));
   const more = !span && s.hours_q === "more_than";
   const about = span ? s.start_q === "about" || s.end_q === "about" : s.hours_q === "about";
   return [
-    `You worked ${more ? "more than " : about ? "about " : ""}${n} hours in one day. The limit is ${limitWords(days, fmtHours, "en")}.`,
-    `Trabajaste ${more ? "más de " : about ? "unas " : ""}${n} horas en un día. El límite es ${limitWords(days, fmtHours, "es")}.`,
+    `You worked ${more ? "more than " : about ? "about " : ""}${n} hours in one day. The limit is ${limitWords(days, fmtHours, "en", w)}.`,
+    `Trabajaste ${more ? "más de " : about ? "unas " : ""}${n} horas en un día. El límite es ${limitWords(days, fmtHours, "es", w)}.`,
   ];
 }
 
-const until = (days: PerDay): [string, string] => [
-  `The latest allowed is ${limitWords(days, (l) => fmtClock(l), "en")}.`,
-  stop(`Se permite ${limitWords(days, (l) => `hasta ${clockEs(l)}`, "es")}`),
+const until = (days: PerDay, w: Wording): [string, string] => [
+  `The latest allowed is ${limitWords(days, (l) => fmtClock(l), "en", w)}.`,
+  stop(`Se permite ${limitWords(days, (l) => `hasta ${clockEs(l)}`, "es", w)}`),
 ];
-const from = (days: PerDay): [string, string] => [
-  `The earliest allowed is ${limitWords(days, (l) => fmtClock(l), "en")}.`,
-  stop(`Se permite ${limitWords(days, (l) => `desde ${clockEs(l)}`, "es")}`),
+const from = (days: PerDay, w: Wording): [string, string] => [
+  `The earliest allowed is ${limitWords(days, (l) => fmtClock(l), "en", w)}.`,
+  stop(`Se permite ${limitWords(days, (l) => `desde ${clockEs(l)}`, "es", w)}`),
 ];
 const Q = { before: ["before ", "antes de "], after: ["after ", "después de "], about: ["about ", "como "], exact: ["", ""] } as const;
 
-function lateWords(s: StoryShift, days: PerDay): [string, string] {
-  const [en, es] = until(days);
+function lateWords(s: StoryShift, days: PerDay, w: Wording): [string, string] {
+  const [en, es] = until(days, w);
   // Only a start is known, and it is already past the limit.
   if (!s.end && s.hours === null && s.start) return started(s, en, es);
-  const m = s.end ? minutes(s.end) : num(days[0].f.evidence.actual);
-  const q = s.end ? s.end_q : "exact";
+  // No end stated: it is worked out from the start and the hours, so "after 3" or "more than 7 hours" makes it "after" too.
+  const [m, q] = s.end ? [minutes(s.end), s.end_q] as const : workedOutEnd(s);
   return [
     `You worked until ${Q[q][0]}${fmtClock(m)}. ${en}`,
     `Trabajaste hasta ${q === "after" ? "después de " : q === "about" ? "como " : ""}${clockEs(m)} ${es}`,
   ];
+}
+
+function workedOutEnd(s: StoryShift): [number, "exact" | "after" | "about"] {
+  const m = minutes(s.start as string) + Math.round((s.hours as number) * 60);
+  if (s.start_q === "about" || s.hours_q === "about") return [m, "about"];
+  return [m, s.start_q === "after" || s.hours_q === "more_than" ? "after" : "exact"];
 }
 
 function started(s: StoryShift, en: string, es: string): [string, string] {
@@ -169,8 +215,8 @@ function started(s: StoryShift, en: string, es: string): [string, string] {
     `Empezaste ${s.start_q === "exact" ? "a " : s.start_q === "about" ? "como a " : Q[s.start_q][1]}${clockEs(m)} ${es}`];
 }
 
-function earlyWords(s: StoryShift, days: PerDay): [string, string] {
-  const [en, es] = from(days);
+function earlyWords(s: StoryShift, days: PerDay, w: Wording): [string, string] {
+  const [en, es] = from(days, w);
   if (s.start) return started(s, en, es);
   // Only an end is known ("I was done at 5 AM"), or an end and the hours: the start is worked out from them.
   const known = s.hours !== null;

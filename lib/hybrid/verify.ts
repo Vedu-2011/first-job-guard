@@ -11,7 +11,8 @@ import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/a
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
-import { checkOpenShifts, dayIsOpen, type OpenAsk } from "./openDays";
+import { checkOpenShifts, dayIsOpen, provable, sideOf, SIDES, type OpenAsk, type Side } from "./openDays";
+import { nothingToCheck } from "./storyFacts";
 import { YOUNG_JOB_WORDS, youngJob } from "./youngJobs";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
 
@@ -20,6 +21,7 @@ const SCHOOL_WEEK = ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "20
 const SUMMER_WEEK = ["2027-07-12", "2027-07-13", "2027-07-14", "2027-07-15", "2027-07-16", "2027-07-17", "2027-07-18"];
 const APPROX_MINUTES = 30;
 const APPROX_HOURS = 0.5;
+const LUNCH_MINUTES = 60;
 const DAY_MIN = 1440;
 const SMALL_HOURS = 5 * 60;
 /** Rule check type -> the evidence kind the engine reports for it. */
@@ -39,6 +41,8 @@ interface Built {
   approx: boolean;
   /** A number that is only a bound ("after 6", "more than 2 hours"): fine for proving a problem, never for clearing one. */
   open: boolean;
+  /** What this shift's words can't prove: "before 10" is no proof of a late end. */
+  cant: Set<Side>;
 }
 
 export interface HybridResult {
@@ -73,6 +77,18 @@ const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const nudge = (q: string) => (q === "before" ? -1 : q === "after" ? 1 : 0);
 const hoursMin = (h: number, q: string) => Math.round(h * 60) + (q === "more_than" ? 1 : 0);
 
+const cantProve = (s: StoryShift): Set<Side> => new Set(SIDES.filter((side) => !provable(s, side)));
+
+/** Start, end and hours are all given, and the hours are fewer than the clock span: the rest was an unpaid break. */
+function breakOf(s: StoryShift, start: number, end: number): number {
+  if (!s.start || !s.end || s.hours === null) return 0;
+  const span = end > start ? end - start : end + DAY_MIN - start;
+  return Math.max(0, span - hoursMin(s.hours, s.hours_q));
+}
+/** The break above is only good for counting hours. How long the meal break really was is not in the story. */
+const breakPart = (min: number) => (min > 0 ? { break_min: min } : {});
+const NO_MEAL: Kind[] = ALL_KINDS.filter((k) => k !== "meal");
+
 /** One story shift -> start/end minutes + what it can prove. null = nothing to build. */
 function times(s: StoryShift, schoolDay: boolean): { start: number; end: number; allowed: Kind[]; approx: boolean; open: boolean } | null {
   const approx = s.start_q === "about" || s.end_q === "about" || s.hours_q === "about";
@@ -82,7 +98,7 @@ function times(s: StoryShift, schoolDay: boolean): { start: number; end: number;
   const st = s.start ? toMin(s.start) + nudge(s.start_q) : null;
   const en = s.end ? toMin(s.end) + nudge(s.end_q) : null;
   const len = s.hours !== null ? hoursMin(s.hours, s.hours_q) : null;
-  if (st !== null && en !== null) return { start: st, end: en, allowed: ALL_KINDS, approx, open };
+  if (st !== null && en !== null) return { start: st, end: en, allowed: breakOf(s, st, en) ? NO_MEAL : ALL_KINDS, approx, open };
   if (st !== null && len !== null) return { start: st, end: st + len, allowed: ALL_KINDS, approx, open };
   if (en !== null && len !== null) return { start: en - len, end: en, allowed: ALL_KINDS, approx, open };
   // Only one edge is known: a one-minute shift proves a time-window rule and nothing else.
@@ -118,14 +134,14 @@ function buildShifts(read: StoryRead, school: boolean, unplacedSchool: boolean):
     const t = times(s, isSchool);
     if (!t) return;
     const shift: Shift = {
-      id: `story-${i}`, date, start: hhmm(t.start), end: hhmm(t.end), tasks: [...read.tasks],
+      id: `story-${i}`, date, start: hhmm(t.start), end: hhmm(t.end), tasks: [...read.tasks], ...breakPart(breakOf(s, t.start, t.end)),
       ...(schoolDay !== undefined ? { school_day: schoolDay } : {}),
     };
-    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open });
+    out.push({ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, cant: cantProve(s) });
   });
   if (out.length === 0 && read.tasks.length) {
     const date = week[1];
-    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false, open: false });
+    out.push({ shift: { id: "story-task", date, start: school ? "16:00" : "10:00", end: school ? "17:00" : "11:00", tasks: [...read.tasks] }, allowed: new Set<Kind>(["task"]), approx: false, open: false, cant: new Set() });
   }
   return out;
 }
@@ -146,6 +162,7 @@ function weekShifts(read: StoryRead, school: boolean, realMinutes: number): { bu
       allowed: new Set<Kind>(["weekly_hours"]),
       approx: read.week_hours_q === "about",
       open: read.week_hours_q === "more_than",
+      cant: new Set(),
     };
   });
   return { built, school: inSchool };
@@ -154,7 +171,7 @@ function weekShifts(read: StoryRead, school: boolean, realMinutes: number): { bu
 const shiftMinutes = (s: Shift) => {
   const a = toMin(s.start);
   const b = s.end ? toMin(s.end) : a;
-  return b > a ? b - a : b + DAY_MIN - a;
+  return (b > a ? b - a : b + DAY_MIN - a) - (s.break_min ?? 0);
 };
 
 /** Far enough from the limit that an "about" number can't flip it. */
@@ -176,6 +193,8 @@ function supported(f: Finding, built: Built[]): boolean {
   const pool = onDate.length ? onDate : inWeek.length ? inWeek : built;
   if (!pool.length) return false;
   if (!pool.every((b) => b.allowed.has(kind))) return false;
+  const side = sideOf(f);
+  if (side && pool.some((b) => b.cant.has(side))) return false;
   if (pool.some((b) => b.approx) && !clearOfLimit(f)) return false;
   return true;
 }
@@ -268,16 +287,18 @@ function intersect(maps: Map<string, Finding>[]): Map<string, Finding> {
 /**
  * A shift whose start, end and hours don't fit together (e.g. "before 7 a.m., more than 3 hours, after 7 p.m."
  * folded into one 07:00–19:00 entry) is several facts, not one shift. Code splits it into one piece per fact on
- * separate days, so no rule fires on a 12-hour span nobody described.
+ * separate days, so no rule fires on a 12-hour span nobody described. Up to an hour less than the clock span is just an unpaid lunch.
  */
 export function splitIfInconsistent(s: StoryShift): StoryShift[] {
   if (!s.start || !s.end || s.hours === null) return [s];
   const raw = toMin(s.end) - toMin(s.start);
   const span = raw > 0 ? raw : raw + DAY_MIN;
   const want = s.hours * 60;
-  const fits = s.hours_q === "more_than" ? span >= want && span - want <= 4 * 60 : Math.abs(span - want) <= APPROX_MINUTES;
+  const fits = s.hours_q === "more_than" ? span >= want && span - want <= 4 * 60 : span - want <= LUNCH_MINUTES && want - span <= APPROX_MINUTES;
   if (fits) return [s];
-  const piece = { ...s, weekday: null, date: null };
+  // The pieces can't share the day (their hours would add up), but a weekend stays "not a school day".
+  const weekend = s.date ? [0, 6].includes(new Date(`${s.date}T00:00:00Z`).getUTCDay()) : s.weekday === "sat" || s.weekday === "sun";
+  const piece = { ...s, weekday: null, date: null, school_day: s.school_day ?? (weekend ? false : null) };
   return [
     { ...piece, end: null, hours: null },
     { ...piece, start: null, hours: null },
@@ -306,8 +327,8 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   const open = checkOpenShifts(read, profile, (s, day) => {
     const t = times(s, day.school_day);
     if (!t) return [];
-    const shift: Shift = { id: "open", date: day.date, start: hhmm(t.start), end: hhmm(t.end), tasks: [], school_day: day.school_day };
-    return [...provenFindings(profile, [{ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open }], day.school).values()];
+    const shift: Shift = { id: "open", date: day.date, start: hhmm(t.start), end: hhmm(t.end), tasks: [], ...breakPart(breakOf(s, t.start, t.end)), school_day: day.school_day };
+    return [...provenFindings(profile, [{ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open, cant: cantProve(s) }], day.school).values()];
   });
   /** Every rule an open-day finding rests on (its school-day and its summer rule can differ). */
   const openRules = new Map(open.found.map((o) => [o.finding, o.ids]));
@@ -373,10 +394,12 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   }
   // Code asks for a missing day even when the AI proposed nothing. A rule that is already a finding needs no question.
   for (const a of open.asks) if (openAsks.has(a) && !proven.some((f) => f.rule_id === a.finding.rule_id)) askOpen(a, "");
-  // At 13 or younger most jobs aren't allowed yet: the profile alone settles that note, so code always adds it.
-  // A job the rule leaves out gets no note, and farm work gets "can't tell".
-  const minAge = youngNote(profile);
-  const job = minAge ? youngJob(read, story) : null;
+  // At 13 or younger most jobs aren't allowed yet: the age alone (from the profile or the story) settles that note, so code always adds it.
+  // A job the rule leaves out gets no note, unless a task in it may break a rule. Farm work gets "can't tell".
+  const jobStated = !nothingToCheck(input) || input.other_tasks.length > 0;
+  const minAge = youngNote(read.age !== null && read.age < 14 ? { age_band: "under-14" } : profile, jobStated);
+  const kind = minAge ? youngJob(read, story) : null;
+  const job = kind !== "farm" && proven.some((f) => f.evidence.kind === "task") ? null : kind;
   const young = job === "farm" ? youngFarmNote() : job ? null : minAge;
   const allowedYoung = minAge && job && job !== "farm" ? { job: YOUNG_JOB_WORDS[job].en, job_es: YOUNG_JOB_WORDS[job].es, source_url: minAge.source_url } : null;
   const askHours = young !== null && read.week_hours === null && !read.shifts.some((s) => s.start || s.end || s.hours !== null);

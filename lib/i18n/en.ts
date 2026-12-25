@@ -202,7 +202,7 @@ export const en = {
     noneFound: "Nothing I could check breaks a rule. That's not a promise — add your real shifts for a full check.",
     onlyAge: "I didn't find days, times, hours or tasks in that. At 13 or younger there's still one rule I can check: how old you have to be.",
     askHoursTitle: "What days and hours do you work?",
-    askHours: "Your story doesn't say. The age rule is the same no matter how many hours you work. Still, write down your days and times: they help when you talk to a parent or another adult you trust about this job.",
+    askHours: "Your story doesn't give any hours. The age rule is the same no matter how many hours you work. Still, write down your days and times: they help when you talk to a parent or another adult you trust about this job.",
     allowedYoungTitle: "The age rule leaves out this kind of job",
     allowedYoung: (job: string) => `Federal law usually starts most jobs at 14, but it leaves out ${job}. Your state may have its own rule, so this is not a full OK.`,
     addShifts: "Add my real shifts",
