@@ -50,9 +50,10 @@ and never sends the listing, job title or employer anywhere. The draft link carr
 
 60 new real cases from the U.S. Department of Labor and state agencies were frozen before any scoring, then run once
 on Dec 25, 2026, on the story page as it is now. 68 of their facts give an age; those hold 84 labelled violations.
-The comparison is the same AI model with no rules. The ranges are 95% ranges.
+The comparison is the same AI model without the app's rule checker, given a list of the 25 kinds of violation to pick from
+(`docs/proof/v3/plain-ai-prompt.json`). The ranges are 95% ranges.
 
-| What was counted | Today's app | Same AI model, no rules |
+| What was counted | Today's app | Same AI model, no rule checker |
 |---|---|---|
 | Violations found | 37 of 84 = **44.0%** (33.9–54.7%) | 78 of 84 = **92.9%** (85.3–96.7%) |
 | Flags that matched a label | 37 of 42 = **88.1%** (75.0–94.8%) | 78 of 106 = **73.6%** (64.5–81.0%) |
@@ -64,6 +65,8 @@ The comparison is the same AI model with no rules. The ranges are 95% ranges.
   summary, not a teen's own words. That caused 25 of its 47 misses.
 - On 56 made-up legal work weeks, the app flagged 0 (on the story page and on the Shifts page, which uses no AI) and
   plain AI flagged 1. With counts this small that could be chance.
+- 23 of the 68 facts have no label, so any violation named on them counted as wrong. On labeled facts only (worked out
+  after the run), flags that matched were 90.2% for the app and 85.7% for plain AI.
 - An AI wrote the case labels and made the legal weeks. No person has checked them yet.
 
 Full numbers, the plan written before the run, and what this does not show: `docs/proof/v3/RESULTS-V3.md`.

@@ -35,18 +35,18 @@ function Table({ label, head, children }: { label: string; head: string[]; child
 export function ProofResultsV3({ lang }: { lang: Lang }) {
   const r = t(lang).research;
   const en = lang === "en";
-  const { app, base, weeks, misses, ageNotStated, after9pm } = v3;
+  const { app, base, weeks, misses, ageNotStated, after9pm, labelledOnly: lab } = v3;
   const of = (k: number, n: number) => `${k} ${en ? "of" : "de"} ${n}`;
   const flags = (s: Wilson) => `${of(s.k, s.n)} (${pct(s.k, s.n, lang)})`;
   const appName = en ? "This app" : "Esta app";
-  const baseName = en ? "Plain AI model" : "Modelo de IA sin reglas";
+  const baseName = en ? "Plain AI model" : "Modelo de IA solo";
   const why = en
     ? [
         `${misses.unreadable} missed: the app said it could not find a work story in the words. It did that on ${of(v3.readsUnreadable, v3.reads)} tries. The test gave it the government's short summary, such as “19 employees worked during school hours…”, not a teen's own story.`,
         `${misses.flagged_other} missed: it flagged a rule, but not this one.`,
         `${misses.nothing_to_check} missed: it found no time, hour count or job task to check.`,
         `${misses.asked} missed: it asked a question instead of deciding.`,
-        `I had to tell the app that school was in session. It never named the summer “after 9 p.m.” limit (${of(after9pm.found, after9pm.n)}).`,
+        `It never named the summer “after 9 p.m.” limit (${of(after9pm.found, after9pm.n)}). In ${after9pm.readNotFlagged} of those it did read a shift ending after 9 p.m. on a non-school day, and still did not flag it. The test had told it school was in session.`,
         "I did not reword the cases and try again. The test runs once.",
       ]
     : [
@@ -54,13 +54,14 @@ export function ProofResultsV3({ lang }: { lang: Lang }) {
         `${misses.flagged_other}: alertó sobre una regla, pero no sobre esta.`,
         `${misses.nothing_to_check}: no encontró ninguna hora, cantidad de horas ni tarea que revisar.`,
         `${misses.asked}: hizo una pregunta en vez de decidir.`,
-        `Tuve que decirle a la app que había clases. Nunca nombró el límite de verano de “después de las 9 p. m.” (${of(after9pm.found, after9pm.n)}).`,
+        `Nunca nombró el límite de verano de “después de las 9 p. m.” (${of(after9pm.found, after9pm.n)}). En ${after9pm.readNotFlagged} de esos sí leyó un turno que terminó después de las 9 p. m. en un día sin clases, y aun así no alertó. La prueba le había dicho que había clases.`,
         "No cambié las palabras de los casos para probar otra vez. La prueba se corre una sola vez.",
       ];
   const limits = en
     ? [
         "Every real case is a violation, so only the made-up weeks can show false alarms. An AI made those weeks from official pages and another AI checked them. A person has not.",
         "One AI labelled each real case. A person has not checked the labels yet.",
+        `The plain AI model was given a list of the ${v3.plainAiCodes} kinds of violation, with their hour and age limits, to pick from. It was not given the app's law pages or rule checker. The earlier tests below used the same list.`,
         "The app was told school was in session. The plain AI model was not told.",
         "The plain AI model may have seen these public releases when it was trained.",
         "The cases were picked, not drawn at random, and facts from one case go together, so the true ranges are wider than shown.",
@@ -70,8 +71,9 @@ export function ProofResultsV3({ lang }: { lang: Lang }) {
     : [
         "Todos los casos reales son infracciones, así que solo las semanas inventadas pueden mostrar falsas alarmas. Una IA hizo esas semanas con páginas oficiales y otra IA las revisó. Ninguna persona las ha revisado.",
         "Una IA etiquetó cada caso real. Todavía ninguna persona revisó las etiquetas.",
-        "A la app se le dijo que había clases. Al modelo de IA sin reglas no.",
-        "El modelo de IA sin reglas pudo haber visto estos comunicados públicos al entrenarse.",
+        `Al modelo de IA solo se le dio una lista de ${v3.plainAiCodes} tipos de infracción, con sus límites de horas y edad, para escoger. No recibió las páginas de la ley ni el revisor de reglas de la app. Las pruebas anteriores de abajo usaron la misma lista.`,
+        "A la app se le dijo que había clases. Al modelo de IA solo no.",
+        "El modelo de IA solo pudo haber visto estos comunicados públicos al entrenarse.",
         "Los casos se escogieron, no salieron al azar, y los hechos de un mismo caso van juntos, así que los rangos reales son más amplios.",
         "Mi primera corrida paró en su límite de gasto sin enviar las respuestas de la app para 9 semanas inventadas. Envié esas 9 más tarde el mismo día, por una fila más lenta y barata, antes de leer o calificar ninguna respuesta.",
         "La app se probó en inglés.",
@@ -82,13 +84,13 @@ export function ProofResultsV3({ lang }: { lang: Lang }) {
         <h2 id="proof" className="h2">{r.resultsTitle}</h2>
         <p className="h3">
           {en
-            ? `Today's app found ${app.found.k} of ${app.found.n} labeled violations (${pct(app.found.k, app.found.n, lang)}). A plain AI model with no rules found ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`
-            : `La app de hoy halló ${app.found.k} de ${app.found.n} infracciones etiquetadas (${pct(app.found.k, app.found.n, lang)}). Un modelo de IA sin reglas halló ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`}
+            ? `Today's app found ${app.found.k} of ${app.found.n} labeled violations (${pct(app.found.k, app.found.n, lang)}). A plain AI model, given only a list of violation types, found ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`
+            : `La app de hoy halló ${app.found.k} de ${app.found.n} infracciones etiquetadas (${pct(app.found.k, app.found.n, lang)}). Un modelo de IA solo, con una lista de tipos de infracción, halló ${base.found.k} (${pct(base.found.k, base.found.n, lang)}).`}
         </p>
         <p>
           {en
-            ? `When the app did name a rule, it was right ${app.precision.k} of ${app.precision.n} times (${pct(app.precision.k, app.precision.n, lang)}). The plain AI model was right ${base.precision.k} of ${base.precision.n} times (${pct(base.precision.k, base.precision.n, lang)}). The app found less than half as much, so I do not claim the app is more accurate.`
-            : `Cuando la app sí nombró una regla, acertó ${app.precision.k} de ${app.precision.n} veces (${pct(app.precision.k, app.precision.n, lang)}). El modelo de IA sin reglas acertó ${base.precision.k} de ${base.precision.n} veces (${pct(base.precision.k, base.precision.n, lang)}). La app halló menos de la mitad, así que no afirmo que la app sea más precisa.`}
+            ? `When the app named a violation on my test's list, it was right ${app.precision.k} of ${app.precision.n} times (${pct(app.precision.k, app.precision.n, lang)}). The plain AI model was right ${base.precision.k} of ${base.precision.n} times (${pct(base.precision.k, base.precision.n, lang)}). Most of that gap comes from facts with no violation label. On labeled facts only (worked out after the run) it was ${pct(lab.app.precision.k, lab.app.precision.n, lang)} against ${pct(lab.base.precision.k, lab.base.precision.n, lang)}. The app found less than half as much, so I do not claim the app is more accurate.`
+            : `Cuando la app nombró una infracción de la lista de mi prueba, acertó ${app.precision.k} de ${app.precision.n} veces (${pct(app.precision.k, app.precision.n, lang)}). El modelo de IA solo acertó ${base.precision.k} de ${base.precision.n} veces (${pct(base.precision.k, base.precision.n, lang)}). La mayor parte de esa diferencia viene de hechos sin ninguna infracción etiquetada. Solo con los hechos etiquetados (calculado después de la corrida) fue ${pct(lab.app.precision.k, lab.app.precision.n, lang)} contra ${pct(lab.base.precision.k, lab.base.precision.n, lang)}. La app halló menos de la mitad, así que no afirmo que la app sea más precisa.`}
         </p>
         <p>
           {en
@@ -106,18 +108,18 @@ export function ProofResultsV3({ lang }: { lang: Lang }) {
         <h3 className="h3">{en ? "Real cases" : "Casos reales"}</h3>
         <p className="small muted read">
           {en
-            ? `${v3.facts_with_age} facts give an age. “Couldn't tell” means no rule was named: a question, “I can't tell”, or no answer.`
-            : `${v3.facts_with_age} hechos dan una edad. “No pudo saber” significa que no nombró ninguna regla: una pregunta, “no puedo saberlo” o ninguna respuesta.`}
+            ? `${v3.facts_with_age} facts give an age. “Couldn't tell” means no violation was named and it did not say all was fine: a question, “I can't tell”, or no answer. ${v3.facts_with_age - lab.facts} of these facts have no violation label, so any violation named on them counted as wrong.`
+            : `${v3.facts_with_age} hechos dan una edad. “No pudo saber” significa que no nombró ninguna infracción ni dijo que todo estaba bien: una pregunta, “no puedo saberlo” o ninguna respuesta. ${v3.facts_with_age - lab.facts} de estos hechos no tienen ninguna infracción etiquetada, así que cualquier infracción nombrada en ellos contó como error.`}
         </p>
         <Table label={en ? "Real cases" : "Casos reales"} head={[en ? "What" : "Qué", appName, baseName]}>
           <tr><th scope="row" className="row-h">{en ? "Violations found" : "Infracciones halladas"}</th><Cell w={app.found} lang={lang} /><Cell w={base.found} lang={lang} /></tr>
-          <tr><th scope="row" className="row-h">{en ? "Flags that matched" : "Alertas correctas"}</th><Cell w={app.precision} lang={lang} /><Cell w={base.precision} lang={lang} /></tr>
+          <tr><th scope="row" className="row-h">{en ? "Flags that matched" : "Alertas que coincidieron"}</th><Cell w={app.precision} lang={lang} /><Cell w={base.precision} lang={lang} /></tr>
           <tr><th scope="row" className="row-h">{en ? "Couldn't tell" : "No pudo saber"}</th><Cell w={app.cant_tell} lang={lang} /><Cell w={base.cant_tell} lang={lang} /></tr>
         </Table>
         <p className="small muted read">
           {en
-            ? `${ageNotStated.n} more facts give no age. The app needs an age, so it did not run on them. The plain AI model named a rule on ${ageNotStated.baseNamedARule} of them.`
-            : `Otros ${ageNotStated.n} hechos no dan la edad. La app necesita la edad, así que no corrió con ellos. El modelo de IA sin reglas nombró una regla en ${ageNotStated.baseNamedARule}.`}
+            ? `${ageNotStated.n} more facts give no age. The app needs an age, so it did not run on them. The plain AI model named a violation on ${ageNotStated.baseNamedARule} of them.`
+            : `Otros ${ageNotStated.n} hechos no dan la edad. La app necesita la edad, así que no corrió con ellos. El modelo de IA solo nombró una infracción en ${ageNotStated.baseNamedARule}.`}
         </p>
       </div>
 

@@ -26,6 +26,22 @@
    "n": 68
   }
  },
+ "labelledOnly": {
+  "facts": 45,
+  "app": {
+   "precision": {
+    "k": 37,
+    "n": 41
+   }
+  },
+  "base": {
+   "precision": {
+    "k": 78,
+    "n": 91
+   }
+  }
+ },
+ "plainAiCodes": 25,
  "base": {
   "found": {
    "p": 0.9285714285714286,
@@ -82,6 +98,7 @@
  "readsUnreadable": 26,
  "after9pm": {
   "found": 0,
-  "n": 9
+  "n": 9,
+  "readNotFlagged": 3
  }
 }

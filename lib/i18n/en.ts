@@ -319,7 +319,7 @@ export const en = {
   research: {
     title: "Does it work?",
     resultsTitle: "The test results",
-    resultsIntro: "I tested the app on real child labor cases that government agencies published, and compared it with a plain AI model that has no rules. I fixed how I would score it before I saw any results. Here is what happened, including where the app did worse.",
+    resultsIntro: "I tested the app on real child labor cases that government agencies published, and compared it with a plain AI model that does not use my rule checker. I fixed how I would score it before I saw any results. Here is what happened, including where the app did worse.",
     numbersTitle: "The problem, in numbers",
     limitsTitle: "Honest limits",
     limits: [

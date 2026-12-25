@@ -23,7 +23,12 @@ describe("v3: the score for today's app", () => {
 
   test("the page leads with the loss and shows both sides", () => {
     const out = text(ProofResults, "en");
-    expect(out.indexOf("Today's app found 37 of 84 labeled violations (44.0%). A plain AI model with no rules found 78 (92.9%).")).toBeLessThan(200);
+    const headline = "Today's app found 37 of 84 labeled violations (44.0%). A plain AI model, given only a list of violation types, found 78 (92.9%).";
+    expect(out).toContain(headline);
+    expect(out.indexOf(headline)).toBeLessThan(200);
+    expect(out).toContain("On labeled facts only (worked out after the run) it was 90.2% against 85.7%");
+    expect(out).toContain("23 of these facts have no violation label");
+    expect(out).toContain("given a list of the 25 kinds of violation");
     expect(out).toContain("it was right 37 of 42 times (88.1%). The plain AI model was right 78 of 106 times (73.6%)");
     expect(out).toContain("if the app flags nothing, that does not mean nothing is wrong");
     for (const x of ["range 34–55%", "range 85–97%", "range 75–95%", "range 64–81%", "range 43–66%", "range 9–27%"]) expect(out).toContain(x);

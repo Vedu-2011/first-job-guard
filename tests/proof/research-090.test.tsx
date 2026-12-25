@@ -13,6 +13,7 @@ describe("/research keeps the older results, marked as older versions", () => {
     const lead = out.indexOf("97.3% of the time (72 of 74 flags), and every flag links to the official rule");
     const loss = out.indexOf("It found 72 of the 131 labeled violations (55.0%). The plain AI model found 129 (98.5%)");
     const earlier = out.indexOf("Earlier tests, on older versions of the app");
+    expect(out).toContain("Today's app found 37 of 84");
     expect(out.indexOf("Today's app found 37 of 84")).toBeLessThan(200);
     expect(earlier).toBeGreaterThan(out.indexOf("Today's app found 37 of 84"));
     expect(lead).toBeGreaterThan(earlier);
