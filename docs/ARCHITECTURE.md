@@ -24,8 +24,11 @@ typed shifts / paystub ───────────────────
 - The AI company (Anthropic) usually deletes API inputs within 30 days, longer in rare cases (safety checks, law). The app says so on
   /about#privacy with a link to the policy, and next to the photo and story buttons. A story request also sends the age band, state and school status. Never write "thrown away" or "deleted" about photos.
 - The browser shrinks photos to 1600 px JPEG before upload, which also strips camera metadata (`lib/client/photo.ts`).
-- Saved profile, shifts and paystub stay on the device in `localStorage` (`lib/client/store.ts`). There is no database and no account.
-- The service worker never caches `/api/*`.
+- Saved profile, shifts and paystub stay on the device in `localStorage` (`lib/client/store.ts`). There is no account. The only thing kept on a
+  server is the read counts (see Photo readers).
+- `/privacy` says all of this to visitors (`components/pages/privacyCopy.ts`). Change it in the same commit as any change to what is saved, sent or logged.
+- Security headers go out with every page (`lib/server/headers.ts`).
+- The service worker never caches `/api/*`, and saves pages without anything after `?` or `#`.
 
 ## Stack
 Next.js 16 (App Router, Turbopack) · React 19 · TypeScript strict · Tailwind 4 (tokens + hand-written classes in
@@ -49,6 +52,7 @@ nothing to stream from the server. This also avoids prerender errors from `local
 | `content/` (not made yet) | Long copy: method, research, about, Devpost text | **jg4** drafts in `_data/cosmo/story/`; jg1 copies in |
 | `lib/i18n/` | All UI words, `en.ts` + `es.ts` (Spanish needs a native-speaker review) | jg1 (jg4 may suggest copy) |
 | `lib/ai/` | Claude calls (server only) | jg1 |
+| `lib/server/` | Read limits, request checks, security headers | jg1 |
 | `lib/client/` | Browser-only store + photo upload | jg1 |
 | `lib/sample/` | Maya, 15 — made-up teen, made-up employer "Burger Place" | jg1 |
 | `tests/rules`, `tests/ai`, `tests/e2e` | vitest (rules, readers with cached answers) + Playwright/axe | jg1 |
@@ -69,12 +73,17 @@ The only "sample" left is Maya (`lib/sample/maya.ts`), the "Try a sample" button
 - Claude gets a loose schema (all fields nullable plus an `unsure` list). The answer is re-checked with the
   stricter app schema; a refusal, a cut-off answer or `readable:false` returns `unreadable`.
 - No `ANTHROPIC_API_KEY` set → returns Maya's sample read with `demo:true`, and the UI shows a "Demo read" banner.
-- Simple per-IP limit: 8 reads a minute (in memory).
+- Limits, shared by the photo and story readers (`lib/server/limits.ts`): 8 reads a minute and 40 a day from one connection, and
+  300 a day for everyone together (`AI_DAILY_CAP` changes that). The counts live in Upstash Redis (`KV_REST_API_URL` and
+  `KV_REST_API_TOKEN`, keys start with `fjg:`). The address is stored only as a scrambled code that changes each day and expires.
+  In production the readers say "try again later" if the counts can't be reached. Everything else in the app keeps working.
+- The readers answer only this site's own pages and stop reading a request that is too big (`lib/server/request.ts`).
 
 ## Pages
 `/` home · `/start` 3-step profile · `/shifts` week log (+ `/shifts/check` snap/type) · `/paystub` · `/act` drafts ·
-`/near-me` DOL cases by county · `/method` every rule + source · `/research` · `/about` · `/more`. All are mirrored under `/es/*`.
+`/near-me` DOL cases by county · `/method` every rule + source · `/research` · `/about` · `/more` · `/privacy`. All are mirrored under `/es/*`.
 
 ## Checks
 `npm run typecheck` · `npm test` (vitest) · `npm run build` · `npx playwright test` (phone 375 + desktop 1440;
-axe wcag2a/aa + 21a/aa → 0 serious/critical; keyboard path; offline log; photo review).
+axe wcag2a/aa + 21a/aa → 0 serious/critical; keyboard path; offline log; photo review) ·
+`node scripts/check-pages.mjs <address> <width>` opens every page and lists console errors, blocked requests, axe problems and missing page tags.

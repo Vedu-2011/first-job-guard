@@ -92,7 +92,7 @@ npm install
 npm run dev -- -p 3070          # http://localhost:3070
 ```
 
-- Photo and story reading need `ANTHROPIC_API_KEY` in `.env.local`. Without a key the app uses a free demo reader and everything else still works.
+- Photo and story reading need `ANTHROPIC_API_KEY` in `.env.local`. Without a key the app uses a free demo reader and everything else still works. A production build with a key also needs `KV_REST_API_URL` and `KV_REST_API_TOKEN` (Upstash Redis) to count reads.
 - Data for "Near me": `npm run build:data` copies it into `public/data`.
 - Extension: `npm run build:ext` builds it and writes `public/extension/first-job-guard-extension.zip`.
 
