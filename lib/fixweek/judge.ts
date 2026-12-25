@@ -28,6 +28,8 @@ export interface Verdicts { breaks: Hit[]; doubts: Set<string> }
 export interface Judge {
   /** `times[i]` is the new time of `known[i]`; undefined = that shift is not decided yet and is left out. */
   check(times: readonly (NewTimes | undefined)[]): Verdicts;
+  /** What the engine says about far too much work on these dates (seven all-day shifts on each), so every hour and day-count limit shows itself. */
+  tooMuch(dates: readonly string[]): Hit[];
   calls(): number;
 }
 
@@ -64,21 +66,29 @@ export function makeJudge(input: JudgeInput): Judge {
     }));
   };
 
+  const ask = (known: Shift[]) => {
+    const week: WeekInput = { week_start: input.week_start, known, unknownEnd: [], all: input.all };
+    return runs.map((run) => { calls++; return engineInput(week, run.profile, run.age, JOB_START_UNKNOWN); });
+  };
+  const isBreak = (h: Hit) => h.severity === "may_break_rule" && HOUR_KINDS.has(h.kind);
+
   return {
     calls: () => calls,
+    tooMuch(dates) {
+      const long = dates.flatMap((date): Shift[] => Array.from({ length: 7 }, () => ({ date, start: "00:00", end: "23:59", tasks: [] })));
+      return ask(long).flatMap((e) => evaluateShifts(e).hits.filter(isBreak));
+    },
     check(times) {
       const known = input.known.flatMap((s, i): Shift[] => {
         const t = times[i];
         return t ? [{ ...s, start: clockOf(t.start), end: clockOf(t.end) }] : [];
       });
-      const week: WeekInput = { week_start: input.week_start, known, unknownEnd: [], all: input.all };
       const breaks: Hit[] = [];
       const doubts = new Set<string>(restDoubts(known));
-      for (const run of runs) {
-        const e = engineInput(week, run.profile, run.age, JOB_START_UNKNOWN);
-        calls++;
+      for (const e of ask(known)) {
         for (const h of [...evaluateShifts(e).hits, ...unsureLateHits(e), ...unsureLimitHits(e)]) {
-          if (h.severity === "may_break_rule") { if (HOUR_KINDS.has(h.kind)) breaks.push(h); } else if (DOUBT_KINDS.has(h.kind)) doubts.add(key(h));
+          if (isBreak(h)) breaks.push(h);
+          else if (h.severity === "cant_tell" && DOUBT_KINDS.has(h.kind)) doubts.add(key(h));
         }
       }
       return { breaks, doubts };
