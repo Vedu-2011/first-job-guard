@@ -13,6 +13,7 @@ import { ClockStage } from "../ClockStage";
 import { ClipTile } from "../ClipTile";
 import { HomeMotion } from "../HomeMotion";
 import { Magnetic } from "../Magnetic";
+import { PushedLink } from "../PushedLink";
 
 const MAYA_FEATURED_DAY = "2027-01-12"; // Tuesday: 4 PM – 11:30 PM on a school night
 const MAYA_AGE = "15"; // lib/sample/maya.ts: "Maya, 15, cashier"
@@ -81,6 +82,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </Magnetic>
                 <LoadSampleButton lang={lang} label={d.home.tryMaya} to="/shifts" variant="btn-white btn-xl" />
               </div>
+              <p className="fx-help" data-intro="rise"><PushedLink lang={lang} className="text-link" /></p>
             </div>
             <div className="clock-slot" data-intro="clock"><ClockStage /></div>
           </div>

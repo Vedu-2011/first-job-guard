@@ -4,7 +4,7 @@ import { en } from "../../lib/i18n/en";
 import { es } from "../../lib/i18n/es";
 
 const PAGES = ["/", "/start", "/shifts", "/shifts/check", "/paystub", "/act", "/near-me", "/method", "/research", "/about", "/more",
-  "/story", "/es", "/es/shifts", "/es/paystub", "/es/act", "/es/research", "/es/story", "/es/about"];
+  "/story", "/es", "/es/shifts", "/es/paystub", "/es/act", "/es/research", "/es/story", "/es/about", "/pushed", "/es/pushed"];
 
 async function seriousViolations(page: Page) {
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

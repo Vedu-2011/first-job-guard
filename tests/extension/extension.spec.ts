@@ -117,6 +117,10 @@ test("hazard listing: a 16-year-old in Texas → May break a rule, with rule, qu
   expect(facts.get("j")).toBeNull();
   expect(draftPage.url()).not.toMatch(/Brightway|Deli/i);
   await draftPage.close();
+  // One tap to the "Someone's pushing me to work more" page; nothing about the listing goes with it (job 670).
+  const [helpPage] = await Promise.all([ctx.waitForEvent("page"), popup.locator("#pushed").click()]);
+  await helpPage.waitForURL(/\/pushed$/);
+  await helpPage.close();
   await listing.close();
   await popup.close();
 });

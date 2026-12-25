@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { href, otherLangPath, t, type Lang } from "@/lib/i18n";
 import { Calendar, Dots, Home, Mark, Pin, Receipt } from "./Icons";
+import { PushedLink } from "./PushedLink";
 import { ClientChrome } from "./ClientChrome";
 
 export const REPO_URL = "https://github.com/Vedu-2011/first-job-guard";
@@ -51,6 +52,7 @@ export function Shell({ lang, path, children }: { lang: Lang; path: string; chil
           <p>{d.disclaimer} {d.footer}</p>
           <nav aria-label="Footer">
             <Link href={href(lang, "/story")}>{d.nav.story}</Link>
+            <PushedLink lang={lang} className="" />
             <Link href={href(lang, "/method")}>{d.nav.how}</Link>
             <Link href={href(lang, "/research")}>{d.nav.research}</Link>
             <Link href={href(lang, "/about")}>{d.nav.about}</Link>

@@ -9,6 +9,7 @@ import { useHydrated, usePaystub, useProfile, useShifts } from "@/lib/client/sto
 import { href, t, type Lang } from "@/lib/i18n";
 import { Copy, Mail, Message, Share } from "../Icons";
 import { FindingBlock } from "../FindingBlock";
+import { PushedLink } from "../PushedLink";
 
 const KINDS: DraftKind[] = ["manager", "office", "school"];
 const ADULT: Profile = { age_band: "18+", state: "", school_in_session: false };
@@ -136,6 +137,7 @@ export function ActView({ lang }: { lang: Lang }) {
       </div>
       <aside className="side" aria-label={a.findingsLabel}>
         {items.map((f, i) => <FindingBlock key={`${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
+        {items.some((f) => f.verdict === "may_break") && <PushedLink lang={lang} />}
       </aside>
     </div>
   );
