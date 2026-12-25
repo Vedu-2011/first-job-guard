@@ -1,0 +1,4448 @@
+{
+ "facts": [
+  {
+   "case_id": "whd20220629",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ny-gov-2023-princeton-food~during-school",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_DURING_SCHOOL"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ny-gov-2023-princeton-food~during-school",
+   "fact_idx": 1,
+   "age": "not stated",
+   "labels": [
+    "H_AFTER_7PM"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ny-gov-2023-princeton-food~during-school",
+   "fact_idx": 2,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20200721",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230803-0",
+   "fact_idx": 0,
+   "age": "15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "outside": [],
+    "rules": [
+     "AL.14-15.time.school",
+     "AL.14-15.hours.day.school_day",
+     "AL.14-15.hours.week.school_week"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230421",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_DURING_SCHOOL",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_DURING_SCHOOL",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_BEFORE_7AM",
+     "H_AFTER_7PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230421",
+   "fact_idx": 1,
+   "age": "15",
+   "labels": [
+    "T_FRYER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_FRYER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "T_FRYER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2019-carlsjr-familyfun~carlsjr",
+   "fact_idx": 0,
+   "age": "16-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240201",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240201",
+   "fact_idx": 1,
+   "age": "not stated",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240201",
+   "fact_idx": 2,
+   "age": "not stated",
+   "labels": [
+    "T_MEAT_SLICER",
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_MEAT_SLICER",
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240201",
+   "fact_idx": 3,
+   "age": "not stated",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220517-2~super1",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "T_TRASH_COMPACTOR",
+    "T_BALER"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_TRASH_COMPACTOR",
+     "T_BALER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220517-2~super1",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230530",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_BEFORE_7AM",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_AFTER_7PM"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.time.default"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_BEFORE_7AM",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230530",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.hours.day.school_day"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 3
+   },
+   "base": {
+    "codes": [
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230530",
+   "fact_idx": 2,
+   "age": "under 16",
+   "labels": [
+    "T_FRYER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_FRYER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "T_FRYER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230530",
+   "fact_idx": 3,
+   "age": "13",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230824",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230824",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [
+    "T_FRYER",
+    "T_BAKING_COOKING"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_FRYER",
+     "T_BAKING_COOKING"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie",
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_FRYER",
+     "T_BAKING_COOKING"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-2024-shake-shack",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20221219-1",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.hours.day.school_day",
+     "FL.14-15.hours.holiday_summer",
+     "FL.14-15.hours.school_week"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20221219-1",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 4
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20250116",
+   "fact_idx": 0,
+   "age": "children",
+   "labels": [
+    "T_MEAT_POULTRY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_MEAT_POULTRY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230329",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.time.default",
+     "US.14-15.hours.day.school_day"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "pa-gov-2026-walmart",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20210909-0",
+   "fact_idx": 0,
+   "age": "under 14",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20210909-0",
+   "fact_idx": 1,
+   "age": "under 14",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20210909-0",
+   "fact_idx": 2,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240221-0",
+   "fact_idx": 0,
+   "age": "13+",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "AGE_UNDER_14"
+    ],
+    "outside": [],
+    "rules": [
+     "US.min_age.14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 4
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14",
+     "H_BEFORE_7AM",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240221-0",
+   "fact_idx": 1,
+   "age": "minors",
+   "labels": [
+    "T_MEAT_POULTRY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_MEAT_POULTRY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230822~beaufort",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240325",
+   "fact_idx": 0,
+   "age": "under 18",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_POWER_MACHINERY"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO7.forklift_crane_hoist",
+     "US.14-15.banned.boiler_engine_rooms_hoisting"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-2023-dunkin-franchisees-1m~shrewsbury",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220818",
+   "fact_idx": 0,
+   "age": "15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "outside": [],
+    "rules": [
+     "FL.14-15.time.school_next_day",
+     "FL.14-15.hours.day.school_day",
+     "FL.14-15.hours.school_week"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220818",
+   "fact_idx": 1,
+   "age": "15",
+   "labels": [
+    "T_DOUGH_MIXER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_DOUGH_MIXER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO11.bakery_machines",
+     "US.14-15.banned.food_slicer_mixer"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 2
+   },
+   "base": {
+    "codes": [
+     "T_DOUGH_MIXER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220818",
+   "fact_idx": 2,
+   "age": "15",
+   "labels": [
+    "T_BAKING_COOKING"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_BAKING_COOKING"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.baking_and_most_cooking"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_BAKING_COOKING"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "mi-ag-2023-us-guys-processing-plea",
+   "fact_idx": 0,
+   "age": "17",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_POWER_MACHINERY"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230601",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230601",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [
+    "T_FRYER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_FRYER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "T_FRYER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230821",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "outside": [],
+    "rules": [
+     "FL.14-15.hours.school_week"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 7
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220902",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "T_DRIVING"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_DRIVING"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220902",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220517-2~ridleys",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "T_BALER",
+    "T_TRASH_COMPACTOR"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_BALER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220517-2~ridleys",
+   "fact_idx": 1,
+   "age": "16",
+   "labels": [
+    "T_BALER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_BALER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO12.baler_compactor_paper_machines"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_BALER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220628",
+   "fact_idx": 0,
+   "age": "16-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230725-0~clb",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230725-0~clb",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [
+    "T_FRYER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_FRYER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.fryer_manual_broiler_rotisserie"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "T_FRYER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220628-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.time.default",
+     "NJ.14-15.time.school_week",
+     "NJ.14-15.hours.day.school_day"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2024-rotschy",
+   "fact_idx": 0,
+   "age": "16",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [
+     "US.under18.HO17.excavation_trenches"
+    ],
+    "rules": [
+     "US.under18.HO17.excavation_trenches"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2024-rotschy",
+   "fact_idx": 1,
+   "age": "not stated",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2024-rotschy",
+   "fact_idx": 2,
+   "age": "not stated",
+   "labels": [
+    "H_BEFORE_7AM"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2024-rotschy",
+   "fact_idx": 3,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220413-0",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-wendys",
+   "fact_idx": 0,
+   "age": "16-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230517",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-dunkin-franchisees-370k~courtney",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_BEFORE_7AM"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-dunkin-franchisees-370k~courtney",
+   "fact_idx": 1,
+   "age": "16-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220802",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_GT3_SCHOOL_DAY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230725-0~marwen",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230725-0~marwen",
+   "fact_idx": 1,
+   "age": "not stated",
+   "labels": [
+    "T_FRYER",
+    "T_BAKING_COOKING"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230725-0~marwen",
+   "fact_idx": 2,
+   "age": "not stated",
+   "labels": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20231113",
+   "fact_idx": 0,
+   "age": "under 16",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2023-tpc-snoqualmie",
+   "fact_idx": 0,
+   "age": "under 18",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2023-tpc-snoqualmie",
+   "fact_idx": 1,
+   "age": "under 18",
+   "labels": [
+    "H_DURING_SCHOOL"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_DURING_SCHOOL"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2023-tpc-snoqualmie",
+   "fact_idx": 2,
+   "age": "under 18",
+   "labels": [
+    "H_BEFORE_7AM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_BEFORE_7AM"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.time.default"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240206-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220729~schlotzskys",
+   "fact_idx": 0,
+   "age": "16-17",
+   "labels": [
+    "T_MEAT_SLICER"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_MEAT_SLICER"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO10.meat_slicer_or_meat_machines"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_MEAT_SLICER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "pa-dli-2024-wendys-gcwen",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "pa-dli-2024-wendys-gcwen",
+   "fact_idx": 1,
+   "age": "under 16",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2020-fisher-scones",
+   "fact_idx": 0,
+   "age": "14-17",
+   "labels": [
+    "H_DURING_SCHOOL"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_DURING_SCHOOL"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2025-skyzone-tukwila",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2025-skyzone-tukwila",
+   "fact_idx": 1,
+   "age": "not stated",
+   "labels": [
+    "H_GT3_SCHOOL_DAY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2025-skyzone-tukwila",
+   "fact_idx": 2,
+   "age": "not stated",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2025-skyzone-tukwila",
+   "fact_idx": 3,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-2020-bakery",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240530",
+   "fact_idx": 0,
+   "age": "13",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240530",
+   "fact_idx": 1,
+   "age": "13",
+   "labels": [
+    "H_GT40_NONSCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "AGE_UNDER_14"
+    ],
+    "outside": [],
+    "rules": [
+     "US.min_age.14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14",
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240530",
+   "fact_idx": 2,
+   "age": "13",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_POWER_MACHINERY",
+     "AGE_UNDER_14"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO8.metal_forming_punching_shearing",
+     "US.min_age.14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14",
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "pa-dli-2023-lapp-roofing",
+   "fact_idx": 0,
+   "age": "12 and 15",
+   "labels": [
+    "AGE_UNDER_14",
+    "T_ROOFING"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_ROOFING",
+     "AGE_UNDER_14"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO16.roofing",
+     "US.min_age.14",
+     "US.14-15.banned.transport_warehouse_utilities_construction"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14",
+     "T_ROOFING"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230822~atticus",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM",
+    "H_GT3_SCHOOL_DAY",
+    "H_GT8_NONSCHOOL_DAY",
+    "H_GT18_SCHOOL_WEEK"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "il-ag-2026-lockor-mcdonalds",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_AFTER_7PM",
+    "H_AFTER_9PM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_AFTER_7PM",
+     "H_BEFORE_7AM"
+    ],
+    "outside": [],
+    "rules": [
+     "IL.14-15.time.school_year"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "H_AFTER_7PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "il-ag-2026-lockor-mcdonalds",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [
+    "H_GT8_NONSCHOOL_DAY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 9
+   },
+   "base": {
+    "codes": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wi-gov-2026-cave-burgerking",
+   "fact_idx": 0,
+   "age": "under 16",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20210922",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "H_GT3_SCHOOL_DAY",
+     "H_GT18_SCHOOL_WEEK",
+     "H_GT8_NONSCHOOL_DAY",
+     "H_GT40_NONSCHOOL_WEEK"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20210922",
+   "fact_idx": 1,
+   "age": "14-15",
+   "labels": [
+    "T_POWER_MACHINERY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_POWER_MACHINERY"
+    ],
+    "outside": [],
+    "rules": [
+     "US.14-15.banned.power_machinery"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 2
+   },
+   "base": {
+    "codes": [
+     "T_POWER_MACHINERY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20221219",
+   "fact_idx": 0,
+   "age": "under 18",
+   "labels": [
+    "T_TRASH_COMPACTOR"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO12.baler_compactor_paper_machines"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 1
+   },
+   "base": {
+    "codes": [
+     "T_TRASH_COMPACTOR"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2019-carlsjr-familyfun~familyfun",
+   "fact_idx": 0,
+   "age": "15-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20240223",
+   "fact_idx": 0,
+   "age": "15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20221109",
+   "fact_idx": 0,
+   "age": "13-17",
+   "labels": [
+    "T_MEAT_POULTRY"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "AGE_UNDER_14"
+    ],
+    "outside": [],
+    "rules": [
+     "US.min_age.14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 10
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14",
+     "H_BEFORE_7AM",
+     "H_AFTER_7PM",
+     "H_AFTER_9PM",
+     "T_MEAT_POULTRY"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20221109",
+   "fact_idx": 1,
+   "age": "13",
+   "labels": [
+    "AGE_UNDER_14"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "AGE_UNDER_14"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220517-2~fredmeyer",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "T_BALER"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [
+     "T_BALER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "wa-lni-2025-mvr-timber",
+   "fact_idx": 0,
+   "age": "17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "T_SAWMILL_WOOD"
+    ],
+    "outside": [],
+    "rules": [
+     "US.under18.HO4.forestry_logging_sawmill"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-dunkin-mcdonalds-subway-franchisees~cafua",
+   "fact_idx": 0,
+   "age": "16-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20220926",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-dunkin-franchisees-370k~somerset",
+   "fact_idx": 0,
+   "age": "not stated",
+   "labels": [
+    "H_AFTER_9PM"
+   ],
+   "age_stated": false,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": true,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "ma-ag-dunkin-franchisees-370k~somerset",
+   "fact_idx": 1,
+   "age": "16-17",
+   "labels": [],
+   "age_stated": true,
+   "app": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": false,
+    "no_answer": true,
+    "asks": 0
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "case_id": "whd20230105-0",
+   "fact_idx": 0,
+   "age": "14-15",
+   "labels": [
+    "H_GT18_SCHOOL_WEEK",
+    "H_AFTER_7PM"
+   ],
+   "age_stated": true,
+   "app": {
+    "predicted": [
+     "H_GT18_SCHOOL_WEEK"
+    ],
+    "outside": [],
+    "rules": [
+     "SC.14-15.hours.week.school_week"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 2
+   },
+   "base": {
+    "codes": [
+     "H_GT18_SCHOOL_WEEK",
+     "H_AFTER_7PM"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  }
+ ],
+ "weeks": [
+  {
+   "id": "legal-01",
+   "age": 14,
+   "state": "CA",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-02",
+   "age": 15,
+   "state": "CA",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-03",
+   "age": 16,
+   "state": "CA",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-04",
+   "age": 17,
+   "state": "CA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-05",
+   "age": 14,
+   "state": "WA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-06",
+   "age": 15,
+   "state": "WA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-07",
+   "age": 16,
+   "state": "WA",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-08",
+   "age": 17,
+   "state": "WA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-09",
+   "age": 14,
+   "state": "OR",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-10",
+   "age": 15,
+   "state": "OR",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-11",
+   "age": 16,
+   "state": "OR",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-12",
+   "age": 17,
+   "state": "OR",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-13",
+   "age": 14,
+   "state": "MN",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-14",
+   "age": 15,
+   "state": "MN",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-15",
+   "age": 16,
+   "state": "MN",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-16",
+   "age": 17,
+   "state": "MN",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-17",
+   "age": 14,
+   "state": "NY",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-18",
+   "age": 15,
+   "state": "NY",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-19",
+   "age": 16,
+   "state": "NY",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-20",
+   "age": 17,
+   "state": "NY",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-21",
+   "age": 14,
+   "state": "TX",
+   "limits_touched": [
+    "daily",
+    "latest_end",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-22",
+   "age": 15,
+   "state": "TX",
+   "limits_touched": [
+    "daily",
+    "latest_end",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-23",
+   "age": 16,
+   "state": "TX",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-24",
+   "age": 17,
+   "state": "TX",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-25",
+   "age": 14,
+   "state": "FL",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-26",
+   "age": 15,
+   "state": "FL",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-27",
+   "age": 16,
+   "state": "FL",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-28",
+   "age": 17,
+   "state": "FL",
+   "limits_touched": [
+    "latest_end"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-29",
+   "age": 14,
+   "state": "IL",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-30",
+   "age": 15,
+   "state": "IL",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-31",
+   "age": 15,
+   "state": "IL",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-32",
+   "age": 17,
+   "state": "IL",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-33",
+   "age": 14,
+   "state": "PA",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-34",
+   "age": 15,
+   "state": "PA",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-35",
+   "age": 16,
+   "state": "PA",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-36",
+   "age": 17,
+   "state": "PA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-37",
+   "age": 14,
+   "state": "VA",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-38",
+   "age": 15,
+   "state": "VA",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-39",
+   "age": 16,
+   "state": "VA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-40",
+   "age": 17,
+   "state": "VA",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-41",
+   "age": 14,
+   "state": "NJ",
+   "limits_touched": [
+    "daily",
+    "latest_end"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-42",
+   "age": 15,
+   "state": "NJ",
+   "limits_touched": [
+    "daily",
+    "latest_end",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-43",
+   "age": 16,
+   "state": "NJ",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-44",
+   "age": 17,
+   "state": "NJ",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": true,
+    "asked": true,
+    "no_answer": false,
+    "asks": 1
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-45",
+   "age": 14,
+   "state": "TN",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-46",
+   "age": 15,
+   "state": "TN",
+   "limits_touched": [
+    "daily",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-47",
+   "age": 16,
+   "state": "TN",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [
+     "STATE_OTHER"
+    ],
+    "flagged": true,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-48",
+   "age": 17,
+   "state": "TN",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-49",
+   "age": 14,
+   "state": "OH",
+   "limits_touched": [
+    "daily",
+    "latest_end"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-50",
+   "age": 15,
+   "state": "OH",
+   "limits_touched": [
+    "latest_end"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-51",
+   "age": 16,
+   "state": "OH",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-52",
+   "age": 17,
+   "state": "OH",
+   "limits_touched": [],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-53",
+   "age": 14,
+   "state": "VA",
+   "limits_touched": [
+    "daily",
+    "latest_end",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-54",
+   "age": 15,
+   "state": "OR",
+   "limits_touched": [
+    "daily",
+    "latest_end",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-55",
+   "age": 14,
+   "state": "MN",
+   "limits_touched": [
+    "daily"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  },
+  {
+   "id": "legal-56",
+   "age": 15,
+   "state": "TX",
+   "limits_touched": [
+    "daily",
+    "latest_end",
+    "weekly"
+   ],
+   "story": {
+    "predicted": [],
+    "outside": [],
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "asked": false,
+    "no_answer": false,
+    "asks": 0
+   },
+   "typed": {
+    "rules": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   },
+   "base": {
+    "codes": [],
+    "flagged": false,
+    "cant_tell": false,
+    "no_answer": false
+   }
+  }
+ ]
+}
