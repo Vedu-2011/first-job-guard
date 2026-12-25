@@ -23,6 +23,7 @@ function table(set) {
     row("Minutes changed, median / mean, when it passes the engine", (t) => `${n1(t.minutes_changed.median)} / ${n1(t.minutes_changed.mean)}`),
     row("The solver on those same weeks", (t) => `${n1(t.solver_minutes_same_weeks.median)} / ${n1(t.solver_minutes_same_weeks.mean)}`),
     row("Shifts touched, mean (the solver on those weeks)", (t) => `${n1(t.shifts_touched.mean)} (${n1(t.solver_touched_same_weeks.mean)})`),
+    row("Skips every shift", (t) => t.skips_every_shift),
     row("New week still has a \"can't tell\" about hours", (t) => t.cant_tell),
     row("Ran out of time", (t, w) => (w === "solver" ? t.out_of_time : "-")),
     row("Time per week, median / 95th percentile", (t) => (t.ms_median === undefined ? "not timed (batch)" : `${n1(t.ms_median)} ms / ${n1(t.ms_p95)} ms`)),
@@ -51,7 +52,7 @@ ${table(r.all_weeks)}
 
 ## With the plain AI${r.ai === "NOT RUN" ? "\n\nNOT RUN." : `: ${r.ai.weeks} weeks
 
-One frozen prompt, one try per week, no rule table, \`${r.ai.model}\`, ${r.ai.effort} effort, batch price${r.ai.plan?.why ? ` (${r.ai.plan.why})` : ""}.
+One frozen prompt, one try per week, no rule table, \`${r.ai.model}\`, ${r.ai.effort} effort, batch price${r.ai.plan?.why ? ` (${r.ai.plan.why})` : ""}. API calls that gave no answer (left out, not counted against the AI): ${r.ai.calls_broke}.
 
 ${table(r.ai_weeks)}`}
 

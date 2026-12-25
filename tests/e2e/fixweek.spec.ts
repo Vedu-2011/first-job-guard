@@ -2,8 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const WORDS = {
-  en: { path: "/shifts", sample: "Try a sample week", fix: "Fix my week", done: "This week breaks no rule I check.", tuesday: "Tuesday ends at 6:00 PM, not 11:30 PM.", back: "Show my old times", message: "Message to your manager" },
-  es: { path: "/es/shifts", sample: "Probar una semana de ejemplo", fix: "Arreglar mi semana", done: "Esta semana no rompe ninguna regla que reviso.", tuesday: "El martes termina a las 6:00 p. m., no a las 11:30 p. m.", back: "Ver mis horas de antes", message: "Mensaje para tu gerente" },
+  en: { path: "/shifts", sample: "Try a sample week", fix: "Fix my week", done: "The shifts with an end time break no rule I check.", tuesday: "Tuesday ends at 6:00 PM, not 11:30 PM.", back: "Show my old times", message: "Message to your manager" },
+  es: { path: "/es/shifts", sample: "Probar una semana de ejemplo", fix: "Arreglar mi semana", done: "Los turnos con hora de salida no rompen ninguna regla que reviso.", tuesday: "El martes termina a las 6:00 p. m., no a las 11:30 p. m.", back: "Ver mis horas de antes", message: "Mensaje para tu gerente" },
 };
 async function sample(page: Page, lang: "en" | "es") {
   await page.goto(WORDS[lang].path);
@@ -43,6 +43,7 @@ test("by keyboard, with the network off and less motion: the same answer", async
   expect(await page.locator("section[aria-labelledby^=fix] li span[style*=clip-path]").last().evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("button", { name: "Show the new times" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "These hours may break a rule." })).toBeVisible();
 });
 
 test("the message can be switched to Spanish without changing the page", async ({ page }) => {

@@ -61,10 +61,10 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
     const week = week_start ? fmtDate(week_start, lang) : "";
     const days = noEnd.map((d) => fmtDate(d, lang)).join(", ");
     return (en
-      ? [`Hi! Could we change my hours for the week of ${week}?`, `${age ? `I'm ${age}. ` : ""}I looked up the hour rules for my age, and this week may go past them. These times fit the rules I checked:`,
-          lines.map((l) => `• ${l}`).join("\n"), days ? `I also don't see an end time for ${days}. When does that shift end?` : "", `Could that work? Thanks!`, `— [your name]`]
-      : [`¡Hola! ¿Podemos cambiar mis horas de la semana del ${week}?`, `${age ? `Tengo ${age}. ` : ""}Busqué las reglas de horas para mi edad y puede que esta semana las pase. Estas horas cumplen las reglas que revisé:`,
-          lines.map((l) => `• ${l}`).join("\n"), days ? `Tampoco veo la hora de salida del ${days}. ¿A qué hora termina ese turno?` : "", `¿Se puede? ¡Gracias!`, `— [tu nombre]`]).filter(Boolean).join("\n\n");
+      ? [`Hi! Could we change my hours for the week of ${week}?`, `${age ? `I'm ${age}. ` : ""}I looked up the hour rules for my age, and this week may go past them. These times fit the rules I checked${days ? ", not counting a shift with no end time" : ""}:`,
+          lines.map((l) => `• ${l}`).join("\n"), days ? `I also don't see an end time for ${days}. When ${noEnd.length > 1 ? "do those shifts" : "does that shift"} end?` : "", `Could that work? Thanks!`, `— [your name]`]
+      : [`¡Hola! ¿Podemos cambiar mis horas de la semana del ${week}?`, `${age ? `Tengo ${age}. ` : ""}Busqué las reglas de horas para mi edad y puede que esta semana las pase. Estas horas cumplen las reglas que revisé${days ? ", sin contar un turno sin hora de salida" : ""}:`,
+          lines.map((l) => `• ${l}`).join("\n"), days ? `Tampoco veo la hora de salida del ${days}. ¿A qué hora ${noEnd.length > 1 ? "terminan esos turnos" : "termina ese turno"}?` : "", `¿Se puede? ¡Gracias!`, `— [tu nombre]`]).filter(Boolean).join("\n\n");
   }
 
   if (kind === "manager") {

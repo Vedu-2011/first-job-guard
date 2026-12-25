@@ -5,19 +5,20 @@ import type { ShiftResult } from "@/lib/rules";
 import { isCoveredState } from "@/lib/rules/data/rules";
 import { hitToFinding } from "@/lib/rules/live/findings";
 import { translateCite } from "@/lib/rules/live/cite";
-import { fmtClock, fmtHours } from "@/lib/rules/format";
+import { fmtClock, fmtDate, fmtHours } from "@/lib/rules/format";
 import { buildDraft } from "@/lib/drafts";
 import { t, type Lang } from "@/lib/i18n";
 import { sameTimes, type NewTimes, type Times } from "@/lib/fixweek/change";
 import { cap, changeText, dayName, fixCopy, messageLine, rangeText, whyText, type Change } from "@/lib/fixweek/copy";
-import { leftFor, planWeek, recheck, type WeekPlan } from "@/lib/fixweek/plan";
+import { planWeek, recheck, type WeekPlan } from "@/lib/fixweek/plan";
+import { keepWork } from "@/lib/fixweek/keep";
 import { solveWeek, type Fix } from "@/lib/fixweek/solve";
 import { Copy, Message } from "../Icons";
 import { FindingBlock } from "../FindingBlock";
 import css from "./FixWeek.module.css";
 
 interface Props { profile: Profile; shifts: ShiftInput[]; result: ShiftResult; week_start: string; lang: Lang }
-interface Answer { plan: WeekPlan; fix: Fix; doubts: ReturnType<typeof recheck>["doubts"]; ok: boolean }
+interface Answer { plan: WeekPlan; fix: Fix; after: ReturnType<typeof recheck>; ok: boolean; /** The smallest change was to skip everything, so these hours keep some work instead. */ kept: boolean }
 
 /** A flagged week, one button, and the closest week that breaks no rule the app checks. All of it runs on this device. */
 export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
@@ -28,6 +29,7 @@ export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
   const [showOld, setShowOld] = useState(false);
   const panel = useRef<HTMLElement>(null);
   const bars = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
   if (!plan) return null;
   if (plan.kind === "overlap") return <p className="banner">{c.overlap}</p>;
 
@@ -43,29 +45,40 @@ export function FixWeek({ profile, shifts, result, week_start, lang }: Props) {
     }
     // Let the button say "working" before the search takes the thread.
     setTimeout(() => {
-      const fix = solveWeek(plan.input);
+      const found = solveWeek(plan.input);
+      const kept = found.times.every((x) => x === null) ? keepWork(plan.input) : null;
+      const fix = kept ? { ...found, times: kept } : found;
       const after = recheck(profile, shifts, plan, fix.times);
-      setAnswer({ plan, fix, doubts: after.doubts, ok: after.breaks === 0 && fix.times.some((x) => x !== null) });
+      const ok = after.breaks === 0 && fix.times.some((x) => x !== null);
+      setAnswer({ plan, fix, after, ok, kept: kept !== null });
+      if (!ok) title.current?.focus(); // the button goes away, so the keyboard needs a place to stand
       setShowOld(false);
       setBusy(false);
     }, 30);
   };
   const shown: NewTimes[] = now?.ok && !showOld ? now.fix.times : plan.old;
+  const id = `fix-${week_start}`;
+  const open = plan.skipped.length > 0;
+  const headline = !now || (now.ok && showOld) ? c.before : !now.ok ? (now.fix.times.some((x) => x) ? c.unsure : c.none)
+    : open ? c.openDone : now.after.left.length ? c.hoursDone : c.done;
+  const under = !now ? [c.beforeSub] : !now.ok || showOld ? []
+    : [now.kept ? c.kept : now.fix.status !== "smallest" ? c.one : open ? "" : c.smallest, open ? c.open : "", now.after.doubts.length ? c.doubtBelow : ""];
   return (
-    <section ref={panel} className={`card ${css.panel}`} aria-labelledby={`fix-${week_start}`}>
+    <section ref={panel} className={`card ${css.panel}`} aria-labelledby={`${id}-week ${id}`}>
       <div className={css.head}>
         <div>
-          <h2 className="h2" id={`fix-${week_start}`} aria-live="polite">{now ? (now.ok ? (leftFor(result, week_start).length ? c.hoursDone : c.done) : c.none) : c.before}</h2>
-          <p className="small">{now ? (now.ok ? (now.fix.status === "smallest" ? c.smallest : c.one) : "") : c.beforeSub}</p>
+          <p className="label muted" id={`${id}-week`}>{c.week(fmtDate(week_start, lang))}</p>
+          <h2 ref={title} tabIndex={-1} className="h2" id={id} aria-live="polite">{headline}</h2>
+          <p className="small">{under.filter(Boolean).join(" ")}</p>
         </div>
         {(!now || now.ok) && (
-          <button type="button" className={`btn ${now ? "btn-vest" : "btn-ink"} ${css.go}`} onClick={run} aria-busy={busy}>
+          <button type="button" className={`btn ${now ? "btn-vest" : "btn-ink"} ${css.go}`} onClick={run} aria-busy={busy} aria-describedby={`${id}-week`}>
             {busy ? c.working : now ? (showOld ? c.back : c.again) : c.button}
           </button>
         )}
       </div>
       <div ref={bars}><Bars plan={plan} shown={shown} flagged={!now?.ok || showOld} result={result} lang={lang} /></div>
-      {now?.ok && <After key={week_start} answer={now} profile={profile} result={result} lang={lang} />}
+      {now?.ok && <After key={week_start} answer={now} profile={profile} lang={lang} />}
     </section>
   );
 }
@@ -119,13 +132,12 @@ function Bars({ plan, shown, flagged, result, lang }: { plan: WeekPlan; shown: N
 }
 
 /** What changed, why, what is still open, and the message for the manager. */
-function After({ answer, profile, result, lang }: { answer: Answer; profile: Profile; result: ShiftResult; lang: Lang }) {
+function After({ answer, profile, lang }: { answer: Answer; profile: Profile; lang: Lang }) {
   const c = fixCopy[lang];
-  const { plan, fix, doubts } = answer;
+  const { plan, fix, after: { doubts, left } } = answer;
   const changes = plan.shifts.flatMap((s, i): (Change & { i: number })[] => (sameTimes(plan.old[i], fix.times[i]) ? []
     : [{ i, date: s.date, old: plan.old[i], now: fix.times[i], twice: plan.shifts.filter((o) => o.date === s.date).length > 1 }]));
   const hoursOf = (times: NewTimes[]) => fmtHours(times.reduce((a, x, i) => a + (x ? x.end - x.start - (plan.shifts[i].break_min ?? 0) : 0), 0) / HOUR);
-  const left = leftFor(result, plan.week_start);
   const states = plan.input.states;
   return (
     <div className="stack-20">

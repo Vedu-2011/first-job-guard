@@ -19,6 +19,9 @@ const file = path.join(DIR, "llm-answers.json");
 const ai = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : null;
 const aiSplit = split === "test" ? "test" : "pilot";
 const aiFor = (id) => ai?.answers.filter((x) => x.split === aiSplit && x.week === id && (split !== "test" || x.effort === ai.plan.effort)).at(-1);
+/** The API gave no answer, twice. That is not the AI getting a week wrong, so the week is left out of the AI table and counted by itself. */
+const BROKE = ["errored", "expired", "canceled"];
+let broke = 0;
 
 solveWeek(judgeInput(weeksOf("practice")[0])); // warm up, so the first week is not slower than the rest
 const timed = (f) => { const t0 = performance.now(); const x = f(); return [x, performance.now() - t0]; };
@@ -27,7 +30,7 @@ for (const w of weeksOf(split)) {
   const a = askersFor(w);
   const score = (answer) => {
     const s = scoreAnswer(answer, a.original, a, change);
-    return { ...s, times: answer.times ? say(w, answer.times) : null,
+    return { ...s, kept: answer.times ? answer.times.filter((x) => x !== null).length : null, times: answer.times ? say(w, answer.times) : null,
       engine_rules: s.allowed ? a.engineRules(answer.times) : [], second_rules: s.allowed ? a.secondRules(answer.times).breaks : [] };
   };
   const [fix, ms] = timed(() => solveWeek(judgeInput(w)));
@@ -36,7 +39,8 @@ for (const w of weeksOf(split)) {
   const trim = { ...score({ times: cut }), ms: trimMs };
   const got = aiFor(w.id);
   let llm = null;
-  if (got) {
+  if (got && BROKE.includes(got.stop)) broke++;
+  else if (got) {
     const read = got.stop === "end_turn" ? readAnswer(got.text, w) : { ok: false, why: `stopped: ${got.stop}` };
     llm = { ...score(read.ok ? { times: read.times } : { why: read.why }), dollars: got.dollars };
   }
@@ -56,6 +60,7 @@ function table(set, way) {
     as_small_as_solver: share((r) => r.as_small), smaller_than_solver: mine.filter((r) => r.smaller).length,
     minutes_changed: mid(ok.map((r) => r[way].minutes)), solver_minutes_same_weeks: mid(ok.map((r) => r.solver.minutes)),
     shifts_touched: mid(ok.map((r) => r[way].touched)), solver_touched_same_weeks: mid(ok.map((r) => r.solver.touched)),
+    skips_every_shift: mine.filter((r) => r.answered && r.allowed && r.kept === 0).length,
     cant_tell: mine.filter((r) => r.cant_tell).length,
     ...(way === "solver" ? { out_of_time: mine.filter((r) => !r.proven).length } : {}),
     ...(ms.length ? { ms_median: quantile(ms, 0.5), ms_p95: quantile(ms, 0.95), ms_max: Math.max(...ms) } : {}),
@@ -77,7 +82,7 @@ const withAi = rows.filter((r) => r.llm);
 const result = {
   split, scored: new Date().toISOString(), weeks: rows.length,
   machine: { cpu: os.cpus()[0].model, node: process.version, load_average: os.loadavg().map((x) => Math.round(x)) },
-  ai: withAi.length ? { model: MODEL, effort: split === "test" ? ai.plan.effort : "medium", weeks: withAi.length, plan: ai.plan } : "NOT RUN",
+  ai: withAi.length ? { model: MODEL, effort: split === "test" ? ai.plan.effort : "medium", weeks: withAi.length, calls_broke: broke, plan: ai.plan } : "NOT RUN",
   all_weeks: { solver: table(rows, "solver"), trim: table(rows, "trim") },
   ...(withAi.length ? { ai_weeks: { solver: table(withAi, "solver"), trim: table(withAi, "trim"), llm: table(withAi, "llm") } } : {}),
   errors: { solver: errors(rows, "solver"), trim: errors(rows, "trim"), ...(withAi.length ? { llm: errors(withAi, "llm") } : {}) },

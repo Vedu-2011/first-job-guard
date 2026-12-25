@@ -1,6 +1,6 @@
 import type { Hit } from "@/lib/rules/live/engine";
 import { clockEs, fmtClock, fmtDate, fmtHours, type Lang } from "@/lib/rules/format";
-import { weekday } from "@/lib/rules/time";
+import { toMin, weekday } from "@/lib/rules/time";
 import type { NewTimes, Times } from "./change";
 
 /** Everything the "Fix my week" panel and its message say, English and Spanish. It says "breaks no rule I check", never "legal" alone. */
@@ -37,7 +37,7 @@ export function changeText({ date, old, now, twice }: Change, lang: Lang): strin
 }
 
 /** Why the shift can't keep 15 more minutes: the limit it would pass. */
-export function whyText(h: Pick<Hit, "kind" | "limit" | "actual">, lang: Lang): string {
+export function whyText(h: Pick<Hit, "kind" | "limit" | "actual"> & { rule?: Pick<Hit["rule"], "check"> }, lang: Lang): string {
   const n = h.limit ?? 0;
   const hours = fmtHours(n);
   const en = lang === "en";
@@ -45,9 +45,11 @@ export function whyText(h: Pick<Hit, "kind" | "limit" | "actual">, lang: Lang): 
   if (h.kind === "daily_hours") return en ? `The most for that day is ${hours} hours.` : `El máximo para ese día es de ${hours} horas.`;
   if (h.kind === "days_week") return en ? `The most is ${hours} days a week.` : `El máximo es de ${hours} días por semana.`;
   if (h.kind === "school_hours") return en ? "More time would run into school hours." : "Más tiempo caería en horas de clases.";
-  const late = (h.actual ?? 0) > n;
-  if (en) return late ? `Work can't go past ${fmtClock(n)} that day.` : `Work can't start before ${fmtClock(n)} that day.`;
-  return stop(late ? `Ese día no se puede trabajar después de ${clockEs(n)}` : `Ese día no se puede empezar antes de ${clockEs(n)}`);
+  // The engine reports the end of the shift and the latest time, also when the start is the problem. Then the earliest time is in the rule.
+  if (h.limit !== undefined && (h.actual ?? 0) > n) return en ? `Work can't go past ${fmtClock(n)} that day.` : stop(`Ese día no se puede trabajar después de ${clockEs(n)}`);
+  const earliest = (h.rule?.check as { earliest?: string } | undefined)?.earliest;
+  if (!earliest) return en ? "More time would pass the hours allowed that day." : "Más tiempo pasaría las horas permitidas ese día.";
+  return en ? `Work can't start before ${fmtClock(toMin(earliest))} that day.` : stop(`Ese día no se puede empezar antes de ${clockEs(toMin(earliest))}`);
 }
 
 const list = (xs: string[], lang: Lang) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${lang === "en" ? "and" : "y"} ${xs[xs.length - 1]}`);
@@ -59,16 +61,22 @@ const en = {
   beforeSub: "One tap finds the closest week that breaks no rule I check.",
   done: "This week breaks no rule I check.",
   hoursDone: "These hours break no rule I check.",
-  smallest: "It is the smallest change that does it.",
+  openDone: "The shifts with an end time break no rule I check.",
+  open: "A shift with no end time is not counted, so this can still change.",
+  smallest: "In 15-minute steps, it is the smallest change that does it.",
+  kept: "Skipping all the work is a smaller change. These hours keep some of it.",
+  doubtBelow: "I can't tell about everything. See below.",
+  week: (date: string) => `Week of ${date}`,
   one: "This is one option. I ran out of time before I could look at every other one.",
   hours: (now: string, old: string) => `${now} hours, not ${old}.`,
   off: "Off",
   was: (r: string) => `was ${r}`,
   overlap: "Two of these shifts overlap. Fix their times first, then I can fix the week.",
-  none: "I found no hours for this week that break no rule I check.",
+  none: "I found no hours on these days that break no rule I check.",
+  unsure: "I can't find new hours I'm sure about. Check the times of these shifts first.",
   federal: "I only checked the federal rules, because no state is picked. Your state may have stricter ones.",
   missing: "Most of your state's own rules are missing here, so this is mostly the federal rules.",
-  skipped: (dates: string[]) => `I left ${daysOf(dates, "en")} alone, because I don't know when it ends. Those hours are not counted, so add the end time and fix the week again.`,
+  skipped: (dates: string[]) => `I left ${daysOf(dates, "en")} alone, because I don't know when ${dates.length > 1 ? "those shifts end" : "it ends"}. Those hours are not counted, so add the end time and fix the week again.`,
   task: "New hours don't fix a task. Ask to swap this one:",
   meal: "New hours don't fix a missing break. Ask for this one:",
   doubt: "I still can't tell about this:",
@@ -82,16 +90,22 @@ const es: typeof en = {
   beforeSub: "Con un toque busco la semana más parecida que no rompe ninguna regla que reviso.",
   done: "Esta semana no rompe ninguna regla que reviso.",
   hoursDone: "Estas horas no rompen ninguna regla que reviso.",
-  smallest: "Es el cambio más pequeño que lo logra.",
+  openDone: "Los turnos con hora de salida no rompen ninguna regla que reviso.",
+  open: "Un turno sin hora de salida no está contado, así que esto todavía puede cambiar.",
+  smallest: "En pasos de 15 minutos, es el cambio más pequeño que lo logra.",
+  kept: "No trabajar nada es un cambio más pequeño. Estas horas dejan parte del trabajo.",
+  doubtBelow: "No puedo saberlo todo. Mira abajo.",
+  week: (date) => `Semana del ${date}`,
   one: "Esta es una opción. Se acabó el tiempo antes de poder ver todas las demás.",
   hours: (now, old) => `${now} horas, no ${old}.`,
   off: "Libre",
   was: (r) => `antes ${r}`,
   overlap: "Dos de estos turnos se cruzan. Corrige primero sus horas y luego arreglo la semana.",
-  none: "No encontré horas para esta semana que no rompan ninguna regla que reviso.",
+  none: "No encontré horas en estos días que no rompan ninguna regla que reviso.",
+  unsure: "No encuentro horas nuevas seguras. Revisa primero las horas de estos turnos.",
   federal: "Solo revisé las reglas federales, porque no hay un estado elegido. Tu estado puede tener reglas más estrictas.",
   missing: "Aquí faltan casi todas las reglas de tu estado, así que esto usa sobre todo las reglas federales.",
-  skipped: (dates) => `No cambié ${daysOf(dates, "es")}, porque no sé a qué hora termina. Esas horas no están contadas: agrega la hora de salida y arregla la semana otra vez.`,
+  skipped: (dates) => `No cambié ${daysOf(dates, "es")}, porque no sé a qué hora ${dates.length > 1 ? "terminan esos turnos" : "termina"}. Esas horas no están contadas: agrega la hora de salida y arregla la semana otra vez.`,
   task: "Cambiar las horas no arregla una tarea. Pide cambiar esta:",
   meal: "Cambiar las horas no arregla un descanso que falta. Pide este:",
   doubt: "Todavía no puedo saber esto:",
