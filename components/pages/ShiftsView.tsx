@@ -10,6 +10,7 @@ import { ShiftForm } from "../ShiftForm";
 import { WeekStrip } from "../WeekStrip";
 import { FindingBlock } from "../FindingBlock";
 import { Camera, Plus } from "../Icons";
+import { PushedLink } from "../PushedLink";
 import { VerdictChip } from "../VerdictChip";
 
 /** The shift log: everything is checked on this device, nothing is uploaded. */
@@ -117,6 +118,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
             <Link className="btn btn-ink" href={href(lang, "/act")}>{d.shifts.actCta}</Link>
           </div>
         )}
+        {hasFlag && <PushedLink lang={lang} />}
       </div>
       {actions}
     </div>

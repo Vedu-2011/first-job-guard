@@ -8,6 +8,7 @@ import { PICKABLE_STATES, stateName } from "@/lib/states";
 import { PageBody } from "./simple";
 import { RulesFilter } from "./RulesFilter";
 import { ProofResults } from "./ProofResults";
+import { PRESSURE_COPY } from "./pressureCopy";
 import { REPO_URL } from "../Shell";
 
 const ageRange = (a: number[]) => (a.length ? (a.length === 1 ? `${a[0]}` : `${Math.min(...a)}–${Math.max(...a)}`) : "—");
@@ -147,7 +148,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
 
 export function MorePage({ lang }: { lang: Lang }) {
   const d = t(lang);
-  const links: [string, string][] = [["/start", d.nav.start], ["/story", d.nav.story], ["/act", d.nav.act], ["/method", d.nav.how], ["/research", d.nav.research], ["/about", d.nav.about]];
+  const links: [string, string][] = [["/start", d.nav.start], ["/story", d.nav.story], ["/act", d.nav.act], ["/pushed", PRESSURE_COPY[lang].title], ["/method", d.nav.how], ["/research", d.nav.research], ["/about", d.nav.about]];
   return (
     <PageBody lang={lang} path="/more">
       <div className="stack-12">
