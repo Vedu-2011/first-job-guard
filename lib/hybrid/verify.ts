@@ -11,6 +11,7 @@ import { agesFor, engineInput, groupByWeek, ruleWords } from "@/lib/rules/live/a
 import { ruleApplies } from "@/lib/rules/live/engine";
 import type { Rule } from "@/lib/rules/data/rules";
 import { candidateRules, questionFor } from "./catalog";
+import { checkOpenShifts, dayIsOpen, type OpenAsk } from "./openDays";
 import { WEEKDAYS, type AskCard, type StoryRead, type StoryShift } from "./schema";
 
 /* Reference weeks (Mon..Sun) used when the story gives a weekday but no date. Same weeks as the proof mapping. */
@@ -19,6 +20,7 @@ const SUMMER_WEEK = ["2027-07-12", "2027-07-13", "2027-07-14", "2027-07-15", "20
 const APPROX_MINUTES = 30;
 const APPROX_HOURS = 0.5;
 const DAY_MIN = 1440;
+const SMALL_HOURS = 5 * 60;
 /** Rule check type -> the evidence kind the engine reports for it. */
 const KIND_OF: Record<string, string> = {
   max_hours_day: "daily_hours", max_hours_week: "weekly_hours", time_window: "time_window",
@@ -80,7 +82,8 @@ function times(s: StoryShift, schoolDay: boolean): { start: number; end: number;
   if (en !== null && len !== null) return { start: en - len, end: en, allowed: ALL_KINDS, approx, open };
   // Only one edge is known: a one-minute shift proves a time-window rule and nothing else.
   if (st !== null) return { start: st, end: st + 1, allowed: ["time_window", "task"], approx, open };
-  if (en !== null) return { start: en - 1, end: en, allowed: ["time_window", "task"], approx, open };
+  // An end in the small hours belongs to a shift from the evening before, so it can prove "too late", never "too early".
+  if (en !== null) return { start: en > 0 && en <= SMALL_HOURS ? -1 : en - 1, end: en, allowed: ["time_window", "task"], approx, open };
   // Only the hours are known: the clock times are code's guess, so only hour rules count.
   if (len !== null) {
     const start = schoolDay ? toMin("15:00") : toMin("07:00");
@@ -197,6 +200,18 @@ function provenFindings(profile: Profile, built: Built[], school: boolean): Map<
   return out;
 }
 
+/** The two kinds whose limit depends on the day. A shift with no day stated is checked for them on its own (openDays.ts), on every kind of day. */
+const DAY_KINDS: (Finding["evidence"]["kind"])[] = ["daily_hours", "time_window"];
+
+/** What one placement of the story proves. Shifts with no day stated count for the week and the tasks here, not for DAY_KINDS. */
+function provenOnPlacedDays(profile: Profile, built: Built[], open: Set<string>, school: boolean): Map<string, Finding> {
+  if (!open.size) return provenFindings(profile, built, school);
+  const placed = provenFindings(profile, built.filter((b) => !open.has(b.shift.id as string)), school);
+  const out = new Map([...placed].filter(([, f]) => DAY_KINDS.includes(f.evidence.kind)));
+  for (const [id, f] of provenFindings(profile, built, school)) if (!DAY_KINDS.includes(f.evidence.kind)) out.set(id, f);
+  return out;
+}
+
 /** Kinds a story can clear: the engine checked them on fully stated shifts and found nothing. */
 const CLEARABLE: Kind[] = ["daily_hours", "time_window", "school_hours"];
 
@@ -272,9 +287,10 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   const school = read.school_in_session ?? profile.school_in_session;
   const needsBoth = school && read.shifts.some((s) => !s.date && !s.weekday && s.school_day === null && (s.start || s.end || s.hours !== null));
   const scenarios = needsBoth ? [true, false] : [school];
+  const openIds = new Set(read.shifts.flatMap((s, i) => (dayIsOpen(s) ? [`story-${i}`] : [])));
   const runs = scenarios.map((unplaced) => {
     const built = buildShifts(read, school, unplaced);
-    const proven = provenFindings(profile, built, school);
+    const proven = provenOnPlacedDays(profile, built, openIds, school);
     const wk = weekShifts(read, school, built.filter((b) => b.allowed.has("weekly_hours")).reduce((n, b) => n + shiftMinutes(b.shift), 0));
     if (wk) for (const [id, f] of provenFindings(profile, wk.built, wk.school)) if (!proven.has(id)) proven.set(id, f);
     const weekStated = read.week_hours !== null;
@@ -282,7 +298,15 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     const all = wk ? [...built, ...wk.built] : built;
     return { built, proven, clear, tested: (r: Rule) => testedOn(r, profile, all, wk?.school ?? school) };
   });
-  const proven = [...intersect(runs.map((r) => r.proven)).values()];
+  const open = checkOpenShifts(read, profile, (s, day) => {
+    const t = times(s, day.school_day);
+    if (!t) return [];
+    const shift: Shift = { id: "open", date: day.date, start: hhmm(t.start), end: hhmm(t.end), tasks: [], school_day: day.school_day };
+    return [...provenFindings(profile, [{ shift, allowed: new Set(t.allowed), approx: t.approx, open: t.open }], day.school).values()];
+  });
+  /** Every rule an open-day finding rests on (its school-day and its summer rule can differ). */
+  const openRules = new Map(open.found.map((o) => [o.finding, o.ids]));
+  const proven = [...intersect(runs.map((r) => r.proven)).values(), ...openRules.keys()];
   // "13 or younger" covers every age under 14, and "18 or older" every age from 18 up, not only 13 and 18.
   const fits = (age: number) =>
     profile.age_band === "under-14" ? age < 14 : profile.age_band === "18+" ? age >= 18 : agesFor(profile.age_band).includes(age);
@@ -296,6 +320,12 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
   const ask: AskCard[] = [];
   const dropped: HybridResult["dropped"] = [];
   const seen = new Set<string>();
+  const openAsks = new Set(open.asks);
+  const askOpen = (a: OpenAsk, relied_on: string) => {
+    openAsks.delete(a);
+    const f = a.finding;
+    ask.push({ rule_id: f.rule_id, rule_words: f.why, rule_words_es: f.why_es, question: a.question, question_es: a.question_es, relied_on, source_url: f.source_url });
+  };
   for (const p of read.proposals) {
     if (seen.has(p.rule_id)) continue;
     seen.add(p.rule_id);
@@ -307,13 +337,20 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
     // The proposed rule itself, or a stricter rule of the same kind the engine used in its place (the engine
     // keeps only the strictest rule per check, e.g. a state limit instead of the federal one). Either way the
     // finding shown is code's own, with its own law link.
-    const own = proven.filter((f) => f.rule_id === p.rule_id);
+    const own = proven.filter((f) => f.rule_id === p.rule_id || openRules.get(f)?.has(p.rule_id));
     // Tasks never stand in for each other: a fryer proposal is not proven by a slicer finding.
     const kind = KIND_OF[rule.check.type];
     const stricter = own.length || kind === "task" ? [] : proven.filter((f) => f.evidence.kind === kind);
     const hits = own.length ? own : stricter;
     if (hits.length) {
       for (const f of hits) if (!verified.includes(f)) verified.push(f);
+      continue;
+    }
+    // The day decides this one: ask for the day, once.
+    const sameKind = open.asks.filter((a) => a.ids.has(p.rule_id) || a.finding.evidence.kind === kind);
+    if (sameKind.length) {
+      const next = sameKind.find((a) => openAsks.has(a));
+      if (next) askOpen(next, quoteFrom(story, p.relied_on));
       continue;
     }
     // Only a rule the engine really tested in every scenario can be "checked, looks OK".
@@ -329,6 +366,8 @@ export function verifyStory(profile: Profile, input: StoryRead, story?: string):
       ...(wouldClear ? { because_age: true as const } : {}),
     });
   }
+  // Code asks for a missing day even when the AI proposed nothing. A rule that is already a finding needs no question.
+  for (const a of open.asks) if (openAsks.has(a) && !proven.some((f) => f.rule_id === a.finding.rule_id)) askOpen(a, "");
   // At 13 or younger most jobs aren't allowed yet: the profile alone settles that note, so code always adds it.
   const young = youngNote(profile);
   const codeFound = [...proven.filter((f) => !verified.includes(f)), ...(young && !verified.some((f) => f.rule_id === young.rule_id) ? [young] : [])];
