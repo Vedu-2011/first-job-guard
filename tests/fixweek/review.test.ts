@@ -79,6 +79,12 @@ describe("when the smallest change is to skip every shift, the screen offers hou
   });
 });
 
+it("a shift that only moved says the hours are the same", () => {
+  expect(fixCopy.en.hours("2", "2")).toBe("Still 2 hours.");
+  expect(fixCopy.es.hours("2", "2")).toBe("Siguen siendo 2 horas.");
+  expect(fixCopy.en.hours("18", "25.5")).toBe("18 hours, not 25.5.");
+});
+
 describe("the check after the fix", () => {
   it("a dropped shift marked 'no school' keeps that day a day off", () => {
     const off = { school_day: false };
