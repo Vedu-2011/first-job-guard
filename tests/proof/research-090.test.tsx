@@ -6,17 +6,20 @@ import { ProofResults } from "@/components/pages/ProofResults";
 const text = (lang: "en" | "es") =>
   renderToStaticMarkup(createElement(ProofResults, { lang })).replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
 
-describe("/research leads with what the app does best, then the loss", () => {
-  test("97.3% and the law link come first, then the misses", () => {
+// Job 650: the score for today's app (v3) leads the page. These older results moved under "Earlier tests".
+describe("/research keeps the older results, marked as older versions", () => {
+  test("they come after today's score, under Earlier tests, with the win and then the misses", () => {
     const out = text("en");
     const lead = out.indexOf("97.3% of the time (72 of 74 flags), and every flag links to the official rule");
     const loss = out.indexOf("It found 72 of the 131 labeled violations (55.0%). The plain AI model found 129 (98.5%)");
-    expect(lead).toBeGreaterThan(0);
-    expect(lead).toBeLessThan(200);
+    const earlier = out.indexOf("Earlier tests, on older versions of the app");
+    expect(out.indexOf("Today's app found 37 of 84")).toBeLessThan(200);
+    expect(earlier).toBeGreaterThan(out.indexOf("Today's app found 37 of 84"));
+    expect(lead).toBeGreaterThan(earlier);
     expect(loss).toBeGreaterThan(lead);
     expect(out).toContain("82.2% of the time there (129 of 157)");
     expect(out).toContain("hybrid mode), and it was right 80.6% of the time");
-    expect(out.replace("I do not claim the app is more accurate", "")).not.toMatch(/more accurate|beats|outperform|better than/i);
+    expect(out.replaceAll("I do not claim the app is more accurate", "")).not.toMatch(/more accurate|beats|outperform|better than/i);
   });
   test("Spanish has the same numbers", () => {
     const out = text("es");

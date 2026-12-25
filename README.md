@@ -44,9 +44,31 @@ and never sends the listing, job title or employer anywhere. The draft link carr
   copies in the 952 from the rules lane's files.
 - **Private by design:** I don't save your photos. Your shifts stay on this phone. No account. Anthropic, the AI company that reads the photos, [usually deletes them within 30 days](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
 - **Made-up examples only:** "Maya, 15" and "Burger Place" are made up.
-- **Honest results:** plain AI found more violations than my app. See the next section.
+- **Honest results:** plain AI found far more violations than my app. See the next section.
 
-## Does it work? The fair test
+## Does it work? One fresh test of today's app
+
+60 new real cases from the U.S. Department of Labor and state agencies were frozen before any scoring, then run once
+on Dec 25, 2026, on the story page as it is now. 68 of their facts give an age; those hold 84 labelled violations.
+The comparison is the same AI model with no rules. The ranges are 95% ranges.
+
+| What was counted | Today's app | Same AI model, no rules |
+|---|---|---|
+| Violations found | 37 of 84 = **44.0%** (33.9–54.7%) | 78 of 84 = **92.9%** (85.3–96.7%) |
+| Flags that matched a label | 37 of 42 = **88.1%** (75.0–94.8%) | 78 of 106 = **73.6%** (64.5–81.0%) |
+| No rule named, could not tell | 37 of 68 = **54.4%** (42.7–65.7%) | 11 of 68 = **16.2%** (9.3–26.7%) |
+
+- **The app found less than half as much as plain AI.** If it flags nothing, that does not mean nothing is wrong. I do
+  **not** claim it is more accurate.
+- The biggest reason: on 26 of 79 tries it said it could not find a work story. The test gave it the government's short
+  summary, not a teen's own words. That caused 25 of its 47 misses.
+- On 56 made-up legal work weeks, the app flagged 0 (on the story page and on the Shifts page, which uses no AI) and
+  plain AI flagged 1. With counts this small that could be chance.
+- An AI wrote the case labels and made the legal weeks. No person has checked them yet.
+
+Full numbers, the plan written before the run, and what this does not show: `docs/proof/v3/RESULTS-V3.md`.
+
+### Earlier tests, on older versions of the app
 
 62 real child-labor cases (60 from the U.S. Department of Labor, 2 from Minnesota) were frozen before any scoring, then each system was
 scored once. The table uses the 56 cases that gave an age; they hold 131 labelled violations. The ranges are 95% ranges.
@@ -67,8 +89,8 @@ scored once. The table uses the 56 cases that gave an age; they hold 131 labelle
   Without the state that has the most (Florida), they find 55.0% and 98.2% (`docs/proof/LEAVE-ONE-OUT.md`).
 - **Cases already seen, not a fair test:** after the fair test, Claude Code read the misses and changed the app and the test's fact mapping to
   fix them. The rule checker ran on the same cases again, got three more mapping fixes for its false alarms, and ran once more. It found
-  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then, and it needs new cases
-  for a new fair score.
+  128 of 131 = 97.7% (93.5–99.2%), and its precision fell to 88.9% (82.7–93.0%). The app has changed more since then. The score for today's app is
+  the fresh test above.
 
 Full numbers: `docs/proof/RESULTS-V2.md` (fair test) · `docs/proof/ANALYSIS-V2-AFTER.md` (after the fixes).
 
