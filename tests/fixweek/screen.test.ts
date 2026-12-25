@@ -73,7 +73,7 @@ describe("the words", () => {
       for (const now of [null, { start: 960, end: 1140 }, { start: 1020, end: 1410 }, { start: 900, end: 1140 }]) {
         for (const twice of [false, true]) expect(changeText({ date, old, now, twice }, lang)).not.toMatch(/\.\.|undefined|NaN/);
       }
-      for (const kind of ["weekly_hours", "daily_hours", "days_week", "school_hours", "time_window"] as const) expect(whyText({ kind, limit: 6, actual: 7 }, lang)).not.toMatch(/\.\.|undefined|NaN/);
+      for (const kind of ["weekly_hours", "daily_hours", "days_week", "school_hours", "time_window"] as const) for (const side of [undefined, "early", "late"] as const) expect(whyText({ kind, limit: 6, side }, lang)).not.toMatch(/\.\.|undefined|NaN/);
     }
   });
   it("the message names the new times, the old times and the missing end time, in both languages", () => {

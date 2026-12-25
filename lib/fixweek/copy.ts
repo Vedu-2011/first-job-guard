@@ -1,6 +1,6 @@
 import type { Hit } from "@/lib/rules/live/engine";
 import { clockEs, fmtClock, fmtDate, fmtHours, type Lang } from "@/lib/rules/format";
-import { toMin, weekday } from "@/lib/rules/time";
+import { weekday } from "@/lib/rules/time";
 import type { NewTimes, Times } from "./change";
 
 /** Everything the "Fix my week" panel and its message say, English and Spanish. It says "breaks no rule I check", never "legal" alone. */
@@ -37,7 +37,7 @@ export function changeText({ date, old, now, twice }: Change, lang: Lang): strin
 }
 
 /** Why the shift can't keep 15 more minutes: the limit it would pass. */
-export function whyText(h: Pick<Hit, "kind" | "limit" | "actual"> & { rule?: Pick<Hit["rule"], "check"> }, lang: Lang): string {
+export function whyText(h: Pick<Hit, "kind" | "limit" | "side">, lang: Lang): string {
   const n = h.limit ?? 0;
   const hours = fmtHours(n);
   const en = lang === "en";
@@ -45,11 +45,10 @@ export function whyText(h: Pick<Hit, "kind" | "limit" | "actual"> & { rule?: Pic
   if (h.kind === "daily_hours") return en ? `The most for that day is ${hours} hours.` : `El máximo para ese día es de ${hours} horas.`;
   if (h.kind === "days_week") return en ? `The most is ${hours} days a week.` : `El máximo es de ${hours} días por semana.`;
   if (h.kind === "school_hours") return en ? "More time would run into school hours." : "Más tiempo caería en horas de clases.";
-  // The engine reports the end of the shift and the latest time, also when the start is the problem. Then the earliest time is in the rule.
-  if (h.limit !== undefined && (h.actual ?? 0) > n) return en ? `Work can't go past ${fmtClock(n)} that day.` : stop(`Ese día no se puede trabajar después de ${clockEs(n)}`);
-  const earliest = (h.rule?.check as { earliest?: string } | undefined)?.earliest;
-  if (!earliest) return en ? "More time would pass the hours allowed that day." : "Más tiempo pasaría las horas permitidas ese día.";
-  return en ? `Work can't start before ${fmtClock(toMin(earliest))} that day.` : stop(`Ese día no se puede empezar antes de ${clockEs(toMin(earliest))}`);
+  // A clock hit says which end of the shift it is about, with that end's own limit (job 580).
+  if (h.side === "late") return en ? `Work can't go past ${fmtClock(n)} that day.` : stop(`Ese día no se puede trabajar después de ${clockEs(n)}`);
+  if (h.side === "early") return en ? `Work can't start before ${fmtClock(n)} that day.` : stop(`Ese día no se puede empezar antes de ${clockEs(n)}`);
+  return en ? "More time would pass the hours allowed that day." : "Más tiempo pasaría las horas permitidas ese día.";
 }
 
 const list = (xs: string[], lang: Lang) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} ${lang === "en" ? "and" : "y"} ${xs[xs.length - 1]}`);
