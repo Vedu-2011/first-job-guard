@@ -62,7 +62,7 @@ const SAFE = new Set((`
   have has had do does did dont didnt can cant could should will get gets got go goes going start starts started finish finished end ends ended done stay know think like love need make makes making earn let lets
   pay pays paid money cash dollars bucks free fun tips
   ok okay legal illegal allowed law laws rule rules right wrong fine bad old enough young age aged turned turning permit parent parents mom moms mum mums dad dads mother mothers father fathers
-  school homework class grade middle student
+  school homework class grade middle student older younger mayor menor
   kid kids child children baby babies toddler toddlers twins boy boys girl girls brother brothers sister sisters sibling siblings cousin cousins niece nephew nieces nephews aunt aunts uncle uncles grandma grandmas grandpa family families friend friends neighbor neighbors neighbour neighbours
   home house houses apartment building block street neighborhood living room little big
   yo mi mis me tu tus su sus él ella ellos el la los las lo un una unos unas y o e u pero si sí que qué porque como cómo cuando cuándo cuánto cuántas mientras de del al a en por para con sin sobre entre hasta desde antes después durante cada todos todas todo más menos muy también solo sólo casi unas no
@@ -93,15 +93,17 @@ const CHORES = new Set((`
   lavo lavar limpio limpiar barro barrer trapeo trapear acomodo acomodar atiendo atender sirvo servir cocino cocinar vendo vender cobro cobrar empaco empacar doblo doblar contesto recojo recoger riego alimento ayudando platos trastes mesa mesas piso pisos
   estantes caja cajas bolsas clientes comida bebidas ropa teléfono cocina mesero mesera cajero cajera animales gallinas vacas huevos plantas`).split(/\s+/).filter(Boolean));
 const HOMES = /(?<![\p{L}])(?:houses?|homes?|apartments?|buildings?|blocks?|streets?|neighborhood|casas?|edificios?|calles?|barrio|apartamentos?)(?![\p{L}])/iu;
-const DAY = /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun|week)days?|weekends?|days?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|semanas?|días?)$/i;
+const DAY = /^(?:(?:mon|tues|wednes|thurs|fri|satur|sun|week)days?|mon|tues?|wed|thu(?:rs)?|fri|sat|sun|weekends?|days?|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|semanas?|días?)$/i;
 const DAY_PART = /^(?:mornings?|afternoons?|evenings?|nights?|mañanas?|tardes?|noches?)$/i;
 /** Words inside one mention of days: "Monday to Friday", "every day of the week", "tres días a la semana". */
 const DAY_LINK = /^(?:to|through|thru|till|until|of|a|the|per|in|on|every|each|al?|de|del|la|las|los|el|en|por|hasta|week|am|pm)$/i;
+/** "3 hours a day" is how long, not when. */
+const HOURS_A_DAY = /(?<![\p{L}])(?:hours?|hrs?|horas?)\s+(?:an?|per|each|every|al?|por|cada)\s+(?:la\s+)?(?:day|week|día|semana)(?![\p{L}])/giu;
 /** Two separate mentions of days, or of times of day, in one clause. "Saturday mornings" and "Monday to Friday" are one mention. */
 function twoTimes(text: string): boolean {
   const seen = [0, 0];
   let open = [false, false];
-  for (const [w] of text.matchAll(/[\p{L}]+(?:['’.][\p{L}]+)*|◆/gu)) {
+  for (const [w] of text.replace(HOURS_A_DAY, " ").matchAll(/[\p{L}]+(?:['’.][\p{L}]+)*|◆/gu)) {
     const kind = DAY.test(w) ? 0 : DAY_PART.test(w) ? 1 : -1;
     if (kind >= 0) {
       if (!open[kind]) seen[kind]++;
@@ -123,8 +125,11 @@ const OTHERS = /(?<![\p{L}])(?:uncle|aunt|grandma|grandpa|brother|sister|sibling
 /** Working next to someone is no second job: "with my brother", "my cousin and I". */
 const WITH = /(?<![\p{L}])(?:with|con)\s+(?:my|mis?)\s+(?:\p{L}+\s+)?\p{L}+(?!['’\p{L}])/giu;
 const AND_I = /(?<=^|[.!?]\s*)my\s+(?:\p{L}+\s+)?\p{L}+\s+and\s+(?=I\b)/giu;
+/** "Saturdays and Sundays", "after school and on weekends", "los sábados y domingos": one list, so it stays in one piece. */
+const WHEN = "(?:(?:mon|tues|wednes|thurs|fri|satur|sun|week)days?|mon|tues?|wed|thu(?:rs)?|fri|sat|sun|weekends?|mornings?|afternoons?|evenings?|nights?|school|lunes|martes|miércoles|jueves|viernes|sábados?|domingos?|mañanas?|tardes?|noches?|escuela|fin(?:es)?\\s+de\\s+semana)";
+const DAY_LIST = new RegExp(`(?<![\\p{L}])(${WHEN})(?:\\s*,\\s*(?:and|or|y|o)\\s+(?=${WHEN}(?![\\p{L}]))|(?:\\s*,\\s*|\\s+(?:and|or|y|o)\\s+|\\s*&\\s*)(?=(?:(?:on|in|the|every|los|las|el|la|en|por)\\s+){0,2}${WHEN}(?![\\p{L}])))`, "giu");
 /** Someone else's name next to the family shop. "With my uncle" is fine in the shop's own words, not in "…and with my uncle on Sundays". */
-const otherPeople = (left: string) => left.replace(AND_I, " ").split(CLAUSE)
+const otherPeople = (left: string) => left.replace(AND_I, " ").replace(DAY_LIST, "$1 to ").replace(/,\s*(?=(?:with|con)\s|\d+\s+(?:days?|días?)\s)/giu, " ").split(CLAUSE)
   .some((c) => OTHERS.test(c.includes("◆") && !twoTimes(c) ? c.replace(WITH, " ") : c));
 /** "…at my uncle's": a place. Babysitting there is one job; anything else may be a second one. */
 const AT_MY = /\bat\s+(?:my|our)\s+\p{L}+['’]?s['’]?(?![\p{L}'’])(?!\s+(?:house|home|place|apartment)\b)/iu;

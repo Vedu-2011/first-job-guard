@@ -63,11 +63,12 @@ describe("a list of days with someone from the family is still one job", () => {
     "I work at my mom's store on Saturdays and Sundays with my brother", "I help at my parents' restaurant on Saturdays and Sundays with my sister", "I'm 13 and I help at my dad's shop Monday, Wednesday and Friday with my brother",
     "I help my parents at their restaurant on Saturdays and Sundays with my brother", "My parents own a restaurant and I help there on Saturdays and Sundays with my sister", "I work at my mom's store after school and on weekends with my cousin",
     "I help at my parents' store on weekends, with my sister", "I work at my mom's store on weekdays for 3 hours a day with my brother", "I work at my mom's store on Saturdays or Sundays with my brother",
+    "I help at my mom's store on Sundays with my older sister", "I help at my mom's store Sat and Sun with my brother", "I work at my dad's shop 3 hours a day, 5 days a week with my brother", "I work at my dad's shop Mondays, Tuesdays, and Fridays with my brother",
     "Ayudo en la tienda de mi mamá los sábados y domingos con mi hermana", "Ayudo en la tienda de mi mamá los sábados y los domingos con mi hermana", "Trabajo en el restaurante de mis papás los viernes y sábados con mi primo", "Ayudo en la tienda de mi mamá los sábados 3 horas al día con mi hermana",
   ])("%s → parents", (s) => expect(job(s)).toBe("parents"));
   test.each(["I work on our farm on Saturdays and Sundays with my brother", "I pick apples on Saturdays and Sundays with my cousins"])("%s → farm", (s) => expect(job(s)).toBe("farm"));
   test.each([
-    "I work at my mom's store on Saturdays, with my uncle on Sundays", "I work at my mom's store on Saturdays and Sundays and with my uncle on Mondays", "I work at my mom's store on Saturdays and Sundays with my uncle on Mondays", "I work at my mom's store on Saturdays and Sundays and at my uncle's",
+    "I work at my mom's store on Saturdays, with my uncle on Sundays", "I work at my mom's store on Saturdays and Sundays and with my uncle on Mondays", "I work at my mom's store on Saturdays and Sundays with my uncle on Mondays", "I work at my mom's store on Saturdays and Sundays and at my uncle's", "I work at my mom's store on Saturdays, and on Thursdays with my aunt",
   ])("%s → null", (s) => expect(job(s)).toBe(null));
 });
 

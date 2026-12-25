@@ -212,6 +212,7 @@ export function sumInStoryWords(f: Finding, all: StoryShift[]): Finding {
   if (qs.every((q) => q === "exact") || !(Math.abs(total - num(f.evidence.actual) * 60) <= 2 * all.length)) return f;
   // "After 3" or "before 7" makes the shift shorter, so the sum isn't "more than".
   const less = all.some((s) => byClock(s) && (s.start_q === "after" || s.end_q === "before"));
+  if (less && total / 60 <= num(f.evidence.limit)) return f;
   return totalWords(f, total / 60, less ? ["about"] : qs);
 }
 /** A weekly total the story gives: "more than 18", "about 18", or more than code can spread over a week. */
