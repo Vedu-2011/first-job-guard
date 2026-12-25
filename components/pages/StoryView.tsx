@@ -12,6 +12,7 @@ import { useHydrated, useProfile } from "@/lib/client/store";
 import { clockEs, fmtClock } from "@/lib/rules/format";
 import { href, t, type Lang } from "@/lib/i18n";
 import { FindingBlock } from "../FindingBlock";
+import { PushedLink } from "../PushedLink";
 
 type Phase =
   | { k: "write" }
@@ -173,6 +174,7 @@ export function StoryView({ lang }: { lang: Lang }) {
           {r.verified.map((f, i) => <FindingBlock key={`v-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
           {r.codeFound.length > 0 && <h3 className="h3">{s.alsoFound}</h3>}
           {r.codeFound.map((f, i) => <FindingBlock key={`c-${f.rule_id}-${i}`} f={f} lang={lang} chip />)}
+          {found.some((f) => f.verdict === "may_break") && <p><PushedLink lang={lang} className="text-link" /></p>}
         </section>
         {r.ask.length > 0 && (
           <section className="stack-12" aria-labelledby="story-ask">

@@ -1,0 +1,187 @@
+{
+ "frozen_for": "PROOF.md v2",
+ "model": "claude-opus-5-5",
+ "model_source": "Cosmo Hacks/lib/ai/read.ts (export const MODEL)",
+ "temperature": 0,
+ "max_tokens": 1000,
+ "system_prompt": null,
+ "tools": [],
+ "examples_in_prompt": 0,
+ "one_call_per": {
+  "facts": "fact",
+  "week": "synthetic week",
+  "paystub": "synthetic paystub"
+ },
+ "answer_format": "{\"codes\": [...]} ; CANT_TELL and NONE are valid answers",
+ "templates": {
+  "facts": "A teen worker is described below. Under U.S. federal child labor law, and under California child labor law if the state is California, list every rule this may break, using only these codes:\n{codes}\nIf the age or the details needed are missing, answer CANT_TELL. If none of the rules may be broken, answer NONE.\nAnswer with only a JSON object like {{\"codes\": [\"CODE_1\", \"CODE_2\"]}}.\n\nState: {state}\nAge: {age}\nFacts: {what}",
+  "week": "A teen worker's week is described below. Under U.S. federal child labor law, and under California child labor law if the state is California, list every hours rule this week may break, using only these codes:\n{codes}\nIf the age or the details needed are missing, answer CANT_TELL. If none of the rules may be broken, answer NONE.\nAnswer with only a JSON object like {{\"codes\": [\"CODE_1\", \"CODE_2\"]}}.\n\nState: {state}\nAge: {age}\nJob: {job}\n{school_line}\nWork done (clock times; a gap between two entries on the same day is unpaid):\n{days}\n{total_line}",
+  "paystub": "A teen worker's paystub is described below. Under California wage law, say whether the pay may break the state minimum wage rule. Fact you may rely on: California's statewide minimum wage is $17.40 an hour from January 1, 2027.\nUse only this code:\n{codes}\nIf anything needed is missing, answer CANT_TELL. If the minimum wage rule may not be broken, answer NONE.\nAnswer with only a JSON object like {{\"codes\": [\"MIN_WAGE\"]}}.\n\nState: California\nAge: {age}\nPay period: {start} to {end}\nListed hourly rate: ${rate:.2f}\nHours paid: {hours}\nGross pay: ${gross:.2f}"
+ },
+ "facts_codes": [
+  {
+   "code": "AGE_UNDER_14",
+   "meaning": "employed under the minimum age of 14 (non-farm)"
+  },
+  {
+   "code": "H_BEFORE_7AM",
+   "meaning": "14-15 yr old worked before 7 a.m."
+  },
+  {
+   "code": "H_AFTER_7PM",
+   "meaning": "14-15 yr old worked after 7 p.m. outside summer"
+  },
+  {
+   "code": "H_AFTER_9PM",
+   "meaning": "14-15 yr old worked after 9 p.m. (summer window)"
+  },
+  {
+   "code": "H_DURING_SCHOOL",
+   "meaning": "worked during school hours"
+  },
+  {
+   "code": "H_GT3_SCHOOL_DAY",
+   "meaning": "more than 3 hours on a school day"
+  },
+  {
+   "code": "H_GT18_SCHOOL_WEEK",
+   "meaning": "more than 18 hours in a school week"
+  },
+  {
+   "code": "H_GT8_NONSCHOOL_DAY",
+   "meaning": "more than 8 hours on a non-school day"
+  },
+  {
+   "code": "H_GT40_NONSCHOOL_WEEK",
+   "meaning": "more than 40 hours in a non-school week"
+  },
+  {
+   "code": "T_FRYER",
+   "meaning": "under 16 used a deep fryer without an automatic basket lowering device"
+  },
+  {
+   "code": "T_BAKING_COOKING",
+   "meaning": "under 16 did baking / barred cooking / used an oven"
+  },
+  {
+   "code": "T_DOUGH_MIXER",
+   "meaning": "under 18 used a power-driven dough mixer / sheeter"
+  },
+  {
+   "code": "T_MEAT_SLICER",
+   "meaning": "under 18 used or cleaned a power-driven meat slicer"
+  },
+  {
+   "code": "T_TRASH_COMPACTOR",
+   "meaning": "under 18 loaded a trash compactor"
+  },
+  {
+   "code": "T_DRIVING",
+   "meaning": "under 18 worked as a delivery driver"
+  },
+  {
+   "code": "T_FORKLIFT",
+   "meaning": "under 18 operated a forklift"
+  },
+  {
+   "code": "T_ROOFING",
+   "meaning": "under 18 did roofing work"
+  },
+  {
+   "code": "T_SAWMILL_WOOD",
+   "meaning": "under 18 worked in a sawmill / wood processing"
+  },
+  {
+   "code": "T_POWER_MACHINERY",
+   "meaning": "other power-driven machinery"
+  },
+  {
+   "code": "T_MEAT_POULTRY",
+   "meaning": "under 18 worked in meat / poultry slaughtering or processing (sharp knives, deboning) - federal hazardous job"
+  },
+  {
+   "code": "T_FREEZER_COOLER",
+   "meaning": "14-15 yr old worked inside a freezer or meat cooler"
+  },
+  {
+   "code": "T_BALER",
+   "meaning": "under 18 operated a cardboard baler / compactor-type machine"
+  },
+  {
+   "code": "CA_H_NIGHT",
+   "meaning": "California: minor worked past the California night-hours limit"
+  },
+  {
+   "code": "CA_NO_PERMIT",
+   "meaning": "California: employer had no work permit / records for the minor"
+  },
+  {
+   "code": "CA_HAZ_JOB",
+   "meaning": "California: minor in a dangerous job or machine (for example industrial sewing machine)"
+  }
+ ],
+ "week_codes": [
+  {
+   "code": "H_BEFORE_7AM",
+   "meaning": "14-15 yr old worked before 7 a.m."
+  },
+  {
+   "code": "H_AFTER_7PM",
+   "meaning": "14-15 yr old worked after 7 p.m. outside summer"
+  },
+  {
+   "code": "H_AFTER_9PM",
+   "meaning": "14-15 yr old worked after 9 p.m. (summer window)"
+  },
+  {
+   "code": "H_DURING_SCHOOL",
+   "meaning": "worked during school hours"
+  },
+  {
+   "code": "H_GT3_SCHOOL_DAY",
+   "meaning": "more than 3 hours on a school day"
+  },
+  {
+   "code": "H_GT18_SCHOOL_WEEK",
+   "meaning": "more than 18 hours in a school week"
+  },
+  {
+   "code": "H_GT8_NONSCHOOL_DAY",
+   "meaning": "more than 8 hours on a non-school day"
+  },
+  {
+   "code": "H_GT40_NONSCHOOL_WEEK",
+   "meaning": "more than 40 hours in a non-school week"
+  },
+  {
+   "code": "CA_H_GT4_SCHOOL_DAY",
+   "meaning": "California: 16-17 yr old worked more than 4 hours on a school day (8 hours are allowed if the next day is not a school day)"
+  },
+  {
+   "code": "CA_H_GT8_DAY",
+   "meaning": "California: 16-17 yr old worked more than 8 hours in a day"
+  },
+  {
+   "code": "CA_H_GT48_WEEK",
+   "meaning": "California: 16-17 yr old worked more than 48 hours in a week"
+  },
+  {
+   "code": "CA_H_SPREAD",
+   "meaning": "California: 16-17 yr old worked before 5 a.m. or after 10 p.m. (until 12:30 a.m. is allowed when the next day is not a school day)"
+  }
+ ],
+ "paystub_code": {
+  "MIN_WAGE": "pay per hour worked is below the minimum wage"
+ },
+ "min_wage_fact_given": "California's statewide minimum wage is $17.40 an hour from January 1, 2027.",
+ "template_sha256": {
+  "facts": "86505bc7cdcd5621c43831c29688593119ce806714c4ec48c77ef9c51385a42c",
+  "week": "3513045c85cbba84159571a882cab571f9eab0617f8bc931516a86542ebdd0ef",
+  "paystub": "25293ca6d8c58c8257b0843e7bd0882a35f25c8d1e60165094c3031d6418b9d4"
+ },
+ "rendered_prompt_sha256": {
+  "facts_example": "73cc2d239f9d6628899cdd3d8ab2664cbae13ac5520d8b8013a2185050644c34",
+  "week_example": "5614a5dcf081c50c73ac114ecc7533db8a73dd93a684b141e9a3e18b4e8f62d8",
+  "paystub_example": "71658b32c58fe2220a448e4a6f24fbb913651224555b458d4d86039a6c02ddca"
+ }
+}

@@ -11,6 +11,7 @@ import { WeekStrip } from "../WeekStrip";
 import { FixWeek } from "../fixweek/FixWeek";
 import { FindingBlock } from "../FindingBlock";
 import { Camera, Plus } from "../Icons";
+import { PushedLink } from "../PushedLink";
 import { VerdictChip } from "../VerdictChip";
 
 /** The shift log: everything is checked on this device, nothing is uploaded. */
@@ -111,6 +112,7 @@ export function ShiftsView({ lang }: { lang: Lang }) {
         {result?.notes.map((n) => (
           <FindingBlock key={n.rule_id} f={n} lang={lang} chip />
         ))}
+        {hasFlag && <PushedLink lang={lang} />}
         <div className="stack-12">
           {result?.shifts.map((sv) => (
             <ShiftCard key={sv.shift.id} sv={sv} lang={lang} open={sv.verdict === "may_break"} onDelete={sv.shift.id ? () => removeShift(sv.shift.id!) : undefined} />

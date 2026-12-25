@@ -40,6 +40,13 @@
 .fx-cta .btn-xl { min-height: 58px; padding-inline: 12px; font-size: clamp(17px, 4.9vw, 20px); }
 .fx-hero .clock-slot { grid-column: 1 / -1; justify-self: center; width: min(52%, 300px); }
 @media (max-width: 767px) { .fx-tile { height: 0.9em; } }
+/* the help link sits under the two buttons; on a phone the clock gives up a little room so the first screen still fits */
+.fx-help .text-link { font-size: 17px; }
+@media (max-width: 767px) {
+  .fx-help { margin-top: 2px; }
+  .fx-row { row-gap: 8px; }
+  .fx-hero .clock-slot { width: min(43%, 300px); }
+}
 
 @media (min-width: 768px) {
   .fx-hero { min-height: 100vh; min-height: 100svh; padding-bottom: clamp(24px, 2.6vw, 44px); display: flex; }
@@ -56,6 +63,13 @@
   .fx-hero .clock-slot { grid-column: auto; justify-self: stretch; width: auto; }
   .fx-hero .clock-stage { width: 118%; margin: -3cqw 0 -1.5cqw -15%; }
   .clock-fly .clock-canvas { -webkit-mask-image: linear-gradient(#000 92%, transparent); mask-image: linear-gradient(#000 92%, transparent); }
+}
+
+/* wide screens: the help link sits beside the two buttons, so the headline and the clock keep their room */
+@media (min-width: 1024px) {
+  .fx-copy { display: flex; flex-wrap: wrap; align-items: center; column-gap: 26px; }
+  .fx-lead { flex: 1 0 100%; }
+  .fx-help { margin-top: clamp(14px, 2.2cqw, 40px); }
 }
 
 /* tablets still have the bottom tab bar: keep the buttons above it */

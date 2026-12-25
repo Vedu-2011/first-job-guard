@@ -6,7 +6,7 @@ vi.mock("@/lib/fonts", () => ({ display: { variable: "d" }, body: { variable: "b
 import { OG_IMAGE, SITE_URL, pageMeta, pageTitle, type PageKey } from "@/lib/pageMeta";
 import { rootMetadata } from "@/components/RootDoc";
 
-const KEYS: PageKey[] = ["start", "shifts", "check", "paystub", "act", "near-me", "method", "research", "about", "more", "story"];
+const KEYS: PageKey[] = ["start", "shifts", "check", "paystub", "act", "near-me", "method", "research", "about", "more", "story", "pushed"];
 
 describe("link previews", () => {
   test.each(["en", "es"] as const)("og:image and twitter:image are on the live address, never localhost (%s)", (lang) => {

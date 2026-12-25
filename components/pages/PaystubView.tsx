@@ -13,6 +13,7 @@ import { PaystubForm } from "../PaystubForm";
 import { VerdictChip } from "../VerdictChip";
 import { FindingBlock } from "../FindingBlock";
 import { Camera, Upload } from "../Icons";
+import { PushedLink } from "../PushedLink";
 
 type Phase = { k: "auto" } | { k: "pick" } | { k: "reading" } | { k: "review"; read: PaystubRead; demo: boolean } | { k: "edit" } | { k: "error"; error: ReadError };
 
@@ -145,6 +146,7 @@ function ResultView({ lang, r, onEdit, onNew }: { lang: Lang; r: PaystubResult; 
       </div>
       <div className="side">
         {r.verdict !== "ok" && <Link className="btn btn-ink" href={href(lang, "/act")}>{d.shifts.actCta}</Link>}
+        {r.verdict === "may_break" && <PushedLink lang={lang} />}
         <button className="btn btn-white" onClick={onEdit}>{d.paystub.fix}</button>
         <button className="btn btn-ghost" onClick={onNew}>{d.home.ctaPaystub}</button>
       </div>

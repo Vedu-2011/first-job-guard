@@ -1,0 +1,33 @@
+/* /pushed only. One two-column grid for the whole page on wide screens; one column on a phone. */
+.pushed { display: grid; gap: 56px; }
+.pushed .page-head { margin-bottom: 0; }
+.pushed-case { display: grid; gap: 24px; align-items: start; }
+.pushed-case, .pushed-jump { scroll-margin-top: calc(var(--nav-h) + 16px); }
+/* the yellow button keeps dark words inside the dark block (.ink-block turns links yellow) */
+.pushed-call .btn-vest { color: var(--ink); }
+.pushed-list { list-style: disc; padding-left: 1.2em; display: grid; gap: 10px; }
+.pushed-list li::marker { color: var(--vest-2); }
+.pushed .choice { text-decoration: none; }
+.pushed .choice, .pushed .tint, .pushed .card { border-radius: 12px; }
+.pushed .src-chip { border-radius: 8px; }
+.pushed .src-chip { background: var(--vest-tint); }
+.pushed-script { display: grid; gap: 12px; }
+.pushed-script .draft-text { margin: 0; }
+.pushed-btns { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.pushed-call { display: grid; gap: 40px; padding: 28px 22px; border-radius: 20px; }
+.pushed-who { margin: 0; display: grid; gap: 20px; }
+.pushed-who dt { font-weight: 700; }
+.pushed-who dd { margin: 2px 0 0; }
+.pushed-seg { justify-self: start; }
+.pushed-seg button { min-width: 72px; }
+.pushed-family { display: grid; gap: 20px; align-items: start; }
+/* out of the grid but still there, so a screen reader hears the card when it appears */
+.pushed-family { position: relative; }
+.pushed-family > div:empty { position: absolute; }
+@media (min-width: 1024px) {
+  .pushed { gap: 88px; }
+  .pushed-case, .pushed-call { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
+  .pushed-call { padding: 48px; }
+  .pushed-family { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+  .pushed-family > div:empty + section { grid-column: 1; }
+}

@@ -1,11 +1,12 @@
 import proof from "@/lib/proofResults.json";
 import pl from "@/lib/photoListingResults.json";
 import v2 from "@/lib/proofResultsV2.json";
-import { t, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import { REPO_URL } from "../Shell";
 import { PhotoListingResults } from "./PhotoListingResults";
 import { pct, withRange, type Side } from "./proofFormat";
 import { ProofResultsV2 } from "./ProofResultsV2";
+import { ProofResultsV3 } from "./ProofResultsV3";
 
 function Row({ name, s, lang }: { name: string; s: Side; lang: Lang }) {
   return (
@@ -43,7 +44,6 @@ function SplitTable({ title, note, app, base, lang }: { title: string; note: str
 }
 
 export function ProofResults({ lang }: { lang: Lang }) {
-  const r = t(lang).research;
   const en = lang === "en";
   const { strict, base, hybrid } = v2;
   const ho = proof.heldout, ca = proof.heldout_ca, syn = proof.synthetic;
@@ -69,9 +69,12 @@ export function ProofResults({ lang }: { lang: Lang }) {
         `${proof.heldoutInputErrorFacts} hechos de prueba nunca llegaron a las reglas por un error en mi montaje de prueba (un caso en dos estados). No volví a correrlo, así que cuentan como fallos.`,
       ];
   return (
-    <section className="stack-20" aria-labelledby="proof">
-      <div className="tint stack read">
-        <h2 id="proof" className="h2">{r.resultsTitle}</h2>
+    <div className="stack-20">
+      <ProofResultsV3 lang={lang} />
+      <details>
+        <summary className="h3" style={{ cursor: "pointer", padding: "12px 0" }}>{en ? "Earlier tests, on older versions of the app (Dec 19, 2026)" : "Pruebas anteriores, con versiones viejas de la app (19 de diciembre de 2026)"}</summary>
+        <div className="stack-20">
+          <div className="tint stack read">
         <p className="h3">
           {en
             ? `When the rule checker flagged something, it was right ${pct(strict.precision.k, strict.precision.n, lang)} of the time (${strict.precision.k} of ${strict.precision.n} flags), and every flag links to the official rule.`
@@ -79,8 +82,8 @@ export function ProofResults({ lang }: { lang: Lang }) {
         </p>
         <p>
           {en
-            ? `That is from my second test: ${v2.cases} new real cases, scored once. A plain AI model was right ${pct(base.precision.k, base.precision.n, lang)} of the time there (${base.precision.k} of ${base.precision.n}), with no law link. In my smaller first test the two were about even on this. The story page works a different way (hybrid mode), and it was right ${pct(hybrid.precision.k, hybrid.precision.n, lang)} of the time. I have changed the app since then and have not run a new fresh test.`
-            : `Eso es de mi segunda prueba: ${v2.cases} casos reales nuevos, calificados una sola vez. Ahí un modelo de IA sin reglas acertó el ${pct(base.precision.k, base.precision.n, lang)} de las veces (${base.precision.k} de ${base.precision.n}), sin enlace a la ley. En mi primera prueba, más pequeña, los dos quedaron casi iguales en esto. La página de historias funciona de otra manera (modo híbrido) y acertó el ${pct(hybrid.precision.k, hybrid.precision.n, lang)} de las veces. Desde entonces cambié la app y no he hecho otra prueba nueva.`}
+            ? `That is from my second test: ${v2.cases} new real cases, scored once. A plain AI model was right ${pct(base.precision.k, base.precision.n, lang)} of the time there (${base.precision.k} of ${base.precision.n}), with no law link. In my smaller first test the two were about even on this. The story page works a different way (hybrid mode), and it was right ${pct(hybrid.precision.k, hybrid.precision.n, lang)} of the time. That was an older version of the app. The test at the top of this page is the one for the app as it is now.`
+            : `Eso es de mi segunda prueba: ${v2.cases} casos reales nuevos, calificados una sola vez. Ahí un modelo de IA sin reglas acertó el ${pct(base.precision.k, base.precision.n, lang)} de las veces (${base.precision.k} de ${base.precision.n}), sin enlace a la ley. En mi primera prueba, más pequeña, los dos quedaron casi iguales en esto. La página de historias funciona de otra manera (modo híbrido) y acertó el ${pct(hybrid.precision.k, hybrid.precision.n, lang)} de las veces. Esa era una versión vieja de la app. La prueba de arriba es la de la app tal como está ahora.`}
         </p>
         <p>
           {en
@@ -92,7 +95,6 @@ export function ProofResults({ lang }: { lang: Lang }) {
             ? `What else the app adds: it says "can't tell" instead of guessing. When the age was not given in the first test, the plain AI model guessed a violation on ${proof.heldoutAgeNotStated?.baselineGuessed} of ${proof.heldoutAgeNotStated?.n} facts; the app asked for the age.`
             : `Qué más añade la app: dice "No puedo saberlo" en vez de adivinar. Cuando no se dio la edad en la primera prueba, el modelo sin reglas adivinó una infracción en ${proof.heldoutAgeNotStated?.baselineGuessed} de ${proof.heldoutAgeNotStated?.n} hechos; la app pidió la edad.`}
         </p>
-        <p className="small muted">{r.resultsIntro}</p>
       </div>
       <ProofResultsV2 lang={lang} />
       <h3 className="h3">{en ? "The first test (frozen Dec 19, 2026, earlier the same day)" : "La primera prueba (congelada el 19 de diciembre de 2026, más temprano ese día)"}</h3>
@@ -118,15 +120,17 @@ export function ProofResults({ lang }: { lang: Lang }) {
             : `En 20 talones de pago inventados la app marcó ${syn.anyFinding} de los ${syn.underpaying} con pago bajo y ${syn.stubsCorrectFalseAlarms} de los ${syn.stubsCorrect} correctos. Nombró el problema del salario mínimo en ${syn.minWageStrict} de ${syn.underpaying}; el resto lo halló porque el total pagado no cuadraba con tarifa por horas.`}
         </p>
       </section>
-      <section className="stack read" aria-labelledby="proof-limits">
-        <h3 id="proof-limits" className="h3">{en ? "What this test does not show" : "Lo que esta prueba no muestra"}</h3>
+      <section className="stack read" aria-labelledby="proof-first-limits">
+        <h3 id="proof-first-limits" className="h3">{en ? "What the first test does not show" : "Lo que la primera prueba no muestra"}</h3>
         <ul className="stack" style={{ paddingLeft: 20 }}>{limits.map((x) => <li key={x}>{x}</li>)}</ul>
         <p className="small muted">
           {en ? "Every miss and false alarm, with the reason, is in " : "Cada fallo y falsa alarma, con su razón, está en "}
           <a className="link" href={`${REPO_URL}/blob/next/docs/proof/RESULTS.md`}>docs/proof/RESULTS.md</a>.
         </p>
       </section>
+        </div>
+      </details>
       <PhotoListingResults lang={lang} />
-    </section>
+    </div>
   );
 }

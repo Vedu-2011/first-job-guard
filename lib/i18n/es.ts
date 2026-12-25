@@ -321,7 +321,7 @@ export const es: typeof en = {
   research: {
     title: "¿Funciona?",
     resultsTitle: "Los resultados de la prueba",
-    resultsIntro: "Probé el revisor con casos reales de trabajo de menores que publicó el Departamento de Trabajo de EE. UU., y lo comparé con un modelo de IA sin reglas. Fijé cómo calificaría antes de ver los resultados. Esto fue lo que pasó, incluso donde la app salió peor.",
+    resultsIntro: "Probé la app con casos reales de trabajo de menores que publicaron agencias del gobierno, y la comparé con un modelo de IA que no usa mi revisor de reglas. Fijé cómo calificaría antes de ver los resultados. Esto fue lo que pasó, incluso donde la app salió peor.",
     numbersTitle: "El problema, en números",
     limitsTitle: "Límites honestos",
     limits: [

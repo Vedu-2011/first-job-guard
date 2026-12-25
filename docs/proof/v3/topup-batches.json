@@ -1,0 +1,41 @@
+{
+ "batches": [
+  {
+   "id": "msgbatch_019MZ97Vkqy6i8ZQ7YyxMr8W",
+   "ids": [
+    "legal-48",
+    "legal-49",
+    "legal-50"
+   ],
+   "sent": "2026-12-25T15:04:16.194Z",
+   "done": true
+  },
+  {
+   "id": "msgbatch_01XzktsArB9AxUbYPAQtagLq",
+   "ids": [
+    "legal-51",
+    "legal-52",
+    "legal-53"
+   ],
+   "sent": "2026-12-25T15:05:48.067Z",
+   "done": true
+  },
+  {
+   "id": "msgbatch_01VywcqaMM3st4xeHbUReT8P",
+   "ids": [
+    "legal-54",
+    "legal-55"
+   ],
+   "sent": "2026-12-25T15:07:20.033Z",
+   "done": true
+  },
+  {
+   "id": "msgbatch_013Vv5yGhPTPyZrFtYnPUis3",
+   "ids": [
+    "legal-56"
+   ],
+   "sent": "2026-12-25T15:08:52.039Z",
+   "done": true
+  }
+ ]
+}

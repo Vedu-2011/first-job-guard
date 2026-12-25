@@ -1,0 +1,65 @@
+{
+ "misses": {
+  "unreadable": 25,
+  "nothing_to_check": 3,
+  "asked": 3,
+  "flagged_other": 16,
+  "said_nothing": 0
+ },
+ "missed_total": 47,
+ "fact_reads": 79,
+ "fact_reads_unreadable": 26,
+ "wrong_flags": [
+  {
+   "case_id": "whd20240530",
+   "fact_idx": 1,
+   "codes": [
+    "AGE_UNDER_14"
+   ]
+  },
+  {
+   "case_id": "whd20240530",
+   "fact_idx": 2,
+   "codes": [
+    "AGE_UNDER_14"
+   ]
+  },
+  {
+   "case_id": "il-ag-2026-lockor-mcdonalds",
+   "fact_idx": 0,
+   "codes": [
+    "H_BEFORE_7AM"
+   ]
+  },
+  {
+   "case_id": "whd20221109",
+   "fact_idx": 0,
+   "codes": [
+    "AGE_UNDER_14"
+   ]
+  },
+  {
+   "case_id": "wa-lni-2025-mvr-timber",
+   "fact_idx": 0,
+   "codes": [
+    "T_SAWMILL_WOOD"
+   ]
+  }
+ ],
+ "outside_the_labels": [
+  {
+   "case_id": "wa-lni-2024-rotschy",
+   "fact_idx": 0,
+   "rules": [
+    "US.under18.HO17.excavation_trenches"
+   ]
+  }
+ ],
+ "legal_week_alarms": [
+  {
+   "id": "legal-47",
+   "who": "base",
+   "state": "TN"
+  }
+ ]
+}

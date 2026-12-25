@@ -163,6 +163,13 @@ function render() {
   draft.id = "draft";
   draft.addEventListener("click", openDraft);
   kids.push(draft);
+  if (r.verdict === "may_break") {
+    const help = el("button", "btn btn-white", s.pushed);
+    help.type = "button";
+    help.id = "pushed";
+    help.addEventListener("click", () => { chrome.tabs.create({ url: `${__SITE__}${lang === "es" ? "/es" : ""}/pushed` }).catch(() => undefined); });
+    kids.push(help);
+  }
   out.replaceChildren(...kids);
   out.hidden = false;
   head.setAttribute("tabindex", "-1");
