@@ -54,3 +54,6 @@ Archivo Black and Archivo (SIL Open Font License, Omnibus-Type), both loaded thr
 
 ## Made-up examples
 "Maya, 15" and "Burger Place" are made up. No real teen, worker or employer appears in the app's sample data.
+
+### Before-you-send notice (job 700, January 1, 2027)
+Codex (OpenAI) wrote this part: the shared notice and draft-choice integration, local read marker, save-only facts, and related tests. No AI is called by this flow. Legal-source checks and sentence-level evidence are in [BEFORE-YOU-SEND-700.md](BEFORE-YOU-SEND-700.md). The prior `/pushed` protection and limits are reused verbatim.

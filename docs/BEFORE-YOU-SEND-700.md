@@ -51,3 +51,5 @@ English and Spanish render the same existing `PRESSURE_COPY[lang].punish[0..1]` 
 [Current California procedure](https://www.dir.ca.gov/dlse/RetaliationComplaintProcedure.htm) and [Filing a Retaliation Complaint PDF](https://www.dir.ca.gov/dlse/FilingARetaliationComplaint1.pdf) were both opened. The PDF is dated June 2017 and gives an older general filing deadline than the current procedure. No deadline, remedy amount, or confidentiality promise was added. California-specific material is not used to expand federal protection. No new statistics.
 
 The exact job 670 limits take precedence over shortening the rights paragraph: that part retains its five short sentences; caution is two sentences and contacts are links. A legal reviewer can shorten the shared wording later if needed.
+
+Step 6: no researcher name, institution, personal quotation or endorsement was added. The notice cites government guidance only. Existing published study citations were left alone. AI-use credit for this contribution is recorded in CREDITS.md.
