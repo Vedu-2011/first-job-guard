@@ -18,3 +18,5 @@ Use the existing type, palette, spacing and choice buttons. One vertical reading
 Step 1: existing worktree and branch confirmed clean; /act, extension, /pushed, Fix my week and fictional home sample traced; job 670 read.
 
 Step 2: shared notice added to /act, extension draft, /pushed and Fix my week. /act starts with no selected choice; save-only creates a local text download and has no send controls. Existing school draft remains reachable. Typecheck and targeted lint pass (ran next typegen to create missing ignored Next declarations).
+
+Step 3: full first visit, one-line title plus Read again on later visits; separate versioned EN/ES read flags only. Read, write, storage getter and silent-discard failures keep the full notice. Seven targeted unit tests pass.
