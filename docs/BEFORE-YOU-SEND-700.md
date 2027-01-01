@@ -20,3 +20,5 @@ Step 1: existing worktree and branch confirmed clean; /act, extension, /pushed, 
 Step 2: shared notice added to /act, extension draft, /pushed and Fix my week. /act starts with no selected choice; save-only creates a local text download and has no send controls. Existing school draft remains reachable. Typecheck and targeted lint pass (ran next typegen to create missing ignored Next declarations).
 
 Step 3: full first visit, one-line title plus Read again on later visits; separate versioned EN/ES read flags only. Read, write, storage getter and silent-discard failures keep the full notice. Seven targeted unit tests pass.
+
+Step 4: read both manager tones in EN/ES, listing questions, Fix my week message and /pushed scripts. They ask for clarification or a change, use may/puede, and contain no threat. Existing wording kept; six new draft regression tests pass, including save-only facts/source parity.
