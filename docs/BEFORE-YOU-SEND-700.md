@@ -22,3 +22,32 @@ Step 2: shared notice added to /act, extension draft, /pushed and Fix my week. /
 Step 3: full first visit, one-line title plus Read again on later visits; separate versioned EN/ES read flags only. Read, write, storage getter and silent-discard failures keep the full notice. Seven targeted unit tests pass.
 
 Step 4: read both manager tones in EN/ES, listing questions, Fix my week message and /pushed scripts. They ask for clarification or a change, use may/puede, and contain no threat. Existing wording kept; six new draft regression tests pass, including save-only facts/source parity.
+
+## Step 5 — sources opened live, January 1, 2027 (Pacific)
+
+The DOL pages failed in the web reader but opened successfully with curl. Saved response bodies are in `_coord/700-{retaliation,77a,complaints,contacts}-live.html`, outside the repo. Both California sources opened in the web reader.
+
+### Sentence-by-sentence legal review for the next reviewer
+
+English and Spanish render the same existing `PRESSURE_COPY[lang].punish[0..1]` strings; they are not independently rewritten here. The following source fragments are deliberately short. The source page and section are the authority, not this review.
+
+| Sentence shown (English; the same claim is translated in Spanish) | Live source and supporting words | Scope |
+| --- | --- | --- |
+| “Federal law says a boss can't fire you or treat you worse because you complained about your pay or about child labor rules.” | [DOL Retaliation](https://www.dol.gov/agencies/whd/retaliation), What is retaliation / protected issues: “fires an employee”; “Minimum wage and overtime pay”; “Youth employment”. | Reused job 670 wording about protected complaints; not every workplace disagreement. |
+| “You can complain out loud or in writing.” | [Fact Sheet 77A](https://www.dol.gov/agencies/whd/fact-sheets/77a-flsa-prohibiting-retaliation), Prohibitions: “orally”; “in writing”. | Complaints under or related to the FLSA. |
+| “Most courts say that covers a complaint to your own boss too.” | [Fact Sheet 77A](https://www.dol.gov/agencies/whd/fact-sheets/77a-flsa-prohibiting-retaliation), Prohibitions: “most courts have ruled that internal complaints to an employer are also protected”. | Keep “most courts”; not a universal guarantee. |
+| “This may not cover saying no to a shift, or a complaint about a state rule, like breaks.” | [Fact Sheet 77A](https://www.dol.gov/agencies/whd/fact-sheets/77a-flsa-prohibiting-retaliation), statutory scope: “under or related to this Act”. [DOL Retaliation](https://www.dol.gov/agencies/whd/retaliation), Who is covered: “Coverage differs among WHD’s laws”. | A cautious limit inherited unchanged from 670, not a claim that refusing a shift is never protected. Neither page expressly settles every refusal or state-only complaint. |
+| “Your state may have its own protection, so ask your state labor office.” | [DOL state labor offices](https://www.dol.gov/agencies/whd/state/contacts) lists offices; [California procedure](https://www.dir.ca.gov/dlse/RetaliationComplaintProcedure.htm), opening paragraph: “activity protected by a law under the jurisdiction of the Labor Commissioner”. | California is an example of state protection, not evidence about every state. No California-only protection is presented as nationwide. |
+
+### Caution and practical suggestions
+
+- The caution says punishment can still happen, including fewer shifts or losing a job, and explicitly promises no safety. [DOL Retaliation](https://www.dol.gov/agencies/whd/retaliation) gives firing and reduced-hours examples; its hours example concerns FMLA. This is labeled a caution, not a conclusion about the teen's facts or a prediction.
+- Talking to a parent/trusted adult and keeping personal copies are practical suggestions, not legal requirements. [DOL complaint guidance](https://www.dol.gov/agencies/whd/contact/complaints) describes investigation of records; [California procedure](https://www.dir.ca.gov/dlse/RetaliationComplaintProcedure.htm), Preparing a Complaint, says “retain the originals for your records”.
+- [DOL complaint guidance](https://www.dol.gov/agencies/whd/contact/complaints) supplies “Call 1-866-487-9243” and answers questions. The notice links that source beside the phone, the existing [state office list](https://www.dol.gov/agencies/whd/state/contacts), and the language-matched `/pushed` route.
+- “The app never sends a message or files a complaint” describes app behavior. The choices only generate local text, copy/download it, or open a user-chosen external destination. Nothing is posted to a government office.
+
+### California-only sources and omitted claims
+
+[Current California procedure](https://www.dir.ca.gov/dlse/RetaliationComplaintProcedure.htm) and [Filing a Retaliation Complaint PDF](https://www.dir.ca.gov/dlse/FilingARetaliationComplaint1.pdf) were both opened. The PDF is dated June 2017 and gives an older general filing deadline than the current procedure. No deadline, remedy amount, or confidentiality promise was added. California-specific material is not used to expand federal protection. No new statistics.
+
+The exact job 670 limits take precedence over shortening the rights paragraph: that part retains its five short sentences; caution is two sentences and contacts are links. A legal reviewer can shorten the shared wording later if needed.
