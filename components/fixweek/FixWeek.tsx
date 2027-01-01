@@ -6,6 +6,7 @@ import { isCoveredState } from "@/lib/rules/data/rules";
 import { hitToFinding } from "@/lib/rules/live/findings";
 import { translateCite } from "@/lib/rules/live/cite";
 import { fmtClock, fmtDate, fmtHours } from "@/lib/rules/format";
+import { BeforeSend } from "../BeforeSend";
 import { buildDraft } from "@/lib/drafts";
 import { t, type Lang } from "@/lib/i18n";
 import { sameTimes, type NewTimes, type Times } from "@/lib/fixweek/change";
@@ -184,6 +185,7 @@ function ManagerMessage({ profile, plan, changes, lang }: { profile: Profile; pl
   const id = `fix-message-${plan.week_start}`;
   return (
     <div className="stack-12">
+      <BeforeSend lang={lang} />
       <div className={css.msgHead}>
         <label className="h3" htmlFor={id}>{c.message}</label>
         <div className="seg" role="group" aria-label={c.lang}>

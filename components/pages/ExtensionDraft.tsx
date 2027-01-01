@@ -9,6 +9,7 @@ import { href, t, type Lang } from "@/lib/i18n";
 import { Copy, Mail } from "../Icons";
 import { VerdictChip } from "../VerdictChip";
 import { PushedLink } from "../PushedLink";
+import { BeforeSend } from "../BeforeSend";
 import { DRAFT_COPY } from "./extensionCopy";
 
 const onHash = (cb: () => void) => { window.addEventListener("hashchange", cb); return () => window.removeEventListener("hashchange", cb); };
@@ -58,6 +59,7 @@ export function ExtensionDraft({ lang }: { lang: Lang }) {
       <div className="stack-20">
         <h1 className="h1">{c.title}</h1>
         <p>{c.intro}</p>
+        <BeforeSend lang={lang} />
         <div className="field">
           <label htmlFor="draft">{c.label}</label>
           <textarea id="draft" className="draft" value={text} onChange={(e) => { setEdited(e.target.value); setCopied(false); }} />

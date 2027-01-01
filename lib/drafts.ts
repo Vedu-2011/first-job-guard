@@ -6,7 +6,7 @@ import type { Lang } from "@/lib/rules/format";
 import { clockEs, fmtClock, fmtDate, fmtHours, fmtMoney } from "@/lib/rules/format";
 import { translateCite } from "@/lib/rules/live/adapt";
 
-export type DraftKind = "manager" | "office" | "school" | "times";
+export type DraftKind = "manager" | "office" | "school" | "times" | "save";
 export type Tone = "friendly" | "facts";
 export interface DraftInput { profile: Profile | null; findings: Finding[]; owed: number; employer?: string; /** Only for "times" (Fix my week). */ week?: WeekChange }
 export interface WeekChange { week_start: string; lines: string[]; /** Shifts with no end time on the schedule. */ noEnd: string[] }
@@ -94,9 +94,9 @@ export function buildDraft(kind: DraftKind, tone: Tone, lang: Lang, input: Draft
 
   // office: a fact sheet the person copies into the official form themselves
   return en
-    ? [`Facts for my complaint (I will send this myself):`, `Age: ${age ?? "[your age]"}`, `State: ${input.profile?.state || "[your state]"}`, `Employer: ${input.employer ?? "[employer name and address]"}`,
+    ? [kind === "save" ? "My saved facts (nothing sent):" : `Facts for my complaint (I will send this myself):`, `Age: ${age ?? "[your age]"}`, `State: ${input.profile?.state || "[your state]"}`, `Employer: ${input.employer ?? "[employer name and address]"}`,
         `What may be wrong:\n${items.map((f) => `• ${factLine(f, lang)} (${f.cite})`).join("\n")}`, owed ? `Pay that may be owed: ${owed}` : "", `Sources:\n${sources}`].filter(Boolean).join("\n\n")
-    : [`Datos para mi queja (yo la enviaré):`, `Edad: ${age ?? "[tu edad]"}`, `Estado: ${input.profile?.state || "[tu estado]"}`, `Empleador: ${input.employer ?? "[nombre y dirección del empleador]"}`,
+    : [kind === "save" ? "Mis datos guardados (no se ha enviado nada):" : `Datos para mi queja (yo la enviaré):`, `Edad: ${age ?? "[tu edad]"}`, `Estado: ${input.profile?.state || "[tu estado]"}`, `Empleador: ${input.employer ?? "[nombre y dirección del empleador]"}`,
         `Lo que puede estar mal:\n${items.map((f) => `• ${factLine(f, lang)} (${translateCite(f.cite, lang)})`).join("\n")}`, owed ? `Pago que puede que me deban: ${owed}` : "", `Fuentes:\n${sources}`].filter(Boolean).join("\n\n");
 }
 

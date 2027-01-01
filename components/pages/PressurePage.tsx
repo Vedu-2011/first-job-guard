@@ -1,3 +1,4 @@
+import { BeforeSend } from "../BeforeSend";
 import Link from "next/link";
 import { LINKS } from "@/lib/links";
 import { href, type Lang } from "@/lib/i18n";
@@ -18,6 +19,7 @@ export function PressurePage({ lang }: { lang: Lang }) {
           <h1 className="h1">{c.title}</h1>
           <p>{c.lead}</p>
         </div>
+        <BeforeSend lang={lang} helpLink={false} />
         <nav className="stack-12 read" aria-labelledby="pick-title">
           <h2 className="h3" id="pick-title">{c.pickTitle}</h2>
           {c.situations.map((s) => <JumpLink key={s.id} to={s.id}>{s.pick}</JumpLink>)}
