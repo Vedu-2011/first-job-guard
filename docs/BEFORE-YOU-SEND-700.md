@@ -53,3 +53,5 @@ English and Spanish render the same existing `PRESSURE_COPY[lang].punish[0..1]` 
 The exact job 670 limits take precedence over shortening the rights paragraph: that part retains its five short sentences; caution is two sentences and contacts are links. A legal reviewer can shorten the shared wording later if needed.
 
 Step 6: no researcher name, institution, personal quotation or endorsement was added. The notice cites government guidance only. Existing published study citations were left alone. AI-use credit for this contribution is recorded in CREDITS.md.
+
+Step 7: searched all tracked repo text plus hidden/untracked source text (excluding dependencies, build output and Git internals), and all story text, for the denied-attribution name/contact and quotation context. No matching public repo text required removal. Four private story contact/draft files need their owner’s no-quote annotation before any public reuse; their paths are recorded privately in the handoff. Published studies remain intact.
